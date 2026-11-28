@@ -285,6 +285,22 @@ export default async function handler(req, res) {
       const JA = await import('../lib/jacht.js'), jat = JA.standTekst(await JA.stand(kv).catch(() => null)); // kopersjacht per product (28 nov 2026): meetgat en hypothese zonder diepe stap
       res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(V.modelTekst(M) + '\n\n' + (pkt ? pkt + '\n\n' : '') + (d5t ? d5t + '\n\n' : '') + (omt ? omt + '\n\n' : '') + (sgt ? sgt + '\n\n' : '') + (jat ? jat + '\n\n' : '') + (uts ? UT.terugTekst(uts) + '\n\n' : '') + P.bronnenTekst(st, zones));
     }
+    if (op === 'doelpubliek') {
+      res.setHeader('cache-control','no-store');
+      const sleutel = process.env.SHOP_SLEUTEL;
+      if (!beschermd(req) && !(sleutel && req.headers['x-shop-sleutel'] === sleutel)) return res.status(403).json({ok:false});
+      const { DOELEN } = await import('../lib/doelpubliek.js');
+      const site = String(q('site') || 'curacao.day').toLowerCase(), doel = q('doel') || 'aanmelding';
+      if (!Object.hasOwn(DOELEN,doel) || !/^[a-z0-9.-]{1,80}$/.test(site)) return res.status(400).json({ok:false,fout:'Onbekend doel of ongeldige bestemming.'});
+      try {
+        const { leesPubliek } = await import('../lib/doelbron.js');
+        const r = await leesPubliek(kv,{site,doel,product:String(q('product') || '').slice(0,50),camp:String(q('camp') || '').slice(0,20)});
+        if (q('vorm') === 'filter') return res.status(200).json({ok:true,site,doel,periode:r.periode,bijgewerkt:r.t,filters:r.groepen.map(g=>g.bronfilter).filter(Boolean)});
+        if (q('vorm') === 'json') return res.status(200).json(r);
+        const { doelPagina } = await import('../lib/doelpagina.js');
+        res.setHeader('content-type','text/html; charset=utf-8'); return res.status(200).send(doelPagina(r));
+      } catch (e) { return res.status(503).json({ok:false,fout:'Bron tijdelijk niet beschikbaar',detail:String(e.message || e).slice(0,120)}); }
+    }
     if (op === 'jacht') { // kopersjacht per product (lib/jacht.js, 28 nov 2026, taak d4rc1s): hypothese met bron, kopersprofiel, jachtlijst; alleen een voorstel
       const J = await import('../lib/jacht.js'); res.setHeader('cache-control', 'no-store'); cors(res);
       const r = await J.jacht(kv, { product: q('product') || '', dagen: Number(q('dagen')) || undefined, vers: q('vers') === '1' });
@@ -460,7 +476,7 @@ export default async function handler(req, res) {
       if (req.method === 'OPTIONS') return res.status(204).end();
       if (op === 'modal') {
         const c = leesCookie(req, 'mmp');
-        const r = await modalBeslis(kv, { site: q('site'), pid: /^[0-9a-f]{16}$/.test(c) ? c : '', q: q('q'), mmc: q('c'), v: q('v'), mob: q('mob') === '1', abo: q('abo') === '1', fb: q('fb') === '1', test: q('test'), origin: String(req.headers.origin || ''), land: String(req.headers['x-vercel-ip-country'] || ''), net: q('net'), zone: q('zone'), ref: q('ref'), uur: q('uur'), hist: { g: q('g'), k: q('k') }, kw: q('kw'), vo: q('vo'), pa: q('pa'), pt: q('pt'), warm: q('warm') === '1', kl: q('kl') === '1', pl: q('pl'), pu: q('pu') === '1', geo: { stad: (() => { try { return decodeURIComponent(String(req.headers['x-vercel-ip-city'] || '')); } catch (x) { return ''; } })(), rg: String(req.headers['x-vercel-ip-country-region'] || ''), cc: String(req.headers['x-vercel-ip-country'] || ''), lat: String(req.headers['x-vercel-ip-latitude'] || ''), lon: String(req.headers['x-vercel-ip-longitude'] || '') } }).catch(e => { console.log('cm modal fout', String(e && e.message || e)); return { toon: false, reden: 'fout' }; });
+        const r = await modalBeslis(kv, { site: q('site'), pid: /^[0-9a-f]{16}$/.test(c) ? c : '', q: q('q'), mmc: q('c'), v: q('v'), dpvid:q('dpvid'), mob: q('mob') === '1', abo: q('abo') === '1', fb: q('fb') === '1', test: q('test'), origin: String(req.headers.origin || ''), land: String(req.headers['x-vercel-ip-country'] || ''), net: q('net'), zone: q('zone'), ref: q('ref'), uur: q('uur'), hist: { g: q('g'), k: q('k') }, kw: q('kw'), vo: q('vo'), pa: q('pa'), pt: q('pt'), warm: q('warm') === '1', kl: q('kl') === '1', pl: q('pl'), pu: q('pu') === '1', geo: { stad: (() => { try { return decodeURIComponent(String(req.headers['x-vercel-ip-city'] || '')); } catch (x) { return ''; } })(), rg: String(req.headers['x-vercel-ip-country-region'] || ''), cc: String(req.headers['x-vercel-ip-country'] || ''), lat: String(req.headers['x-vercel-ip-latitude'] || ''), lon: String(req.headers['x-vercel-ip-longitude'] || '') } }).catch(e => { console.log('cm modal fout', String(e && e.message || e)); return { toon: false, reden: 'fout' }; });
         return res.status(200).json(r);
       }
       if (op === 'modalev') { const r = await modalEv(kv, { mid: q('mid'), e: q('e') }).catch(e => ({ ok: false })); return req.method === 'GET' ? res.status(r.ok ? 200 : 400).json(r) : res.status(204).end(); }
@@ -1208,7 +1224,7 @@ var warm=ss('cmWarm')==='1'||/^(warm|heet|koper)$/.test(ss('cmSeg')||'')?1:0,kk=
 if(/checkout|afreken|kassa/i.test(pa)){ls('cmKassa',location.pathname+location.search+'|'+Date.now());evL('kassa');var bz=0,bt=D.visibilityState==='visible'?Date.now():0,bw=function(){evL('bewust')};D.addEventListener('visibilitychange',function(){if(D.visibilityState==='visible'){if(!bt)bt=Date.now()}else if(bt){bz+=Date.now()-bt;bt=0}});var bi=setInterval(function(){if(bz+(bt?Date.now()-bt:0)>=20000){bw();clearInterval(bi)}},1000);D.addEventListener('focusin',function(e){var t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)&&!/radio|checkbox|hidden|submit|button/.test(t.type||'')&&!(t.closest&&t.closest('[data-mmm]')))bw()},true)}
 /* verder (11 nov): een volgende pagina binnen 30 minuten na de beslissing telt bij die beslissing, ook bij de controlegroep; zo ziet de modal of hij mensen wegjaagt */
 var vp=ss('cmPad'),vq=(ls(mk)||'').split('|');if(vp&&vp!==location.pathname&&/^[0-9a-f]{12}$/.test(vq[0]||'')&&Date.now()-Number(vq[1]||0)<18e5)evL('verder');
-var u=O+'/api/mm/modal?site='+encodeURIComponent(site)+'&q='+id+'&c='+mmc+'&v='+v+'&mob='+mob+'&abo='+abo+'&fb='+((Date.now()-(+ls('mmfb:'+site)||0))<12096e5?1:0)+'&net='+encodeURIComponent((P('src','net','utm_source','n')||(/^(propeller|mondiad|mgid|richads|clickadu|galaksion)$/i.test(P('c'))?P('c'):'')).slice(0,20))+'&zone='+encodeURIComponent(P('zone','z','zoneid','widget').slice(0,40))+'&ref='+ref+'&uur='+new Date().getHours()+(kw?'&kw='+encodeURIComponent(kw):'')+(vo?'&vo='+encodeURIComponent(vo):'')+'&g='+(+hist.g||0)+'&k='+(+hist.k||0)+'&pa='+encodeURIComponent(pa.slice(0,120))+'&pt='+pt+'&warm='+warm+'&kl='+kl+'&pu='+pu+(pl.length?'&pl='+encodeURIComponent(pl.slice(0,8).join(',')):'')+(test?'&test='+encodeURIComponent(test):'');
+var u=O+'/api/mm/modal?site='+encodeURIComponent(site)+'&q='+id+'&c='+mmc+'&v='+v+'&dpvid='+encodeURIComponent((W.mensmeter&&W.mensmeter.vid)||'')+'&mob='+mob+'&abo='+abo+'&fb='+((Date.now()-(+ls('mmfb:'+site)||0))<12096e5?1:0)+'&net='+encodeURIComponent((P('src','net','utm_source','n')||(/^(propeller|mondiad|mgid|richads|clickadu|galaksion)$/i.test(P('c'))?P('c'):'')).slice(0,20))+'&zone='+encodeURIComponent(P('zone','z','zoneid','widget').slice(0,40))+'&ref='+ref+'&uur='+new Date().getHours()+(kw?'&kw='+encodeURIComponent(kw):'')+(vo?'&vo='+encodeURIComponent(vo):'')+'&g='+(+hist.g||0)+'&k='+(+hist.k||0)+'&pa='+encodeURIComponent(pa.slice(0,120))+'&pt='+pt+'&warm='+warm+'&kl='+kl+'&pu='+pu+(pl.length?'&pl='+encodeURIComponent(pl.slice(0,8).join(',')):'')+(test?'&test='+encodeURIComponent(test):'');
 fetch(u,{credentials:zelf?'include':'omit'}).then(function(x){return x.json()}).then(function(d){B=d||{};if(B.mid&&!B.weer){ls(mk,B.mid+'|'+Date.now());ss('cmPad',location.pathname)}var w=wacht;wacht=[];for(var i=0;i<w.length;i++)ev(w[i]);if(B.toon&&B.arm&&B.arm.soort!=='geen')plan(B.arm);else if(B.schijn&&B.mid&&B.arm&&B.arm.moment&&!test)plan(B.arm)})['catch'](function(){})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',vraag);else vraag();
 W.mmModalStand=function(){return{site:site,besluit:B,getoond:getoond,stoort:stoor(),toestemming:tm()}};

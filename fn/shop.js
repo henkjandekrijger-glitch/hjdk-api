@@ -290,6 +290,7 @@ async function haalFeed() {
       // controle achteraf: elke betaalde bestelling met kenmerk telt, ook als de directe melding vanuit de shop niet afging (hooguit 9 dagen terug)
       let nagemeld = 0; for (const o of orders.slice(0, 500)) { const hj = String(o.hj || '').replace(/[^a-z0-9]/gi, '').slice(0, 14); const ou = gebruikerVan(o); if ((!hj && !ou.em && !ou.ph) || !/paid|betaald/i.test(String(o.status || ''))) continue; // 20 nov: ook zonder kenmerk als er een e-mail- of telefoonhash bij staat
         const at = Date.parse(o.paid_at || o.created_at || '') || 0; if (at && Date.now() - at > 9 * 864e5) continue; // 22 nov: stond sinds 20 nov achter het commentaar, waardoor at niet bestond en de controle achteraf geen enkele bestelling meer telde
+        ou.doelBetaald = /^(paid|betaald)$/i.test(String(o.status || '').trim()) && !/refund|return|retour|cancel|chargeback/i.test(String(o.shop_status || ''));
         try { const r = await pxVerwerk(hj, 'koop', num(o.amount), String(o.order_id || o.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) || 'feed', o.payment_method || o.methode, 'feed', at || undefined, ou); if (r && !r.dubbel) nagemeld++; } catch (e) {} }
       st.nagemeld = nagemeld; }
     await kv.set('hjdk:shop:lusfeed', st); } catch (e) { try { await kv.set('hjdk:shop:lusfeed', { at: Date.now(), fout: String(e.message || e).slice(0, 120) }); } catch (x) {} }
@@ -930,6 +931,10 @@ async function pxVerwerk(code, wRuw, v, order, methode, bron, t, u) {
     if (!al && !/^test/i.test(code)) { try { await kv.set(k, 1, { ex: 30 * 86400 }); } catch (e) {} await uurTel(kv, '?', [w].concat(m ? [w + ':' + m] : []), t); if (w === 'koop' && v > 0) await uurTel(kv, '?', 'omzet', t, Math.round(v * 100)); }
     if (w === 'koop') await log({ soort: 'bestelling', wat: (v ? eur(v) + ' ' : '') + 'met onbekend kenmerk ' + code, waarom: 'klik niet terug te vinden' + (bron === 'feed' ? ' (uit de datapagina van de shop)' : '') });
     return { ok: true, onbekend: true };
+  }
+  if (bron === 'feed' && u.doelBetaald && !rec.t && rec.mmc && v > 0 && order && order !== 'feed' && t) {
+    // Reconciliation can arrive after the direct pixel. Verified payments get an independent, idempotent record.
+    try { await (await import('../lib/doelbron.js')).feit(kv,{cid:rec.mmc,doel:'koop',t}); } catch (e) {}
   }
   if (rec.px && rec.px[merk]) return { ok: true, dubbel: true };
   rec.px = rec.px || {}; rec.px[merk] = Date.now(); const net = rec.s;
