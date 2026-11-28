@@ -3768,6 +3768,5 @@
       "destination": "/verzekeringen",
       "permanent": true
     }
-  ],
-  "buildCommand": "node scripts/rooktest.mjs"
+  ]
 }
