@@ -97,7 +97,7 @@ let html = overzichtHtml(d, { ai: 'browser', toestel: false });
 ok(html.includes('id="koppel"') && html.includes('name="koppel"') && html.includes('name="code"'), 'koppelblok zonder toestel');
 html = overzichtHtml(d, { ai: 'browser', toestel: true, melding: { tekst: '2 opgeruimd.', terug: ['a', 'b'] } });
 ok(!html.includes('id="koppel"') && html.includes('Advies:') && html.includes('Zeg je niets, dan gaat het advies') && html.includes('>Upgrade<') && html.includes('Ongedaan maken'), 'kaarten met advies en stil akkoord');
-ok(html.indexOf('Resend zit vol') < html.indexOf('Mag de proef 10 dagen langer'), 'stil akkoord onderaan');
+ok(html.indexOf('Mag de proef 10 dagen langer') < html.indexOf('Resend zit vol'), 'nabije deadline gaat voor oude vraag zonder deadline');
 ok(html.includes('Testregel OVERIG sluit') && html.includes('>Verleng 10 dagen<') && !html.includes('Testregel MYLEVEL'), 'kaart testregel alleen kort voor sluiten');
 ok(!overzichtHtml(Object.assign({}, d, { gemaakt: '2026-11-27T20:00:00.000Z' }), { toestel: true }).includes('Zet de oppakker aan in je andere Claude-account'), 'herinnering pas vanaf maandag');
 ok(overzichtHtml(Object.assign({}, d, { gemaakt: '2026-11-30T13:00:00.000Z' }), { toestel: true }).includes('Zet de oppakker aan in je andere Claude-account'), 'herinnering op maandag');
@@ -174,3 +174,4 @@ H.clear(); S.clear(); let leesFout = false;
 try { await T.vulRooster({ ...kv, raw: async a => { if (a[0] === 'HGETALL') throw new Error('database uit'); return kv.raw(a); } }, rt); } catch { leesFout = true; }
 ok(leesFout && (await T.leesTaken(kv, rt)).taken.length === 0, 'rooster: geen nieuwe ronde als de vorige taken niet gelezen kunnen worden');
 console.log(process.exitCode ? 'taken: FOUT' : 'taken ok');
+

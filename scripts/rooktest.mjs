@@ -1,3 +1,5 @@
+// Centrale interface: vervolgcontext, toestelpoort en eerlijke resultaatnoemer blijven werken.
+{ const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--test', new URL('./test-regie.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Regiecontrole mislukt'); process.exit(1); } }
 // Gedeeld gebruiksbeleid blijft aanwezig in elke projectingang, ook met een eigen leerprompt.
 { const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--experimental-vm-modules', new URL('./test-gebruikbeleid.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Gebruiksbeleid-controle mislukt'); process.exit(1); } }
 // Rooktest bij elke deploy (npm run build): rendert een paar keuzehulppagina's. Gooit een pagina een fout of een 500, dan faalt de build
@@ -7,7 +9,7 @@ import fsRem from 'node:fs';
 // Geschatte uitkomstwaarde mag nooit als gemeten winst worden gepresenteerd; controle zonder netwerk of Redis.
 { const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--test', new URL('./test-geld.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Clickmind-geldcontrole mislukt'); process.exit(1); } }
 // Sealed Intent: de vragen, kaartcontrole en menselijke hulproute blijven werken.
-{ const { spawnSync } = await import('node:child_process'); for (const naam of ['test-sealed-kwaliteit.mjs', 'test-sealed-gw.mjs']) { const r = spawnSync(process.execPath, [new URL('./' + naam, import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Sealed Intent-controle mislukt'); process.exit(1); } } }
+{ const { spawnSync } = await import('node:child_process'); for (const naam of ['test-sealed-universeel.mjs', 'test-sealed-kwaliteit.mjs', 'test-sealed-gw.mjs']) { const r = spawnSync(process.execPath, [new URL('./' + naam, import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Sealed Intent-controle mislukt'); process.exit(1); } } }
 // Forecasts must stay immutable and must not train on future/current-day outcomes.
 { const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--test', new URL('./test-kdp-voorspel.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'KDP-voorspelcontrole mislukt'); process.exit(1); } }
 // Kostenrem (Henkjan 21 nov 2026: "Zorg dat ook nooit meer een nieuwe kan ontstaan"): een los bestand in api/ is een extra Vercel-functie.
@@ -44,5 +46,3 @@ for (const [host, url] of PAG) {
 process.exit(fout ? 1 : 0);
 
 
-
-{ const { spawnSync } = await import('node:child_process'); for (const naam of ['test-sealed-universeel.mjs', 'test-sealed-kwaliteit.mjs', 'test-sealed-gw.mjs']) { const r = spawnSync(process.execPath, [new URL('./' + naam, import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Sealed Intent-controle mislukt'); process.exit(1); } } }

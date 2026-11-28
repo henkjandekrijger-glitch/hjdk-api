@@ -557,9 +557,9 @@ export default async function handler(req, res) {
         if ((fb.taak != null || fb.doe != null) && !(await T.toestelOk(kv, tid))) return terug({ f: 'Koppel eerst dit toestel: één keer, met een code uit je Telegram.' }, '#koppel');
         if (fb.taak != null || fb.doe != null) { let b = null;
           if (fb.taak != null) b = { taak: { tekst: String(fb.taak), project: fb.p, account: fb.acc, zwaarte: fb.zw } };
-          else { try { b = JSON.parse(String(fb.doe)); } catch (e) {} if (b && b.antwoord && typeof b.antwoord === 'object' && fb.tekst) b.antwoord.tekst = String(fb.tekst); }
+          else { try { b = JSON.parse(String(fb.doe)); } catch (e) {} if (b && b.antwoord && typeof b.antwoord === 'object' && fb.tekst) b.antwoord.tekst = String(fb.tekst); if (b && b.vervolg && typeof b.vervolg === 'object' && fb.tekst) b.vervolg.tekst = String(fb.tekst); }
           const u = b && typeof b === 'object' && T.isTaken(b) ? await T.zetTaken(kv, b, 'Henkjan', undefined, { henkjan: true }) : { ok: false, fout: 'onbekende actie' };
-          const m = !u.ok ? { f: fb.taak != null ? 'typ in een paar woorden wat er moet gebeuren' : String(u.fout || 'fout').slice(0, 160) } : b.taak ? { m: 'taak' } : u.weg ? { m: 'weg', ids: u.weg.join(',') } : u.terug ? { m: 'terug' } : b.antwoord ? { m: b.antwoord.weg ? 'weg1' : 'antw' } : b.terugdraai ? { m: 'terugdraai' } : { m: 'gewoon' };
+          const m = !u.ok ? { f: fb.taak != null ? 'typ in een paar woorden wat er moet gebeuren' : String(u.fout || 'fout').slice(0, 160) } : (b.taak || b.vervolg) ? { m: 'taak' } : u.weg ? { m: 'weg', ids: u.weg.join(',') } : u.terug ? { m: 'terug' } : b.antwoord ? { m: b.antwoord.weg ? 'weg1' : 'antw' } : b.terugdraai ? { m: 'terugdraai' } : { m: 'gewoon' };
           res.statusCode = 303; res.setHeader('location', '/dashboard?' + new URLSearchParams(m).toString() + (b && b.gewoonte ? '#geleerd' : '#taken')); return res.end(); } }
       if (req.method === 'POST') { const b = leesJson(req.body) || {}; if (b.leerprompt == null) return res.status(400).json({ ok: false, fout: 'leerprompt ontbreekt' }); const u = await D.zetLeerprompt(kv, b.leerprompt, 'Henkjan (dashboard)'); return res.status(u.ok ? 200 : 400).json(u); }
       if (q('leerprompt') === 'vorige') { const u = await D.vorigeLeerprompt(kv); if (!u.ok) return res.status(400).json(u); }
@@ -571,6 +571,7 @@ export default async function handler(req, res) {
       const d = await D.dashData(kv, { dagen: q('dagen') || q('periode') });
       if (q('vorm') === 'rooster') return res.status(200).json({ ok: true, rooster: T.roosterStand(d.taken || { taken: [] }) });
       if (q('vorm') === 'json') return res.status(200).json(d);
+      if (q('vorm') === 'regie') { const R = await import('../lib/regie.js'); if (q('format') === 'json') return res.status(200).json(R.regieData(d)); res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(R.regieTekst(d)); }
       if (q('vorm') === 'output') { const O = await import('../lib/output.js'); res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(d.output ? O.outputTekst(d.output, q('project') || '') + '\n' : 'geen output\n'); }
       if (q('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(D.dashTekst(d, q('project') || '')); }
       if (q('vorm') === 'aanzetlink') { const acc = /^claude-[12]$/.test(String(q('account') || '')) ? String(q('account')) : 'claude-1'; res.statusCode = 302; res.setHeader('location', 'https://claude.ai/new?q=' + encodeURIComponent(T.aanzetChat(acc))); return res.end(); } // de herinnering en Instellingen openen hiermee een nieuwe chat in het andere account
