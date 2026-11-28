@@ -1,6 +1,10 @@
 {
   "crons": [
     {
+      "path": "/api/mm/dashboard?rooster=1",
+      "schedule": "17 12 * * *"
+    },
+    {
       "path": "/api/mm/oversight?voorspel=1",
       "schedule": "0 12 * * *"
     },

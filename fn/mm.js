@@ -528,6 +528,13 @@ export default async function handler(req, res) {
       res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(V.verderHtml(d)); }
     if (op === 'adsfair') { const A = await import('../lib/adsfair.js'); return A.adsfairHandler(req, res, kv, { beschermd, q, leesJson }); } // adsfair.xyz: pagina, weekupdate en goedkeuring (27 nov 2026, lib/adsfair.js)
     if (op === 'dashboard') { // dashboard voor alle projecten (Henkjan 25 nov 2026): doel, voortgang, planning, overdracht en logboek per project; ?zet=<JSON> werkt bij, ?vorm=json|tekst, ?project=<id>
+      if (q('rooster') === '1') { // 08:17 Curaçao: alleen taken klaarzetten, geen betaalde AI of campagne-API
+        const cron = !!process.env.CRON_SECRET && req.headers.authorization === 'Bearer ' + process.env.CRON_SECRET;
+        if (!cron && !beschermd(req)) return res.status(403).json({ ok: false, fout: 'alleen de beschermde host of het echte cron-geheim' });
+        const T = await import('../lib/taken.js'); res.setHeader('cache-control', 'no-store');
+        const u = q('droog') === '1' ? { ok: true, droog: true } : await T.vulRooster(kv);
+        return res.status(200).json({ ...u, rooster: T.roosterStand(await T.leesTaken(kv)) });
+      }
       if (req.method === 'POST' && !beschermd(req)) { // projecten zetten hun eigen voortgang bij vanuit de cloud (Henkjan 25 nov: "onafh comp en account"): alleen zet, met de gedeelde team-sleutel
         const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, ''); const given = [req.headers['x-hjdk-token'], bearer].filter(Boolean);
         const ok = [process.env.ZICHT_TOKEN, process.env.GADS_TOKEN, process.env.HJDK_TOKEN].filter(Boolean);
@@ -562,6 +569,7 @@ export default async function handler(req, res) {
       let melding = null; // archiveren en terugzetten met één tik op de pagina (Henkjan 25 nov)
       if (q('archiveer') || q('terug')) { const id = q('archiveer') || q('terug'); const u = await D.zetDash(kv, { project: id, archief: !!q('archiveer') }, 'dashboard'); if (!u.ok) return res.status(400).json(u); melding = { id, aan: !!q('archiveer') }; }
       const d = await D.dashData(kv, { dagen: q('dagen') || q('periode') });
+      if (q('vorm') === 'rooster') return res.status(200).json({ ok: true, rooster: T.roosterStand(d.taken || { taken: [] }) });
       if (q('vorm') === 'json') return res.status(200).json(d);
       if (q('vorm') === 'output') { const O = await import('../lib/output.js'); res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(d.output ? O.outputTekst(d.output, q('project') || '') + '\n' : 'geen output\n'); }
       if (q('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(D.dashTekst(d, q('project') || '')); }

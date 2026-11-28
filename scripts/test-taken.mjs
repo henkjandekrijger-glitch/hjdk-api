@@ -4,7 +4,7 @@ import * as T from '../lib/taken.js';
 import { overzichtHtml } from '../lib/overzicht.js';
 const H = new Map(), S = new Map();
 const kv = { get: async () => null, set: async () => {}, raw: async a => { const [c, k, f, v] = a; const h = H.get(k) || H.set(k, new Map()).get(k);
-  if (c === 'HSET') { h.set(f, v); return 1; } if (c === 'HGET') return h.get(f) ?? null; if (c === 'HDEL') return h.delete(f) ? 1 : 0; if (c === 'HGETALL') return [...h.entries()].flat();
+  if (c === 'HSET') { h.set(f, v); return 1; } if (c === 'HSETNX') { if (h.has(f)) return 0; h.set(f, v); return 1; } if (c === 'HGET') return h.get(f) ?? null; if (c === 'HDEL') return h.delete(f) ? 1 : 0; if (c === 'HGETALL') return [...h.entries()].flat();
   if (c === 'SET') { if (a.includes('NX') && S.has(k)) return null; S.set(k, f); return 'OK'; } if (c === 'GET') return S.get(k) ?? null; if (c === 'DEL') return S.delete(k) ? 1 : 0; throw new Error('kv ' + c); } };
 const ok = (c, n) => { if (!c) { console.log('FOUT', n); process.exitCode = 1; } };
 const nu = Date.parse('2026-11-27T12:00:00Z'), uur = 36e5, dg = 864e5, HJ = { henkjan: true };
@@ -136,4 +136,41 @@ u = await T.zetTaken(kv, { taakzet: { id: vid, terug: true, reden: 'tijdstip in 
 u = await T.zetTaken(kv, { taakzet: { id: vid, terug: true, reden: 'te ver weg', nietVoor: new Date(v0 + 60 * dg).toISOString() } }, '', v0 + 13 * uur + 4); ok(!u.nietVoor, 'nietVoor: hooguit 30 dagen vooruit');
 u = await T.zetTaken(kv, { taak: { tekst: 'Nakijken na de trekking van zondag', project: 'kadoly', nietVoor: new Date(v0 + 50 * uur).toISOString() } }, 'kadoly-chat', v0 + 14 * uur); const wid = u.taak;
 ok(u.nietVoor && !(await pakAlles('claude-1', v0 + 20 * uur)).includes(wid) && (await pakAlles('claude-1', v0 + 50 * uur + 1)).includes(wid), 'nietVoor: ook bij een nieuwe taak');
+// 14. TK-rooster: exact Curaçao-tijdstip, cron én oppakkers tegelijk, overname en een kapotte slotservice.
+H.clear(); S.clear();
+const rt = Date.parse('2026-11-29T12:17:00Z');
+ok((await T.vulRooster(kv, rt - dg)).gemaakt.length === 0 && (await T.vulRooster(kv, rt - 1)).gemaakt.length === 0, 'rooster: niet op de oude datum of voor 08:17');
+const rr = await Promise.all(Array.from({ length: 12 }, () => T.vulRooster(kv, rt)));
+let rs = await T.leesTaken(kv, rt); const rid = rs.taken[0].id;
+ok(rr.reduce((n, r) => n + r.gemaakt.length, 0) === 1 && rs.taken.length === 1 && !rs.taken[0].account && rs.taken[0].dag === '2026-11-29', 'rooster: parallel maar één taak voor elk account');
+await T.zetTaken(kv, { taak: { tekst: 'Oudere gewone taak', project: 'kadoly' } }, '', rt - uur);
+let rp = await T.zetTaken(kv, { pak: { account: 'claude-2', max: 1 } }, '', rt + 1);
+ok(rp.taken.length === 1 && rp.taken[0].id === rid && rp.taken[0].pakT && rp.taken[0].rooster === 'tk-dagronde', 'rooster: elke oppakker kan de dagtaak met voorrang claimen');
+ok((await T.zetTaken(kv, { pak: { account: 'claude-1', max: 1, id: rid } }, '', rt + 2)).taken.length === 0 && (await T.zetTaken(kv, { pak: { account: 'claude-2', max: 1, id: rid } }, '', rt + 3)).taken.length === 0, 'rooster: andere én dezelfde accounttrigger draaien niet dubbel');
+const eerstePak = rp.taken[0].pakT;
+await T.zetTaken(kv, { taakzet: { id: rid, hart: true } }, '', rt + uur);
+ok((await T.zetTaken(kv, { pak: { account: 'claude-1', max: 1, id: rid } }, '', rt + 2 * uur)).taken.length === 0, 'rooster: hartslag beschermt een lopende ronde');
+S.delete('mm:dash:taakslot:' + rid); // echte Redis laat het slot na 90 minuten vervallen
+rp = await T.zetTaken(kv, { pak: { account: 'claude-1', max: 1, id: rid } }, '', rt + 3 * uur);
+ok(rp.taken.length === 1 && rp.taken[0].overgenomen === 'claude-2' && rp.taken[0].pakT !== eerstePak, 'rooster: ander account neemt een stilgevallen ronde over, claimtijd verandert');
+ok(T.roosterStand(await T.leesTaken(kv, rt + 3 * uur), rt + 3 * uur)[0].alarm, 'rooster: een onvoltooide ronde wordt geen stil succes');
+await T.zetTaken(kv, { taakzet: { id: rid, klaar: true, resultaat: 'Getest en gecontroleerd: één ronde, bron en budget behouden.' } }, '', rt + 3 * uur + 1);
+ok((await T.vulRooster(kv, rt + 4 * uur)).gemaakt.length === 0 && !T.roosterStand(await T.leesTaken(kv, rt + 4 * uur), rt + 4 * uur)[0].alarm, 'rooster: afgerond blijft afgerond, ook na een tweede cron');
+ok((await T.vulRooster(kv, rt + dg)).gemaakt.length === 1, 'rooster: volgende Curaçaose dag is een nieuwe taak');
+H.clear(); S.clear();
+rp = await T.zetTaken(kv, { pak: { account: 'claude-1', max: 1 } }, '', rt + uur);
+ok(rp.taken.length === 1 && rp.taken[0].rooster === 'tk-dagronde', 'rooster: gemiste cron wordt door de oppakker ingehaald');
+H.clear(); S.clear(); await T.vulRooster(kv, rt);
+let slotFout = false; try { await T.zetTaken({ ...kv, raw: async a => { if (a[0] === 'SET' && String(a[1]).startsWith('mm:dash:taakslot:')) throw new Error('slotdienst uit'); return kv.raw(a); } }, { pak: { account: 'claude-1', id: rid, max: 1 } }, '', rt + 1); } catch { slotFout = true; }
+ok(slotFout && (await T.leesTaken(kv, rt)).taken[0].status === 'wacht', 'rooster: geen campagnewerk zonder werkend slot');
+rp = await T.zetTaken(kv, { pak: { account: 'claude-1', id: rid, max: 1 } }, '', rt + 2);
+await T.zetTaken(kv, { taakzet: { id: rid, hart: true } }, '', rt + dg - 10);
+ok((await T.vulRooster(kv, rt + dg)).uitgesteld[0] === rid, 'rooster: lopende ronde van gisteren niet overlappen');
+ok((await T.vulRooster(kv, rt + dg + 2 * uur)).gemaakt.length === 1, 'rooster: na stilgevallen oude ronde de huidige dag klaarzetten');
+H.clear(); S.clear();
+rp = await T.zetTaken(kv, { pak: { account: 'chatgpt', max: 1 } }, '', rt);
+ok(rp.taken.length === 1 && rp.taken[0].rooster === 'tk-dagronde' && rp.taken[0].model === '' && /account chatgpt/.test(T.takenTekst(await T.leesTaken(kv, rt), 'chatgpt', d0)), 'rooster: ChatGPT claimt als zichzelf, zonder een extra accounttaak');
+H.clear(); S.clear(); let leesFout = false;
+try { await T.vulRooster({ ...kv, raw: async a => { if (a[0] === 'HGETALL') throw new Error('database uit'); return kv.raw(a); } }, rt); } catch { leesFout = true; }
+ok(leesFout && (await T.leesTaken(kv, rt)).taken.length === 0, 'rooster: geen nieuwe ronde als de vorige taken niet gelezen kunnen worden');
 console.log(process.exitCode ? 'taken: FOUT' : 'taken ok');
