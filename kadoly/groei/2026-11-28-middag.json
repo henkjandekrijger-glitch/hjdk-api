@@ -1,0 +1,752 @@
+{
+  "datum": "2026-11-28",
+  "ronde": "middag",
+  "gemeten_op": "2026-11-28T17:40:00Z",
+  "verkeer": {
+    "facebook": {
+      "kliks": 53,
+      "echt": 21,
+      "mandjes": 3
+    },
+    "youtube": {
+      "kliks": 8
+    },
+    "pinterest": {
+      "kliks": 3
+    },
+    "gids": {
+      "doorsturen": 1340,
+      "echt": 1,
+      "actie": 1
+    },
+    "periode": "cumulatief sinds16nov, geen weektotalen of unieke mensen"
+  },
+  "koop": {
+    "bestellingen7dagen": 1,
+    "bedrag": 69.95,
+    "bron": "onbekend",
+    "organisch_bevestigd": 0
+  },
+  "plant": {
+    "post": {
+      "id": "6b083a2d58833ba789e0e2ff",
+      "status": "scheduled",
+      "content": "Een lege woning of woon je er nog? Vergelijk echte planten en kunstplanten voor home staging. De gids helpt kiezen op plek, maat en onderhoud, met actuele producten en hun beperkingen.",
+      "title": "Planten bij home staging: echt of kunst kiezen",
+      "scheduled_for": "2026-11-29T18:45:00.000Z",
+      "timezone": "UTC",
+      "media_urls": [
+        "https://go.kadoly.com/api/shop/beeld/oc_4174003512573953/g.jpg?s=gids&tk=Echt%20of%20kunst%3F&u=Groen%20in%20een%20lege%20woning&e=Kies%20op%20plek%2C%20maat%20en%20onderhoud&r=Bekijk%20de%20plantenkeuze&g=Afgebeeld%3A%20Raphis%20kunstplant%20van%20150%20cm.%20Geen%20eigen%20producttest."
+      ],
+      "targets": [
+        {
+          "platform": "pinterest",
+          "account_id": "6afb8a5d86e8bb18f844fc95",
+          "username": "kadolyshop",
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  "tv": {
+    "post_id": "6b083a2d58833ba789e0e2f8",
+    "content": "Een 65 inch tv heeft bij 16:9 een beeld van ongeveer 144 cm breed. De behuizing en voet komen daar nog bij. Bereken de beeldmaat en een richtlijn voor de meubelbreedte; vergelijk daarna de maten met je eigen tv.",
+    "status": "published",
+    "published_at": "2026-11-26T18:45:58.163Z",
+    "sync_status": "synced",
+    "metrics": {
+      "impressions": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "clicks": 0,
+      "views": 0,
+      "engagement_rate": 0
+    },
+    "platforms": [
+      {
+        "platform": "pinterest",
+        "username": "kadolyshop",
+        "status": "published",
+        "post_url": "https://www.pinterest.com/pin/271060471319766759/",
+        "sync_status": "synced",
+        "metrics": {
+          "impressions": 0,
+          "reach": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0,
+          "clicks": 0,
+          "views": 0,
+          "engagement_rate": 0
+        }
+      }
+    ]
+  },
+  "afweging": [
+    "Meer posts/gidsen verdubbelt bestaande uitvoering en lost meetgat niet op.",
+    "Nieuwe contentvoorstellen staan al klaar voor Henkjan; niet verdubbelen.",
+    "Onafhankelijke kooproute-audit en herstel van weggevallen events geeft de volgende ronde eerlijke cijfers; gekozen."
+  ],
+  "audit": [
+    {
+      "slug": "gouden-oorbellen",
+      "status": 200,
+      "title": "Gouden oorbellen of goud verguld: welke kies je?",
+      "canonical": "https://gids.kadoly.com/gouden-oorbellen",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789968101377?g=gouden-oorbellen&b=eerste&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789979095041?g=gouden-oorbellen&b=keuze2&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789988040705?g=gouden-oorbellen&b=keuze3&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789957943297?g=gouden-oorbellen&b=keuze4&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789945278465?g=gouden-oorbellen&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789951422465?g=gouden-oorbellen&b=keuze6&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4251972627562497?g=gouden-oorbellen&b=keuze7&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789968101377?g=gouden-oorbellen&b=balk&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 7
+    },
+    {
+      "slug": "gouden-ketting-dames",
+      "status": 200,
+      "title": "Gouden ketting dames: verguld staal of zilver?",
+      "canonical": "https://gids.kadoly.com/gouden-ketting-dames",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789960155137?g=gouden-ketting-dames&b=eerste&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4251972590288897?g=gouden-ketting-dames&b=keuze2&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254790062358529?g=gouden-ketting-dames&b=keuze3&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789987467265?g=gouden-ketting-dames&b=keuze4&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789953011713?g=gouden-ketting-dames&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789969035265?g=gouden-ketting-dames&b=keuze6&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789960155137?g=gouden-ketting-dames&b=balk&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 6
+    },
+    {
+      "slug": "zilveren-ketting",
+      "status": 200,
+      "title": "Zilveren ketting kopen: welke 925 zilveren ketting?",
+      "canonical": "https://gids.kadoly.com/zilveren-ketting",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4251973638701057?g=zilveren-ketting&b=eerste&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4251974253150209?g=zilveren-ketting&b=keuze2&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789950406657?g=zilveren-ketting&b=keuze3&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4251974193463297?g=zilveren-ketting&b=keuze4&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4251974507298817?g=zilveren-ketting&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4251973638701057?g=zilveren-ketting&b=balk&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 5
+    },
+    {
+      "slug": "parelketting",
+      "status": 200,
+      "title": "Parelketting kopen: welke zoetwaterparelketting?",
+      "canonical": "https://gids.kadoly.com/parelketting",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789983223809?g=parelketting&b=eerste&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789982044161?g=parelketting&b=keuze2&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789958516737?g=parelketting&b=keuze3&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254790037700609?g=parelketting&b=keuze4&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789987778561?g=parelketting&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789972148225?g=parelketting&b=keuze6&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4254789983223809?g=parelketting&b=balk&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 6
+    },
+    {
+      "slug": "dienblad",
+      "status": 200,
+      "title": "Dienblad kopen: hout, bamboe of spiegel?",
+      "canonical": "https://gids.kadoly.com/dienblad",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174004801404930?g=dienblad&b=eerste&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174004840906753?g=dienblad&b=keuze2&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174005082832897?g=dienblad&b=keuze3&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174004877869057?g=dienblad&b=keuze4&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174004877426689?g=dienblad&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173958832013313?g=dienblad&b=keuze6&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173958828834817?g=dienblad&b=keuze7&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174004801404930?g=dienblad&b=balk&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 7
+    },
+    {
+      "slug": "hanglamp-eettafel",
+      "status": 200,
+      "title": "Hanglamp eettafel: welke maat en hoe hoog hangen?",
+      "canonical": "https://gids.kadoly.com/hanglamp-eettafel",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003296632833?g=hanglamp-eettafel&b=eerste&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003299303425?g=hanglamp-eettafel&b=keuze2&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173958222921729?g=hanglamp-eettafel&b=keuze3&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173958166609921?g=hanglamp-eettafel&b=keuze4&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173958218072065?g=hanglamp-eettafel&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173958218858497?g=hanglamp-eettafel&b=keuze6&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173958214909953?g=hanglamp-eettafel&b=keuze7&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003296632833?g=hanglamp-eettafel&b=balk&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 7
+    },
+    {
+      "slug": "oplaadbare-tafellamp",
+      "status": 200,
+      "title": "Oplaadbare tafellamp: welke draadloze lamp past bij jou?",
+      "canonical": "https://gids.kadoly.com/oplaadbare-tafellamp",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173959228096513?g=oplaadbare-tafellamp&b=eerste&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173959222984705?g=oplaadbare-tafellamp&b=keuze2&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173959227441153?g=oplaadbare-tafellamp&b=keuze3&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173959228096513?g=oplaadbare-tafellamp&b=balk&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 3
+    },
+    {
+      "slug": "bloempot-binnen",
+      "status": 200,
+      "title": "Bloempot voor binnen: welke maat en welke pot kies je?",
+      "canonical": "https://gids.kadoly.com/bloempot-binnen",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003434799105?g=bloempot-binnen&b=eerste&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003310346241?g=bloempot-binnen&b=keuze2&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003491749889?g=bloempot-binnen&b=keuze3&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003463553026?g=bloempot-binnen&b=keuze4&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003502546945?g=bloempot-binnen&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003462815745?g=bloempot-binnen&b=keuze6&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003434799105?g=bloempot-binnen&b=balk&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 6
+    },
+    {
+      "slug": "lantaarn-voor-binnen",
+      "status": 200,
+      "title": "Lantaarn voor binnen: welke past bij jouw kaarslicht?",
+      "canonical": "https://gids.kadoly.com/lantaarn-voor-binnen",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003425230849?g=lantaarn-voor-binnen&b=eerste&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003419709441?g=lantaarn-voor-binnen&b=keuze2&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003419430913?g=lantaarn-voor-binnen&b=keuze3&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003629801473?g=lantaarn-voor-binnen&b=keuze4&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003627704321?g=lantaarn-voor-binnen&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003301285890?g=lantaarn-voor-binnen&b=keuze6&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003366658049?g=lantaarn-voor-binnen&b=keuze7&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003425230849?g=lantaarn-voor-binnen&b=balk&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 7
+    },
+    {
+      "slug": "bijzettafel",
+      "status": 200,
+      "title": "Bijzettafel kiezen: binnen, buiten, hout of metaal?",
+      "canonical": "https://gids.kadoly.com/bijzettafel",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174002148999169?g=bijzettafel&b=eerste&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003467632641?g=bijzettafel&b=keuze2&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003309559809?g=bijzettafel&b=keuze3&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003463897090?g=bijzettafel&b=keuze4&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003430506497?g=bijzettafel&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003343441921?g=bijzettafel&b=keuze6&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173958225084417?g=bijzettafel&b=keuze7&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174003383648257?g=bijzettafel&b=keuze8&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174002148999169?g=bijzettafel&b=balk&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 8
+    },
+    {
+      "slug": "herenhorloge",
+      "status": 200,
+      "title": "Herenhorloge kopen: welk horloge is goed en niet duur?",
+      "canonical": "https://gids.kadoly.com/herenhorloge",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_herenhorloge-eerste&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcasio-casio-collection-mtp-1302pd-2avef-horloge-staal-zilverkleurig-o-38-mm%2F9200000101456379%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_herenhorloge-keuze2&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcitizen-bm7620-83y-core-collection-eco-drive-horloge-38-mm%2F9300000266915039%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_herenhorloge-keuze3&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fseiko-srph89k1-heren-horloge%2F9300000120822536%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_herenhorloge-keuze4&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcasio-collection-men-f-91w-1yef-heren-horloge-30-mm%2F9300000017041629%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_herenhorloge-balk&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fcasio-casio-collection-mtp-1302pd-2avef-horloge-staal-zilverkleurig-o-38-mm%2F9200000101456379%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Naar bol.com"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 4
+    },
+    {
+      "slug": "tulpenvaas",
+      "status": 200,
+      "title": "Tulpenvaas kopen: welke vaas is het best voor tulpen?",
+      "canonical": "https://gids.kadoly.com/tulpenvaas",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_tulpenvaas-eerste&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fdaan-kromhout-tulpenvaas-toetervaas-aglio-goud-bloemenvaas-17-x-20-cm-keramiek%2F9300000174477341%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_tulpenvaas-keuze2&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Ftulpenvaas-toetervaas-aglio-goud-bloemenvaas-13x13x16%2F9300000083267609%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_tulpenvaas-keuze3&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fheinen-deflts-blauw-tulpenvaas-delfts-blauw-rechthoek%2F9300000178200446%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_tulpenvaas-keuze4&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fheinen-delfts-blauw-tulpenvaas-3-delig-sierlijke-bloem-o-15-5-cm%2F9300000157621607%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_tulpenvaas-balk&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fdaan-kromhout-tulpenvaas-toetervaas-aglio-goud-bloemenvaas-17-x-20-cm-keramiek%2F9300000174477341%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Naar bol.com"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 4
+    },
+    {
+      "slug": "aroma-diffuser",
+      "status": 200,
+      "title": "Aroma diffuser kopen: welke geurverspreider kies je?",
+      "canonical": "https://gids.kadoly.com/aroma-diffuser",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_aroma-diffuser-eerste&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsensahome-zen300-aroma-diffuser-met-etherische-olien-zwart%2F9200000092449077%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_aroma-diffuser-keuze2&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Faroma-diffuser-luchtbevochtiger-met-geur-olie-elektrische-geurverspreider-ultrasone-verneveling-instelbare-verlichting-aromadiffusers-500ml-inclusief-geurolie-mobstore%2F9300000172564515%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_aroma-diffuser-keuze3&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2F2behome-aroma-diffuser-550ml-met-afstandsbediening-incl-2-etherische-olien-lichte-houtlook-7-led-kleuren-aromadiffuser-luchtbevochtiger-geurverspreider%2F9300000174345607%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174002224791553?g=aroma-diffuser&b=keuze4&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4174004899217410?g=aroma-diffuser&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_aroma-diffuser-balk&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fsensahome-zen300-aroma-diffuser-met-etherische-olien-zwart%2F9200000092449077%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Naar bol.com"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 5
+    },
+    {
+      "slug": "wasmand-3-vakken",
+      "status": 200,
+      "title": "Wasmand 3 vakken: welke wassorteerder kies je?",
+      "canonical": "https://gids.kadoly.com/wasmand-3-vakken",
+      "h1": 1,
+      "noindex": false,
+      "koop": [
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_wasmand-3-vakken-eerste&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Favela-wasmand-3-vakken-160l-beige-wasmand-met-deksel-wassorteerder%2F9300000235176319%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_wasmand-3-vakken-keuze2&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbrixy-wasmand-3-vakken-wassorteerder-uitschuifbaar-wasbox-metaal-117l-inhoud-90-x-33-x-70-cm-zwart-bruin%2F9300000225979066%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_wasmand-3-vakken-keuze3&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fknipy-wasmand-met-wieltjes-wassorteerder-met-3-vakken-opvouwbaar-met-deksel-inclusief-nl-labels-160l-beige%2F9300000248169442%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_wasmand-3-vakken-keuze4&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Fbudu-wasmand-3-vakken-wassorteerder-wasmanden-bamboe-150l%2F9300000241042302%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Bekijk bij bol.com →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173958207324161?g=wasmand-3-vakken&b=keuze5&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://gids.kadoly.com/naar/oc_4173958164185089?g=wasmand-3-vakken&b=keuze6&a=k",
+          "rel": "nofollow",
+          "tekst": "Nu kopen →"
+        },
+        {
+          "href": "https://partner.bol.com/click/click?p=2&t=url&s=1229920&f=TXL&subid=gk_wasmand-3-vakken-balk&url=https%3A%2F%2Fwww.bol.com%2Fnl%2Fnl%2Fp%2Favela-wasmand-3-vakken-160l-beige-wasmand-met-deksel-wassorteerder%2F9300000235176319%2F",
+          "rel": "sponsored nofollow noopener",
+          "tekst": "Naar bol.com"
+        }
+      ],
+      "jsonld_geldig": true,
+      "offers": 6
+    }
+  ],
+  "meetfout": {
+    "voor": "Tien nieuwe slugs missen toelating op=tel; v in shoptemplate mist bron en matcht niet op bestaande v- parser.",
+    "na": "ZOEK_LIVE toegelaten; shoptemplate gebruikt gedeelde bronScript en v-<bron>.",
+    "test": "Echte route met lokale fakeKV voor14slugs, browser-script met lokale beaconmock, bot/ongeldig geweigerd; vooraf faalbewijs gouden-oorbellen v-pinterest.",
+    "verwachting": "Toekomstige echte gebeurtenissen tellen, geen groeibelofte of historische reconstructie."
+  },
+  "beperkingen": [
+    "Geen echte koop met nieuwe ochtendherkomst bewezen.",
+    "Links alleen opgebouwd gecontroleerd, geen checkouts/affiliatebezoeken uitgevoerd.",
+    "Geen actuele indexomvang uit deze audit afgeleid.",
+    "Bestaande volledige SSR-suite mist nieuwe imports; niet als geslaagd opgevoerd.",
+    "Geen extra geld/mail/post; pushmeldingen onbekend."
+  ]
+}

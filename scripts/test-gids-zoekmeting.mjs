@@ -1,0 +1,67 @@
+// Integratietest van de echte route en SSR met een geïsoleerde catalogus/database.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import * as crypto from 'node:crypto';
+import * as volledig from '../lib/gids-catalogus.js';
+import * as indexnow from '../lib/gids-indexnow.js';
+import * as bewijs from '../lib/gids-onderzoek.js';
+import * as alle from '../lib/gidsen-alle.js';
+import * as groei from '../lib/gids-groei.js';
+import * as redactie from '../lib/kadoly-redactie.js';
+import * as gidsen from '../lib/gidsen-kadoly.js';
+import * as tvreken from '../lib/tvrekenhulp.js';
+import * as openaifeed from '../lib/openaifeed.js';
+import * as ontdekking from '../lib/gids-ontdekking.js';
+import * as binnenkort from '../lib/binnenkort.js';
+import * as gidsbeeld from '../lib/gidsbeeld.js';
+import * as llmgat from '../lib/gids-llmgat.js';
+import * as zoek from '../lib/gidsen-zoek.js';
+import { shopGidsHtml } from '../lib/gids-shop.js';
+const catalog=(fs.existsSync('catalog-audit.json') ? JSON.parse(fs.readFileSync('catalog-audit.json','utf8')) : ['Witte Phalaenopsis Orchidee', 'Bloempot wit', 'Tafellamp oplaadbaar', 'Bamboe sokken', 'Kaars rood', '3D houten puzzel', 'Vaas glas', 'Serviesset beige', ...Array.from({length:25},(_,i)=>'Glazen mok '+i)].map((t,i)=>({id:'oc_'+i,t,vr:true}))).map(i=>({...i,p:20,vk:4.95,c:'wonen',s:'decoratie',lt:3,l:Date.now(),img:'',sc:0}));
+for(const g of Object.values(gidsen.GIDSEN)) for(const k of g.keuze) if(k.pid&&!catalog.some(i=>i.id===k.pid)) catalog.push({id:k.pid,t:k.naam,vr:true,p:20,vk:4.95,c:'wonen',s:'decoratie',lt:3,l:Date.now(),img:'',sc:0});
+for(let k=0;k<140;k++)catalog.push({id:'oc_extra'+k,t:(k%2?'Mok':'Dinerbord')+' test '+k,vr:true,p:k+1,vk:3,c:'keuken',s:'servies',lt:3,l:Date.now()});
+for(let k=0;k<140;k++)catalog.push({id:'oc_pot'+k,t:(k%2?'Bloempot voor binnen':'Plantenbak buiten')+' test '+k,vr:true,p:k+1,vk:3,c:'wonen',s:'planten',lt:3,l:Date.now()});
+catalog.push({id:'oc_ring',t:'Metalen Paddenstoelring voor Plantenpotten',vr:true,p:20,vk:3,c:'wonen',s:'planten',lt:3,l:Date.now()});
+catalog.push({id:'oc_4174005539848193',t:'Gevlochten Roze Bedbumper 2m Katoen voor Baby',vr:true,p:20,vk:4.95,lt:8,c:'kids',s:'baby',l:Date.now()+60000,img:''});
+catalog.push({id:'oc_4174005507129345',t:'Grijze Baby Slaapzak met Fleece',vr:true,p:20,vk:4.95,lt:8,c:'kids',s:'baby',l:Date.now()+60000,img:''});
+catalog.push({id:'dp_1019',t:'Yakiniku BBQ Kamado 22 inch XL',vr:true,p:1629,vk:0,lt:8,c:'wonen',s:'tuin',l:Date.now(),img:''});
+const context=vm.createContext({console,URL,Buffer,Date,Set,Map,process:{env:{}},AbortSignal,fetch:()=>{throw Error('Geen externe requests in rendertest');}});
+const synth=obj=>new vm.SyntheticModule(Object.keys(obj),function(){for(const [k,v]of Object.entries(obj))this.setExport(k,v);},{context});
+const code=fs.readFileSync('fn/gids.js','utf8');
+const kvCalls=[];
+const kv={get:async k=>k==='hjdk:shop:cat'?{items:catalog}:null,set:async()=>{},raw:async cmd=>{kvCalls.push(cmd);return [];},mget:async(...keys)=>keys.map(()=>null)};
+const nb=Object.fromEntries([...new Set([...code.matchAll(/NB\.([\w]+)/g)].map(m=>m[1]))].map(k=>[k,/^[A-Z_]+$/.test(k)?'':k==='blok'?()=>'':k==='mailKlaar'?async()=>false:k==='blokInfo'?async()=>({}):async()=>[]]));
+const stubs={'../lib/kadoly-redactie.js':redactie,'../lib/kzux.js':{kzuxBlok:()=>''},'../lib/funnel.js':{funnelStap:async()=>null,funnelStand:async()=>({}),funnelHtml:()=>'',fnIdUitCookie:()=>null,isFnBot:()=>true,bronVan:()=>'',FN_JS:()=>''},'../lib/gidsen-alle.js':alle,'../lib/gids-indexnow.js':indexnow,'../lib/gids-catalogus.js':volledig,'../lib/db.js':{kv},'../lib/look.js':{lookNieuw:()=>''},'../lib/gidsen-kadoly.js':gidsen,'../lib/ai.js':{berichten:()=>{},HAIKU:'test'},'node:crypto':crypto,'../lib/kadoly-nieuws.js':nb,'../lib/gids-onderzoek.js':bewijs,'../lib/gids-groei.js':groei};
+stubs['../lib/tvrekenhulp.js']=tvreken;
+stubs['../lib/gids-ontdekking.js']=ontdekking;
+stubs['../lib/binnenkort.js']=binnenkort;
+stubs['../lib/gidsbeeld.js']=gidsbeeld;
+stubs['../lib/gids-llmgat.js']=llmgat;
+// Groepscadeaus horen niet bij deze SSR-proef; geen opslag, mail of betaalverkeer.
+stubs['../lib/groepscadeau.js']={gcLijst:()=>[],gcLlms:()=>'',LIVE:new Set(),gcOp:()=>{throw Error('Geen groepscadeau-acties in gidstest');}};
+stubs['../lib/gidsen-zoek.js']=zoek;
+const imports=[];
+const module=new vm.SourceTextModule(code,{context,importModuleDynamically:async name=>{imports.push(name);if(name==='../lib/openaifeed.js'){const m=synth(openaifeed);await m.link(()=>{});await m.evaluate();return m;}throw Error('Geen externe modules in routeproef');}});await module.link(name=>{assert.ok(stubs[name],name);return synth(stubs[name]);});await module.evaluate();
+async function render(query,host='gids.kadoly.com',opt={}){let body='',status=200;const headers={};const res={setHeader:(k,v)=>headers[k]=v,status(n){status=n;return this;},send(x){body=x;return this;},json(x){body=x;return this;},end(){return this;}};await module.namespace.default({url:'/api/gids?'+query,method:'GET',headers:{host,'user-agent':opt.ua||'render-test-bot'}},res);assert.equal(status,opt.status||200,typeof body==='string'?body.slice(0,200):JSON.stringify(body));if(typeof body==='string'&&body.includes('<html')){assert.equal((body.match(/<h1[ >]/g)||[]).length,1);for(const match of body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(match[1]);}return {body,headers};}
+
+// De echte tellerroute, met alleen een lokale fake-KV. Geen live signalen of netwerkverkeer.
+for (const slug of [...zoek.NIEUW_SLUGS, ...zoek.BOL_SLUGS, ...Object.keys(zoek.SCHERP)]) {
+  kvCalls.length=0;
+  for(const event of ['v-pinterest','koop','bol','details']) await render('op=tel&g='+slug+'&s='+event,'gids.kadoly.com',{ua:'Mozilla/5.0',status:204});
+  for(const event of ['v-pinterest','koop','bol','details']) assert.ok(kvCalls.some(c=>c[0]==='HINCRBY'&&c[1].startsWith('gk:d:')&&c[2]===slug+'|'+event),slug+' '+event);
+  assert.ok(kvCalls.some(c=>c[0]==='HINCRBY'&&c[1]==='gk:p:'+slug&&c[2]==='_v'),slug+' pagina-event');
+}
+kvCalls.length=0;
+for(const [slug,ua] of [['herenhorloge','Googlebot'],['onbekend-bestaat-niet','Mozilla/5.0']]) await render('op=tel&g='+slug+'&s=v-pinterest','gids.kadoly.com',{ua,status:204});
+assert.equal(kvCalls.length,0,'bots en onbekende slugs blijven uitgesloten');
+// Het echte browser-script uit het kooptemplate levert een bron-event en de juiste kliksoort.
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const html=shopGidsHtml({...zoek.bolGids('herenhorloge'),slug:'herenhorloge'}, {esc,euro:x=>'EUR '+x,leverDatum:()=>new Date(),nlDatum:()=>'',items:[],alle:[]});
+const script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(s=>s.includes('sendBeacon'));
+let clicked;const events=[];
+vm.runInNewContext(script,{URL,location:{href:'https://gids.kadoly.com/herenhorloge?utm_source=pinterest'},document:{referrer:'',addEventListener:(_,cb)=>clicked=cb},navigator:{sendBeacon:u=>events.push(new URL(u,'https://gids.kadoly.com').searchParams.get('s'))}});
+assert.deepEqual(events,['v-pinterest']);
+for(const href of ['https://partner.bol.com/click/click?p=2','https://gids.kadoly.com/naar/oc_1?a=k','https://gids.kadoly.com/naar/oc_1?a=p']) clicked({target:{closest:()=>({getAttribute:()=>href})}});
+assert.deepEqual(events,['v-pinterest','bol','koop','details']);
+console.log('ok 14 zoekgidsen: tellerroute, bron-event, koop/bol/details en botfilter; geen live writes');

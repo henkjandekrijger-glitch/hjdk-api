@@ -55,7 +55,7 @@
       "regel": "Bekijk de plantenkeuze",
       "grens": "Afgebeeld: Raphis kunstplant van 150 cm. Geen eigen producttest.",
       "zernio_id": "6b083a2d58833ba789e0e2ff",
-      "gepland": "2026-11-28T18:45:00Z",
+      "gepland": "2026-11-29T18:45:00Z",
       "beeld": "go.kadoly.com/api/shop/beeld/oc_4174003512573953/g.jpg?s=gids",
       "platformvalidatie": {
         "valid": true,
@@ -67,7 +67,7 @@
         "hoogte": 1500,
         "visueel_gecontroleerd": true
       },
-      "planningsnotitie": "Door bestaande socialronde gewijzigd; groei heeft de planning niet verplaatst.",
+      "planningsnotitie": "Door bestaande ronde opnieuw verplaatst; groei heeft de planning niet gewijzigd.",
       "paspoort_id": "pin:z-6b083a2d58833ba789e0e2ff"
     }
   ],
@@ -93,6 +93,6 @@
   "publicatie_bevestigd": false,
   "blokkade": null,
   "planning_bevestigd": true,
-  "planning_gecontroleerd_op": "2026-11-27T17:40:00Z",
+  "planning_gecontroleerd_op": "2026-11-28T17:41:00Z",
   "deels_gepubliceerd": true
 }

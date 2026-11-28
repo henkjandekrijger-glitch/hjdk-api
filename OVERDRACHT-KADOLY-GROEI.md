@@ -375,6 +375,15 @@ Vraag ze één voor één, in deze volgorde, en alleen als het werk erop wacht.
 
 ## Dagupdates (nieuwste bovenaan)
 
+### Middagcontrole zaterdag 28 november 2026
+
+- Ochtendwijziging gecontroleerd: de gidsuit-code bewaart nog steeds aangegeven bron/medium/campagne in bestaande klikmetadata. Shop en tv-gids bereikbaar. Geen echte gidsklik met die nieuwe velden tot aankoop bevestigd; geen testbezoek of testkoop uitgevoerd. Facebook sinds 16 november 53 kliks, 21 als echt gemeten bezoeken en 3 mandjes: sinds vanochtend 3 kliks en 1 echt erbij, mandjes gelijk. YouTube 8 winkelkliks tegen 4; Pinterest 3 gelijk. Gids 1340 doorsturen tegen 1309, nog 1 echt en 1 actie. Eén koop EUR69,95 met onbekende bron in 7 dagen, geen organische koop bewezen.
+- De shopchat heeft vandaag 14 zoekgidsen gepubliceerd of vernieuwd. Tweede stuk werk: alle 14 onafhankelijk live gecontroleerd, elk HTTP200, eigen canonical, één H1, geen noindex, parsebare JSON-LD en kooplinks. Kadoly-links lopen via /naar met g en a=k; bol-links hebben affiliate-subid en sponsored. Alleen linkopbouw gecontroleerd, geen checkout of bol-bezoek nagebootst, geen prijs/voorraad of affiliatecommissie uit de linkvalidatie bewezen. De openbare UX staat bijvoorbeeld op [gouden oorbellen](https://gids.kadoly.com/gouden-oorbellen) en [herenhorloge](https://gids.kadoly.com/herenhorloge).
+- Meetlek gevonden en afgemaakt: de tien nieuwe gids-slugs stonden niet in de toelating van gidstel. Hun events kregen 204 zonder telling. Bovendien stuurde het nieuwe shoptemplate v in plaats van v-<bron>, waardoor bestaande dagherkomst en pagina-events het niet konden lezen. Nu alle 14 bestaande zoekgidsen toegelaten en gedeelde bronherkenning in hun browser-script. Gidskoop-, bol- en details-events zijn klikintentie, geen verkoop. Bots en onbekende slugs blijven uitgesloten, geen nieuwe dataopslag of historische reconstructie.
+- Verwachting: toekomstige echte lees- en kliksignalen komen in de bestaande telling terecht; dit belooft geen extra bezoek of koop. De regressie met de echte route faalde voor de reparatie op gouden-oorbellen v-pinterest. Na herstel slagen alle 14 slugs plus het echte browser-script met Pinterestbron, bol/koop/details en bot-/ongeldige-slugfilter. Deze controle draait voortaan bij elke rooktest. De oude volledige gidssuite mist de nieuwe imports en is niet als geslaagde suite opgevoerd. Rooktest met commentaarcheck en routercheck geslaagd.
+- Geen dubbele gidsen, posts, video's, advertenties of mail. Plantpin is door de bestaande ronde opnieuw verschoven, nu naar 29 november 18:45 UTC; planning niet gewijzigd en publicatie vandaag niet beloofd. Tv-pin nog Published met gesynchroniseerde maar lege bereik-/klikcijfers. De gidsronde houdt het indexbesluit; bestaande contentvoorstellen en noindexbesluiten niet overgenomen of aangezet.
+- Snapshot en controlebewijs: `kadoly/groei/2026-11-28-middag.json`. Volgende controle morgen: eerste echte zoekgids-events en motorbalans; plantpin na 18:45 UTC. Koopketen, unieke bezoekers, opt-ins per kanaal, pushmeldingen en afzonderlijke bouwkosten blijven onbevestigd. Geen nieuwe vraag aan Henkjan.
+
 ### Kadoly groei, zaterdag 28 november
 
 1. **Uitkomst:** geen organische aankoop bevestigd in de laatste 7 dagen, doel blijft 15 per 7 dagen op 20 december. De ene aankoop van EUR69,95 op 25 november heeft onbekende bron. Facebook cumulatief sinds 16 november: 50 kliks, 20 als echt gemeten bezoeken en 3 mandjes, tegen gisterenmiddag één klik en één echt bezoek erbij, mandjes gelijk. YouTube 4 kliks tegen 2, Pinterest Clickmind blijft op 3. Gids 1309 doorsturen tegen 1175, maar nog 1 echt en 1 actie. Geen bezoekersgroei uit technische doorsturen afgeleid. Adressen per organisch kanaal en vergelijkbare vorige week onbekend.
@@ -488,6 +497,8 @@ Vraag ze één voor één, in deze volgorde, en alleen als het werk erop wacht.
 **Weekbalans:** week 1 start vandaag. Streefwaarde 150 echte bezoekers en 30 adressen met toestemming. De bestaande bron geeft daarvoor nog geen vergelijkbare weekstand of adresuitsplitsing; dit is de nulmeting. Frequentie blijft gelijk en geen motor wordt op één datapunt tot winnaar verklaard.
 
 ## Logboek (nieuwste bovenaan)
+
+- 28 november middag: 14 zoekgidsen live gecontroleerd; verloren lees/klik-events voor tien nieuwe slugs en bronloos v hersteld. Regresstest echte route/browser in rooktest. Plantpin verplaatst door andere ronde naar29nov, niet dubbel geplaatst; geen bewezen organische koop.
 
 - 28 november 2026 ochtend: aanvullende organische herkomst bij gidsuit vastgelegd zonder gids-/partnercampagne te overschrijven; zes regressies in rooktest. FB20 echt/3 mandjes, YouTube4 kliks; geen bewezen organische aankoop. Bestaande socialplanning en indexregie niet verdubbeld.
 
