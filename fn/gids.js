@@ -13,8 +13,9 @@ import { kv } from '../lib/db.js';
 import { funnelStap, funnelStand, funnelHtml, fnIdUitCookie, isFnBot, bronVan, FN_JS } from '../lib/funnel.js'; // funnel per persoon (18 nov 2026)
 import { lookNieuw } from '../lib/look.js';
 import { GIDSEN, GIDS_IDS, vulPids } from '../lib/gidsen-kadoly.js';
+import { RITUEEL, ritueelTekst } from '../lib/gids-ritueel.js';
 import * as ZGS from '../lib/gidsen-zoek.js'; // zoekgidsen in kadoly.com-design (lib/gids-shop.js), live sinds 28 nov 2026 op Henkjans ja
-const ZOEK_LIVE = new Set([...ZGS.NIEUW_SLUGS, ...ZGS.BOL_SLUGS, ...Object.keys(ZGS.SCHERP)]); const ZOEK_NIEUW = [...ZGS.NIEUW_SLUGS, ...ZGS.BOL_SLUGS];
+const ZOEK_LIVE = new Set([...Object.keys(RITUEEL), ...ZGS.NIEUW_SLUGS, ...ZGS.BOL_SLUGS, ...Object.keys(ZGS.SCHERP)]); const ZOEK_NIEUW = [...ZGS.NIEUW_SLUGS, ...ZGS.BOL_SLUGS];
 import { TV_PAD, TV_TITEL, TV_MEUBELS, tvPagina, tvLd, tvLlms, tvKern } from '../lib/tvrekenhulp.js';
 import { alleVan } from '../lib/gidsen-alle.js'; // alles van een soort onder de keuze (10 nov 2026)
 import { berichten, HAIKU } from '../lib/ai.js';
@@ -387,6 +388,11 @@ function beeldInfo(soort, x, cat) { // wat er op het beeld staat: { v, alt, onde
 function beeldBlok(pad, info, naam) { const ld = GB.beeldLd(HOST, pad, info.v, naam, info.onder || info.alt); return { fig: GB.figuurHtml(pad, info.v, esc(info.alt), info.onder ? esc(info.onder) : ''), kop: `<meta property="og:image" content="${HOST}/beeld/${pad}.jpg?v=${encodeURIComponent(info.v || '1')}"><meta property="og:image:width" content="${GB.BW}"><meta property="og:image:height" content="${GB.BH}"><meta property="og:image:alt" content="${esc(info.alt)}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }; }
 async function beeldMaak(f) { // PNG van het hoofdbeeld van pagina f
   const cat = await catalogus();
+  if (Object.hasOwn(RITUEEL, f)) {
+    const g = RITUEEL[f];
+    const pids = (g.producten || []).filter(id => cat[id]?.img && cat[id].vr !== false);
+    return (pids.length && await GB.collage(pids)) || GB.illustratie('kaart', g.h1);
+  }
   if (ONDERZOEK_MEDIA.has(f)) return (await GB.collage(onderzoekBeeld(f, cat).items.map(i=>i.id))) || GB.illustratie('kaart', 'Onderzoek en bronnen van Kadoly');
   if (GIDSEN[f]) return (await GB.collage(GIDSEN[f].keuze.map(k => k.pid).filter(p => cat[p] && cat[p].img && cat[p].vr !== false))) || GB.illustratie('kaart', GIDSEN[f].h1);
   if (BINNENKORT[f]) { const b = BINNENKORT[f]; if (BK_BEELD[f]) return GB.illustratie(BK_BEELD[f], b.h1); let pids = []; try { pids = (await zoek(f.replace(/-/g, ' ').replace(/\b(met|naam|voor|de|het|een)\b/g, ' '), 6)).producten.filter(p => p.img).map(p => p.pid); } catch (e) {} return (pids.length ? await GB.collage(pids) : null) || GB.illustratie('kaart', b.h1); }
@@ -396,6 +402,20 @@ async function beeldMaak(f) { // PNG van het hoofdbeeld van pagina f
 // zoekgids (28 nov 2026): de pagina in het design van kadoly.com, met koopblokken; voorbeeld = noindex en zonder meting (beschermde host)
 async function zoekGidsPagina(s, voorbeeld) {
   const ZG = ZGS; const cat = await catalogus();
+  if (Object.hasOwn(RITUEEL, s)) {
+    const g = RITUEEL[s];
+    const items = (g.producten || []).map(id => cat[id]).filter(i => i && i.vr !== false && thuis(i) > 0)
+      .map(i => ({ soort:'k', id:i.id, naam:i.t, merk:i.b, prijs:thuis(i), img:i.img, lt:N(i.lt),
+        label:'Uit het Kadoly-assortiment', waarom:'De steen en afwerking volgen de winkelomschrijving.',
+        beperking:'Vraag na of de steen is behandeld als dat voor je keuze uitmaakt.' }));
+    const media = beeldBlok(s, {v:g.bijgewerkt,alt:g.h1,onder:'Beeld bij de keuzehulp'},g.h1);
+    const links = Object.values(RITUEEL).filter(x => x.slug !== s).map(x => [x.slug,x.h1]).concat(g.gidsLinks || []);
+    const bronnenHtml = '<section><h2>Bronnen en beperkingen</h2><p>Geraadpleegd op ' + datumNl(g.bijgewerkt) + '.</p><ol>' +
+      g.bronnen.map(([titel,url,grens]) => '<li><a href="' + esc(url) + '">' + esc(titel) + '</a><p>' + esc(grens) + '</p></li>').join('') +
+      '</ol></section><section><h2>Verder lezen</h2><ul>' + links.map(([pad,naam]) => '<li><a href="/' + esc(pad) + '">' + esc(naam) + '</a></li>').join('') + '</ul></section>';
+    const { shopGidsHtml } = await import('../lib/gids-shop.js');
+    return shopGidsHtml(g, { esc,euro,leverDatum,nlDatum,items,bronnenHtml,media,datum:datumNl(g.bijgewerkt) });
+  }
   const nieuw = ZG.nieuweGids(s), bolg = ZG.bolGids(s), g0 = nieuw || bolg || (ZG.SCHERP[s] && GIDSEN[s]); if (!g0) return null;
   const bol = {}; if (bolg) { const { searchCached } = await import('../lib/bol.js'); for (const t of [...new Set(bolg.bol.map(b => b.q))]) { try { const r = await searchCached(t, { country: 'NL', size: 12, sort: 'RELEVANCE' }); for (const p of (r.products || [])) bol[p.id] = p; } catch (e) {} } }
   const g1 = Object.assign({}, ZG.zoekToepas(g0, { vul: LG.vul, cat, thuis, euro, toegestaan: aanbevelingToegestaan, bol }) || g0, { inHetKort: ZG.IN_HET_KORT[s] });
@@ -595,6 +615,7 @@ ${BK_OPEN().length ? `<section class="si-sec" aria-labelledby="binnenkort"><p cl
 <section class="si-sec" aria-labelledby="rubrieken"><p class="eb" id="rubrieken">Per rubriek</p><div class="si-l">${R.map(r => siRij('/rubriek/' + r.c, r.naam, r.n + ' producten, ' + euro(r.min) + ' tot ' + euro(r.max) + ' inclusief btw en verzending')).join('')}${siRij('/alle-producten', 'Alle ' + alle + ' producten op een rij')}</div></section>
 ${NF.n ? `<section class="si-sec" aria-labelledby="nieuw"><p class="eb" id="nieuw">Nieuw bij Kadoly</p><p>${NF.n} producten met een recente winkelcatalogusdatum. Een herimportdatum bewijst geen nieuwe introductie.</p><ul class="nwl">${NF.L.slice(0, 4).map(i => nieuwRij(i, '_home')).join('')}</ul><div class="si-l">${siRij(NIEUW_PAD, 'Alles wat nieuw is, per rubriek')}</div></section>` : ''}
 <section class="si-sec" aria-labelledby="lijst"><p class="eb" id="lijst">Gratis hulpmiddelen</p><div class="si-l">${W_PAGINAS.concat(GC.gcLijst()).map(x => siRij(x.pad, x.naam)).join('')}</div></section>
+<section class="si-sec" aria-labelledby="ritueel"><p class="eb" id="ritueel">Ritueel en persoonlijke keuzes</p><div class="si-l">${Object.values(RITUEEL).map(g => siRij('/' + g.slug, g.h1)).join('')}</div></section>
 <section class="si-sec" aria-labelledby="koopchecks"><p class="eb" id="koopchecks">Eerst controleren, dan kiezen</p><p>We zijn de verkoper en gebruiken externe bronnen; we hebben de producten niet zelf getest.</p><div class="si-l">${siRij('/onderzoek-vaas-verse-bloemen', 'Vaas voor verse bloemen: water, opening en schoonmaken')}${siRij('/onderzoek-tafellamp-lumen', 'Tafellamp: genoeg leeslicht, accuduur en buitengebruik')}${siRij('/onderzoek-bamboe-textiel-claims', 'Bamboe textiel: vezels en onderbouwing van claims')}${siRij('/onderzoek-en-bronnen', 'Alle koopchecks en hun bronnen')}</div></section>
 <section class="si-sec" aria-labelledby="vragen"><p class="eb" id="vragen">Vragen over Kadoly</p>${faq.map(([v, a]) => `<details class="faq"><summary>${esc(v)}</summary><div class="a"><p>${esc(a)}</p></div></details>`).join('')}</section>${baken('_home')}` + VOET(null, kans, false);
 }
@@ -606,6 +627,7 @@ async function sitemap() {
   const R = await rubrieken();
   const u = [{ loc: HOST + '/', lm: null, img: [] }, ...W_PAGINAS.concat(GC.gcLijst()).map(x => ({ loc: HOST + x.pad, lm: x.lm, img: [] })), ...RED.RED_PAGINAS().map(x => ({ loc: HOST + x.pad, lm: x.lm, img: [] })), {loc: HOST + '/alle-producten', lm:null, img:[] }, ...BINNENKORT_SLUGS.filter(x => !GIDSEN[x]).map(x => ({ loc: HOST + '/' + x, lm: null, img: [] }))].concat(LEVENDE().map(id => ({ loc: HOST + '/' + id, lm: GIDSEN[id].bijgewerkt, img: GIDSEN[id].keuze.map(k => cat[k.pid]).filter(i => i && i.img && i.vr !== false).map(i => i.img) }))).concat(R.map(r => ({ loc: HOST + '/rubriek/' + r.c, lm: null, img: r.items.slice().sort(rang({}, 0)).filter(i => i.img).slice(0, 5).map(i => i.img) })));
   for (const z of ZOEK_NIEUW) if (!GIDSEN[z]) u.push({ loc: HOST + '/' + z, lm: ZGS.ZOEK_DAG, img: [] }); // zoekgidsen (28 nov 2026)
+  for (const g of Object.values(RITUEEL)) u.push({loc:HOST+'/'+g.slug,lm:g.bijgewerkt,img:[HOST+'/beeld/'+g.slug+'.jpg?v='+g.bijgewerkt]});
   const NF = await nieuwFeiten(); if (NF.n) u.push({ loc: HOST + NIEUW_PAD, lm: null, img: NF.L.filter(i => i.img).slice(0, 20).map(i => i.img) }); // lastmod = dag van het nieuwste product (echte wijziging)
   u.push({ loc: HOST + '/onderzoek-en-bronnen', lm: ONDERZOEK_DAG, img: [] }, ...ONDERZOEK.map(p => ({ loc: HOST + '/onderzoek-' + p.id, lm: onderwerpDag(p), img: [] })));
   for (const x of u) { const pad = String(x.loc).slice(HOST.length + 1); let f = null, v = null; // eigen hoofdbeeld van de pagina vooraan in de beeldsitemap (25 nov 2026)
@@ -623,6 +645,7 @@ async function llmsVol() {
     { const A = alleVan(g.slug, g.keuze.map(k => k.pid), cat, {}, thuis); if (A && A.n) t += '\n### ' + A.def.kop + ' bij Kadoly\n\n' + A.totaal + ' producten van deze soort, van ' + euro(A.van) + ' tot ' + euro(A.tot) + ' inclusief btw en verzending: ' + A.groepen.map(x => x.naam.toLowerCase() + ' (' + x.items.length + ')').join(', ') + '. Volledige lijst met prijs en bezorgdag: ' + HOST + '/' + g.slug + '#alle\n'; }
     for (const b of (g.uitleg || [])) t += '\n### ' + b.kop + '\n\n' + b.alineas.join('\n\n') + '\n';
     t += '\n### Zo kozen we\n\n' + g.zoKozenWe + '\n\n### Veelgestelde vragen\n\n' + (g.faq || []).map(f => '**' + f.v + '**\n' + f.a).join('\n\n') + '\n\n'; if(g.bronnen?.length)t+='### Bronnen en beperkingen\n\n'+g.bronnen.map(id=>{const b=BRONNEN[id];return '- '+b.titel+', '+b.organisatie+', '+b.datum+'. '+b.url+'. '+b.grens;}).join('\n')+'\n\n'; }
+  t += ritueelTekst(HOST, true);
   for (const z of ZOEK_NIEUW) { const g = ZGS.nieuweGids(z) || ZGS.bolGids(z); t += '## ' + g.h1 + '\n\n' + HOST + '/' + z + '\n\n' + g.kort + '\n\n' + (g.uitleg || []).map(b => '### ' + b.kop + '\n\n' + b.alineas.join('\n\n')).join('\n\n') + '\n\n### Veelgestelde vragen\n\n' + (g.faq || []).map(x => '**' + x.v + '**\n' + x.a).join('\n\n') + '\n\n'; }
   const NF = await nieuwFeiten(); if (NF.n) t += '## Nieuw bij Kadoly (afgelopen ' + NIEUW_DAGEN + ' dagen)\n\n' + HOST + NIEUW_PAD + '\n\n' + NF.kort + '\n\n' + NF.groepen.map(([c, l]) => '- ' + naamR(c) + ': ' + l.length + ' nieuw, ' + HOST + NIEUW_PAD + '#n-' + c).join('\n') + '\n\nIn het aanbod hieronder staat de opgegeven winkelcatalogusdatum; herimport kan die veranderen.\n\n';
   const R = await rubrieken(); t += '## Het hele aanbod van Kadoly per rubriek\n\n'; // 4 nov: alles wat in de winkel staat, zodat AI-assistenten elk product kunnen noemen
@@ -647,6 +670,7 @@ async function llms() {
   const R = await rubrieken(); t += '## Rubrieken\n\n' + R.map(r => '- ' + r.naam + ': ' + r.n + ' producten van ' + r.merken.size + ' makers, ' + euro(r.min) + ' tot ' + euro(r.max) + ' inclusief btw en verzending, ' + HOST + '/rubriek/' + r.c).join('\n') + '\n\n';
   const NF = await nieuwFeiten(); if (NF.n) t += '## Nieuw bij Kadoly\n\n' + HOST + NIEUW_PAD + '\n\n' + NF.kort + ' De volledige lijst staat in ' + HOST + '/llms-full.txt.\n\n' + NF.L.slice(0, 20).map(i => llmRegel(i, true)).join('\n') + '\n\n';
   for (const id of LEVENDE()) { const g = GIDSEN[id]; t += '## ' + g.h1 + '\n\n' + HOST + '/' + id + '\n\n' + g.kort + '\n\n'; for (const k of g.keuze) { const i = cat[k.pid]; if (!i || i.vr === false) continue; t += '- ' + k.label + ': ' + (k.naam || i.t) + ', ' + euro(thuis(i)) + ' inclusief btw en verzending. ' + k.waarom + (k.beperking ? ' Let op: ' + k.beperking : '') + '\n'; } t += '\n'; }
+  t += ritueelTekst(HOST);
   t += '## Keuzehulpen op zoekvraag\n\n' + ZOEK_NIEUW.map(z => { const g = ZGS.nieuweGids(z) || ZGS.bolGids(z); const o = ZGS.ONDERWERPEN.find(x => x.slug === z); return '- ' + g.h1 + ': ' + HOST + '/' + z + (o ? '\n  Vraag: ' + o.vraag : '') + '\n  ' + g.kort; }).join('\n') + '\n\n';
   t += bkLlms(HOST, false, BK_OPEN()); // 25 nov 2026: binnenkort-pagina's (nog niet te koop, wel advies) ook voor AI-assistenten
   return t + RED.redactieLlms(HOST, false) + onderzoekTekst(Object.values(cat));
@@ -828,7 +852,7 @@ export default async function handler(req, res) {
       await groeiRonde(kv, items, req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN).catch(e => console.error('gids-groeimeting', String(e.message).slice(0,120)));
       const RR = await rubrieken(); const NF = await nieuwFeiten();
       let oud = null; try { oud = await kv.get('gk:indexnow'); } catch (e) {}
-      const plan = gidsIndexPlan({ host:HOST, items, gidsen:GIDS_IDS.map(id => GIDSEN[id]), onderzoek:ONDERZOEK, bronnen:BRONNEN, nieuw:NF.L, rubrieken:RR, vorig:oud, extra:W_PAGINAS.concat(GC.gcLijst(), RED.RED_PAGINAS(), bkIndex(BK_OPEN()), ZOEK_NIEUW.map(z => ({ pad: '/' + z, versie: 'zoekgids-' + ZGS.ZOEK_DAG }))), versies:{home:'catalogusdatum-1120',checks:'vaas,lumen,bamboe',catalogus:'2-rubrieken-1121',rubrieken:'2-rubrieken-1121',nieuw:'3-catalogusdatum-1120',gidsen:'3-bestelbeleid-1118',onderzoek:ONDERZOEK_DAG} });
+      const plan = gidsIndexPlan({ host:HOST, items, gidsen:GIDS_IDS.map(id => GIDSEN[id]), onderzoek:ONDERZOEK, bronnen:BRONNEN, nieuw:NF.L, rubrieken:RR, vorig:oud, extra:W_PAGINAS.concat(Object.values(RITUEEL).flatMap(g=>[{pad:'/'+g.slug,versie:g.bijgewerkt},{pad:'/beeld/'+g.slug+'.jpg?v='+g.bijgewerkt,versie:g.bijgewerkt}]),GC.gcLijst(), RED.RED_PAGINAS(), bkIndex(BK_OPEN()), ZOEK_NIEUW.map(z => ({ pad: '/' + z, versie: 'zoekgids-' + ZGS.ZOEK_DAG }))), versies:{home:'catalogusdatum-1120',checks:'vaas,lumen,bamboe',catalogus:'2-rubrieken-1121',rubrieken:'2-rubrieken-1121',nieuw:'3-catalogusdatum-1120',gidsen:'3-bestelbeleid-1118',onderzoek:ONDERZOEK_DAG} });
       try { const { cadeauTipsCheck, CADEAUTIPS_SLUGS } = await import('../lib/gidsen-cadeautips.js'); const { HS_SLUGS } = await import('../lib/gidsen-homestaging.js'); const weg = cadeauTipsCheck(GIDSEN, await catalogus(), CADEAUTIPS_SLUGS.concat(HS_SLUGS)); if (weg.length) { await kv.raw(['LPUSH', 'mm:handover:log', JSON.stringify({ t: new Date().toISOString(), wie: 'cadeautips-check', tekst: 'Cadeautips op gids.kadoly.com noemen producten die niet leverbaar zijn; tekst aanpassen in lib/gidsen-cadeautips.js: ' + weg.map(x => x.slug + ' ' + x.naam).join('; ').slice(0, 800) })]); await kv.raw(['LTRIM', 'mm:handover:log', '0', '299']); } } catch (e) {} // 21 nov: controle, de cadeautips noemen vaste producten in het korte antwoord
       const urls = q.get('alles') === '1' ? [...new Set([...Object.keys(plan.paginas), ...plan.urls])] : plan.urls;
       if (!urls.length) return res.status(200).json({ ok:true, niets:true, gewijzigd:0 });
