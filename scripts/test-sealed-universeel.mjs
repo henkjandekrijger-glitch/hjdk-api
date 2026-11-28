@@ -33,7 +33,7 @@ const cases=[
 let product=null;
 for(const [usecase,id,label,groep,vraag,pills,verhaal]of cases){
   const kv=geheugen();let beurt=0;
-  const ai=async()=>{beurt++;return{txt:JSON.stringify({intake:{usecase,naam:usecase,object:usecase==='productlater'?'product':'vraag of aanbod',actor:usecase==='productlater'?'agent':'persoon, bedrijf of agent',concreet:true,criteria:[{id,label,groep,nodig:true,hard:true,prioriteit:9,vraag,pills,waarom:'Dit bepaalt welk aanbod past.'}]},feiten:[],zeg:'',vraag:beurt===1?vraag:'',veld:id,sleutel:id,pills:beurt===1?pills:[],klaar:beurt>1,kaart:{richting:usecase==='ruimteaanbod'?'heeft':'zoekt',soort:usecase,titel:'Een concrete vraag',zoekt:verhaal,biedt:usecase==='ruimteaanbod'?verhaal:'',waarde:'klein'}})}};
+  const ai=async()=>{beurt++;return{txt:JSON.stringify({intake:{usecase,naam:usecase,object:usecase==='productlater'?'product':'vraag of aanbod',actor:usecase==='productlater'?'agent':'persoon, bedrijf of agent',concreet:true,bereik:'open',criteria:[{id,label,groep,nodig:true,hard:true,prioriteit:9,vraag,pills,waarom:'Dit bepaalt welk aanbod past.'}]},feiten:[],zeg:'',vraag:beurt===1?vraag:'',veld:id,sleutel:id,pills:beurt===1?pills:[],klaar:beurt>1,kaart:{richting:usecase==='ruimteaanbod'?'heeft':'zoekt',soort:usecase,titel:'Een concrete vraag',zoekt:verhaal,biedt:usecase==='ruimteaanbod'?verhaal:'',waarde:'klein'}})}};
   let r=await gwStap(kv,{tekst:verhaal,proef:true},req,{ai,universeel:true});
   check(usecase+': een nieuw criterium werkt zonder branchecode',()=>{assert.equal(r.vraag,vraag);assert.equal(r.usecase,usecase);assert.equal(r.labels[id],label);assert.equal(r.kwaliteit.gereed,false);assert.ok(!r.kaart.waar);});
   const sid=r.sid;r=await gwStap(kv,{sid,keuze:[pills[0]]},req,{ai,universeel:true});
@@ -41,6 +41,10 @@ for(const [usecase,id,label,groep,vraag,pills,verhaal]of cases){
   if(usecase==='productlater')product={kv,sid,r};
 }
 
+for(const bereik of ['bezorgen','op-locatie']){
+  const s={taal:'en',feiten:{},stappen:[],gevraagd:[]};intakeBij(s,{intake:{usecase:'onbekende-vraag',bereik,criteria:[]}});
+  check(bereik+': zonder gewenste plaats blijft een fysieke aanvraag onvolledig',()=>{assert.ok(benodigdeCriteria(s).some(c=>c.groep==='regio'&&c.hard));assert.match(s.intake.criteria.regio.vraag,/Where/);});
+}
 let s={stappen:[{wie:'bezoeker',zei:'De datum is flexibel.'}],kaart:{richting:'zoekt'},feiten:{},gevraagd:[]};
 intakeBij(s,{intake:{usecase:'nieuwe-toepassing',criteria:[{id:'leverdatum',label:'Leverdatum',groep:'termijn',nodig:true,hard:true,vraag:'Wanneer?',pills:['Nu','Later']},{id:'constructor',label:'Fout',nodig:true}]}},'De datum is flexibel.');
 check('prototypevelden zijn geen criterium',()=>assert.ok(!veldMag(s,'constructor')));
