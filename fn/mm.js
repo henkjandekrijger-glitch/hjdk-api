@@ -585,6 +585,7 @@ export default async function handler(req, res) {
       if (q('zet')) { let b = null; try { b = JSON.parse(q('zet')); } catch (e) {} const u = b && typeof b === 'object' ? (T.isTaken(b) && !b.project ? await T.zetTaken(kv, b, q('wie') || '') : await D.zetDash(kv, b, q('wie') || '')) : { ok: false, fout: 'zet=<JSON> met project en de velden die veranderen' }; return res.status(u.ok ? 200 : 400).json(u); }
       let melding = null; // archiveren en terugzetten met één tik op de pagina (Henkjan 25 nov)
       if (q('archiveer') || q('terug')) { const id = q('archiveer') || q('terug'); const u = await D.zetDash(kv, { project: id, archief: !!q('archiveer') }, 'dashboard'); if (!u.ok) return res.status(400).json(u); melding = { id, aan: !!q('archiveer') }; }
+      if (q('vorm') === 'toestel') { const tid = (String(req.headers.cookie || '').match(/(?:^|; )dashhj=([a-f0-9]+)/) || [])[1] || ''; return res.status(200).json(await T.koppelStand(kv, tid, q('controleer') === '1')); }
       const d = await D.dashData(kv, { dagen: q('dagen') || q('periode') });
       if (q('vorm') === 'rooster') return res.status(200).json({ ok: true, rooster: T.roosterStand(d.taken || { taken: [] }) });
       if (q('vorm') === 'json') return res.status(200).json(d);

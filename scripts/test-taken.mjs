@@ -19,8 +19,8 @@ await T.zetTaken(kv, { weg: [u.taak] }, 'Henkjan', nu, HJ);
 // 2. toestel koppelen: code via Telegram, vijf pogingen, cookie-id
 let verstuurd = ''; u = await T.koppelVraag(kv, async t => { verstuurd = t; return true; }, nu); ok(u.ok && /\d{6}/.test(verstuurd), 'code gestuurd');
 ok(!(await T.koppelVraag(kv, async () => true, nu)).ok, 'niet twee codes vlak na elkaar');
-const code = verstuurd.match(/\d{6}/)[0]; ok(!(await T.koppelCode(kv, '000000')).ok, 'foute code');
-u = await T.koppelCode(kv, code, 'iPhone'); ok(u.ok && T.geldigToestel(u.id) && await T.toestelOk(kv, u.id) && !(await T.toestelOk(kv, 'f'.repeat(36))), 'gekoppeld');
+const code = verstuurd.match(/\d{6}/)[0]; ok(!(await T.koppelCode(kv, '000000', '', nu)).ok, 'foute code');
+u = await T.koppelCode(kv, code, 'iPhone', nu); ok(u.ok && T.geldigToestel(u.id) && await T.toestelOk(kv, u.id) && !(await T.toestelOk(kv, 'f'.repeat(36))), 'gekoppeld');
 ok(!(await T.koppelCode(kv, code)).ok, 'code maar één keer');
 // 3. pak en vraagpoort
 u = await T.zetTaken(kv, { pak: { account: 'claude-1', max: 3 } }, '', nu + 1); ok(u.taken.length === 1 && u.taken[0].model === 'haiku', 'pak');
