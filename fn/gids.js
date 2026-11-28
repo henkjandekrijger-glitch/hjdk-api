@@ -411,9 +411,11 @@ async function zoekGidsPagina(s, voorbeeld) {
     if (!items.length && g.bolKeuzes?.length) {
       try {
         const { searchCached } = await import('../lib/bol.js');
-        const aanbod = await searchCached(g.bolZoek, {country:'NL',size:12,sort:'RELEVANCE'});
+        const zoektermen = [...new Set(g.bolKeuzes.map(keuze => keuze.zoekterm || g.bolZoek))];
+        const resultaten = await Promise.allSettled(zoektermen.map(term => searchCached(term, {country:'NL',size:12,sort:'RELEVANCE'})));
+        const producten = resultaten.flatMap(r => r.status === 'fulfilled' ? r.value.products : []);
         for (const keuze of g.bolKeuzes) {
-          const product = aanbod.products.find(p => p.id === keuze.id && p.price > 0 && p.image && /^https:\/\/www\.bol\.com\//.test(p.url));
+          const product = producten.find(p => p.id === keuze.id && p.price > 0 && p.image && /^https:\/\/www\.bol\.com\//.test(p.url));
           if (product) items.push({...keuze,soort:'b',prijs:product.price,img:product.image,url:product.url,delivery:product.delivery});
         }
       } catch (e) { /* Bij ontbrekende partnerdata blijft het redactionele advies bruikbaar. */ }
