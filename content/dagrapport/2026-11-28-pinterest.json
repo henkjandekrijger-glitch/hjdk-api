@@ -1,0 +1,1462 @@
+{
+  "schema_version": 1,
+  "round": "pinterest",
+  "scope": "KDP distribution and video",
+  "observations": [
+    {
+      "observed_at_utc": "2026-11-28T19:42:15.405Z",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "source_blob_shas": {
+        "dist_workflow": "bc11844fe4e5ffe4d7c4619ecde1f54c9a9907d0",
+        "dist_queue": "502bf68974ad04e13c00f79cd3bf17a9f5c350dc",
+        "dist_register": "552d69add940ff6082befb9445cbe92dc1980658",
+        "dist_work": "07bfbc9d1dab39524311a6b0292cb88747741f59",
+        "dist_execution": "2f99fd865f206b79aa994cf85febd786b52b6c9a"
+      },
+      "base_ref": "a6845ec4e4d8f6cd87d45a6d9bc92256ca89ef09",
+      "daily": {
+        "droog": true,
+        "waargenomen": "2026-11-28T19:38:51.849Z",
+        "dag": {
+          "meetdag": "2026-11-27",
+          "meetperiode": {
+            "vanaf": "2026-11-27T00:00:00.000Z",
+            "totExclusief": "2026-11-28T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 6,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 5,
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 6
+                }
+              ],
+              "amazonVerzoeken": 38
+            },
+            "lc": {
+              "paginaOpeningen": null,
+              "organischeOpeningen": null,
+              "perBron": null,
+              "paginas": [],
+              "amazonVerzoeken": null
+            }
+          },
+          "amazonVerzoeken": 38,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-27": "gelezen",
+            "bs:klik:2026-11-27": "gelezen",
+            "bs:gosrc:2026-11-27": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-11-26",
+          "meetperiode": {
+            "vanaf": "2026-11-26T00:00:00.000Z",
+            "totExclusief": "2026-11-27T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 14,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 14
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 14
+                }
+              ],
+              "amazonVerzoeken": 43
+            },
+            "lc": {
+              "paginaOpeningen": 2,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 2
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 2
+                }
+              ],
+              "amazonVerzoeken": null
+            }
+          },
+          "amazonVerzoeken": 43,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-26": "gelezen",
+            "bs:klik:2026-11-26": "gelezen",
+            "bs:gosrc:2026-11-26": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "provider": {
+        "account_id": "6afb8a5d86e8bb18f844fc95",
+        "health": {
+          "accountId": "6afb8a5d86e8bb18f844fc95",
+          "platform": "pinterest",
+          "username": "kadolyshop",
+          "displayName": "kadolyshop",
+          "ownerUserId": "6afaf153cea83f663eb3a255",
+          "status": "healthy",
+          "tokenStatus": {
+            "valid": true,
+            "expiresAt": "2026-12-24T12:15:14.495Z",
+            "expiresIn": "25 days",
+            "needsRefresh": false
+          },
+          "permissions": {
+            "posting": [
+              {
+                "scope": "boards:read",
+                "granted": true,
+                "required": true
+              },
+              {
+                "scope": "boards:write",
+                "granted": true,
+                "required": true
+              },
+              {
+                "scope": "pins:read",
+                "granted": true,
+                "required": true
+              },
+              {
+                "scope": "pins:write",
+                "granted": true,
+                "required": true
+              }
+            ],
+            "analytics": [
+              {
+                "scope": "user_accounts:read",
+                "granted": true,
+                "required": false
+              }
+            ],
+            "optional": [
+              {
+                "scope": "ads:read",
+                "granted": true,
+                "required": false
+              },
+              {
+                "scope": "ads:write",
+                "granted": true,
+                "required": false
+              }
+            ],
+            "canPost": true,
+            "canFetchAnalytics": true,
+            "analyticsSupported": true,
+            "missingRequired": []
+          },
+          "issues": [],
+          "recommendations": [],
+          "analyticsSync": {
+            "status": "ok",
+            "lastSyncedAt": "2026-11-28T16:12:49.649Z"
+          }
+        },
+        "bookpinsUit": true,
+        "posts_scope": "list_posts50 returned; not exhaustive full history",
+        "all26_checked": true,
+        "synced": 19,
+        "pending": 7,
+        "snapshot_sum": {
+          "impressions": 187,
+          "saves": 13,
+          "generic_clicks": 5,
+          "organic_outbound_clicks": null
+        },
+        "window": "unspecified provider per-post snapshot, not UTC-day or confirmed cumulative",
+        "delta": null,
+        "raw_snapshots": [
+          {
+            "id": "6b03305e0c584efce0d64de2",
+            "result": {
+              "post_id": "6b03305e0c584efce0d64de2",
+              "content": "The white elephant gift exchange rules in 8 steps, a rules card to print and a free number picker for the playing order. How many steals, when a gift is frozen and how the last turn works.",
+              "status": "published",
+              "published_at": "2026-11-22T18:11:48.079Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 15,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 6.67
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319653361/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 15,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 6.67
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b033065c4d17d4a0f103be1",
+            "result": {
+              "post_id": "6b033065c4d17d4a0f103be1",
+              "content": "Stocking Stuffers For Teens: 408 weird, smart and funny facts, 147 pages, $9.99. Rated 4.1 out of 5 by 128 readers on Amazon. Stocking stuffer ideas for teen boys and girls.",
+              "status": "published",
+              "published_at": "2026-11-22T18:11:52.586Z",
+              "sync_status": "pending",
+              "message": "Analytics are being synced from the platform. Please try again in a few moments.",
+              "metrics": {
+                "impressions": 0,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "sync_status": "pending"
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b03306970f37227beb16166",
+            "result": {
+              "post_id": "6b03306970f37227beb16166",
+              "content": "The Book of Enoch explained: who wrote it, the Watchers and the giants, why Jude 1:14-15 quotes it, why it is not in the Bible, and how 1, 2 and 3 Enoch differ.",
+              "status": "published",
+              "published_at": "2026-11-22T18:11:57.788Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 11,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 2,
+                "views": 0,
+                "engagement_rate": 9.09
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319653370/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 11,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 2,
+                    "views": 0,
+                    "engagement_rate": 9.09
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b03306ec4d17d4a0f103bf2",
+            "result": {
+              "post_id": "6b03306ec4d17d4a0f103bf2",
+              "content": "The 14 books of the King James Apocrypha: Tobit, Judith, Wisdom, Sirach, Maccabees and more. Which Bibles include them and why Protestant Bibles left them out.",
+              "status": "published",
+              "published_at": "2026-11-22T18:12:02.901Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 12,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 1,
+                "views": 0,
+                "engagement_rate": 8.33
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319653376/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 12,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 1,
+                    "views": 0,
+                    "engagement_rate": 8.33
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b0344b6783be3b4addd3e43",
+            "result": {
+              "post_id": "6b0344b6783be3b4addd3e43",
+              "content": "Funny white elephant gift idea under $5: Think and Stink, a 40-page bathroom word search. Flat to wrap, nobody guesses it, and it gets a laugh when it is opened. White elephant gift ideas, gag gift, Yankee swap, Dirty Santa.",
+              "status": "published",
+              "published_at": "2026-11-22T19:38:34.357Z",
+              "sync_status": "pending",
+              "message": "Analytics are being synced from the platform. Please try again in a few moments.",
+              "metrics": {
+                "impressions": 0,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "sync_status": "pending"
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b0344ba9978cd4d9a1ca580",
+            "result": {
+              "post_id": "6b0344ba9978cd4d9a1ca580",
+              "content": "Merry Christmas Sudoku: $4.99, 52 pages, fits in her stocking. Stocking stuffer ideas for women, mom, wife and grandma.",
+              "status": "published",
+              "published_at": "2026-11-22T19:38:38.599Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 24,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 4.17
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319655654/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 24,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 4.17
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b0344bf56bdc437db134475",
+            "result": {
+              "post_id": "6b0344bf56bdc437db134475",
+              "content": "Dad Jokes You Never Asked For: 400 jokes in 103 pages for $8.99. The groan-out-loud white elephant gift for men, dads and coworkers. White elephant gifts for men under $10.",
+              "status": "published",
+              "published_at": "2026-11-22T19:38:43.497Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 17,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 1,
+                "views": 0,
+                "engagement_rate": 5.88
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319655656/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 17,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 1,
+                    "views": 0,
+                    "engagement_rate": 5.88
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b0344c49978cd4d9a1ca59e",
+            "result": {
+              "post_id": "6b0344c49978cd4d9a1ca59e",
+              "content": "Stocking stuffer ideas for men, dad and husband: useful, edible or funny. The five-slot rule and a budget planner. Featured: Beer Tasting Journal, $4.99.",
+              "status": "published",
+              "published_at": "2026-11-22T19:38:47.021Z",
+              "sync_status": "pending",
+              "message": "Analytics are being synced from the platform. Please try again in a few moments.",
+              "metrics": {
+                "impressions": 0,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "sync_status": "pending"
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b049678d511266d6a856bec",
+            "result": {
+              "post_id": "6b049678d511266d6a856bec",
+              "content": "Word Search for Christmas (2 in 1): $4.99, 110 pages of Christmas puzzles. Stocking stuffer for adults and seniors, plus 3 free printable Christmas word search puzzles on our site.",
+              "status": "published",
+              "published_at": "2026-11-23T19:39:39.054Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 24,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 4.17
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319684937/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 24,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 4.17
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b04967b5d67d2299ad22eb9",
+            "result": {
+              "post_id": "6b04967b5d67d2299ad22eb9",
+              "content": "Funny white elephant gift ideas by price limit, plus the steal test: does it get a laugh, would people use it, can nobody guess it? Starring Dad Jokes & Facts (2 books in 1), $11.",
+              "status": "published",
+              "published_at": "2026-11-23T19:39:42.100Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 11,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 9.09
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319684940/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 11,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 9.09
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b04967fd511266d6a856c13",
+            "result": {
+              "post_id": "6b04967fd511266d6a856c13",
+              "content": "Stuff I Forget Because I’m Old: Large Print Password Book: $4.99, 110 pages. One of 20 funny small books for a white elephant gift exchange with a $5 or $10 limit. White elephant gift ideas for adults, coworkers and family.",
+              "status": "published",
+              "published_at": "2026-11-23T19:39:45.169Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 14,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 7.14
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319684942/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 14,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 7.14
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b049681d511266d6a856c28",
+            "result": {
+              "post_id": "6b049681d511266d6a856c28",
+              "content": "Did nothing this year? The Lasting Change Workbook: one habit, start tiny, a bad-day plan and a two-minute daily check-in for 30 days. Rated 4.2 out of 5 by 130 readers on Amazon. New Year's resolution ideas that stick.",
+              "status": "published",
+              "published_at": "2026-11-23T19:39:48.379Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 9,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 11.11
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319684943/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 9,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 11.11
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b05e7df7a6d18398505d60a",
+            "result": {
+              "post_id": "6b05e7df7a6d18398505d60a",
+              "content": "Draw names for Secret Santa for free: keep couples apart, set a budget and send everyone a private link with their match and gift ideas under the budget. No sign-up, no emails.",
+              "status": "published",
+              "published_at": "2026-11-24T19:39:15.178Z",
+              "sync_status": "pending",
+              "message": "Analytics are being synced from the platform. Please try again in a few moments.",
+              "metrics": {
+                "impressions": 0,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "sync_status": "pending"
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b05e7e46cf47dfab007ad2f",
+            "result": {
+              "post_id": "6b05e7e46cf47dfab007ad2f",
+              "content": "Stocking stuffer ideas for women, mom and wife from $5 and under to $25, the five-slot rule and a free budget planner. Featured: Cozy Christmas Sudoku: Relaxing Easy and Medium, $4.99.",
+              "status": "published",
+              "published_at": "2026-11-24T19:39:20.434Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 20,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 5
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319713890/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 20,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 5
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b05e7e952ad165c265fa790",
+            "result": {
+              "post_id": "6b05e7e952ad165c265fa790",
+              "content": "In a 2010 study by Lally and colleagues, a new habit took a median of 66 days to feel automatic. Six steps to make a New Year’s resolution stick, and a workbook that runs to day 66.",
+              "status": "published",
+              "published_at": "2026-11-24T19:39:24.246Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 5,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 20
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319713892/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 5,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 20
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b05e7ec6cf47dfab007ad4b",
+            "result": {
+              "post_id": "6b05e7ec6cf47dfab007ad4b",
+              "content": "Pick one habit, start it so small you cannot say no, tie it to something you already do, plan the bad day, check in daily and give it 66 days. New Year goals, habit tracker ideas.",
+              "status": "published",
+              "published_at": "2026-11-24T19:39:28.690Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 6,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 16.67
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319713895/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 6,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 16.67
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b05f89c3ea213a32f7d5a66",
+            "result": {
+              "post_id": "6b05f89c3ea213a32f7d5a66",
+              "content": "Print 12 free Christmas word search puzzles in large print, with an answer key for every puzzle. Choose Christmas Morning, Santa's Workshop, Christmas Baking and more. Print at home, no sign-up.",
+              "status": "published",
+              "published_at": "2026-11-24T20:54:16.973Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 13,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 1,
+                "clicks": 1,
+                "views": 0,
+                "engagement_rate": 7.69
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319715665/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 13,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 1,
+                    "clicks": 1,
+                    "views": 0,
+                    "engagement_rate": 7.69
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b05f9fdacf4072f8e620181",
+            "result": {
+              "post_id": "6b05f9fdacf4072f8e620181",
+              "content": "Wait, That’s True?! For Men: 800 Unusual Facts & Rare Knowledge for Men Who Have Everything: $14.99, 96 pages. Stocking stuffer ideas for men, dad, husband and grandpa who have everything.",
+              "status": "published",
+              "published_at": "2026-11-24T20:56:31.789Z",
+              "sync_status": "pending",
+              "message": "Analytics are being synced from the platform. Please try again in a few moments.",
+              "metrics": {
+                "impressions": 0,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "sync_status": "pending"
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b07397bcb651a6eadc070bb",
+            "result": {
+              "post_id": "6b07397bcb651a6eadc070bb",
+              "content": "The Book of Enoch explained: who wrote it, the Watchers and the giants, why Jude 1:14-15 quotes it, why it is not in the Bible, and how 1, 2 and 3 Enoch differ.",
+              "status": "published",
+              "published_at": "2026-11-25T19:39:43.777Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 2,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319741575/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 2,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 0,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b073986be3f02dcc0ff44d7",
+            "result": {
+              "post_id": "6b073986be3f02dcc0ff44d7",
+              "content": "Dad Jokes You Never Asked For: 400 jokes in 103 pages for $8.99. The groan-out-loud white elephant gift for men, dads and coworkers. White elephant gifts for men under $10.",
+              "status": "published",
+              "published_at": "2026-11-25T19:39:54.507Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 2,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319741582/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 2,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 0,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b073998b436184d7f495f0b",
+            "result": {
+              "post_id": "6b073998b436184d7f495f0b",
+              "content": "The 14 books of the King James Apocrypha: Tobit, Judith, Wisdom, Sirach, Maccabees and more. Which Bibles include them and why Protestant Bibles left them out.",
+              "status": "published",
+              "published_at": "2026-11-25T19:40:13.311Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 2,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319741588/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 2,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 0,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b0739a3be3f02dcc0ff4563",
+            "result": {
+              "post_id": "6b0739a3be3f02dcc0ff4563",
+              "content": "Dad Jokes You Never Asked For: 400 Ways to Make Anyone Groan: $8.99, 103 pages. Stocking stuffer ideas for men, dad, husband and grandpa who have everything.",
+              "status": "published",
+              "published_at": "2026-11-25T19:40:23.516Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 0,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319741591/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 0,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 0,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b088afe6edb5e8d51c8b5eb",
+            "result": {
+              "post_id": "6b088afe6edb5e8d51c8b5eb",
+              "content": "Stocking stuffer ideas for women, mom and wife from $5 and under to $25, the five-slot rule and a free budget planner. Featured: Sh*t I Can’t Remember: Floral Black Password Logbook, $5.99.",
+              "status": "published",
+              "published_at": "2026-11-26T19:39:45.452Z",
+              "sync_status": "pending",
+              "message": "Analytics are being synced from the platform. Please try again in a few moments.",
+              "metrics": {
+                "impressions": 0,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "sync_status": "pending"
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b088af9810e459fa7791c82",
+            "result": {
+              "post_id": "6b088af9810e459fa7791c82",
+              "content": "Wine Not? A Journal for All My Wine-Driven Thoughts: $6.99, 120 pages, fits in her stocking. Stocking stuffer ideas for women, mom, wife and grandma.",
+              "status": "published",
+              "published_at": "2026-11-26T19:39:41.626Z",
+              "sync_status": "pending",
+              "message": "Analytics are being synced from the platform. Please try again in a few moments.",
+              "metrics": {
+                "impressions": 0,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "sync_status": "pending"
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b088af5e1654dc25d265332",
+            "result": {
+              "post_id": "6b088af5e1654dc25d265332",
+              "content": "Mind-Blowing Facts You Won’t Believe (But Totally Should): $9.99, 142 pages. One of 20 funny small books for a white elephant gift exchange with a $5 or $10 limit. White elephant gift ideas for adults, coworkers and family.",
+              "status": "published",
+              "published_at": "2026-11-26T19:39:37.175Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 0,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319768464/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 0,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 0,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "id": "6b088af06edb5e8d51c8b5af",
+            "result": {
+              "post_id": "6b088af06edb5e8d51c8b5af",
+              "content": "Funny white elephant gift ideas by price limit, plus the steal test: does it get a laugh, would people use it, can nobody guess it? Starring Funny Word Search Large Print (4 books in 1), $5.99.",
+              "status": "published",
+              "published_at": "2026-11-26T19:39:33.155Z",
+              "sync_status": "synced",
+              "metrics": {
+                "impressions": 0,
+                "reach": 0,
+                "likes": 0,
+                "comments": 0,
+                "shares": 0,
+                "saves": 0,
+                "clicks": 0,
+                "views": 0,
+                "engagement_rate": 0
+              },
+              "platforms": [
+                {
+                  "platform": "pinterest",
+                  "username": "kadolyshop",
+                  "status": "published",
+                  "post_url": "https://www.pinterest.com/pin/271060471319768463/",
+                  "sync_status": "synced",
+                  "metrics": {
+                    "impressions": 0,
+                    "reach": 0,
+                    "likes": 0,
+                    "comments": 0,
+                    "shares": 0,
+                    "saves": 0,
+                    "clicks": 0,
+                    "views": 0,
+                    "engagement_rate": 0
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "video": {
+        "id": "kdp-lc-first-week-20261128",
+        "status": "concept",
+        "existing_daily_video_reused": true,
+        "new_video_created": false,
+        "new_uploads": [],
+        "channel_id": null,
+        "channel_evidence": "No LastingChangeWorks in connected Zernio accounts; latest KDP stand preserves pending separate Terms approval.",
+        "proposal": {
+          "id": "kdp-lc-youtube-start-1128",
+          "t": "2026-11-28T16:25:22.272Z",
+          "bij": "2026-11-28T16:27:17.156Z",
+          "titel": "Lasting Change: eerste YouTube-Short en kanaalroute",
+          "project": "kdp",
+          "medium": "youtube",
+          "uitleg": "CONCEPT, nog niet geplaatst. Volledige video met stem en ondertiteling: https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/lastingchange-first-week-20261128-concept.mp4 . Naam Lasting Change / @LastingChangeWorks staat klaar; definitieve aanmaak wacht op akkoord op YouTube-voorwaarden. Echte bestemming: gratis bestaande resetgids. Profielroute meet kanaalniveau, niet afzonderlijke Shorts.",
+          "kosten": "Een bestaande stemaanroep gebruikt; exacte audiokosten niet teruggegeven. Geen advertenties, nieuwe abonnementen of betaalde research.",
+          "meten": "48 uur en7dagen: retentie en engaged views. Website via kanaalprofiel apart. Geen gegarandeerde groei. Inhoud na14tot21dagen en voldoende vergelijkbare data.",
+          "stop": "Nieuwe video na exact beeld/copyakkoord en echte kanaal-ID. Geen ander kanaal. Profiel-CTA pas na controle van de aangebrachte link.",
+          "wie": "kdp-content",
+          "items": [
+            {
+              "campagne": "",
+              "campagneNaam": "Script, begin",
+              "oudId": "",
+              "oudTitel": "",
+              "oudTekst": "",
+              "titel": "How to Start Over: Keep What Works #Shorts",
+              "tekst": "Starting over? Don't erase what is working. Make three lists. What do I want to keep? What do I want to change? What can't I change this week?",
+              "cta": "Free guide via channel profile",
+              "variant": "native",
+              "waarom": "Zoekterm in de titel en in beeld. Echte prompts uit het live artikel; geen gegarandeerde verandering binnen zeven dagen.",
+              "loopt": null,
+              "nieuw": false
+            },
+            {
+              "campagne": "",
+              "campagneNaam": "Script, vervolg",
+              "oudId": "",
+              "oudTitel": "",
+              "oudTekst": "",
+              "titel": "Eén kleine stap die je zelf kunt nemen",
+              "tekst": "Then choose one small step you control. For example: tonight, compare three course schedules. Not, get a new job by Friday. Seven days is a planning window, not a promise of a new life. Open the free plan from our channel profile.",
+              "cta": "Open the free plan from our channel profile.",
+              "variant": "native",
+              "waarom": "Eigen cursusvoorbeeld uit de gids. Profielroute omdat Shorts-beschrijvingslinks niet klikbaar zijn; geen koopdruk.",
+              "loopt": null,
+              "nieuw": false
+            },
+            {
+              "campagne": "",
+              "campagneNaam": "Volledige beschrijving",
+              "oudId": "",
+              "oudTitel": "",
+              "oudTekst": "",
+              "titel": "Beschrijving bij dezelfde Short",
+              "tekst": "Starting over begins with one clear choice. Try the three-list exercise from our free seven-day reset guide: what to keep, what to change, and what you cannot change this week. Open our channel profile for the free plan. Seven days is a planning window, not a promise of transformation. #StartOver #GoalSetting #LastingChange",
+              "cta": "Channel profile: Free 7-day reset plan",
+              "variant": "native",
+              "waarom": "Videomind en Clickmind vooraf gelezen. Nog geen eigen YouTube-benchmark of onderbouwde actuele nichetrend; geen winnaar verzonnen.",
+              "loopt": null,
+              "nieuw": false
+            }
+          ],
+          "status": "wacht",
+          "besluit": null
+        },
+        "videomind": {
+          "ok": true,
+          "naam": "Videomind",
+          "project": "kdp",
+          "totaal": {
+            "videos": 1,
+            "geplaatst": 0,
+            "weergaven": 0,
+            "bezoeken": 0,
+            "mens": 0,
+            "koop": 0,
+            "aanmelding": 0
+          },
+          "perProject": {
+            "kdp": {
+              "videos": 1,
+              "weergaven": 0,
+              "bezoeken": 0,
+              "mens": 0,
+              "koop": 0
+            }
+          },
+          "videos": [
+            {
+              "id": "kdp-lc-first-week-20261128",
+              "project": "kdp",
+              "platform": "youtube",
+              "vorm": "short",
+              "haak": "vraag",
+              "titel": "How to Start Over: Keep What Works #Shorts",
+              "onderwerp": "start-over-first-week",
+              "trend": "",
+              "at": "",
+              "url": "",
+              "link": "",
+              "lengte": 28,
+              "geplaatst": false,
+              "weergaven": 0,
+              "likes": 0,
+              "reacties": 0,
+              "kijkduur": null,
+              "uitkijk": null,
+              "m48": null,
+              "m7": null,
+              "groei7": null,
+              "metingen": 0,
+              "laatsteMeting": "",
+              "bezoeken": 0,
+              "mens": 0,
+              "bezoeken7": 0,
+              "mens7": 0,
+              "aanmelding": 0,
+              "koop": 0,
+              "omzet": 0,
+              "perDuizend": null
+            }
+          ],
+          "lessen": {
+            "automatisch": [],
+            "hand": []
+          },
+          "laatsteRonde": {
+            "at": "2026-11-28T18:19:37.935Z",
+            "ok": true,
+            "videos": 81,
+            "zernio": {
+              "gemeten": 37,
+              "wacht": 3,
+              "fout": 0,
+              "aangevuld": 10,
+              "teDoen": 47
+            },
+            "clickmind": {
+              "videos": 81,
+              "bezoeken": 34,
+              "mens": 0,
+              "uitkomsten": 0
+            },
+            "week": {
+              "geplaatst": 48,
+              "gepland": 31,
+              "weergaven": 1397,
+              "bezoeken": 34,
+              "mens": 0
+            },
+            "besteLes": "youtube/mylevel, uur van plaatsen: \"21-24 UTC\" 29,5 (n=6, 26 bezoeken en 0 echte mensen per 1.000 weergaven) tegen \"12-15 UTC\" 12,5 (n=6, 69,8 bezoeken en 0 echte mensen per 1.000 weergaven); mediaan weergaven nu (video's van ongelijke leeftijd, 48 uur-meting nog te dun)."
+          }
+        },
+        "clickmind": {
+          "id": "video:kdp-lc-first-week-20261128",
+          "bron": "video",
+          "t": "2026-11-28T16:21:54.990Z",
+          "dag": "2026-11-28",
+          "medium": "youtube",
+          "betaald": false,
+          "soort": "video",
+          "plek": "short",
+          "voor": {
+            "project": "kdp",
+            "pagina": "lastingchange.works/how-to-start-over-in-life",
+            "publiek": "en"
+          },
+          "doel": {
+            "soort": "klik",
+            "getal": null,
+            "op": "",
+            "afgeleid": false
+          },
+          "inhoud": {
+            "titel": "How to Start Over: Keep What Works #Shorts",
+            "tekst": "Starting over? Don't erase what is working. Make three lists. What do I want to keep? What do I want to change? What can't I change this week? Then choose one small step you control. For example: tonight, compare three course schedules. Not, get a new job by Friday. Seven days is a planning window, not a promise of a new life. Open the free plan from our channel profile.",
+            "cta": "",
+            "beeld": "",
+            "haak": "vraag",
+            "emotie": "",
+            "belofte": "",
+            "vorm": {
+              "lengte": "meer dan 40 woorden",
+              "vraag": "ja",
+              "getal": "nee",
+              "spreker": "anders",
+              "opening": "zin",
+              "prijs": "nee",
+              "emoji": "nee"
+            }
+          },
+          "ouder": "",
+          "naam": "start-over-first-week",
+          "status": "gepland",
+          "wie": "kdp-content",
+          "variant": "native",
+          "trend": "",
+          "paar": "",
+          "laatst": "",
+          "cijfers": {
+            "vert": 0,
+            "echt": 0,
+            "aanmelding": 0,
+            "koop": 0,
+            "inzet": 0,
+            "t": "2026-11-28T18:19:46.438Z"
+          },
+          "eerst": "2026-11-28T16:23:13.382Z"
+        },
+        "real_performance": null,
+        "primary_measure": "Engaged views/retention48h/7days; verified channel website arrivals separately, not per-Short."
+      },
+      "leak": {
+        "chosen": "Unpublished draft imported as planned with zero-valued metrics",
+        "evidence": {
+          "passport_status": "gepland",
+          "passport_metric_at": "2026-11-28T18:19:46.438Z",
+          "videomind_placed": false,
+          "at": null,
+          "zid": null,
+          "source": "lib/paspoort.js stukUitVideo",
+          "source_sha": "f3cb56c8ce6f30acc05f25d42f7e7b0dba70ec58"
+        },
+        "repair_proposal": "No at/provider-confirmed schedule => concept; missing real provider metrics => null/omitted. Retain confirmed0, future confirmed schedule and actual confirmed publication. Exclude QA/control concepts from published baseline.",
+        "hypothesis": "Draft/unknown distinctions prevent false publication counts and loser judgments, not create traffic.",
+        "primary_measure": "Correct draft status and unknown metrics after next importer cron",
+        "control": "Provider-confirmed published/scheduled videos and actual measured zero unchanged",
+        "tests_required": [
+          "No at/zid/metrics => concept and unknown",
+          "Confirmed future schedule => planned",
+          "Confirmed publication and measured0 retained",
+          "Original script/id and history retained"
+        ],
+        "status": "Specification prepared, no code/main/deploy changes this round",
+        "next_check": "2Dec at latest; isolated importer checks before any rollout"
+      },
+      "research": {
+        "reuse": "content/dagrapport/2026-11-28-traffic-onderzoek.md",
+        "new_maker_case": false,
+        "primary_youtube_docs_checked": [
+          "https://support.google.com/youtube/answer/13748639?hl=en",
+          "https://support.google.com/youtube/answer/14075157?hl=en"
+        ],
+        "lesson": "Profile links clickable; Shorts description/comment URLs not clickable. Related video requires advanced features and own public/unlisted content."
+      },
+      "execution": {
+        "new_publications": [],
+        "pinuitkomst_writes": 0,
+        "partial_clickmind_metrics_writes": 0,
+        "new_site_ux_live": false,
+        "paid_calls": 0,
+        "ads_mail_budget_telegram_changes": 0,
+        "earlier_setup_not_claimed_new": true
+      },
+      "north_star": {
+        "target_day": "2026-12-04",
+        "target_page_openings": 160,
+        "baseline_day": "2026-11-26",
+        "baseline_openings": 16,
+        "latest_combined_openings": null,
+        "progress_to_10x": null,
+        "organic_30x_baseline": null,
+        "reason": "LC27Nov row missing; no valid7day organic baseline"
+      },
+      "next_checks": {
+        "daily": "29Nov closed28Nov checkpoint",
+        "technical": "2Dec latest",
+        "video": "48h/7days after actual approved publication, not started",
+        "content": "14to21days after actual publication with sufficient comparable data",
+        "end": "Closed4Dec reported5Dec"
+      },
+      "controls": "All26 old pins/snapshots preserved, Kadoly bookpins off, other planning untouched,3liveLCslugs unchanged."
+    }
+  ]
+}
