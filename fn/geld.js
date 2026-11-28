@@ -318,6 +318,25 @@ function pagina(ruw, sam, munt, melding) {
   return h + '</main></body></html>';
 }
 
+// Werkelijke productiebewaking op de bestaande geldcron (:08), ook als de deploy geen rooktest start.
+function controleGeld(ruw, sam, munt) {
+  const perioden = ['vandaag', 'gisteren', 'week'];
+  const alle = perioden.flatMap(s => [sam.totaal[s], ...PROJECTEN.map(p => sam.projecten[p][s])]);
+  const sh = sam.shop, som = o => r2(ruw.dagen.reduce((a, d) => a + N(o[d]), 0));
+  const controles = {
+    schattingGemarkeerd: alle.every(x => x.soort === 'geschatte_uitkomstwaarde'),
+    schattingsaliassen: alle.every(x => x.waard === x.geschatteWaarde && x.verschil === x.waardeNaKosten && x.terugPerDollar === x.geschatteWaardePerDollar),
+    totalenKloppen: perioden.every(s => sam.totaal[s].uit === r2(PROJECTEN.reduce((a, p) => a + sam.projecten[p][s].uit, 0)) && sam.totaal[s].geschatteWaarde === r2(PROJECTEN.reduce((a, p) => a + sam.projecten[p][s].geschatteWaarde, 0))),
+    ratioOfOnbekend: alle.every(x => x.uit > 0 ? Number.isFinite(x.geschatteWaardePerDollar) : x.geschatteWaardePerDollar === null),
+    betaaldeOmzetAfzonderlijk: !ruw.shop.feedAt || (sh.omzetEur7 === som(ruw.shop.omzetEur) && sh.verkopen7 === som(ruw.shop.verkopen)),
+    ontbrekendeBronOnbekend: ruw.shop.feedAt ? sh.status === 'gemeten' : sh.status === 'onbekend' && sh.omzetEur7 === null && sh.verkopen7 === null && sh.margeEur7 === null,
+    campagneRendementOnbekend: sh.campagneRendement === null,
+    geenWinstclaim: !/(?:winst|verlies)\s+[−$€\d]|terug per dollar|class="goed"/i.test(pagina(ruw, sam, munt, '')),
+  };
+  const fouten = Object.keys(controles).filter(k => !controles[k]);
+  return { ok: !fouten.length, at: new Date().toISOString(), bronAt: ruw.at, controles, fouten };
+}
+
 function leesBody(req) {
   const b = req.body;
   if (b && typeof b === 'object' && !Buffer.isBuffer(b)) return b;
@@ -335,7 +354,7 @@ export default async function handler(req, res) {
     if (!isCron && !beschermd(req)) return res.status(403).json({ ok: false });
     let c = null; try { c = await kv.get(K_STAND); } catch (e) {}
     const oud = c && c.at ? Date.now() - Date.parse(c.at) : Infinity;
-    try { const r = await ruwStand(oud > 30 * 60e3); if (oud <= 30 * 60e3) await ijkWaarde(kv, r).catch(() => {}); return res.status(200).json({ ok: true, at: r.at }); }
+    try { const r = await ruwStand(oud > 30 * 60e3); if (oud <= 30 * 60e3) await ijkWaarde(kv, r).catch(() => {}); const munt = await leesWaarde(kv), controle = controleGeld(r, samenvatting(r, munt), munt); await kv.set('mm:geld:controle', controle, { ex: 3 * 86400 }); return res.status(controle.ok ? 200 : 500).json({ ok: controle.ok, at: r.at, controle }); }
     catch (e) { return res.status(500).json({ ok: false, fout: String(e && e.message || e).slice(0, 120) }); }
   }
   if (!beschermd(req)) return res.status(403).send('alleen via de beschermde vercel.app-host');
@@ -353,6 +372,7 @@ export default async function handler(req, res) {
     const vers = url.searchParams.get('vers') === '1';
     const [ruw, munt] = await Promise.all([ruwStand(vers), leesWaarde(kv)]);
     const sam = samenvatting(ruw, munt);
+    if (url.searchParams.get('op') === 'controle') { const c = controleGeld(ruw, sam, munt); return res.status(c.ok ? 200 : 500).json(c); }
     if (url.searchParams.get('vorm') === 'json') return res.status(200).json({ ok: true, at: ruw.at, duurMs: ruw.duurMs, dagen: ruw.dagen, paDag: ruw.paDag, oordeel: PROJECTEN.filter(p => sam.projecten[p].week.uit > 0 || sam.projecten[p].week.waard > 0).sort((a, b) => sam.projecten[b].week.uit - sam.projecten[a].week.uit).map(p => oordeelZin(sam.projecten[p])), ...sam, verspild: ruw.verspild, clickmind: ruw.clickmind, fouten: ruw.fouten, andereNetten: ruw.andereNetten, munt });
     res.setHeader('content-type', 'text/html; charset=utf-8');
     return res.status(200).send(pagina(ruw, sam, munt, String(url.searchParams.get('m') || '').slice(0, 300)));
@@ -360,3 +380,4 @@ export default async function handler(req, res) {
     return res.status(500).json({ ok: false, fout: String(e && e.message || e).slice(0, 300) });
   }
 }
+

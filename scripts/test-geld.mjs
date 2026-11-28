@@ -117,3 +117,19 @@ test('beschermde host en ontsmette meldingen blijven werken', async () => {
   assert.match(r.body, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/); assert.doesNotMatch(r.body, /<script>alert/);
   assert.match(r.headers['x-robots-tag'], /noindex/); assert.deepEqual(bewerkingen, []);
 });
+
+test('productiecontrole werkt met gemeten en ontbrekende omzet zonder iets te schrijven', async () => {
+  const ruw = stelIn();
+  let r = await vraag('/api/geld?op=controle'); assert.equal(r.statusCode, 200); assert.equal(r.body.ok, true);
+  assert.equal(Object.keys(r.body.controles).length, 8); assert.deepEqual(r.body.fouten, []);
+  const d = ruw.dagen[0]; Object.assign(ruw.shop, { feedAt: ruw.at, verkopen: { [d]: 1 }, omzetEur: { [d]: 20 } });
+  r = await vraag('/api/geld?op=controle'); assert.equal(r.body.ok, true); assert.deepEqual(bewerkingen, []);
+});
+
+test('bestaande geldcron bewaart de productiecontrole voor de volgende ronde', async () => {
+  stelIn(); const r = await vraag('/api/geld?op=cron');
+  assert.equal(r.statusCode, 200); assert.equal(r.body.controle.ok, true);
+  assert.equal(bron.get('mm:geld:controle').ok, true);
+  assert.equal(Object.keys(bron.get('mm:geld:controle').controles).length, 8);
+  assert.ok(bewerkingen.some(x => x[1] === 'mm:geld:controle'));
+});
