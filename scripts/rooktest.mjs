@@ -1,5 +1,5 @@
-// Koppelen: daadwerkelijke bezorging, zichtbare foutmelding en opgeslagen toestelcookie.
-{ const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--test', new URL('./test-dashboard-koppeling.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Koppelcontrole mislukt'); process.exit(1); } }
+// Bestaande Vercel-login, automatische browsersessie en bescherming van persoonlijke POST-acties.
+{ const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--test', new URL('./test-dashboard-sessie.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Dashboard-sessiecontrole mislukt'); process.exit(1); } }
 // De centrale coach wordt voor iedere uitrol functioneel gecontroleerd.
 { const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--test', new URL('./test-executive.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Coachcontrole mislukt'); process.exit(1); } }
 // Centrale interface: vervolgcontext, toestelpoort en eerlijke resultaatnoemer blijven werken.

@@ -1,5 +1,9 @@
 # Werkafspraak voor elke chat in deze repo
 
+## Geen extra Telegram-koppeling (Henkjan, 28 nov 2026; nieuwste opdracht)
+
+"Ik heb daar nooit om gevraagd skip telegram." Deze opdracht vervangt de eerdere verplichte toestelcode. De bestaande Vercel-login blijft de toegangspoort. De pagina maakt automatisch een eigen browsersessie en CSRF-token; persoonlijke wijzigingen vereisen een POST met die sessie, de juiste oorsprong en het token. Alleen API-/teamsleutels of GET-acties zijn nooit een persoonlijke bevestiging. Geen Telegram-code vragen, versturen of opnieuw als taak aanbieden. Oude koppeltaken zijn vervallen. Code: lib/dashboard-session.js en fn/mm.js. Gewone bestaande meldingen zijn hiermee niet gewijzigd.
+
 ## UX altijd tonen (Henkjan, 28 nov 2026)
 
 "Laat altijd UX zien zet dat ook op hnkjn.me voor alle projecten." Toon bij elke zichtbare wijziging in dezelfde beurt de echte UX met een direct te openen voorbeeldlink en waar mogelijk een mobiele screenshot of werkende preview. Zet die link als toon in de projectstand en bij de output. Alleen code of beschrijving is onvoldoende. Controleer de hoofdactie op mobiel en desktop waar relevant, meld beperkingen eerlijk. Bij onzichtbaar werk toon je de relevante status of meting. Houd de hoofdactie direct en snel; meten en leren op de achtergrond. Dit geldt ook voor nieuwe projecten en automatische rondes. Bestaande toestemming voor uitvoering blijft gelden. Centrale bron: hnkjn.me, lib/gebruikbeleid.js in hjdk-api.

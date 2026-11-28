@@ -561,16 +561,15 @@ export default async function handler(req, res) {
       if (!beschermd(req)) return res.status(403).send('alleen via de beschermde vercel.app-host');
       const D = await import('../lib/dashboard.js'); res.setHeader('cache-control', 'no-store');
       const T = await import('../lib/taken.js'); // de takenlijst, Henkjans beslissingen en gewoontes (27 nov 2026)
+      const DS = await import('../lib/dashboard-session.js'); // Henkjan 28 nov: skip Telegram; de bestaande Vercel-login volstaat
       // wat Henkjan zelf op de pagina doet: taak typen, antwoorden, opruimen, gewoonte aan of uit. Altijd een POST-formulier (veld taak of doe=<JSON>), nooit een GET-link; daarna terug naar de pagina met een melding
       if (req.method === 'POST') { let fb = req.body; if (Buffer.isBuffer(fb)) fb = fb.toString('utf8'); if (!fb || typeof fb !== 'object') fb = /^\s*\{/.test(String(fb || '')) ? (leesJson(String(fb)) || {}) : Object.fromEntries(new URLSearchParams(String(fb || '')));
-        // zijn toestel (beoordeling 27 nov 2026: "zijn ja is te vervalsen"): koppelen met een code uit zijn Telegram; elke actie die voor zijn ja telt, eist dat toestel
-        const tid = (String(req.headers.cookie || '').match(/(?:^|; )dashhj=([a-f0-9]+)/) || [])[1] || '';
         const terug = (m, h = '#taken') => { if (fb.format === 'json') return res.status(m.f ? 400 : 200).json({ ok: !m.f, ...m, ...(h === '#koppel' && m.f ? { koppel: true } : {}) }); res.statusCode = 303; res.setHeader('location', '/dashboard?' + new URLSearchParams(m).toString() + h); return res.end(); };
-        if (fb.koppel != null) { const u = await T.koppelVraag(kv); return terug(u.ok ? { m: 'code' } : { f: u.fout }, '#koppel'); }
-        if (fb.code != null) { const u = await T.koppelCode(kv, fb.code, String(req.headers['user-agent'] || '').slice(0, 80));
-          if (u.ok) res.setHeader('set-cookie', 'dashhj=' + u.id + '; Max-Age=31536000; Path=/; HttpOnly; Secure; SameSite=Strict');
-          return terug(u.ok ? { m: 'gekoppeld' } : { f: u.fout, k: '1' }, '#koppel'); }
-        if ((fb.taak != null || fb.doe != null) && !(await T.toestelOk(kv, tid))) return terug({ f: 'Koppel eerst dit toestel: één keer, met een code uit je Telegram.' }, '#koppel');
+        if (fb.koppel != null || fb.code != null) return terug({ f: 'Extra koppelen is vervallen. Ververs de pagina; je bestaande login is voldoende.' });
+        if ((fb.taak != null || fb.doe != null) && !(await DS.dashboardKeuzeOk(kv,req,fb))) {
+          if(fb.format==='json')return res.status(403).json({ok:false,fout:'Je dashboardsessie is verlopen. Ververs de pagina en probeer opnieuw.',inloggen:true});
+          return terug({ f: 'Ververs de pagina en probeer opnieuw.' });
+        }
         if (fb.taak != null || fb.doe != null) { let b = null;
           if (fb.taak != null) b = { taak: { tekst: String(fb.taak), project: fb.p, account: fb.acc, zwaarte: fb.zw } };
           else { try { b = JSON.parse(String(fb.doe)); } catch (e) {} if (b && b.antwoord && typeof b.antwoord === 'object' && fb.tekst) b.antwoord.tekst = String(fb.tekst); if (b && b.vervolg && typeof b.vervolg === 'object' && fb.tekst) b.vervolg.tekst = String(fb.tekst); }
@@ -585,11 +584,11 @@ export default async function handler(req, res) {
       if (q('zet')) { let b = null; try { b = JSON.parse(q('zet')); } catch (e) {} const u = b && typeof b === 'object' ? (T.isTaken(b) && !b.project ? await T.zetTaken(kv, b, q('wie') || '') : await D.zetDash(kv, b, q('wie') || '')) : { ok: false, fout: 'zet=<JSON> met project en de velden die veranderen' }; return res.status(u.ok ? 200 : 400).json(u); }
       let melding = null; // archiveren en terugzetten met één tik op de pagina (Henkjan 25 nov)
       if (q('archiveer') || q('terug')) { const id = q('archiveer') || q('terug'); const u = await D.zetDash(kv, { project: id, archief: !!q('archiveer') }, 'dashboard'); if (!u.ok) return res.status(400).json(u); melding = { id, aan: !!q('archiveer') }; }
-      if (q('vorm') === 'toestel') { const tid = (String(req.headers.cookie || '').match(/(?:^|; )dashhj=([a-f0-9]+)/) || [])[1] || ''; return res.status(200).json(await T.koppelStand(kv, tid, q('controleer') === '1')); }
+      if (q('vorm') === 'toestel') { const s=await DS.leesDashboardSessie(kv,req);return res.status(200).json({ok:true,toestel:!!s,sessie:!!s,telegram:false}); }
       const d = await D.dashData(kv, { dagen: q('dagen') || q('periode') });
       if (q('vorm') === 'rooster') return res.status(200).json({ ok: true, rooster: T.roosterStand(d.taken || { taken: [] }) });
       if (q('vorm') === 'json') return res.status(200).json(d);
-      if (q('vorm') === 'coach') { const E = await import('../lib/executive.js'); const tid = (String(req.headers.cookie || '').match(/(?:^|; )dashhj=([a-f0-9]+)/) || [])[1] || ''; return res.status(200).json({ ...E.executiveData(d), toestel: await T.toestelOk(kv, tid) }); }
+      if (q('vorm') === 'coach') { const E = await import('../lib/executive.js');const s=await DS.leesDashboardSessie(kv,req);return res.status(200).json({ ...E.executiveData(d), sessie:!!s }); }
       if (q('vorm') === 'regie') { const R = await import('../lib/regie.js'); if (q('format') === 'json') return res.status(200).json(R.regieData(d)); res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(R.regieTekst(d)); }
       if (q('vorm') === 'output') { const O = await import('../lib/output.js'); res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(d.output ? O.outputTekst(d.output, q('project') || '') + '\n' : 'geen output\n'); }
       if (q('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(D.dashTekst(d, q('project') || '')); }
@@ -604,15 +603,15 @@ export default async function handler(req, res) {
       const aiQ = String(q('ai') || ''), aiC = (String(req.headers.cookie || '').match(/(?:^|; )dashai=([a-z]+)/) || [])[1] || '';
       if (D.isAi(aiQ)) res.setHeader('set-cookie', 'dashai=' + aiQ + '; Max-Age=31536000; Path=/; SameSite=Lax; Secure');
       res.setHeader('content-type', 'text/html; charset=utf-8');
-      if (q('vorm') === 'oud') return res.status(200).send(D.dashHtml(d, melding, D.isAi(aiQ) ? aiQ : aiC)); // het vorige dashboard: leerprompt wijzigen, skills, archief
+      const sessie=await DS.openDashboardSessie(kv,req,res);
+      if (q('vorm') === 'oud') return res.status(200).send(DS.metDashboardCsrf(D.dashHtml(d, melding, D.isAi(aiQ) ? aiQ : aiC),sessie.csrf)); // vorige dashboard
       // het ene overzicht met de takenlijst (Henkjan 27 nov 2026: "Ja" op het ontwerp); melding na een tik op de pagina
       const MELD = { taak: 'Staat in je lijst. Een agent pakt het op.', antw: 'Je antwoord is doorgegeven.', weg1: 'Weggehaald.', terug: 'Teruggezet.', gewoon: 'Aangepast.', terugdraai: 'Staat in je lijst: een agent draait het terug.', code: 'Code gestuurd naar je Telegram. Vul hem hieronder in.', gekoppeld: 'Dit toestel is gekoppeld. Je kunt nu antwoorden.' }; let meld = null;
       if (melding) meld = { tekst: melding.tekst, link: melding.terug ? '/dashboard?terug=' + encodeURIComponent(melding.terug) : '', linkTekst: 'Zet terug' };
       else if (q('f')) meld = { tekst: 'Niet gelukt: ' + String(q('f')).slice(0, 200) };
       else if (q('m') === 'weg') { const ids = String(q('ids') || '').split(',').filter(Boolean).slice(0, 80); meld = { tekst: ids.length + ' opgeruimd.', terug: ids }; }
       else if (MELD[q('m')]) meld = { tekst: MELD[q('m')] };
-      const tidG = (String(req.headers.cookie || '').match(/(?:^|; )dashhj=([a-f0-9]+)/) || [])[1] || '';
-      const opt = { ai: D.isAi(aiQ) ? aiQ : aiC, melding: meld, toestel: await T.toestelOk(kv, tidG), codeVeld: q('m') === 'code' || q('k') === '1' }; if (q('vorm') === 'lijst') { const O = await import('../lib/overzicht.js'); return res.status(200).send(O.overzichtHtml(d, opt)); } const E = await import('../lib/executive-ui.js'); return res.status(200).send(E.executiveHtml(d, opt)); }
+      const opt = { ai: D.isAi(aiQ) ? aiQ : aiC, melding: meld, toestel:true, csrf:sessie.csrf }; if (q('vorm') === 'lijst') { const O = await import('../lib/overzicht.js'); return res.status(200).send(DS.metDashboardCsrf(O.overzichtHtml(d, opt),sessie.csrf)); } const E = await import('../lib/executive-ui.js'); return res.status(200).send(E.executiveHtml(d, opt)); }
     if (op === 'overdracht') { // levende overdracht voor andere chats (Todayin-chat, Yoors Shop-chat): elke keer opnieuw opgebouwd uit de live instellingen en cijfers
       if (!beschermd(req)) return res.status(403).send('alleen via de beschermde vercel.app-host');
       const t = await overdracht(kv, { project: q('project') || '' }); res.setHeader('content-type', 'text/plain; charset=utf-8'); res.setHeader('cache-control', 'no-store'); return res.status(200).send(t); }
