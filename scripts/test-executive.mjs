@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Script } from 'node:vm';
+import { executiveData, coachActie, leesCoach, vraagSleutel, COACH_KEY } from '../lib/executive.js';
+import { executiveHtml } from '../lib/executive-ui.js';
+import { EXECUTIVE_SCRIPT } from '../lib/executive-client.js';
+import { zetTaken, leesTaken, stilSweep } from '../lib/taken.js';
+const nu=Date.parse('2026-11-28T17:00:00Z'),dag=86400000;
+function memory(){
+ const m=new Map(),h=new Map(),H=k=>h.get(k)||(h.set(k,new Map()),h.get(k));
+ return{m,h,get:async k=>m.get(k)??null,set:async(k,v)=>m.set(k,structuredClone(v)),raw:async a=>{
+  if(a[0]==='GET')return m.get(a[1])??null;
+  if(a[0]==='SET'){if(a.includes('NX')&&m.has(a[1]))return null;m.set(a[1],a[2]);return'OK'}
+  if(a[0]==='DEL'){m.delete(a[1]);return 1}
+  if(a[0]==='HSET'){H(a[1]).set(a[2],a[3]);return 1}
+  if(a[0]==='HSETNX'){if(H(a[1]).has(a[2]))return 0;H(a[1]).set(a[2],a[3]);return 1}
+  if(a[0]==='HGET')return H(a[1]).get(a[2])??null;
+  if(a[0]==='HGETALL')return[...H(a[1])].flat();
+  if(a[0]==='HDEL'){a.slice(2).forEach(k=>H(a[1]).delete(k));return 1}
+  if(a[0]==='LRANGE'||a[0]==='SMEMBERS')return[];return null;
+ }};
+}
+const chat={naam:'oud',t:new Date(nu-5*dag).toISOString(),klaar:false,wacht:['Mag dit oude voorstel door?'],meta:{'Mag dit oude voorstel door?':{eerst:new Date(nu-5*dag).toISOString(),advies:'Eerst bekijken',soort:'stil',stilT:new Date(nu-dag).toISOString(),omkeerbaar:true,geld:false}}};
+function dataset(){return{gemaakt:new Date(nu).toISOString(),vandaag:'2026-11-28',wacht:[{id:'kdp',chat:'oud',t:chat.t,tekst:chat.wacht[0],advies:'Eerst bekijken',soort:'stil',stilT:chat.meta[chat.wacht[0]].stilT}],projecten:[{id:'kdp',naam:'KDP-boeken',doel:'10.000 dollar winst in december',nu:0,eenheid:'dollar winst',chats:[],open:[]}],taken:{taken:[],accounts:{},weg:{},gewoon:[]}}}
+async function seed(kv){await kv.raw(['HSET','mm:dash:chats','kdp|oud',JSON.stringify(chat)])}
+test('opschonen gebruikt ouderdom; lezen sluit niets af',()=>{
+ const d=dataset(),s=executiveData(d);assert.equal(s.schoon.length,1);assert.ok(s.schoon[0].opruimReden.includes('5 dagen'));assert.equal(s.vragen.length,1);assert.equal(d.wacht.length,1);assert.ok(s.leren.includes('Stilte is geen afwijzing'));
+});
+test('deadline en persoonlijke handeling blijven buiten automatisch opruimvoorstel',()=>{
+ const d=dataset();d.wacht[0].uiterlijk='2026-11-29';assert.equal(executiveData(d).schoon.length,0);delete d.wacht[0].uiterlijk;d.wacht[0].soort='handeling';assert.equal(executiveData(d).schoon.length,0);
+});
+test('een agent kan voorkeuren en persoonlijke antwoorden niet wijzigen',async()=>{
+ const kv=memory();await seed(kv);for(const actie of ['focus','parkeer','antwoord','detail'])assert.equal((await zetTaken(kv,{coach:{actie,project:'kdp',tekst:'Ja'}},'agent',nu)).ok,false);assert.equal(await kv.get(COACH_KEY),null);
+});
+test('parkeren bewaart de vraag en onderbreekt stil akkoord ook na terugkommoment',async()=>{
+ const kv=memory();await seed(kv);const key=executiveData(dataset()).vragen[0].key;
+ assert.ok((await coachActie(kv,{actie:'parkeer',key,uren:24},'Henkjan',nu,{henkjan:true})).ok);
+ const s=executiveData(dataset(),await leesCoach(kv));assert.equal(s.vragen.length,0);assert.equal(s.geparkeerd.length,1);
+ assert.equal(JSON.parse(await kv.raw(['HGET','mm:dash:chats','kdp|oud'])).wacht.length,1);
+ assert.equal(await stilSweep(kv,nu+2*dag),0);assert.equal((await leesTaken(kv,nu+2*dag)).taken.length,0);
+});
+test('parkeren van een taakvraag onderbreekt ook die stil-akkoordroute',async()=>{
+ const kv=memory(),q={id:'taak01',project:'kdp',status:'jij',vraag:'Mag de tekst door?',soort:'stil',stilT:new Date(nu-1000).toISOString(),t:chat.t};
+ await kv.raw(['HSET','mm:dash:taken',q.id,JSON.stringify(q)]);const key=vraagSleutel({...q,kind:'taak',taak:q.id});
+ assert.ok((await coachActie(kv,{actie:'parkeer',key},'Henkjan',nu,{henkjan:true})).ok);assert.equal(await stilSweep(kv,nu+dag),0);assert.equal(JSON.parse(await kv.raw(['HGET','mm:dash:taken',q.id])).status,'jij');
+});
+test('hervatten herstelt een nieuwe bedenktijd',async()=>{
+ const kv=memory();await seed(kv);const key=executiveData(dataset()).vragen[0].key;
+ await coachActie(kv,{actie:'parkeer',key},'Henkjan',nu,{henkjan:true});assert.ok((await coachActie(kv,{actie:'hervat',key},'Henkjan',nu+2*dag,{henkjan:true})).ok);
+ const c=JSON.parse(await kv.raw(['HGET','mm:dash:chats','kdp|oud']));assert.equal(c.meta[c.wacht[0]].stilT,new Date(nu+3*dag).toISOString());assert.equal(await stilSweep(kv,nu+2*dag+1000),0);
+});
+test('onleesbaar parkeergeheugen blokkeert stil akkoord',async()=>{
+ const kv=memory();await seed(kv);const get=kv.get;kv.get=async k=>{if(k===COACH_KEY)throw Error('onbereikbaar');return get(k)};
+ await assert.rejects(stilSweep(kv,nu),/onbereikbaar/);assert.equal(JSON.parse(await kv.raw(['HGET','mm:dash:chats','kdp|oud'])).wacht.length,1);
+});
+test('uitstel voorbij harde deadline wordt niet opgeslagen',async()=>{
+ const kv=memory(),c=structuredClone(chat);c.meta[c.wacht[0]].uiterlijk='2026-11-28';await kv.raw(['HSET','mm:dash:chats','kdp|oud',JSON.stringify(c)]);
+ const r=await coachActie(kv,{actie:'parkeer',key:executiveData(dataset()).vragen[0].key,uren:168},'Henkjan',nu,{henkjan:true});assert.equal(r.ok,false);assert.equal(await kv.get(COACH_KEY),null);
+});
+test('expliciete focus en herhaald uitstel geven bespreekbaar gedragspatroon',async()=>{
+ const kv=memory();await seed(kv);const key=executiveData(dataset()).vragen[0].key;
+ for(let i=0;i<3;i++)assert.ok((await coachActie(kv,{actie:'parkeer',key},'Henkjan',nu+i*1000,{henkjan:true})).ok);
+ await coachActie(kv,{actie:'focus',project:'kdp'},'Henkjan',nu+4000,{henkjan:true});const s=executiveData(dataset(),await leesCoach(kv));assert.equal(s.geheugen.focus,'kdp');assert.equal(s.geheugen.patronen.length,1);assert.ok(s.geheugen.patronen[0].tekst.includes('3 keer'));assert.equal(dataset().projecten[0].doel,'10.000 dollar winst in december');
+});
+test('afgeronde uitvoerdertaak brengt het echte antwoord terug in hetzelfde gesprek',async()=>{
+ const kv=memory(),r=await coachActie(kv,{actie:'bericht',tekst:'Onderzoek de marge van dit boek',project:'kdp'},'Henkjan',nu,{henkjan:true});assert.ok(r.ok&&r.taak);
+ assert.ok((await zetTaken(kv,{taakzet:{id:r.taak,klaar:true,resultaat:'De gecontroleerde marge staat op de bronpagina.',link:'https://hnkjn.me/kdp'}},'chatgpt',nu+1000)).ok);
+ const p=await leesCoach(kv);assert.ok(p.berichten.some(x=>x.taak===r.taak&&x.klaar&&x.tekst.includes('gecontroleerde marge')));assert.ok(!p.berichten[1].klaar);
+});
+test('veranderd of afgehandeld besluit wordt opnieuw opgehaald',async()=>{
+ const r=await coachActie(memory(),{actie:'antwoord',key:'bestaatniet',tekst:'Ja'},'Henkjan',nu,{henkjan:true});assert.equal(r.ok,false);assert.equal(r.vernieuw,true);
+});
+test('stijl, custom listbox, veilige tekst en uitvoerbare browsercode',()=>{
+ const d=dataset();d.projecten[0].naam='</script><script>alert(1)</script>';const h=executiveHtml(d,{toestel:true});
+ assert.ok(h.includes('--ink:#111113'));assert.ok(h.includes('role="listbox"')&&h.includes('role="combobox"'));assert.ok(!h.includes('<select'));assert.ok(h.includes('Eén goede beslissing tegelijk'));assert.ok(!h.includes('</script><script>alert(1)</script>'));assert.ok(h.includes('data-mode="schoon"')&&h.includes('Volledig overzicht'));assert.doesNotThrow(()=>new Script(EXECUTIVE_SCRIPT));
+});
+test('stil akkoord en een menselijke coachkeuze gebruiken hetzelfde slot',async()=>{
+ const kv=memory();await seed(kv);await kv.raw(['SET','mm:dash:coachslot','menselijke-keuze','NX','EX','20']);assert.equal(await stilSweep(kv,nu),0);assert.equal(JSON.parse(await kv.raw(['HGET','mm:dash:chats','kdp|oud'])).wacht.length,1);
+});
