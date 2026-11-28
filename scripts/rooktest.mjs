@@ -48,3 +48,6 @@ for (const [host, url] of PAG) {
 process.exit(fout ? 1 : 0);
 
 
+
+// Kadoly: bronvermelding, hoofdbeelden, beschermde vergelijkingen en exacte modelchecks.
+{ const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--experimental-vm-modules', new URL('./test-gids-bronnen-media.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Kadoly bron-/beeldcontrole mislukt'); process.exit(1); } }

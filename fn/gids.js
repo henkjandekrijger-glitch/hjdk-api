@@ -372,6 +372,13 @@ function alleHtml(g, A) {
 const BK_BEELD = { sterrenkaart: 'sterren', 'poster-kinderkamer': 'geboorte', 'kraamcadeau-met-naam': 'geboorte', 'foto-op-canvas': 'canvas' };
 const BK_ONDERSCHRIFT = { sterren: 'Voorbeeld van een sterrenkaart met lijst: de hemel van één datum, tijd en plaats (illustratie)', geboorte: 'Voorbeeld van een geboorteposter met naam, datum, gewicht en lengte (illustratie)', canvas: 'Voorbeeld van een foto op canvas met doorlopende rand (illustratie)' };
 const lijstNl = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1] : (l[0] || '');
+// Alleen deze observationele pagina's; lopende vergelijkbare proef-/controlepagina's blijven bevroren.
+const ONDERZOEK_MEDIA = new Set(['onderzoek-en-bronnen', 'onderzoek-vaas-verse-bloemen', 'onderzoek-tafellamp-lumen']);
+function onderzoekBeeld(slug, cat) {
+  const p = ONDERZOEK.find(p => slug === 'onderzoek-' + p.id);
+  const items = (p ? Object.values(cat).filter(p.match).sort((a,b) => String(a.id).localeCompare(String(b.id))) : ['dp_1010','dp_1009','dp_1017'].map(id => cat[id])).filter(i => i && i.img && i.vr !== false).slice(0,3);
+  return { items, v: '1128-' + createHash('sha256').update(JSON.stringify(items.map(i=>[i.id,i.img]))).digest('hex').slice(0,10), alt: items.length ? 'Productfoto’s: ' + lijstNl(items.map(i=>i.t)) : 'Onderzoek en bronnen van Kadoly', onder: 'Winkelbeelden ter herkenning; geen bewijs van productkwaliteit of eigen test.' };
+}
 function beeldInfo(soort, x, cat) { // wat er op het beeld staat: { v, alt, onder }
   if (soort === 'gids') { const nm = x.keuze.map(k => cat && cat[k.pid]).filter(i => i && i.img && i.vr !== false).slice(0, 3).map(i => String(i.t).slice(0, 60)); return { v: x.bijgewerkt, alt: nm.length ? x.h1.split(':')[0] + ': ' + lijstNl(nm) : x.h1, onder: nm.length ? 'Onze keuze: ' + lijstNl(nm) : '' }; }
   if (soort === 'bk') { const t = BK_BEELD[x.slug]; return { v: x.datum, alt: t ? BK_ONDERSCHRIFT[t] : x.h1, onder: t ? BK_ONDERSCHRIFT[t] : '' }; }
@@ -380,6 +387,7 @@ function beeldInfo(soort, x, cat) { // wat er op het beeld staat: { v, alt, onde
 function beeldBlok(pad, info, naam) { const ld = GB.beeldLd(HOST, pad, info.v, naam, info.onder || info.alt); return { fig: GB.figuurHtml(pad, info.v, esc(info.alt), info.onder ? esc(info.onder) : ''), kop: `<meta property="og:image" content="${HOST}/beeld/${pad}.jpg?v=${encodeURIComponent(info.v || '1')}"><meta property="og:image:width" content="${GB.BW}"><meta property="og:image:height" content="${GB.BH}"><meta property="og:image:alt" content="${esc(info.alt)}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` }; }
 async function beeldMaak(f) { // PNG van het hoofdbeeld van pagina f
   const cat = await catalogus();
+  if (ONDERZOEK_MEDIA.has(f)) return (await GB.collage(onderzoekBeeld(f, cat).items.map(i=>i.id))) || GB.illustratie('kaart', 'Onderzoek en bronnen van Kadoly');
   if (GIDSEN[f]) return (await GB.collage(GIDSEN[f].keuze.map(k => k.pid).filter(p => cat[p] && cat[p].img && cat[p].vr !== false))) || GB.illustratie('kaart', GIDSEN[f].h1);
   if (BINNENKORT[f]) { const b = BINNENKORT[f]; if (BK_BEELD[f]) return GB.illustratie(BK_BEELD[f], b.h1); let pids = []; try { pids = (await zoek(f.replace(/-/g, ' ').replace(/\b(met|naam|voor|de|het|een)\b/g, ' '), 6)).producten.filter(p => p.img).map(p => p.pid); } catch (e) {} return (pids.length ? await GB.collage(pids) : null) || GB.illustratie('kaart', b.h1); }
   if (/^redactie-/.test(f)) { const a = RED.ART[f.slice(9)]; if (!a) return null; const pids = []; for (const b of a.blokken || []) if (b.producten) { try { for (const i of RED.kiesProducten(cat, b.producten, thuis)) pids.push(i.id); } catch (e) {} } return (pids.length ? await GB.collage(pids) : null) || GB.illustratie('kaart', a.h1); }
@@ -602,6 +610,7 @@ async function sitemap() {
   u.push({ loc: HOST + '/onderzoek-en-bronnen', lm: ONDERZOEK_DAG, img: [] }, ...ONDERZOEK.map(p => ({ loc: HOST + '/onderzoek-' + p.id, lm: onderwerpDag(p), img: [] })));
   for (const x of u) { const pad = String(x.loc).slice(HOST.length + 1); let f = null, v = null; // eigen hoofdbeeld van de pagina vooraan in de beeldsitemap (25 nov 2026)
     if (GIDSEN[pad]) { f = pad; v = GIDSEN[pad].bijgewerkt; } else if (BINNENKORT[pad]) { f = pad; v = BINNENKORT[pad].datum; } else if (/^redactie\/[a-z0-9-]+$/.test(pad) && RED.ART[pad.slice(9)]) { f = 'redactie-' + pad.slice(9); v = RED.ART[pad.slice(9)].bijgewerkt; }
+    if (ONDERZOEK_MEDIA.has(pad)) { f = pad; v = onderzoekBeeld(pad, cat).v; }
     if (f) x.img = [HOST + '/beeld/' + f + '.jpg?v=' + encodeURIComponent(v || '1')].concat(x.img || []); }
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + u.map(x => `<url><loc>${x.loc}</loc>${x.lm ? '<lastmod>' + x.lm + '</lastmod>' : ''}${x.img.map(i => `<image:image><image:loc>${esc(i)}</image:loc></image:image>`).join('')}</url>`).join('') + '</urlset>';
 }
@@ -957,12 +966,13 @@ export default async function handler(req, res) {
       return res.status(200).send(kop(a.titel + ' | Kadoly', a.besch, '/redactie/' + a.slug, BB.kop + '<script type="application/ld+json">' + RED.artikelLd(a, HOST, ORG) + '</script>' + RED.RED_CSS + '<meta property="article:published_time" content="' + a.datum + '"><meta property="article:modified_time" content="' + a.bijgewerkt + '"><script src="https://go.kadoly.com/cm.js" data-site="kadolyredactie" data-modal="kadolygids" async></script>') + RED.artikelHtml(a, { cat, thuis, euro, leverDatum, nlDatum }).replace('</h1>', '</h1>' + BB.fig) + baken('red-' + a.slug) + VOET(null, await armKans(), { slug: 'redactie-' + a.slug, term: a.h1, kop: 'Vraag het Kadoly', geenPillflow: true, faq: (a.faq || []).map(([q, x]) => ({ q, a: String(x).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\s*\(\s*\)/g, '') })), vragen: (a.faq || []).map(f => f[0]).slice(0, 4) })); }
     if (!slug) { await telBot(ua, '_home'); return res.status(200).send(await home(await armKans())); }
     if (slug === 'onderzoek-en-bronnen' || ONDERZOEK.some(p => slug === 'onderzoek-' + p.id)) {
-      const items = Object.values(await catalogus()); const p = ONDERZOEK.find(p => slug === 'onderzoek-' + p.id);
+      const cat = await catalogus(); const items = Object.values(cat); const p = ONDERZOEK.find(p => slug === 'onderzoek-' + p.id);
       const title = p ? p.titel : 'Onderzoek en bronnen: zo kiest Kadoly';
+      const BB = ONDERZOEK_MEDIA.has(slug) ? beeldBlok(slug, onderzoekBeeld(slug, cat), title) : {kop:'',fig:''};
       const body = p ? onderzoekPagina({ ...p, gidsen: (p.gidsen || []).filter(id => !LEVEND || LEVEND.has(id)) }, items, i => euro(thuis(i)), lt => nlDatum(leverDatum(lt))) : onderzoekHub(items);
-      const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': p ? 'Article' : 'CollectionPage', headline: title, name: title, url: HOST + '/' + slug, inLanguage: 'nl-NL', dateModified: p ? onderwerpDag(p) : ONDERZOEK_DAG, author: { '@type': 'Organization', name: 'Kadoly redactie', url: HOST + '/onderzoek-en-bronnen' }, publisher: ORG }).replace(/</g, '\\u003c');
+      const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': p ? 'Article' : 'CollectionPage', headline: title, name: title, url: HOST + '/' + slug, inLanguage: 'nl-NL', dateModified: p ? onderwerpDag(p) : ONDERZOEK_DAG, ...(p && ONDERZOEK_MEDIA.has(slug) ? {citation:p.bronnen.map(id=>BRONNEN[id].url)} : {}), author: { '@type': 'Organization', name: 'Kadoly redactie', url: HOST + '/onderzoek-en-bronnen' }, publisher: ORG }).replace(/</g, '\\u003c');
       await telBot(ua, slug);
-      return res.status(200).send(kop(title, p ? p.kort : 'Bronnen, beperkingen en koopchecks. Wij zijn de verkoper en laten zien wat wel en niet onderzocht is.', '/' + slug, '<script type="application/ld+json">' + ld + '</script>') + body + baken(slug) + VOET(null, await armKans()));
+      return res.status(200).send(kop(title, p ? p.kort : 'Bronnen, beperkingen en koopchecks. Wij zijn de verkoper en laten zien wat wel en niet onderzocht is.', '/' + slug, BB.kop + '<script type="application/ld+json">' + ld + '</script>') + body.replace('</h1>', '</h1>' + BB.fig) + baken(slug) + VOET(null, await armKans()));
     }
     if (slug === TV_PAD.slice(1)) { await telBot(ua, 'tv-rekenhulp'); const cat = await catalogus(); const inch = tvKern(q.get('inch')) ? Number(q.get('inch')) : 65; // 24 nov 2026: rekenhulp tv-meubel (lib/tvrekenhulp.js)
       if (q.get('inch')) res.setHeader('cache-control', 'public, max-age=300');
