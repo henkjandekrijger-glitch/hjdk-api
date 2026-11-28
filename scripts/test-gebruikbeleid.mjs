@@ -28,6 +28,7 @@ test('saved custom guidance retains content and history while receiving current 
   const read = await D.leesLeerprompt(kv);
   assert.ok(read.tekst.includes(original.tekst));
   assert.ok(read.tekst.includes(G.BELEID_MARKER));
+  assert.ok(read.tekst.includes(G.UX_MARKER));
   assert.equal(read.vorige, original.vorige);
   assert.equal(kv.rawValue(), original);
   assert.equal(kv.rawValue().tekst, original.tekst);
@@ -38,6 +39,7 @@ test('default and already saved guidance receive policy once, including after a 
   const first = (await D.leesLeerprompt(kv)).tekst;
   assert.ok(first.includes(D.LEERPROMPT));
   assert.equal(first.split(G.BELEID_MARKER).length - 1, 1);
+  assert.equal(first.split(G.UX_MARKER).length - 1, 1);
   assert.ok((await D.zetLeerprompt(kv, first, 'test')).ok);
   assert.equal((await D.leesLeerprompt(kv)).tekst, first);
   const edited = first + '\nEigen aanvullende afspraak.';
@@ -53,14 +55,17 @@ test('every project and a future project carries policy in compact and start ent
   }));
   const d = { projecten, vandaag: '2026-11-28', taken: null };
   for (const p of projecten) assert.ok(D.bijTekst(d, p.id).includes(G.GEBRUIK_KORT), p.id);
+  for (const p of projecten) assert.ok(D.bijTekst(d, p.id).includes(G.UX_KORT), p.id);
   assert.ok(D.startTekst(d).includes(G.GEBRUIK_KORT));
 });
 
 test('automatic workers receive quality escalation and whole-platform guidance', () => {
   const text = takenTekst({ taken: [], gewoon: [], besluiten: [], accounts: {} }, 'claude-1', {});
   assert.ok(text.includes(G.GEBRUIK_KORT));
+  assert.ok(text.includes(G.UX_KORT));
   assert.ok(text.includes('Begin direct sterk waar nodig'));
   assert.ok(text.includes('verlaag alleen na controle'));
   assert.ok(text.includes('vorm=leerprompt'));
   assert.ok(!text.includes('Zo kost een lichte taak geen zwaar model'));
 });
+

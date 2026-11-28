@@ -1,5 +1,9 @@
 # Werkafspraak voor elke chat in deze repo
 
+## UX altijd tonen (Henkjan, 28 nov 2026)
+
+"Laat altijd UX zien zet dat ook op hnkjn.me voor alle projecten." Toon bij elke zichtbare wijziging in dezelfde beurt de echte UX met een direct te openen voorbeeldlink en waar mogelijk een mobiele screenshot of werkende preview. Zet die link als toon in de projectstand en bij de output. Alleen code of beschrijving is onvoldoende. Controleer de hoofdactie op mobiel en desktop waar relevant, meld beperkingen eerlijk. Bij onzichtbaar werk toon je de relevante status of meting. Houd de hoofdactie direct en snel; meten en leren op de achtergrond. Dit geldt ook voor nieuwe projecten en automatische rondes. Bestaande toestemming voor uitvoering blijft gelden. Centrale bron: hnkjn.me, lib/gebruikbeleid.js in hjdk-api.
+
 ## Model, tokens en Vercel: maximaal potentieel zonder verspilling (Henkjan, 28 nov 2026)
 
 Dit geldt voor ALLE projecten onder hnkjn.me en vervangt oudere algemene regels die uitsluitend het goedkoopste model kiezen of diensten blind uitschakelen. De volledige actuele opdracht staat op https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=leerprompt (bron `lib/gebruikbeleid.js`); de korte versie staat ook in start, projectstand en taken.
@@ -156,3 +160,4 @@ De overdracht is de complete werking en stand (Henkjan 19 okt: "Zorg dat op verc
 - AI-tokens (Henkjan 26 nov 2026: "als je kunt je tokens van beschikbare accounts gebruikt 2 claude of 1 chattpt zo niet DAN terug val op ai gatewy"): AI-werk draait eerst op de eigen accounts (de 2 Claude-accounts in chats en geplande taken, of het ChatGPT-account); de AI Gateway is alleen de terugval (live per bezoeker, of geen account beschikbaar), dan met het voordeligste model dat de vereiste kwaliteit haalt, volgens het gebruiksbeleid van 28 november. De opruimlus bewaakt kosten en verlaagt de gekozen modelkwaliteit niet blind. Oversight (https://hjdk-api-henq.vercel.app/oversight) toont elke dag de Vercel-kosten en het AI Gateway-verbruik per project.
 - Altijd eerst `git pull --rebase`, daarna pushen naar main (Vercel rolt uit). Commit met expliciete bestandsnamen (nooit `git add -A`). Sleutels nooit in code, pagina's of URL's.
 - Harde grenzen (hoogstens $10 per dag per campagne; hoogstens $100 per dag per saldo zonder gegarandeerde omzet; geen conversie-postback naar PropellerAds voor de Amazon-blanket) staan in de handover en in de skill. Binnen die grenzen geldt mandaat B (Henkjan 27 nov 2026: "Ja B"): geen vraag, wel achteraf melden met `zelf`. Daarbuiten, een uitzondering erop, of campagnes in bulk herstarten: altijd zijn ja.
+
