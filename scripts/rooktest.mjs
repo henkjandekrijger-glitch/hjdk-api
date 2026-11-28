@@ -44,3 +44,5 @@ for (const [host, url] of PAG) {
 process.exit(fout ? 1 : 0);
 
 
+
+{ const { spawnSync } = await import('node:child_process'); for (const naam of ['test-sealed-universeel.mjs', 'test-sealed-kwaliteit.mjs', 'test-sealed-gw.mjs']) { const r = spawnSync(process.execPath, [new URL('./' + naam, import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Sealed Intent-controle mislukt'); process.exit(1); } } }
