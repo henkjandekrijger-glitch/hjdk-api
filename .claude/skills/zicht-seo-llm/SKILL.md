@@ -180,3 +180,13 @@ Resultaat eerst, in gewone taal, met cijfers en een link naar /api/zicht?op=stan
 - Vraaginventaris: cache-spellingen en synoniemen overlappen; tel geen unieke mensen. Een brede implant-filter nam haarimplantaten en implantable contact lens mee. In twee marktsteekproeven bleven na 107 duidelijke uitsluitingen 537 tandkandidaten over. Automatische landingstoewijzing bewijst geen volledige beantwoording.
 - Een publieksniche is een te toetsen ingang, geen reden om alle andere bronlanden te verwijderen. Surgery test de complete implantaat-offerte als beslismoment, met een vrije lokale checker vóór abonneren. Geen groei- of omzetclaim uit de positionering afleiden.
 - Een marketingterm zoals facings zonder slijpen krijgt geen ja/nee-belofte. Leg met een beroepsbron uit wat minimaal invasief werkelijk betekent, onderscheid materiaal en voorbereiding en maak de onbekende persoonlijke beoordeling expliciet. De bronlinktekst moet de organisatie noemen die werkelijk achter de URL staat.
+
+
+## Leer welke vragen en proeven werken
+
+Voor elk openbaar contentstuk: gebruik ZICHT (zicht-seo-llm). Leg de concrete gebruikersvraag, het huidige AI-antwoord en het aantoonbare antwoordgat vast. Beantwoord de vraag direct, volledig en controleerbaar. Optimaliseer titel, koppen, interne links, indexeerbaarheid, mobiele snelheid en passende gestructureerde gegevens. Meet zoekvertoningen en AI-bronvermeldingen apart. Clickmind koppelt via dezelfde pagina, proef en versie het echte vervolg aan de bron. Toets ook de voorspelregel uit de vorige ronde; behoud, beperk of verwerp haar op nieuw bewijs.
+
+- Vooraf: noteer letterlijke vraag, taal, markt, datum, model en bronnen, wat ontbreekt en waarom dat voor een lezer uitmaakt. Als meten nog niet lukt, label de vraag als kandidaat. Verbeter een bestaande pagina als die dezelfde vraag bedient.
+- Voor publicatie: geef het antwoord in de eerste alinea, toon bewijs, grenzen en een concreet voorbeeld; controleer canonical, sitemap, toegankelijke HTML en een logische vervolgstap. Gebruik alleen opmaak die de zichtbare inhoud correct weergeeft.
+- Na publicatie: meet eerst bereikbaarheid en indexering, daarna zoekvertoningen, organische bezoeken en herhaalde AI-proeven met bron-URL. Koppel via Clickmind echte acties per bezoek terug. Ontbrekende of vertraagde data blijven onbekend.
+- Leer over het leren: voorspel vooraf welke gapselectieregel een bestaande aanpak overtreft, op welke maat en wanneer. Leg ook mislukkingen vast. Toets de aangepaste regel op een volgende, nog ongebruikte vergelijkbare vraag met controle; wijzig bij herhaling de standaard en bewaar de vorige regel voor terugdraaien. Deel les, bewijs, toepassingsgebied en volgende toets in het werklog op hnkjn.me.

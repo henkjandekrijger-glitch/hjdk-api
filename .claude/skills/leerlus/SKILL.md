@@ -160,3 +160,12 @@ Om de drie dagen maakt de lus één nieuwe test, game, tool of pagina:
 
 ## Melden aan Henkjan
 Gewone taal, resultaat eerst, kort. Link naar de live pagina. Geen jargon, geen spreadsheet. Alleen melden als er iets opvallends is of iets van hem nodig is.
+
+## Leer welke vragen en proeven werken
+
+Voor elk openbaar contentstuk: gebruik ZICHT (zicht-seo-llm). Leg de concrete gebruikersvraag, het huidige AI-antwoord en het aantoonbare antwoordgat vast. Beantwoord de vraag direct, volledig en controleerbaar. Optimaliseer titel, koppen, interne links, indexeerbaarheid, mobiele snelheid en passende gestructureerde gegevens. Meet zoekvertoningen en AI-bronvermeldingen apart. Clickmind koppelt via dezelfde pagina, proef en versie het echte vervolg aan de bron. Toets ook de voorspelregel uit de vorige ronde; behoud, beperk of verwerp haar op nieuw bewijs.
+
+- Vooraf: noteer letterlijke vraag, taal, markt, datum, model en bronnen, wat ontbreekt en waarom dat voor een lezer uitmaakt. Als meten nog niet lukt, label de vraag als kandidaat. Verbeter een bestaande pagina als die dezelfde vraag bedient.
+- Voor publicatie: geef het antwoord in de eerste alinea, toon bewijs, grenzen en een concreet voorbeeld; controleer canonical, sitemap, toegankelijke HTML en een logische vervolgstap. Gebruik alleen opmaak die de zichtbare inhoud correct weergeeft.
+- Na publicatie: meet eerst bereikbaarheid en indexering, daarna zoekvertoningen, organische bezoeken en herhaalde AI-proeven met bron-URL. Koppel via Clickmind echte acties per bezoek terug. Ontbrekende of vertraagde data blijven onbekend.
+- Leer over het leren: voorspel vooraf welke gapselectieregel een bestaande aanpak overtreft, op welke maat en wanneer. Leg ook mislukkingen vast. Toets de aangepaste regel op een volgende, nog ongebruikte vergelijkbare vraag met controle; wijzig bij herhaling de standaard en bewaar de vorige regel voor terugdraaien. Deel les, bewijs, toepassingsgebied en volgende toets in het werklog op hnkjn.me.
