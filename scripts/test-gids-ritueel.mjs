@@ -53,8 +53,9 @@ for(const g of Object.values(ritueel.RITUEEL)){
  const {body}=await render('slug='+g.slug);
  assert.ok(body.includes(g.h1) && body.includes('Welke keuze past bij jou?'));
  assert.ok(body.includes('rel="canonical" href="https://gids.kadoly.com/'+g.slug+'"'));
- assert.ok(body.includes('<picture>') && body.includes('Bronnen en beperkingen'));
- assert.ok(body.includes('Nu kopen') === Boolean(g.producten));
+ assert.ok(body.includes('Onze eerste keus') && !body.includes('<figure class="gb"') && body.includes('Bronnen en beperkingen'));
+ assert.equal(body.includes('Nu kopen'), Boolean(g.producten));
+ assert.equal(body.includes('href="#keuze-per-situatie"'), !g.producten);
  for(const b of g.bronnen.filter(b=>!b[1].includes('&')))assert.ok(body.includes(b[1]));
  for(const op of ['sitemap','llms','llmsfull'])
   assert.ok((await render('op='+op)).body.includes('https://gids.kadoly.com/'+g.slug));
