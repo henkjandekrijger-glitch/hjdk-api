@@ -408,6 +408,16 @@ async function zoekGidsPagina(s, voorbeeld) {
       .map(i => ({ soort:'k', id:i.id, naam:i.t, merk:i.b, prijs:thuis(i), img:i.img, lt:N(i.lt),
         label:'Uit het Kadoly-assortiment', waarom:'De steen en afwerking volgen de winkelomschrijving.',
         beperking:'Vraag na of de steen is behandeld als dat voor je keuze uitmaakt.' }));
+    if (!items.length && g.bolKeuzes?.length) {
+      try {
+        const { searchCached } = await import('../lib/bol.js');
+        const aanbod = await searchCached(g.bolZoek, {country:'NL',size:12,sort:'RELEVANCE'});
+        for (const keuze of g.bolKeuzes) {
+          const product = aanbod.products.find(p => p.id === keuze.id && p.price > 0 && p.image && /^https:\/\/www\.bol\.com\//.test(p.url));
+          if (product) items.push({...keuze,soort:'b',prijs:product.price,img:product.image,url:product.url,delivery:product.delivery});
+        }
+      } catch (e) { /* Bij ontbrekende partnerdata blijft het redactionele advies bruikbaar. */ }
+    }
     const media = beeldBlok(s, {v:g.bijgewerkt,alt:g.h1,onder:'Beeld bij de keuzehulp'},g.h1);
     const links = Object.values(RITUEEL).filter(x => x.slug !== s).map(x => [x.slug,x.h1]).concat(g.gidsLinks || []);
     const bronnenHtml = '<section><h2>Bronnen en beperkingen</h2><p>Geraadpleegd op ' + datumNl(g.bijgewerkt) + '.</p><ol>' +

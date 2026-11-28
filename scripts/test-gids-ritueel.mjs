@@ -46,7 +46,7 @@ stubs['../lib/gidsen-zoek.js']=zoek;
 stubs['../lib/groepscadeau.js']={gcLijst:()=>[],gcLlms:()=>'',LIVE:new Set(),gcOp:()=>{throw Error('Geen groepscadeau-acties in gidstest');}};
 stubs['../lib/gids-ritueel.js']=ritueel;
 const imports=[];
-const module=new vm.SourceTextModule(code,{context,importModuleDynamically:async name=>{imports.push(name);if(name==='../lib/openaifeed.js'||name==='../lib/gids-shop.js'){const m=synth(name==='../lib/gids-shop.js'?shop:openaifeed);await m.link(()=>{});await m.evaluate();return m;}throw Error('Geen externe modules in routeproef');}});await module.link(name=>{assert.ok(stubs[name],name);return synth(stubs[name]);});await module.evaluate();
+const module=new vm.SourceTextModule(code,{context,importModuleDynamically:async name=>{imports.push(name);if(name==='../lib/bol.js'){const products=Object.values(ritueel.RITUEEL).flatMap(g=>g.bolKeuzes||[]).map(p=>({id:p.id,price:29.95,image:'https://media.s-bol.com/example.jpg',url:'https://www.bol.com/nl/nl/p/'+p.id+'/'}));const m=synth({searchCached:async()=>({products})});await m.link(()=>{});await m.evaluate();return m;}if(name==='../lib/openaifeed.js'||name==='../lib/gids-shop.js'){const m=synth(name==='../lib/gids-shop.js'?shop:openaifeed);await m.link(()=>{});await m.evaluate();return m;}throw Error('Geen externe modules in routeproef');}});await module.link(name=>{assert.ok(stubs[name],name);return synth(stubs[name]);});await module.evaluate();
 async function render(query,host='gids.kadoly.com',opt={}){let body='',status=200;const headers={};const res={setHeader:(k,v)=>headers[k]=v,status(n){status=n;return this;},send(x){body=x;return this;},json(x){body=x;return this;},end(){return this;}};await module.namespace.default({url:'/api/gids?'+query,method:'GET',headers:{host,'user-agent':opt.ua||'render-test-bot'}},res);assert.equal(status,opt.status||200,typeof body==='string'?body.slice(0,200):JSON.stringify(body));if(typeof body==='string'&&body.includes('<html')){assert.equal((body.match(/<h1[ >]/g)||[]).length,1);for(const match of body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(match[1]);}return {body,headers};}
 
 for(const g of Object.values(ritueel.RITUEEL)){
@@ -55,7 +55,8 @@ for(const g of Object.values(ritueel.RITUEEL)){
  assert.ok(body.includes('rel="canonical" href="https://gids.kadoly.com/'+g.slug+'"'));
  assert.ok(body.includes('Onze eerste keus') && !body.includes('<figure class="gb"') && body.includes('Bronnen en beperkingen'));
  assert.equal(body.includes('Nu kopen'), Boolean(g.producten));
- assert.equal(body.includes('href="#keuze-per-situatie"'), !g.producten);
+ assert.equal(body.includes('https://partner.bol.com/click'), Boolean(g.bolKeuzes));
+ if(g.bolKeuzes) assert.ok(body.includes('https://media.s-bol.com/example.jpg') && body.includes('Bekijk bij bol.com'));
  for(const b of g.bronnen.filter(b=>!b[1].includes('&')))assert.ok(body.includes(b[1]));
  for(const op of ['sitemap','llms','llmsfull'])
   assert.ok((await render('op='+op)).body.includes('https://gids.kadoly.com/'+g.slug));
