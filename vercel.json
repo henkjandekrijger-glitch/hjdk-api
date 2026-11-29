@@ -1,4 +1,5 @@
 {
+  "buildCommand": "npm run rooktest",
   "crons": [
     {
       "path": "/api/mm/dashboard?rooster=1",

@@ -1,5 +1,12 @@
 # Werkafspraak voor elke chat in deze repo
 
+## Eenvoudige sturing en termgebruik (Henkjan, 29 nov 2026; nieuwste correcties)
+
+Geen Doelo/Goalo als zichtbaar productlabel; begrijp die woorden wel als interne synoniemen voor outcome/output/lekken. Hoofdscherm: alleen Outcome, Output, Lekken. Dag en Week compact bovenaan; maand/kwartaal achter één uitklapregel als onderbouwd scenario, geen verzonnen of stilzwijgend vastgestelde doelen. Toon geplande en geleverde output apart, welk lek nu wordt hersteld, eigenaar en levermoment. Tempo heeft versnellen én vertragen voor output en lekherstel. Eén persoonlijke CSRF-actie bewaart de wens en hergebruikt één open regietaak; géén automatische budgetverhoging, nieuwe campagne of groei-/leveringsclaim. Onbekende dagdoelen blijven zichtbaar nog af te spreken. Gebruik bestaande rondes.
+
+MyLevel: expliciet nieuw besluit29nov in deze chat:1bevestigde echte verkoop vóór6dec2026, uiterlijk5dec23:59:59Curaçao. Eerdere30nov-deadline/historie bewaren, geen schijngroei door uitstel. Providerbetaald/live/positief/MyLevel-product, tests/gratisboekcodes/duplicaten/refunds uitsluiten. Bestaande advertentiestopgrenzen blijven; Googletoestemming t/m2dec is geen verlenging tot5dec. Onafhankelijke strategie/uitvoering/datareviews bewaard; meetdekking isnogvoorwaarde.
+
+
 ## Hnkjn.me: Projecten en Facilitair, één rustige stijl (Henkjan, 29 nov 2026)
 
 De nieuwste UX-opdracht gaat vóór eerdere lettertrappen: ChatGPT-achtig, één lettergrootte voor tekst/koppen/cijfers, zwarte tekst op wit, vrijwel geen grijze tekst en minimale vormvariabelen. Hiërarchie met volgorde, ruimte en vet. Ronde invoer en echte knoppen blijven. Onder Projecten de business-outcomes; onder Facilitair Clickmind, Mailmind, mail, Videomind, campagnebeheer, regie en kosten/lussen, plus DemandRadar, ZICHT, sociale distributie/Zernio en leerlus. Bronindeling lib/projectrollen.js, zichtbaar in overzicht/menu/Doelo/sturing. Doelen en historie behouden; bijdrage en kosten per ontvangend project, business-outcome niet dubbeltellen. Korte projectingangen verwijzen naar volledige leerprompt in plaats van steeds de complete leerlus te herhalen.
