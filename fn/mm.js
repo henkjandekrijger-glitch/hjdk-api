@@ -613,6 +613,14 @@ export default async function handler(req, res) {
       if (q('vorm') === 'skill') { const t = D.skillTekst(String(q('naam') || '')); res.setHeader('content-type', 'text/markdown; charset=utf-8'); return t ? res.status(200).send(t) : res.status(404).send('skill niet gevonden; overzicht: ' + D.SKILLS.map(s => s.naam).join(', ')); }
       if (q('vorm') === 'leerprompt') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send((await D.leesLeerprompt(kv)).tekst + '\n'); }
       if (q('vorm') === 'sturing' && q('protocol') === '1') { const W=await import('../lib/outcome-werkwijze.js');res.setHeader('content-type','text/plain; charset=utf-8');return res.status(200).send(W.OUTCOME_WERKWIJZE); }
+      if(q('vorm')==='opdrachtstatus'){
+        const E=await import('../lib/executive.js'),u=await E.leesOpdrachtStatus(kv,String(q('ids')||'').split(','));
+        return res.status(u.ok?200:400).json(u);
+      }
+      if(q('vorm')==='tempostatus'){
+        const E=await import('../lib/executive.js'),u=await E.leesTempoStatus(kv,String(q('project')||''));
+        return res.status(u.ok?200:400).json(u);
+      }
       if(q('vorm')==='outputstatus'){
         const R=await import('../lib/output-regie.js');
         const u=await R.leesOutputKaarten(kv,leesJson(q('kaarten')||'null'));
