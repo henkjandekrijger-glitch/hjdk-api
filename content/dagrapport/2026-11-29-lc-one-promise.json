@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-11-29T22:12:33.227Z",
+  "round": "interactive_video_revision",
+  "video": {
+    "id": "kdp-lc-one-promise-20261129",
+    "family": "kdp-lc-start-small",
+    "project": "kdp",
+    "platform": "youtube",
+    "vorm": "short",
+    "doelsoort": "actie",
+    "title": "You don't need to fix your whole life tonight. #Shorts",
+    "script": "You don't need to fix your whole life tonight. You need one promise you can keep when you're tired. Not: change everything. Try: read one page. Send one message. Put your shoes by the door. Small enough to do is better than impressive enough to avoid. Before you scroll, name your one small step. Write it down. That's where you start.",
+    "caption": "You don't need to fix your whole life tonight.\n\nWhat is one small step you can take tonight? Keep it specific: one page, one message, or your shoes by the door.\n\nAn original Lasting Change reflection. Our free seven-day guide is a planning tool, not a promise of transformation.\n\n#LastingChange #StartSmall #SelfReflection",
+    "destination": "https://lastingchange.works/how-to-start-over-in-life",
+    "account": "Lasting Change / @LastingChangeWorks",
+    "channel_id": null,
+    "status": "concept",
+    "published_at": null,
+    "zernio_id": null,
+    "quotes": "Original lines written for this video. No attribution to a famous person or unverified expert.",
+    "user_feedback": "29Nov: previous short very poor; quotes must immediately resonate and engage, good voice and music; complete creative rebuild requested.",
+    "lessons_applied": [
+      "Earlier abstract card/slideshow rejected by Henkjan; begin with an emotionally specific original sentence and offer a low-effort concrete choice.",
+      "Prior profileCTA referenced an uncreated channel. No spoken promise of a profilelink in this version; destination and availability separate.",
+      "Previous delivered links did not guarantee playable preview; open and verify video with audio controls."
+    ],
+    "improvement": "Whole creative rebuilt at user's request: original quote script, new voiceover, original piano/pad score, cinematic generated visual, slow motion and concise timed captions. This is not a one-variable A/B test.",
+    "hypothesis": "An empathetic opening plus a concrete small action may sustain attention and elicit specific responses better than prior instructional cards.",
+    "primary_measure": "48h/7d engaged views and retention on comparable age/format; genuine channel website arrivals separately. Comment specificity as secondary, no views-to-visitors claim.",
+    "control": "Both prior unpublished versions retained for editorial comparison; no live randomized control or proven performance.",
+    "next_test": "Full visual/audio playback before exact approval; channel-ID/ownership and legalcreation status before upload;48h/7d after actual publication.14to21days content outcomes with enough exposure.",
+    "trend": "No verified relevant fresh primary trend example. This is an original creative concept, not a trend claim.",
+    "production": {
+      "voice": "Existing protected stem route, default Matilda voice, five English lines",
+      "music": "Existing protected muziek route, new45s instrumental felt-piano/pad score, no vocals",
+      "image": "Generated cinematic desk/notebook background",
+      "exact_cost_usd": null,
+      "cost_reason": "Provider outputs contain media but no billing amount; no subscription/budget changes."
+    },
+    "duration_seconds": 24.765759,
+    "media_library": {
+      "operation": "create_library_file",
+      "status": "succeeded",
+      "path": "/LastingChange_OnePromise_CONCEPT.mp4",
+      "file_id": "file_00000000438882108c3e4bebd96403b7",
+      "library_file_id": "libfile_fde3_f-ad3988e64fb08191805d0a10b57ba08f_c1a66c7dc6848191a282c0152b9010e3",
+      "file_name": "LastingChange_OnePromise_CONCEPT.mp4",
+      "current_version_number": 0,
+      "restored_from_version_number": null,
+      "xattrs": [
+        {
+          "name": "user.library-file-version",
+          "value": "0"
+        }
+      ],
+      "directory_id": "personal-root:v1",
+      "mime_type": "video/mp4",
+      "library_artifact_type": "other",
+      "file_size_bytes": 2236776,
+      "external_connectors_accessed": false
+    },
+    "media_link": "https://chatgpt.com/library?file_id=libfile_fde3_f-ad3988e64fb08191805d0a10b57ba08f_c1a66c7dc6848191a282c0152b9010e3&account_id=personal",
+    "technical_validation": {
+      "width": 1080,
+      "height": 1920,
+      "video": "H264",
+      "audio": "Fresh English voice and instrumental music mixed with voice ducking; playback check pending",
+      "decode": "passed",
+      "opening_middle_end_frames": "visually inspected",
+      "playback": "Local player prepared; final UI playback not verified because browser control reported concurrent user changes twice. No audible-quality claim from screenshot."
+    },
+    "observed_at_utc": "2026-11-29T22:12:33.227Z",
+    "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-lc-one-promise-1129"
+  },
+  "weekly_rule": {
+    "source": "Henkjan29November2026 latest direct request",
+    "workflow": "content/dagrapport/KDP-DAGELIJKSE-CONTENT.md",
+    "commit": "18778432da6ca5ba08c6022c6771e3d0ee0b615b",
+    "first_check": "2026-11-30",
+    "existing_rounds_only": true,
+    "publishing_requires_exact_approval": true
+  },
+  "previous_versions_retained": true,
+  "published": false
+}
