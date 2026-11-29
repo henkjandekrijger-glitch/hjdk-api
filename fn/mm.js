@@ -765,6 +765,11 @@ export default async function handler(req, res) {
     if (op === 'mywayhalfuur') {
       if (!beschermd(req) && !(process.env.CRON_SECRET && req.headers.authorization === 'Bearer '+process.env.CRON_SECRET)) return res.status(403).json({ok:false});
       const {gwStand}=await import('../lib/sealed-gw.js');
+      if(process.env.CRON_SECRET && req.headers.authorization==='Bearer '+process.env.CRON_SECRET && Date.now()>=Date.parse('2026-11-30T04:00:00Z') && Date.now()<Date.parse('2026-12-03T04:00:00Z') && !await kv.get('gw:b2b:local-transfer:complete')){
+        const response=await fetch('https://propellerads-mcp.vercel.app/api/myway-pilot',{method:'POST',headers:{'content-type':'application/json','x-shop-sleutel':process.env.SHOP_SLEUTEL},body:JSON.stringify({market:'uk',action:'move-local'}),signal:AbortSignal.timeout(45000)}).catch(()=>null);
+        const result=response?.ok?await response.json().catch(()=>null):null;
+        if(result && !result.waiting && [2,4,6].includes(result.local))await kv.set('gw:b2b:local-transfer:complete',result,{ex:7*86400});
+      }
       const stand=await gwStand(kv), half=stand.ontmoetHalfuur, periode=half.sindsUTC;
       const prefix='gw:myway:half:';
       const {metHalfuurhistorie}=await import('../lib/myway-halfuurhistorie.js');
