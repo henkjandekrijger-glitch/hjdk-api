@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Mijn kranten · Hnkjn",
+  "description": "Open je persoonlijke krantenoverzicht of neem geselecteerde artikeltekst mee voor een analyse.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "102",
+  "permissions": ["contextMenus", "storage", "activeTab"],
+  "host_permissions": ["https://hjdk-api-henq.vercel.app/*"],
+  "background": {"service_worker": "kranten.js"},
+  "action": {"default_title": "Mijn kranten openen"},
+  "content_scripts": [{"matches": ["https://hjdk-api-henq.vercel.app/news*"], "js": ["koppeling.js"], "run_at": "document_idle"}]
+}
