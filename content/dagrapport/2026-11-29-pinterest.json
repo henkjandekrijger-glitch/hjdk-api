@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "round": "pinterest",
+  "scope": "KDP video/distribution",
+  "observations": [
+    {
+      "observed_at_utc": "2026-11-29T19:45:27.037Z",
+      "round": "distribution",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "base_ref": "44e971cecdc1e9fae163bfd1ac6487e37e46a85a",
+      "source_blob_shas": {
+        "register": "42f768436f74cd76667d3ab354e371eceec1d26c",
+        "work": "6051f99a3e1b9a2f4e67d92c75762863ec629827",
+        "workflow": "bc11844fe4e5ffe4d7c4619ecde1f54c9a9907d0"
+      },
+      "daily": {
+        "droog": true,
+        "waargenomen": "2026-11-29T19:40:58.156Z",
+        "dag": {
+          "meetdag": "2026-11-28",
+          "meetperiode": {
+            "vanaf": "2026-11-28T00:00:00.000Z",
+            "totExclusief": "2026-11-29T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 8,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 7,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 6
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 2
+                }
+              ],
+              "amazonVerzoeken": 2
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 1
+            }
+          },
+          "amazonVerzoeken": 3,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-28": "gelezen",
+            "bs:klik:2026-11-28": "gelezen",
+            "bs:gosrc:2026-11-28": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-11-27",
+          "meetperiode": {
+            "vanaf": "2026-11-27T00:00:00.000Z",
+            "totExclusief": "2026-11-28T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 6,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 5,
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 6
+                }
+              ],
+              "amazonVerzoeken": 38
+            },
+            "lc": {
+              "paginaOpeningen": null,
+              "organischeOpeningen": null,
+              "perBron": null,
+              "paginas": [],
+              "amazonVerzoeken": null
+            }
+          },
+          "amazonVerzoeken": 38,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-27": "gelezen",
+            "bs:klik:2026-11-27": "gelezen",
+            "bs:gosrc:2026-11-27": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "provider": {
+        "account": "kadolyshop",
+        "health": "healthy",
+        "bookpinsUit": true,
+        "posts_inventory": "Zernio list_posts capped50of63; not exhaustive. No publication attempted under active bookpin stop.",
+        "pins_checked": 26,
+        "synced": 19,
+        "pending": 7,
+        "impressions_available_snapshot": 209,
+        "saves_available_snapshot": 15,
+        "generic_clicks": 5,
+        "organic_outbound_clicks": null,
+        "metric_window": null,
+        "delta": null,
+        "meaning": "Not daily totals, generic clicks not confirmed organic outbound. All old snapshots retained."
+      },
+      "chosen_leak": {
+        "family": "kdp-lc-first-week",
+        "evidence": "No published KDP videos in VM, no confirmed channel-ID; previous preview failed for user until localplayer. Latest closedLCday1directopening; distribution unproven.",
+        "options": [
+          {
+            "action": "More English Kadoly pins",
+            "choice": "Rejected: explicit stop."
+          },
+          {
+            "action": "Long new video",
+            "choice": "Rejected: no demonstrated retention/audience demand."
+          },
+          {
+            "action": "Improve existing unplaced Short opening and durable preview",
+            "choice": "Chosen: one changed visual variable, reuse voice/media, no new cost or duplicate."
+          }
+        ],
+        "expectation": "Concrete Keep-list visible immediately may improve comprehension/retention; no numeric traffic forecast or performance guarantee.",
+        "control": "Original28Nov MP4 retained; title/audio/caption/duration/remainder unchanged.",
+        "measure": "48h and7d engaged views/retention after approvedpublication; channel-profile arrivals separately, not perShort.",
+        "outcome": "Rendered28.4s1080x1920H264/AAC, opening visually inspected, full decode check; saved complete video. Still concept.",
+        "lesson": "A delivered link is not proof that user can play it. Resource-first opening is a usability hypothesis; own video performance unknown.",
+        "next_test": "Confirm cloud/native video playback before publication; channel-ID/ownership and legal state. Technical attribution2Dec; content14to21days after publication with enough comparabledata."
+      },
+      "video": {
+        "id": "kdp-lc-first-week-20261128",
+        "title": "How to Start Over: Keep What Works #Shorts",
+        "project": "kdp",
+        "platform": "youtube",
+        "status": "concept_not_published",
+        "published_at": null,
+        "zernio_id": null,
+        "channel_id": null,
+        "media_url": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/codex/content-dagboek/content/dagrapport/2026-11-29-lc-short-v2.mp4",
+        "media_commit": "d8283f36d8449c3e05ccd5a5052a8e0da95766a7",
+        "library_file_id": "libfile_fde3_f-db54e04793d881918fad78022206ffb1_c1a66c7dc6848191a282c0152b9010e3",
+        "library_file_name": "LastingChange_FirstWeek_Short_CONCEPT.mp4",
+        "library_link": "https://chatgpt.com/library?file_id=libfile_fde3_f-db54e04793d881918fad78022206ffb1_c1a66c7dc6848191a282c0152b9010e3&account_id=personal",
+        "technical": {
+          "duration_seconds": 28.4,
+          "width": 1080,
+          "height": 1920,
+          "video_codec": "h264",
+          "audio_codec": "aac",
+          "subtitles": "10 burned-in English caption segments",
+          "book_cover_source": "https://m.media-amazon.com/images/I/61HnUfIUsHL._SL900_.jpg",
+          "visual_quality_check": "Opening/action/end frame typography inspected, footer spacing corrected and caption frame checked. No public upload."
+        },
+        "script": "Starting over? Don't erase what is working. Make three lists. What do I want to keep? What do I want to change? What can't I change this week? Then choose one small step you control. For example: tonight, compare three course schedules. Not, get a new job by Friday. Seven days is a planning window, not a promise of a new life. Open the free plan from our channel profile.",
+        "caption": "Starting over begins with one clear choice. Try the three-list exercise from our free seven-day reset guide: what to keep, what to change, and what you cannot change this week.\n\nOpen our channel profile for the free plan.\nSeven days is a planning window, not a promise of transformation.\n\n#StartOver #GoalSetting #LastingChange",
+        "source": "https://lastingchange.works/how-to-start-over-in-life",
+        "source_read_status": 200,
+        "clickmind_read_before": true,
+        "videomind_read_before": true,
+        "lessons_applied": [
+          "Set an explicit YouTube title; prior MyLevel uploads mistakenly used first URL line as title.",
+          "Shorts description/comment URLs are not clickable; profile CTA instead, subject to live profile check.",
+          "Repeated link QA/scans are not website visitors.",
+          "Practical example from live source, seven-day plan is a planning window and not an efficacy promise."
+        ],
+        "benchmark": "No published KDP YouTube videos before this draft. No own performance winner or claim this video will outperform.",
+        "trend_status": "Searched2engines; no verified relevant primary source fromthisweek withcounts. Older MelRobbins video is format research,notcurrenttrend; no fabricated twin.",
+        "primary_video_measure": "Engaged views and retention at48h/7days on equal age/topic/format, only if provider supplies them.",
+        "primary_traffic_measure": "Verified YouTube-channel registered website arrivals via profile separately; per-Short website clicks unknown.",
+        "review": {
+          "url": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-lc-youtube-start-1128",
+          "http": 200,
+          "noindex": true,
+          "complete_script_caption_verified": true,
+          "requires_exact_publication_approval": true
+        },
+        "register": {
+          "videomind_registered": true,
+          "placed": 0,
+          "clickmind_id": "video:kdp-lc-first-week-20261128",
+          "clickmind_status": "concept",
+          "numeric_performance": null
+        },
+        "production_costs": {
+          "voice_calls": 1,
+          "route": "existing protected stem route, ElevenLabs voice from own English script",
+          "exact_cost_usd": null,
+          "reason": "Production response returned audio, no exact billing. No text generation through Gateway, no paid Demand Radar/research.",
+          "music": "Own quiet synthesized tone, not third-party audio copied"
+        },
+        "revision_at_utc": "2026-11-29T19:45:27.037Z",
+        "revision": "v2 visual opening only, first3.3seconds",
+        "changed_variable": "Openingvisual: filled Keep-list example instead of abstract opener. Same audio/title/caption/duration/remainder.",
+        "applied_lesson": "JamesClear resource-route29Nov plus user's failed preview: make the first useful action visible. A usability hypothesis, no own performance evidence.",
+        "hypothesis": "A filled everyday example in first3.3seconds improves comprehension/retention compared with original opening.",
+        "primary_measure": "Engaged views/retention at48hours and7days after actual publication, only comparable age/topic/format. Channel arrivals separately.",
+        "control": "Original28Nov MP4 retained. Same voice/caption/title/duration and rest. No randomized A/B or winner.",
+        "next_test": "Preview playback before approval; provider/channel verification before publication.48h/7d from actual publication;14to21days traffic if enough comparable data.",
+        "paid_calls_this_round": 0
+      },
+      "associates": {
+        "existing_store_id": "yoors01-20",
+        "source": "2026-11-29-associates-meetcontrole.json, first-party source chronology already read this morning",
+        "current_eligibility": null,
+        "active_content_tracking_id": null,
+        "earned_commission": null,
+        "new_account_or_tag": false,
+        "reason": "19Oct closure and25Nov automated notice do not prove reinstatement. No new confirming source in this round.",
+        "next": "Existing authenticated account/report verification in existing task ntncz9; no mail or credential search."
+      },
+      "research": {
+        "shared_today": "2026-11-29-traffic-onderzoek.md JamesClear resource-route reused",
+        "fresh_trend_search": "Two engines searched; no relevant primary examples thisweekwithverifiedcounts. No trendwinner/twin invented.",
+        "older_primary_format": "https://www.youtube.com/watch?v=e86ie1xLlnE",
+        "source_limit": "Search-returned primary metadata, directopen failed; older format only, no transferred traffic promise."
+      },
+      "published_post_ids": [],
+      "live_changes": [],
+      "new_paid_calls": 0,
+      "emails_sent": 0,
+      "ad_budget_payment_changes": 0,
+      "pinuitkomst_written": false,
+      "partial_clickmind_metrics_written": false,
+      "controls_retained": true,
+      "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-lc-short-opening-1129"
+    }
+  ]
+}

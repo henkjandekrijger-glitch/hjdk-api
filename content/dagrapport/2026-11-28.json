@@ -2710,5 +2710,113 @@
       "no_ads_or_budget_changes": true,
       "no_mail_or_telegram": true
     }
+  ],
+  "additions": [
+    {
+      "observed_at_utc": "2026-11-29T19:45:27.037Z",
+      "round": "distribution",
+      "daily": {
+        "droog": true,
+        "waargenomen": "2026-11-29T19:40:58.156Z",
+        "dag": {
+          "meetdag": "2026-11-28",
+          "meetperiode": {
+            "vanaf": "2026-11-28T00:00:00.000Z",
+            "totExclusief": "2026-11-29T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 8,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 7,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 6
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 2
+                }
+              ],
+              "amazonVerzoeken": 2
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 1
+            }
+          },
+          "amazonVerzoeken": 3,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-28": "gelezen",
+            "bs:klik:2026-11-28": "gelezen",
+            "bs:gosrc:2026-11-28": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-11-27",
+          "meetperiode": {
+            "vanaf": "2026-11-27T00:00:00.000Z",
+            "totExclusief": "2026-11-28T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 6,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 5,
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 6
+                }
+              ],
+              "amazonVerzoeken": 38
+            },
+            "lc": {
+              "paginaOpeningen": null,
+              "organischeOpeningen": null,
+              "perBron": null,
+              "paginas": [],
+              "amazonVerzoeken": null
+            }
+          },
+          "amazonVerzoeken": 38,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-27": "gelezen",
+            "bs:klik:2026-11-27": "gelezen",
+            "bs:gosrc:2026-11-27": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "reference": "2026-11-29-pinterest.json",
+      "new_publications": [],
+      "lesson": "A delivered link is not proof that user can play it. Resource-first opening is a usability hypothesis; own video performance unknown."
+    }
   ]
 }
