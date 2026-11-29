@@ -1,6 +1,7 @@
 {
   "buildCommand": "npm run rooktest",
   "crons": [
+    {"path":"/api/mm/mywayhalfuur","schedule":"0,30 * * * *"},
     {
       "path": "/api/mm/dashboard?rooster=1",
       "schedule": "17 12 * * *"
