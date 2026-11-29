@@ -1,0 +1,53 @@
+{
+  "id": "boeken-men-keuze-1128",
+  "titel": "Stocking stuffers for men: vier boekkeuzes op gebruik",
+  "project": "kdp",
+  "medium": "site",
+  "uitleg": "CONCEPT voor één klein keuzevak vóór de11bestaande boeken op /stocking-stuffers-for-men. Geen nieuwe pagina, prijzen, claim of extra product. De bestaande bronmeting registreerde28nov2openingen op dit pad; dat bewijst geen keuzestress. Dit voorstel maakt de elf opties beter scanbaar.",
+  "kosten": "Geen betaalde calls, nieuwe scripts, mail of productinkoop.",
+  "meten": "Primaire UX-maat: gemeten klik op een van deze bestaande boekroutes per getoond keuzevak, alleen zodra exposure en klik werkelijk gekoppeld zijn. GSC-kliks en bronopeningen apart. Geen proef gestart; inhoud14tot21dagen na exacte goedgekeurde publicatie en voldoende data.",
+  "stop": "Eerst volledige UX ter inzage. Niet publiceren zonder exact akkoord. Bestaande volgorde/boekroutes/controlegroep blijven behouden. Geen Associates-producten of checkoutwijziging.",
+  "wie": "kdp-content",
+  "items": [
+    {
+      "campagneNaam": "Nieuw keuzevak vóór bestaande boeklijst",
+      "titel": "Which book would he actually use?",
+      "tekst": "Pick the job the gift should do, then check the book below. These are our own books; the suggestions are editorial choices, not independent product tests.",
+      "cta": "",
+      "variant": "native",
+      "waarom": "Taakgerichte hulp vóór een lange lijst; geen bewezen conversiewinst."
+    },
+    {
+      "campagneNaam": "Eén van vier keuzes",
+      "titel": "Make the room groan",
+      "tekst": "Dad Jokes You Never Asked For: 400 Ways to Make Anyone Groan. A joke book for someone who enjoys reading a punchline aloud.",
+      "cta": "See the dad joke book below",
+      "variant": "native",
+      "waarom": "Bestaande titel en400grappen uit huidige eigen catalogus."
+    },
+    {
+      "campagneNaam": "Twee van vier keuzes",
+      "titel": "Give him something to talk about",
+      "tekst": "Wait, That's True?! For Men: 800 Unusual Facts & Rare Knowledge for Men Who Have Everything. A fact book for someone who likes dipping into a different topic.",
+      "cta": "See the fact book below",
+      "variant": "native",
+      "waarom": "Bestaande volledige titel; geen review/voorraad/beschikbaarheidsclaim."
+    },
+    {
+      "campagneNaam": "Drie van vier keuzes",
+      "titel": "Keep a record of his hobby",
+      "tekst": "Beer Tasting Journal or Garage Logbook. Choose the hobby he already enjoys; a blank journal is useful only if he wants to fill it in.",
+      "cta": "See the journals below",
+      "variant": "native",
+      "waarom": "Eerlijke beperking bij bestaand typeboek, geen gegarandeerd voordeel."
+    },
+    {
+      "campagneNaam": "Vier van vier keuzes",
+      "titel": "Choose a quick puzzle break",
+      "tekst": "Train Your Brain While You Drain. A 40-page bathroom word search for someone who would rather solve a puzzle than keep a journal.",
+      "cta": "See the word search below",
+      "variant": "native",
+      "waarom": "Eigen catalogus40pagina's, geen nieuwe betaalde listing."
+    }
+  ]
+}

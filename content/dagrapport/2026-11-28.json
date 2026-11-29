@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "meetdag": "2026-11-28",
+  "observations": [
+    {
+      "observed_at_utc": "2026-11-29T03:44:28Z",
+      "round": "article",
+      "source": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+      "definition": "Registered source/page opens, not unique humans; internal/scanner activity not established as human.",
+      "data": {
+        "droog": true,
+        "waargenomen": "2026-11-29T03:40:58.273Z",
+        "dag": {
+          "meetdag": "2026-11-28",
+          "meetperiode": {
+            "vanaf": "2026-11-28T00:00:00.000Z",
+            "totExclusief": "2026-11-29T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 8,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 7,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 6
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 2
+                }
+              ],
+              "amazonVerzoeken": 2
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 1
+            }
+          },
+          "amazonVerzoeken": 3,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-28": "gelezen",
+            "bs:klik:2026-11-28": "gelezen",
+            "bs:gosrc:2026-11-28": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-11-27",
+          "meetperiode": {
+            "vanaf": "2026-11-27T00:00:00.000Z",
+            "totExclusief": "2026-11-28T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 6,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 5,
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 6
+                }
+              ],
+              "amazonVerzoeken": 38
+            },
+            "lc": {
+              "paginaOpeningen": null,
+              "organischeOpeningen": null,
+              "perBron": null,
+              "paginas": [],
+              "amazonVerzoeken": null
+            }
+          },
+          "amazonVerzoeken": 38,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-27": "gelezen",
+            "bs:klik:2026-11-27": "gelezen",
+            "bs:gosrc:2026-11-27": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "lessons": "SB8vs6,1Google; LC1vsunknown. Combined9 vsunknown; no combinedgrowthpercent. 3rawAmazonrequests notsale.",
+      "executed_live": [],
+      "concepts": [
+        "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=how-long-does-it-take-to-form-a-habit&concept=1",
+        "https://hjdk-api-henq.vercel.app/voorstel?id=boeken-men-keuze-1128"
+      ],
+      "next_check": "29Nov checkpoint, technical2Dec, content14to21days after actual approved publication."
+    }
+  ]
+}
