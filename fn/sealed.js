@@ -111,6 +111,21 @@ export default async function handler(req, res) {
     try{const b=await leesBody(req);if(JSON.stringify(b).length>12000)return stuur(res,400,'application/json','{"ok":false,"fout":"te groot"}','no-store');const r=await agentActie(kv,b);return stuur(res,r.ok?200:400,'application/json; charset=utf-8',JSON.stringify(r),'private, no-store');}catch{return stuur(res,400,'application/json','{"ok":false,"fout":"ongeldige aanvraag"}','no-store');}
   }
   if (op === 'gwontwerp') return stuur(res, 200, 'text/html; charset=utf-8', ontwerpPagina(), 'private, no-store', 'nl', 'noindex, nofollow');
+  if(op==='localsupply'){
+    if(String(req.headers.host||'').toLowerCase()!=='hjdk-api-henq.vercel.app')return stuur(res,404,'application/json','{}','no-store');
+    const ids=await kv.raw(['LRANGE','gw:lijst',0,999])||[], records=ids.length?await kv.mget(...ids.map(i=>'gw:k:'+i)):[];
+    const eligible=[];
+    for(const rec of records.filter(Boolean)){
+      if(rec.proef || rec.status!=='uitgezet' || rec.kaart?.richting!=='zoekt' || !rec.kwaliteit?.bevestigd || !rec.kwaliteit?.gereed || !(Date.parse(rec.expires)>Date.now()))continue;
+      const city=rec.businessCity;
+      if(!['Cambridge, UK','Ann Arbor, Michigan'].includes(city))continue;
+      const mailbox=await kv.get('gw:km:'+rec.id);
+      if(!mailbox?.mail)continue;
+      const brief=rec.kaart;
+      eligible.push({id:rec.id,city,expires:rec.expires,titel:brief.titel,zoekt:brief.zoekt,wanneer:brief.wanneer,mits:brief.mits,criteria:brief.criteria,reacties:(await kv.get('gw:reacties:'+rec.id)||[]).length});
+    }
+    return stuur(res,200,'application/json',JSON.stringify({eligible}),'no-store');
+  }
   if (op === 'gwhulp') {
     // Alleen de bestaande beschermde productiehost, nooit via een openbaar domein of een willekeurige vercel.app-alias.
     if (String(req.headers.host || '').toLowerCase() !== 'hjdk-api-henq.vercel.app') return stuur(res, 404, 'application/json', '{}', 'no-store');
