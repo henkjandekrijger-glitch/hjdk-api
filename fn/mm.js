@@ -742,6 +742,21 @@ export default async function handler(req, res) {
       res.setHeader('cache-control', 'no-store');
       const isCron = (process.env.CRON_SECRET && req.headers.authorization === 'Bearer ' + process.env.CRON_SECRET) || /vercel-cron/i.test(String(req.headers['user-agent'] || ''));
       if (!isCron && !beschermd(req)) return res.status(403).json({ ok: false, fout: 'alleen cron of de beschermde vercel.app-host' });
+      // MyWay pilot: report the last closed hour via the existing hourly dashboard round.
+      const mwNow = Date.now();
+      if ((isCron || q('myway') === '1') && mwNow >= Date.parse('2026-11-29T12:00:00Z') && mwNow < Date.parse('2026-12-03T05:00:00Z')) {
+        try {
+          const hour = new Date(mwNow - 3600000).toISOString().slice(0,13);
+          const counts = await kv.raw(['HGETALL','gw:goalo:hour:'+hour]);
+          const n = Object.fromEntries(Array.from({length:counts.length/2},(_,i)=>[counts[2*i],Number(counts[2*i+1])]));
+          const output = ['uk','us'].map(m=>m.toUpperCase()+' '+(n[m+':started']||0)+' gestart, '+(n[m+':used']||0)+' eerste vervolgantwoord').join('; ');
+          const note = hour+':00 UTC. Output getagde PropAds-intakes: '+output+'. Outcome: unieke menselijke antwoordparen nog niet geverifieerd / doel 2. Lek: '+(n['us:started']||n['uk:started']?'vergelijk start en vervolgstap, controleer vervolgens echte reacties.':'geen toegeschreven starts: controleer eerst campagnelevering en tags.');
+          const {zetChat} = await import('../lib/dashboard.js');
+          await zetChat(kv,'sealed',{naam:'goalo-uur',waar:note,wacht:[],volgende:'Controleer campagne-ID’s, levering en beide kanten van het gesprek.'},'sealed-goalo');
+          await kv.set('gw:goalo:rapport:'+hour,{hour,output:n,note},{ex:30*86400});
+          if(q('myway')==='1') return res.status(200).json({ok:true,hour,output:n,note});
+        } catch(e) { if(q('myway')==='1')return res.status(503).json({ok:false,fout:'uurmeting niet beschikbaar'}); console.log('MyWay uurmeting niet beschikbaar'); }
+      }
       // Kadoly-lekketen van gisteren eenmaal per dag naar Nexy rond 07:00 NL (29 okt; alleen als NEXY_WEBHOOK_URL bestaat)
       if (new Date().getUTCHours() >= 6) { try { const { naarNexy } = await import('../lib/shopketen.js'); await naarNexy(kv, new Date(Date.now() - 86400e3).toISOString().slice(0, 10)); } catch (e) {} }
       // databasewacht eerst (29 okt): een volle database laat alle andere metingen mislukken
