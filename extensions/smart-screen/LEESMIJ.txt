@@ -1,0 +1,16 @@
+Smart Screen voor hnkjn.me
+
+Installeren op je Mac
+Pak de zip uit en bewaar de map. Open chrome://extensions in Chrome.
+Zet Ontwikkelaarsmodus aan, klik op Uitgepakte extensie laden en kies de map waarin manifest.json staat.
+Klik rechts van de adresbalk op het puzzelstukje. Klik bij Smart Screen voor hnkjn.me op de punaise.
+Vervang je versie 1.0? Pak de nieuwe bestanden uit in dezelfde extensiemap en klik op Opnieuw laden bij Smart Screen.
+
+Een taak doorgeven
+Klik op het pictogram of druk op Option + Shift + S. Sleep een kader of klik op één onderdeel.
+Klik in de uitsnede voor een pijl of sleep van de staart naar de punt. Typ je wijziging en druk op Command + Enter.
+Het project staat boven de uitsnede. Op het dashboard telt de aangewezen projectkaart of het geselecteerde project. Bij twijfel kies je het project zelf.
+Met Los op en zet live geef je de opdracht voor de aangewezen wijziging. Je krijgt een taaknummer. De uitvoerder repareert, test en publiceert de wijziging.
+Volg de taak op hnkjn.me. Bij Live gecontroleerd vind je het resultaat op de productielink.
+Bij de eerste keer kan het dashboard om de bestaande Vercel-inlog vragen. Ga daarna terug naar het selectievenster en klik op Opnieuw verbinden.
+Als de sneltoets bezet is, kun je deze aanpassen op chrome://extensions/shortcuts. Op Windows gebruik je Alt + Shift + S en Ctrl + Enter.

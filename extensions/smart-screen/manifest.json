@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Screen voor hnkjn.me",
+  "description": "Wijs een wijziging op de pagina aan en stuur de uitsnede naar het juiste project.",
+  "version": "1.1.0",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://hjdk-api-henq.vercel.app/*"],
+  "background": {"service_worker": "worker.js", "type": "module"},
+  "icons": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"},
+  "action": {"default_title": "Smart Screen · wijs aan wat er moet veranderen", "default_icon": {"16":"icon16.png","48":"icon48.png","128":"icon128.png"}},
+  "commands": {"_execute_action": {"suggested_key":{"default":"Alt+Shift+S","mac":"Alt+Shift+S"}}}
+}
