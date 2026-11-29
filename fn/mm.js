@@ -340,6 +340,7 @@ export default async function handler(req, res) {
       const A = await import('../lib/propeller-archief.js');
       res.setHeader('cache-control','no-store');
       if (q('run')==='1') return res.status(200).json(await A.run());
+      if (q('zoek')) return res.status(200).json(await A.zoek(q('zoek')));
       if (q('id')) return res.status(200).json(await A.data(String(q('id')),q('deel')||'campaign_id',q('pagina')||'1'));
       return res.status(200).json({stand:await A.status(),voorbeeld:await A.benchmarks()});
     }
