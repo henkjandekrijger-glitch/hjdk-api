@@ -2,14 +2,18 @@ name: Sealed Intent checks
 on:
   push:
     paths:
-      - 'api/sealed.js'
+      - 'fn/sealed.js'
       - 'lib/sealed*.js'
+      - 'lib/myway-*.js'
+      - 'scripts/myway-kwaliteit/**'
       - 'scripts/test-sealed-anonymous.mjs'
       - '.github/workflows/sealed-checks.yml'
   pull_request:
     paths:
-      - 'api/sealed.js'
+      - 'fn/sealed.js'
       - 'lib/sealed*.js'
+      - 'lib/myway-*.js'
+      - 'scripts/myway-kwaliteit/**'
       - 'scripts/test-sealed-anonymous.mjs'
 permissions:
   contents: read
@@ -22,4 +26,7 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/test-sealed-anonymous.mjs
-      - run: node --check api/sealed.js
+      - run: node --check fn/sealed.js
+      - run: node scripts/myway-kwaliteit/contract.mjs
+      - run: node scripts/myway-kwaliteit/train.mjs && git diff --exit-code -- lib/myway-intentiemodel.js
+      - run: npm run test:myway-10k

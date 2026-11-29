@@ -11,6 +11,7 @@
   },
   "scripts": {
     "rooktest": "node scripts/rooktest.mjs",
+    "test:myway-10k": "node scripts/myway-kwaliteit/toets.mjs . all --verify",
     "test:curbedrijven": "node --experimental-loader ./scripts/cur-test-loader.mjs --test scripts/cur-bedrijvengroei.test.mjs scripts/cur-redactielinks.test.mjs"
   }
 }
