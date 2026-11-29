@@ -338,7 +338,7 @@ export default async function handler(req, res) {
     if(op==='mywaypilot'){
       if(!beschermd(req))return res.status(403).json({ok:false});
       const action=q('actie')||'inspect',market=q('markt')||'uk';
-      if(!['uk','us'].includes(market)||!['inspect','prepare','launch','finish'].includes(action))return res.status(400).json({ok:false});
+      if(!['uk','us'].includes(market)||!['inspect','prepare','launch','finish','b2b-prepare','b2b-launch','b2b-inspect'].includes(action))return res.status(400).json({ok:false});
       if(action==='prepare'||action==='launch'){
         const {leesVoorstel}=await import('../lib/trend.js');
         if((await leesVoorstel('myway-contact-'+market+'-dec02'))?.status!=='ja')return res.status(409).json({ok:false,fout:'voorstel wacht op akkoord'});
