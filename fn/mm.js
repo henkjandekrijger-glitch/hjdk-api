@@ -619,11 +619,12 @@ export default async function handler(req, res) {
       if (q('archiveer') || q('terug')) { const id = q('archiveer') || q('terug'); const u = await D.zetDash(kv, { project: id, archief: !!q('archiveer') }, 'dashboard'); if (!u.ok) return res.status(400).json(u); melding = { id, aan: !!q('archiveer') }; }
       if (q('vorm') === 'toestel') { const s=await DS.leesDashboardSessie(kv,req);return res.status(200).json({ok:true,toestel:!!s,sessie:!!s,telegram:false}); }
       if(q('vorm')==='sturing' && q('dag')) { const O=await import('../lib/outcome-regie.js');const u=await O.leesDagPrognoses(kv,String(q('dag')));const id=String(q('project')||'');return res.status(u.ok?200:400).json({...u,...(u.rijen?{rijen:id?u.rijen.filter(r=>r.id===id):u.rijen}:{})}); }
-      const d = await D.dashData(kv, { dagen: q('dagen') || q('periode'), alleenLezen:['sturing','continuiteit'].includes(q('vorm')) });
+      const d = await D.dashData(kv, { dagen: q('dagen') || q('periode'), alleenLezen:['sturing','continuiteit','outputregie'].includes(q('vorm')) });
+      if(q('vorm')==='outputregie'){const id=String(q('project')||''),ref=String(q('ref')||'');return res.status(200).json({gemaakt:d.gemaakt,...d.sturing.outputregie,projecten:d.sturing.rijen.filter(r=>!id||r.id===id).map(r=>({project:r.id,doel:r.doel,output:(r.output?.inzet||[]).filter(x=>!ref||x.ref===ref)})),...(id&&ref?{historie:d.outputRegie?.[id]?.[ref]||null}:{})});}
       if(q('vorm')==='continuiteit'){const C=await import('../lib/continuiteit.js');return res.status(200).json(C.continuiteitData(d,Date.now(),String(q('account')||'chatgpt')));}
       if(q('vorm')==='sturing'){
         const O=await import('../lib/outcome-regie.js');let bewaard=null;
-        if(q('bewaar')==='1'){bewaard=await O.bewaarDagPrognose(kv,d);d.sturing=O.maakSturing(d,await O.leesOutcomeRegie(kv),d.vol);const P=await import('../lib/projectregie.js');P.koppelProjectRegie(d,await P.leesProjectRegie(kv));}
+        if(q('bewaar')==='1'){bewaard=await O.bewaarDagPrognose(kv,d);d.sturing=O.maakSturing(d,await O.leesOutcomeRegie(kv),d.vol);const P=await import('../lib/projectregie.js');P.koppelProjectRegie(d,await P.leesProjectRegie(kv));const R=await import('../lib/output-regie.js');R.koppelOutputRegie(d,d.outputRegie||{});if(d.outputRegie===null)d.sturing.outputregie.onbereikbaar=true;}
         const id=String(q('project')||'');const C=await import('../lib/continuiteit.js');return res.status(bewaard?.ok===false?503:200).json({...d.sturing,rijen:id?d.sturing.rijen.filter(r=>r.id===id):d.sturing.rijen,continuiteit:C.continuiteitData(d),...(bewaard?{bewaard}:{})});
       }
       if (q('vorm') === 'rooster') return res.status(200).json({ ok: true, rooster: T.roosterStand(d.taken || { taken: [] }) });
