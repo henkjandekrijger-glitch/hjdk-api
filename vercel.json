@@ -384,6 +384,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/news","has":[{"type":"host","value":"hjdk-api-henq.vercel.app"}],"destination":"/api/home?op=kranten"},
     {
       "source": "/robots.txt",
       "has": [
@@ -3265,6 +3266,7 @@
     }
   },
   "redirects": [
+    {"source":"/news","has":[{"type":"host","value":"hnkjn.me"}],"destination":"https://hjdk-api-henq.vercel.app/news","permanent":false},
     {
       "source": "/",
       "has": [

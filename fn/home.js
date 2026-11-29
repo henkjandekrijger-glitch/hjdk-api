@@ -19,6 +19,10 @@ const THEMAS = [['keuken-klein', 'Slim kiezen voor een kleine keuken'], ['huisho
 const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export default async function handler(req, res) {
+  if (req.query?.op === 'kranten' || new URL(req.url, 'https://hjdk-api-henq.vercel.app').searchParams.get('op') === 'kranten') {
+    const { kranten } = await import('../lib/kranten-feed.js');
+    return kranten(req, res);
+  }
   try { const host = String(req.headers.host || ''); if (host && !/vercel\.app$|^localhost/.test(host)) { const kz = (await import('./kz.js')).default; return kz(req, res); } } catch (e) {} /* eigen domein: keuzehulp; faalt dat, dan gewoon deze pagina */ /* eigen domein (keuzehulp): startpagina = keuzehulp-overzicht */
   res.setHeader('cache-control', 'public, max-age=300');
   const html = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yoors Keuzehulp — korte productgidsen voor een klein huis</title>
