@@ -1,5 +1,15 @@
 # Werkafspraak voor elke chat in deze repo
 
+## Outcome, output, lekken en dagverwachting (Henkjan, 28 nov 2026)
+
+Het dashboard toont per project Doel, Nu, Verwacht op de einddatum, Tekort en één concrete vervolgstap. “Outcome = Output − Lekken” is het stuurprincipe; reken alleen met dezelfde eenheid en periode. Output telt niet automatisch als resultaat. Eén getal, één meetlat, één termijn; tests, eigen gebruik, bots, kosten, bron en meetdekking expliciet.
+
+Lees bij projectwerk ook `/api/mm/dashboard?vorm=sturing&project=<id>` en de werkwijze op `/api/mm/dashboard?vorm=sturing&protocol=1`. Nieuwe doelversie: voorstel met meetcontract → echte onafhankelijke eerste reviews van strategie, uitvoering en datacontrole → Henkjan stelt vast in de bestaande beveiligde browsersessie. Bewaar bezwaren; geen meerderheid of verzonnen agents als bewijs van haalbaarheid. Een voorstel vervangt geen bestaand doel. Ook de API kan geen persoonlijke doelkeuze maken.
+
+De bestaande roosterronde om 08:17 Curaçao legt dagelijks de oorspronkelijke verwachting vast. `vorm=sturing&bewaar=1` is idempotent per dag en doelversie; `&dag=YYYY-MM-DD` leest die oorspronkelijke historie. Ontbrekende vergelijkbare metingen geven onbekend, geen nul, kanspercentage of schijnbaar precieze groeilijn. Registreer gesloten metingen en voorwaardelijke scenario’s via `outcome` (lib/outcome-regie.js). Pas output of een aangetoond lek aan zodra bewijs dat rechtvaardigt; verlaag geen doel om de stand groen te maken. Hergebruik specialistische ramingen, maar royalty is geen nettowinst. Valuta en uitkomsteenheden niet optellen. Lees en vergelijk ook werkelijk behaalde uitkomsten met eerdere voorspellingen; overschrijf die eerdere voorspelling nooit.
+
+De voorkant is lib/executive-ui.js met lib/executive-client.js: ronde invoer, werkende projectacties en broninformatie achter details. De oudere lijst blijft onder `vorm=lijst` beschikbaar. Opdrachten gaan naar de bestaande uitvoerders; wachtrij is geen uitvoering. Beperk dubbel werk en nieuwe vragen aan Henkjan.
+
 ## Geen extra Telegram-koppeling (Henkjan, 28 nov 2026; nieuwste opdracht)
 
 "Ik heb daar nooit om gevraagd skip telegram." Deze opdracht vervangt de eerdere verplichte toestelcode. De bestaande Vercel-login blijft de toegangspoort. De pagina maakt automatisch een eigen browsersessie en CSRF-token; persoonlijke wijzigingen vereisen een POST met die sessie, de juiste oorsprong en het token. Alleen API-/teamsleutels of GET-acties zijn nooit een persoonlijke bevestiging. Geen Telegram-code vragen, versturen of opnieuw als taak aanbieden. Oude koppeltaken zijn vervallen. Code: lib/dashboard-session.js en fn/mm.js. Gewone bestaande meldingen zijn hiermee niet gewijzigd.

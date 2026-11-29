@@ -553,7 +553,12 @@ export default async function handler(req, res) {
         if (!cron && !beschermd(req)) return res.status(403).json({ ok: false, fout: 'alleen de beschermde host of het echte cron-geheim' });
         const T = await import('../lib/taken.js'); res.setHeader('cache-control', 'no-store');
         const u = q('droog') === '1' ? { ok: true, droog: true } : await T.vulRooster(kv);
-        return res.status(200).json({ ...u, rooster: T.roosterStand(await T.leesTaken(kv)) });
+        let prognose = null;
+        if(q('droog') !== '1'){
+          try { const D=await import('../lib/dashboard.js'),O=await import('../lib/outcome-regie.js');const stand=await D.dashData(kv,{alleenLezen:true});prognose=await O.bewaarDagPrognose(kv,stand); }
+          catch { prognose={ok:false,fout:'De dagprognoses konden niet worden vastgelegd. Controleer de bronnen en probeer opnieuw.'}; }
+        }
+        return res.status(prognose?.ok===false?503:200).json({ ...u, rooster: T.roosterStand(await T.leesTaken(kv)), prognose });
       }
       if (req.method === 'POST' && !beschermd(req)) { // projecten zetten hun eigen voortgang bij vanuit de cloud (Henkjan 25 nov: "onafh comp en account"): alleen zet, met de gedeelde team-sleutel
         const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, ''); const given = [req.headers['x-hjdk-token'], bearer].filter(Boolean);
@@ -585,11 +590,18 @@ export default async function handler(req, res) {
       if (q('leerprompt') === 'vorige') { const u = await D.vorigeLeerprompt(kv); if (!u.ok) return res.status(400).json(u); }
       if (q('vorm') === 'skill') { const t = D.skillTekst(String(q('naam') || '')); res.setHeader('content-type', 'text/markdown; charset=utf-8'); return t ? res.status(200).send(t) : res.status(404).send('skill niet gevonden; overzicht: ' + D.SKILLS.map(s => s.naam).join(', ')); }
       if (q('vorm') === 'leerprompt') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send((await D.leesLeerprompt(kv)).tekst + '\n'); }
+      if (q('vorm') === 'sturing' && q('protocol') === '1') { const W=await import('../lib/outcome-werkwijze.js');res.setHeader('content-type','text/plain; charset=utf-8');return res.status(200).send(W.OUTCOME_WERKWIJZE); }
       if (q('zet')) { let b = null; try { b = JSON.parse(q('zet')); } catch (e) {} const u = b && typeof b === 'object' ? (T.isTaken(b) && !b.project ? await T.zetTaken(kv, b, q('wie') || '') : await D.zetDash(kv, b, q('wie') || '')) : { ok: false, fout: 'zet=<JSON> met project en de velden die veranderen' }; return res.status(u.ok ? 200 : 400).json(u); }
       let melding = null; // archiveren en terugzetten met één tik op de pagina (Henkjan 25 nov)
       if (q('archiveer') || q('terug')) { const id = q('archiveer') || q('terug'); const u = await D.zetDash(kv, { project: id, archief: !!q('archiveer') }, 'dashboard'); if (!u.ok) return res.status(400).json(u); melding = { id, aan: !!q('archiveer') }; }
       if (q('vorm') === 'toestel') { const s=await DS.leesDashboardSessie(kv,req);return res.status(200).json({ok:true,toestel:!!s,sessie:!!s,telegram:false}); }
-      const d = await D.dashData(kv, { dagen: q('dagen') || q('periode') });
+      if(q('vorm')==='sturing' && q('dag')) { const O=await import('../lib/outcome-regie.js');const u=await O.leesDagPrognoses(kv,String(q('dag')));const id=String(q('project')||'');return res.status(u.ok?200:400).json({...u,...(u.rijen?{rijen:id?u.rijen.filter(r=>r.id===id):u.rijen}:{})}); }
+      const d = await D.dashData(kv, { dagen: q('dagen') || q('periode'), alleenLezen:q('vorm')==='sturing' });
+      if(q('vorm')==='sturing'){
+        const O=await import('../lib/outcome-regie.js');let bewaard=null;
+        if(q('bewaar')==='1'){bewaard=await O.bewaarDagPrognose(kv,d);d.sturing=O.maakSturing(d,await O.leesOutcomeRegie(kv),d.vol);}
+        const id=String(q('project')||'');return res.status(bewaard?.ok===false?503:200).json({...d.sturing,rijen:id?d.sturing.rijen.filter(r=>r.id===id):d.sturing.rijen,...(bewaard?{bewaard}:{})});
+      }
       if (q('vorm') === 'rooster') return res.status(200).json({ ok: true, rooster: T.roosterStand(d.taken || { taken: [] }) });
       if (q('vorm') === 'json') return res.status(200).json(d);
       if (q('vorm') === 'coach') { const E = await import('../lib/executive.js');const s=await DS.leesDashboardSessie(kv,req);return res.status(200).json({ ...E.executiveData(d), sessie:!!s }); }

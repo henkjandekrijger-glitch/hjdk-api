@@ -77,3 +77,18 @@ test('stijl, custom listbox, veilige tekst en uitvoerbare browsercode',()=>{
 test('stil akkoord en een menselijke coachkeuze gebruiken hetzelfde slot',async()=>{
  const kv=memory();await seed(kv);await kv.raw(['SET','mm:dash:coachslot','menselijke-keuze','NX','EX','20']);assert.equal(await stilSweep(kv,nu),0);assert.equal(JSON.parse(await kv.raw(['HGET','mm:dash:chats','kdp|oud'])).wacht.length,1);
 });
+
+test('herhaald klikken op dezelfde lopende opdracht maakt geen dubbele taak',async()=>{
+ const kv=memory(),o={actie:'bericht',project:'kdp',tekst:'Controleer complete kostendekking voor de nettowinstprognose.'};
+ const one=await coachActie(kv,o,'Henkjan',nu,{henkjan:true}),two=await coachActie(kv,o,'Henkjan',nu+1000,{henkjan:true});
+ assert.equal(one.ok,true);assert.equal(two.ok,true);assert.equal(one.taak,two.taak);assert.match(two.bericht,/geen dubbele/);assert.equal((await leesTaken(kv,nu+2000)).taken.length,1);
+});
+
+test('een uitvoerder kan uitsluitend herkenbare brongebonden coaching toevoegen, zonder keuzes te veranderen',async()=>{
+ const kv=memory();await kv.set(COACH_KEY,{focus:'kdp',detail:'kort',parkeer:{bewaard:{project:'kdp'}},events:[],berichten:[]});
+ const rapport={dag:'2026-11-28',tekst:'KDP: kostendekking ontbreekt. Eerst alle gesloten bronregels aansluiten.',bron:'https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=sturing',project:'kdp'};
+ assert.equal((await zetTaken(kv,{coachrapport:{...rapport,dag:'2026-11-29'}},'data-agent',nu)).ok,false);
+ assert.equal((await zetTaken(kv,{coachrapport:rapport},'data-agent',nu)).ok,true);
+ assert.equal((await zetTaken(kv,{coachrapport:rapport},'data-agent',nu+1000)).bestaand,true);
+ const p=await leesCoach(kv);assert.equal(p.focus,'kdp');assert.ok(p.parkeer.bewaard);assert.equal(p.events.length,0);assert.equal(p.berichten.length,1);assert.equal(p.berichten[0].rol,'coach');assert.equal(p.berichten[0].wie,'data-agent');assert.equal((await leesTaken(kv,nu)).taken.length,0);
+});
