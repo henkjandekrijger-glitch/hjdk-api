@@ -27,3 +27,9 @@ De aanvullende bron Kadoly titels (Merchant Center 5876502305, bron 10802261974,
 ## Kansen zonder product (voor de inkoop, niet voor titels)
 
 Demand Radar NL+BE per maand, 28 nov 2026, waar de winkel nog niets voor heeft: hanglamp eettafel 24.100, horloge heren 32.500 en dames 17.700, tulpenvaas 10.490, aroma diffuser 8.500, wasmand 3 vakken 7.320, boeket kunstbloemen 7.190, sierkussens voor op de bank 5.400.
+
+## Uitbreiding 29 november, taak p3eldp
+
+De stilgevallen claim is overgenomen na bron- en historiecontrole. De eerste 152 titels dateren van 28 november; er was nog geen uitbreiding op 29 november. Actuele kandidaten: 710 arm-b-producten, 559 zonder titel (oude taak noemde 716; veranderde voorraad is geen levering). Deze batch voegt 25 titels toe, hoogste ontbrekende marges eerst, minimum EUR2,55. Alleen feiten uit de actuele winkeltitel en merk, geen nieuw materiaal of goudgehalte afgeleid. Bij twijfel alleen zekere feiten behouden. 28 aanvullende arm-a-IDs boven dezelfde margegrens toegevoegd; bestaande controle blijft behouden. Bewaar batches apart: later toegevoegde producten hebben minder blootstellingsdagen.
+
+Vooraf: CSV152→177 na productiecontrole; dit is een feedscenario, geen verkeers- of koopvoorspelling. Dagtoets30nov13:00UTC: aanvullende bron en daadwerkelijke Google-opname apart; weektoets6dec22:30UTC: vergelijkbare gratis vertoningen/kliks, productdagen en echte toegeschreven organische aankopen. Geen winnaar na7dagen; oorspronkelijke proef13dec en deze batch pas na14volledige blootstellingsdagen beoordelen. Ontbrekende providerdata is onbekend. Eén productiepush voor deze batch; resterende titels blijven bij dezelfde bestaande taak, hoogstens100nieuwe per dag, geen herhaling van deze25. Batch-IDs/nulmeting staan onder batches in het JSON-bestand.
