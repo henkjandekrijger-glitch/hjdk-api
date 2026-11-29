@@ -605,7 +605,15 @@ export default async function handler(req, res) {
           if (fb.taak != null) b = { taak: { tekst: String(fb.taak), project: fb.p, account: fb.acc, zwaarte: fb.zw } };
           else { try { b = JSON.parse(String(fb.doe)); } catch (e) {} if (b && b.antwoord && typeof b.antwoord === 'object' && fb.tekst) b.antwoord.tekst = String(fb.tekst); if (b && b.vervolg && typeof b.vervolg === 'object' && fb.tekst) b.vervolg.tekst = String(fb.tekst); }
           const u = b && typeof b === 'object' && T.isTaken(b) ? await T.zetTaken(kv, b, 'Henkjan', undefined, { henkjan: true }) : { ok: false, fout: 'onbekende actie' };
-          if (fb.format === 'json') { if (!u.ok) return res.status(400).json(u); if(u.geenStand)return res.status(200).json(u); const E = await import('../lib/executive.js'); const fresh = await D.dashData(kv); return res.status(200).json({ ...u, stand: E.executiveData(fresh) }); }
+          let intakeStand=null;
+          const invoer=b?.coach?.actie==='bericht'?b.coach:b?.taak;
+          if(u.ok&&u.taak&&invoer?.tekst){
+            const {planBijBericht}=await import('../lib/opdrachtplan.js');
+            intakeStand=await D.dashData(kv);
+            const plan=await planBijBericht(kv,u.taak,String(invoer.tekst),String(invoer.project||''),intakeStand);
+            intakeStand.opdrachtplannen={...intakeStand.opdrachtplannen,[u.taak]:plan};
+          }
+          if (fb.format === 'json') { if (!u.ok) return res.status(400).json(u); if(u.geenStand)return res.status(200).json(u); const E = await import('../lib/executive.js'); const fresh = intakeStand||await D.dashData(kv); return res.status(200).json({ ...u, ...(intakeStand?{plan:intakeStand.opdrachtplannen[u.taak]}:{}), stand: E.executiveData(fresh) }); }
           const m = !u.ok ? { f: fb.taak != null ? 'typ in een paar woorden wat er moet gebeuren' : String(u.fout || 'fout').slice(0, 160) } : (b.taak || b.vervolg) ? { m: 'taak' } : u.weg ? { m: 'weg', ids: u.weg.join(',') } : u.terug ? { m: 'terug' } : b.antwoord ? { m: b.antwoord.weg ? 'weg1' : 'antw' } : b.terugdraai ? { m: 'terugdraai' } : { m: 'gewoon' };
           res.statusCode = 303; res.setHeader('location', '/dashboard?' + new URLSearchParams(m).toString() + (b && b.gewoonte ? '#geleerd' : '#taken')); return res.end(); } }
       if (req.method === 'POST') { const b = leesJson(req.body) || {}; if (b.leerprompt == null) return res.status(400).json({ ok: false, fout: 'leerprompt ontbreekt' }); const u = await D.zetLeerprompt(kv, b.leerprompt, 'Henkjan (dashboard)'); return res.status(u.ok ? 200 : 400).json(u); }
