@@ -72,7 +72,7 @@ test('veranderd of afgehandeld besluit wordt opnieuw opgehaald',async()=>{
 });
 test('stijl, custom listbox, veilige tekst en uitvoerbare browsercode',()=>{
  const d=dataset();d.projecten[0].naam='</script><script>alert(1)</script>';const h=executiveHtml(d,{toestel:true});
- assert.ok(h.includes('--ink:#111'));assert.ok(h.includes('role="listbox"')&&h.includes('role="combobox"'));assert.ok(!h.includes('<select'));assert.ok(h.includes('Eén goede beslissing tegelijk'));assert.ok(!h.includes('</script><script>alert(1)</script>'));assert.ok(h.includes('data-mode="schoon"')&&h.includes('Volledig overzicht'));assert.doesNotThrow(()=>new Script(EXECUTIVE_SCRIPT));
+ assert.ok(h.includes('--ink:#000'));assert.ok(h.includes('role="listbox"')&&h.includes('role="combobox"'));assert.ok(!h.includes('<select'));assert.ok(h.includes('Eén goede beslissing tegelijk'));assert.ok(!h.includes('</script><script>alert(1)</script>'));assert.ok(h.includes('data-mode="schoon"')&&h.includes('Volledig overzicht'));assert.doesNotThrow(()=>new Script(EXECUTIVE_SCRIPT));
 });
 test('stil akkoord en een menselijke coachkeuze gebruiken hetzelfde slot',async()=>{
  const kv=memory();await seed(kv);await kv.raw(['SET','mm:dash:coachslot','menselijke-keuze','NX','EX','20']);assert.equal(await stilSweep(kv,nu),0);assert.equal(JSON.parse(await kv.raw(['HGET','mm:dash:chats','kdp|oud'])).wacht.length,1);
