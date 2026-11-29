@@ -335,6 +335,18 @@ export default async function handler(req, res) {
       if (r && r.ok && /^https:\/\/(accounts\.google\.com\/|[a-z0-9.-]+\.vercel\.app\/api\/gads\/auth\/start\?n=[a-f0-9]{32}$)/.test(String(r.link || ''))) { /* de link gaat eerst langs propellerads-mcp (eenmalige nonce), die stuurt door naar Google */ res.setHeader('location', r.link); return res.status(302).end(); }
       return res.status(502).json({ ok: false, fout: (r && r.fout) || 'geen inloglink' });
     }
+    if(op==='mywaypilot'){
+      if(!beschermd(req))return res.status(403).json({ok:false});
+      const action=q('actie')||'inspect',market=q('markt')||'uk';
+      if(!['uk','us'].includes(market)||!['inspect','prepare'].includes(action))return res.status(400).json({ok:false});
+      if(action==='prepare'){
+        const {leesVoorstel}=await import('../lib/trend.js');
+        if((await leesVoorstel('myway-contact-'+market+'-dec02'))?.status!=='ja')return res.status(409).json({ok:false,fout:'voorstel wacht op akkoord'});
+      }
+      const upstream=await fetch('https://propellerads-mcp.vercel.app/api/myway-pilot',{method:'POST',headers:{'content-type':'application/json','x-shop-sleutel':process.env.SHOP_SLEUTEL||''},body:JSON.stringify({action,market}),signal:AbortSignal.timeout(165000)});
+      res.setHeader('Cache-Control','no-store');
+      return res.status(upstream.status).json(await upstream.json());
+    }
     if (op === 'propellerarchief') {
       if (!beschermd(req)) return res.status(403).json({ok:false,fout:'beschermde host vereist'});
       const A = await import('../lib/propeller-archief.js');
