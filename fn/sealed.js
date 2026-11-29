@@ -20,7 +20,7 @@ import { chatStart, chatEv, chatVrij, chatVraag, chatStand, chatStandTekst, chat
 import { berichten, HAIKU, SONNET } from '../lib/ai.js';
 import { gwStap, gwStand, gwProef, gwPagina, gwVoorstelProef, gwStatusPagina, gwKaart, gwTrek, gwBewaking, openPills, geoUit, TALEN as GW_TALEN } from '../lib/sealed-gw.js';
 import { helperStand, helperActie, helperPagina, ontwerpPagina } from '../lib/sealed-helper.js';
-import { agentActie, agentPagina, AGENT_PROTOCOL } from '../lib/sealed-agent.js';
+import { agentActie, agentPagina, AGENT_PROTOCOL, lokaleAntwoordlink } from '../lib/sealed-agent.js';
 import { GROWTH_SCRIPT } from '../lib/sealed.js';
 import { sitemap, ROBOTS, llms, zichtJson, LOGO_SVG, INDEXNOW_KEY, BASE, HOST, url } from '../lib/sealed.js';
 
@@ -131,6 +131,20 @@ export default async function handler(req, res) {
       if(!mailbox?.mail)continue;
       const brief=rec.kaart;
       eligible.push({id:rec.id,city,expires:rec.expires,titel:brief.titel,zoekt:brief.zoekt,wanneer:brief.wanneer,mits:brief.mits,criteria:brief.criteria,reacties:(await kv.get('gw:reacties:'+rec.id)||[]).length});
+    }
+    if(q.has('slot')){
+      const item=eligible.find(x=>x.id===q.get('case'));
+      const rec=item && records.find(x=>x?.id===item.id);
+      const invite=rec && await lokaleAntwoordlink(kv,rec,q.get('slot')||'');
+      if(!invite)return stuur(res,404,'application/json','{"ok":false}','no-store');
+      if(req.method==='POST'){
+        if(req.headers.origin && req.headers.origin!=='https://hjdk-api-henq.vercel.app')return stuur(res,403,'application/json','{"ok":false}','no-store');
+        const body=await leesBody(req);
+        if(!/^[a-f0-9]{8,40}$/.test(body.gmailMessageId||'') || typeof body.tekst!=='string' || body.tekst.length>8000)return stuur(res,400,'application/json','{"ok":false}','no-store');
+        const antwoord=await agentActie(kv,{actie:'antwoord',token:invite.link.split('#')[1],requestId:'gmail-'+body.gmailMessageId,actor:'bedrijf',omschrijving:body.tekst},{mailOntvangen:true});
+        return stuur(res,antwoord.ok?200:400,'application/json',JSON.stringify(antwoord),'no-store');
+      }
+      return stuur(res,200,'application/json',JSON.stringify(invite),'no-store');
     }
     return stuur(res,200,'application/json',JSON.stringify({eligible}),'no-store');
   }
