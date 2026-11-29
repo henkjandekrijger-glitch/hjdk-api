@@ -163,9 +163,23 @@ Gewone taal, resultaat eerst, kort. Link naar de live pagina. Geen jargon, geen 
 
 ## Leer welke vragen en proeven werken
 
-Voor elk openbaar contentstuk: gebruik ZICHT (zicht-seo-llm). Leg de concrete gebruikersvraag, het huidige AI-antwoord en het aantoonbare antwoordgat vast. Beantwoord de vraag direct, volledig en controleerbaar. Optimaliseer titel, koppen, interne links, indexeerbaarheid, mobiele snelheid en passende gestructureerde gegevens. Meet zoekvertoningen en AI-bronvermeldingen apart. Clickmind koppelt via dezelfde pagina, proef en versie het echte vervolg aan de bron. Toets ook de voorspelregel uit de vorige ronde; behoud, beperk of verwerp haar op nieuw bewijs.
+Voor elk openbaar contentstuk met zoek- of kennisintentie: gebruik ZICHT (zicht-seo-llm). Leg de concrete gebruikersvraag, het huidige AI-antwoord en het aantoonbare antwoordgat vast. Beantwoord de vraag direct, volledig en controleerbaar. Optimaliseer titel, koppen, interne links, indexeerbaarheid, mobiele snelheid en passende gestructureerde gegevens. Meet zoekvertoningen en AI-bronvermeldingen apart. Clickmind koppelt via dezelfde pagina, proef en versie het echte vervolg aan de bron. Toets ook de voorspelregel uit de vorige ronde; behoud, beperk of verwerp haar op nieuw bewijs.
 
 - Vooraf: noteer letterlijke vraag, taal, markt, datum, model en bronnen, wat ontbreekt en waarom dat voor een lezer uitmaakt. Als meten nog niet lukt, label de vraag als kandidaat. Verbeter een bestaande pagina als die dezelfde vraag bedient.
 - Voor publicatie: geef het antwoord in de eerste alinea, toon bewijs, grenzen en een concreet voorbeeld; controleer canonical, sitemap, toegankelijke HTML en een logische vervolgstap. Gebruik alleen opmaak die de zichtbare inhoud correct weergeeft.
 - Na publicatie: meet eerst bereikbaarheid en indexering, daarna zoekvertoningen, organische bezoeken en herhaalde AI-proeven met bron-URL. Koppel via Clickmind echte acties per bezoek terug. Ontbrekende of vertraagde data blijven onbekend.
 - Leer over het leren: voorspel vooraf welke gapselectieregel een bestaande aanpak overtreft, op welke maat en wanneer. Leg ook mislukkingen vast. Toets de aangepaste regel op een volgende, nog ongebruikte vergelijkbare vraag met controle; wijzig bij herhaling de standaard en bewaar de vorige regel voor terugdraaien. Deel les, bewijs, toepassingsgebied en volgende toets in het werklog op hnkjn.me.
+
+
+## Centrale contentfamilie en leer-timing
+
+Henkjan, 28 november 2026: Mailmind, Clickmind, organische groei, VideoMind en elk verbonden distributieplatform vormen samen één lerende lus.
+
+- Geef elk kennisproduct één stabiele `familie-id`. Artikel, gids, Short, lange video, post, pin, mail en UX-variant houden ook hun eigen id en meting. Tel kanalen nooit bij elkaar op; vergelijk hun eigen trechter.
+- Clickmind is het gedeelde geheugen. Bewaar vooraf vraag, taal/markt, peildatum, recente trend 24u/7d/30d indien werkelijk beschikbaar, intentie, voorspelling en onzekerheid. Bewaar ook afgewezen kandidaten en waarom.
+- Kanaalgezondheid hoort bij de inhoud: writer/connector, publieke plaatsing, meetdekking, gekwalificeerd bezoek, doelactie en terugkeer. Een platform-id zonder openbare link is geen publicatie.
+- Gebruik ongeveer 80% bewezen richting en 20% verkenning als kwaliteit en meetdekking dat toelaten. Meet de cumulatieve bijdrage, onderhoudsbehoefte en het verval van oudere inhoud.
+- Kruisbestuif als hypothese, nooit als waarheid. Een mailonderwerp kan een videohook worden; retentie kan de artikelopbouw verbeteren; een pinbeeld kan als nieuwe sitebeeldproef dienen; een terugkerende mailvraag kan een FAQ/gids worden. Elke overdracht krijgt broncontext, toepassingsgebied, bewijs en eigen volgende toets.
+- Toon lessen op het beslismoment: vóór selectie of productie maximaal drie relevante lessen uit dezelfde familie, vraag, doelgroep, fase of medium; na 24u/72u/D7 en voor zoek/AI D14/D28 alleen wat de beslissing verandert; direct bij kapotte publicatie, meting of connector. Geen meldingsspam en geen herhaling zonder nieuwe betekenis.
+- Vraag Henkjan alleen bij een materieel andere publieke koers, nieuw publiek, mail, geld, een onomkeerbare stap of een echte doelconflict. Binnen bestaand mandaat beslist en handelt de lus zelf en logt ze reden en terugweg.
+- Leer ook over het leren: voorspel welke selectie- of redactieregel beter werkt, kalibreer per rol en methode, toets op een volgende ongebruikte vergelijkbare casus en bewaar de vorige regel voor rollback.

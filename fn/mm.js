@@ -208,7 +208,7 @@ export default async function handler(req, res) {
       const sleutel = given.some(g => [process.env.ZICHT_TOKEN, process.env.GADS_TOKEN, process.env.HJDK_TOKEN].filter(Boolean).includes(g)); /* andere projecten lezen en melden met de gedeelde team-sleutel */
       if (!(isCron || beschermd(req) || sleutel)) return res.status(403).json({ ok: false, fout: 'alleen de beschermde vercel.app-host of de team-sleutel' });
       if (op === 'briefing') { // lezen vóór je iets maakt: ?medium=&project=&doel=[&vorm=json]
-        const b = await P.briefing({ medium: q('medium'), project: q('project'), doel: q('doel'), dagen: Math.min(180, Number(q('dagen')) || 90) }); if (!b.ok) return res.status(400).json(b);
+        const b = await P.briefing({ medium: q('medium'), project: q('project'), doel: q('doel'), familie: q('familie'), dagen: Math.min(180, Number(q('dagen')) || 90) }); if (!b.ok) return res.status(400).json(b);
         if (q('vorm') === 'json') return res.status(200).json(b);
         res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(b.tekst + '\n');
       }

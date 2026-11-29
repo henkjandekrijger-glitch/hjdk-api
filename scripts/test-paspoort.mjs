@@ -19,6 +19,11 @@ const v = P.vorm('Sinterklaas voor hem / Houten kaart, 92 x 69 cm, €99,95');
 ok(v.prijs === 'ja' && v.getal === 'ja' && v.vraag === 'nee', 'vorm: prijs en getal herkend');
 ok(P.regelCheck(P.schoon({ medium: 'propeller', project: 'kadoly', titel: 'Sinterklaas voor hem', tekst: 'Houten kaart, €99,95' }).stuk).includes('prijs in de advertentie'), 'vaste regel: prijs in een advertentie gemeld');
 ok(P.regelCheck(P.schoon({ medium: 'x', project: 'kadoly', tekst: 'Nu €99,95' }).stuk).length === 0, 'vaste regel geldt niet voor een post');
+const cf = P.schoon({ medium: 'youtube', project: 'curacao', doel: 'klik', familie: 'curacao-afval-2024', titel: 'Wat betekenen de afvalcijfers?', voorspelling: { bereik: 1000, bezoek: 12, lezen: 8, doel: 1, op: '2026-12-05', onzekerheid: 'nieuw format' } });
+ok(cf.ok && cf.stuk.familie === 'curacao-afval-2024' && cf.stuk.voorspelling.bezoek === 12 && /familie=curacao-afval-2024/.test(P.briefingUrl(cf.stuk)), 'contentfamilie en voorspelling staan in het gedeelde paspoort en de briefing-URL');
+const af = P.schoon({ medium: 'site', project: 'curacao', doel: 'klik', status: 'afgewezen', titel: 'Voetbal na piek', afwijsreden: 'evenement voorbij', afwijsbewijs: '30d daalt' });
+ok(af.ok && af.stuk.status === 'afgewezen' && af.stuk.afwijsreden === 'evenement voorbij', 'afgewezen kandidaat bewaart reden en bewijs');
+
 
 // ---- bronnen vullen ----
 const cr = (id, titel, haak, kliks, conv) => ({ id, vert: kliks * 150, kliks, kosten: kliks * 0.001, conv, conv2: 0, titel, tekst: 'cada mañana', beeld: '', cta: '', ai: { haak, emotie: 'nieuwsgierig', belofte: 'x' } });

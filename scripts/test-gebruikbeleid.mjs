@@ -69,3 +69,13 @@ test('automatic workers receive quality escalation and whole-platform guidance',
   assert.ok(!text.includes('Zo kost een lichte taak geen zwaar model'));
 });
 
+
+
+test('central learning loop joins channels, times lessons and gates steering', () => {
+  assert.ok(G.LEER_RONDE.includes('familie-id'));
+  assert.ok(G.LEER_RONDE.includes('24u, 72u en D7'));
+  assert.ok(G.LEER_RONDE.includes('Vraag Henkjan alleen'));
+  assert.ok(G.LEER_RONDE.includes('afgewezen kandidaten'));
+  assert.ok(G.LEER_RONDE.includes('80% bewezen richting en 20% verkenning'));
+  assert.ok(G.LEER_RONDE.includes('nieuws, cultuur of taal'));
+});
