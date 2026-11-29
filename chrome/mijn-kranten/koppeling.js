@@ -17,3 +17,10 @@ document.addEventListener('hnkjn-krant-lees',e=>{
     document.dispatchEvent(new CustomEvent('hnkjn-krant-tekst',{detail:JSON.stringify({id:ask.id,tekst:tekst||''})}));
   });
 });
+document.documentElement.dataset.krantenYoutube='1';
+document.addEventListener('hnkjn-yt-ophalen',()=>{
+  chrome.runtime.sendMessage({type:'subscriptions'}).catch(()=>({status:'tijdelijk',items:[]})).then(data=>{
+    document.dispatchEvent(new CustomEvent('hnkjn-yt-resultaat',{detail:JSON.stringify(data)}));
+  });
+});
+document.dispatchEvent(new Event('hnkjn-yt-klaar'));
