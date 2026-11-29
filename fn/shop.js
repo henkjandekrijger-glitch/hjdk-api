@@ -2142,9 +2142,32 @@ export default async function handler(req, res) {
       const selectie = kassaPeriode(orders, dagen, meetNu);
       const best = []; const herkomstHulp = { getRec: hj => kv.get(K.rec(hj)), zoekEm: async o => { const u = gebruikerVan(o); return (u.em || u.ph) ? await cmZoek(kv, u) : ''; }, bezoekVan: async o => { const u = gebruikerVan(o); if (!u.em) return null; const v = await kv.get('cmv:em:' + u.em); return v ? await kv.get('cmv:' + v) : null; } }; for (const o of selectie.orders.slice(0, 200)) { const hj = String(o.hj || '').replace(/[^a-z0-9]/gi, '').slice(0, 14); let rec = null; if (hj) { try { rec = await kv.get(K.rec(hj)); } catch (e) {} }
         const at = Date.parse(o.created_at || '') || null;
+        let bezoekmeting;
+        let hulp = herkomstHulp;
+        if (url.searchParams.get('bezoektijd') === '1') {
+          hulp = { ...herkomstHulp, bezoekVan: async order => {
+            const bezoek = await herkomstHulp.bezoekVan(order);
+            if (!bezoek) return bezoek;
+            const tot = Date.parse(order.paid_at || order.created_at || '');
+            const secondenVoorOrder = touch => {
+              const begin = Date.parse(touch?.at || '');
+              return Number.isFinite(begin) && begin <= tot ? Math.round((tot - begin) / 1000) : null;
+            };
+            const eerste = secondenVoorOrder(bezoek.ft);
+            const laatste = secondenVoorOrder(bezoek.lt);
+            bezoekmeting = {
+              secondenVanafEersteBron: eerste,
+              secondenVanafLaatsteBewaardeBron: laatste,
+              zelfdeGoogleKlikcode: eerste !== null && laatste !== null && bezoek.ft?.gclid && bezoek.lt?.gclid
+                ? bezoek.ft.gclid === bezoek.lt.gclid : null
+            };
+            return bezoek;
+          }};
+        }
+        const herkomst = await bronVan(o, hulp);
         best.push({ at: o.created_at || null, betaaldOm: o.paid_at || null, status: String(o.status || ''), shop: String(o.shop_status || ''), methode: String(o.payment_method || ''), bedrag: num(o.amount), verzend: o.shipping != null ? num(o.shipping) : null, product: String(o.product_id || '').slice(0, 30), stuks: num(o.quantity || 1),
           kenmerk: !!hj, gevonden: !!rec, net: rec ? rec.s : (o.ad_network || (hj ? '?' : 'geen')), plek: rec ? rec.z || null : null, toestel: rec ? rec.h || null : null, minNaKlik: rec && at && rec.at ? Math.round((at - rec.at) / 60000) : null, test: rec ? !!rec.t : null,
-          stappen: rec ? Object.keys(rec).filter(k => /^y[a-z0-9]{1,2}$/.test(k)).map(k => LET[k.slice(1)] || k).slice(0, 40) : null, herkomst: await bronVan(o, herkomstHulp) }); }
+          stappen: rec ? Object.keys(rec).filter(k => /^y[a-z0-9]{1,2}$/.test(k)).map(k => LET[k.slice(1)] || k).slice(0, 40) : null, herkomst, ...(bezoekmeting ? { bezoekmeting } : {}) }); }
       const samen = {}; for (const b of best) { const k = b.net || '?'; const o = samen[k] = samen[k] || { bestellingen: 0, betaald: 0, verlopen: 0, anders: 0, methodes: {} }; o.bestellingen++; if (/paid|betaald/i.test(b.status)) o.betaald++; else if (/expir|verlop/i.test(b.status)) o.verlopen++; else o.anders++; o.methodes[(b.methode || '-') + ':' + b.status] = (o.methodes[(b.methode || '-') + ':' + b.status] || 0) + 1; }
       res.setHeader('cache-control', 'no-store'); return res.status(200).json({ ok: true, dagen, periode: selectie.periode, orderselectie: selectie.selectie, toelichting: 'Bestellingen op aanmaaktijd binnen het UTC-tellervenster; stappen zijn gebeurtenissen, geen unieke checkoutcohort of betaalconversie.', perNet, bestellingen: { totaal: best.length, perNet: samen, feedFout, lijst: best } }); }
     if (op === 'whlead') { // 16 nov: aanmelding na een Meta-klik via Whop (Curacao.day, later Sealed Intent): eenmaal per aanmelding een 'lead' naar de Events API van het Whop-bedrijf van dat project
