@@ -761,6 +761,27 @@ export default async function handler(req, res) {
       const { logBij } = await import('../lib/handover.js');
       return res.status(200).json(await dbWacht(kv, { log: u => logBij(kv, { wie: 'dbwacht', tekst: (u.alarm ? 'ALARM database nog ' : 'database ') + u.voorPct + '% -> ' + u.naPct + '% (' + u.usedMB + ' van ' + u.maxMB + ' MB): ' + u.stappen.map(x => x.stap + ' ' + (x.weg || 0)).join(', ') }) }));
     }
+    if (op === 'mywayhalfuur') {
+      if (!beschermd(req) && !(process.env.CRON_SECRET && req.headers.authorization === 'Bearer '+process.env.CRON_SECRET)) return res.status(403).json({ok:false});
+      const {gwStand}=await import('../lib/sealed-gw.js');
+      const stand=await gwStand(kv), half=stand.ontmoetHalfuur, periode=half.sindsUTC;
+      const prefix='gw:myway:half:';
+      const bestaand=await kv.get(prefix+periode);
+      if(bestaand)return res.status(200).json(bestaand);
+      const vorige=new Date(Date.parse(periode+':00Z')-1800000).toISOString().slice(0,16);
+      const oud=await kv.get(prefix+vorige);
+      const cijfers=stand.trechter7d, vergelijkbaar=oud && oud.at.slice(0,10)===stand.bijgewerkt.slice(0,10);
+      const stappen=vergelijkbaar ? ['stap1','stap2','stap3'].map(k=>(cijfers[k]||0)-(oud.cijfers[k]||0)) : null;
+      const keuzes=half.keuzes, kies=(p)=>Object.entries(keuzes||{}).filter(([k])=>k.startsWith(p+':')).reduce((s,[,v])=>s+v,0);
+      const zinnen=['MyWay halfuur vanaf '+periode+' UTC.', stappen?'Nieuwe stappen sinds de vorige meting: '+stappen.join(' / ')+'.':'Eerste vergelijkbare meting nodig voor de wijziging per chatstap.',
+        keuzes?'Ontmoeten: '+(keuzes.open||0)+' starts, '+kies('purpose')+' antwoorden op de eerste vraag, '+kies('format')+' keuzes voor de manier van kennismaken.':'Meting ontmoetroute ontbreekt.',
+        'Lek in onderzoek: hoeveel bezoekers gaan door na de openingskeuze? De nieuwe route vraagt eerst date, gesprek, vriendschap of activiteit. Effect op doorpraten en wederzijds contact nog open.'];
+      const record={at:stand.bijgewerkt,periode,cijfers,stappen,ontmoeten:half,les:zinnen.join(' ')};
+      const {zetChat}=await import('../lib/dashboard.js');
+      await zetChat(kv,'sealed',{naam:'Dialogen per halfuur',waar:record.les,wacht:[],volgende:'Vergelijk vervolgantwoorden en bevestigde contacten na de wijziging.'},'myway-halfuur');
+      await kv.set(prefix+periode,record,{ex:30*86400});
+      return res.status(200).json(record);
+    }
     if (op === 'wachtuur') {
       res.setHeader('cache-control', 'no-store');
       const isCron = (process.env.CRON_SECRET && req.headers.authorization === 'Bearer ' + process.env.CRON_SECRET) || /vercel-cron/i.test(String(req.headers['user-agent'] || ''));
