@@ -1,5 +1,9 @@
 # Werkafspraak voor elke chat in deze repo
 
+## Proactieve continuïteit (Henkjan, 29 nov 2026)
+
+De bestaande centrale uurcontrole leest `/api/mm/dashboard?vorm=continuiteit`: stille uitvoering, oude wachttaken, verlopen plancontroles en output die aan nameting toe is. Lees maximaal drie relevante lessen; controleer eerdere levering en gebruik dezelfde taak/ronde. Claim en hartslag zijn aanwezigheid, geen output. Herstel binnen mandaat zelf of werk met de bestaande bevoegde uitvoerder; accountgebonden werk niet stilzwijgend overnemen. Bewaar ook een teruggegeven poging met reden, effect/onbekend en volgende toets. Verplaats een verlopen meetmoment pas na echte bron-/uitvoercontrole. Bij één persoonlijke blokkade werken overige toegestane stappen door. Geen aandacht van Henkjan betekent geen nieuwe toestemming. Geen extra cron, campagne of budget. MyWay levert beide bestaande gesloten halfuren via `halfuren`, een ontbrekend halfuur blijft null. De eerder getoonde nieuwe lekselectiemethode blijft voorstel totdat Henkjan haar besluit.
+
 ## Eenvoudige sturing en termgebruik (Henkjan, 29 nov 2026; nieuwste correcties)
 
 Geen Doelo/Goalo als zichtbaar productlabel; begrijp die woorden wel als interne synoniemen voor outcome/output/lekken. Hoofdscherm: alleen Outcome, Output, Lekken. Dag en Week compact bovenaan; maand/kwartaal achter één uitklapregel als onderbouwd scenario, geen verzonnen of stilzwijgend vastgestelde doelen. Toon geplande en geleverde output apart, welk lek nu wordt hersteld, eigenaar en levermoment. Tempo heeft versnellen én vertragen voor output en lekherstel. Eén persoonlijke CSRF-actie bewaart de wens en hergebruikt één open regietaak; géén automatische budgetverhoging, nieuwe campagne of groei-/leveringsclaim. Onbekende dagdoelen blijven zichtbaar nog af te spreken. Gebruik bestaande rondes.

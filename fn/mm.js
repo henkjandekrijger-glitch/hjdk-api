@@ -619,11 +619,12 @@ export default async function handler(req, res) {
       if (q('archiveer') || q('terug')) { const id = q('archiveer') || q('terug'); const u = await D.zetDash(kv, { project: id, archief: !!q('archiveer') }, 'dashboard'); if (!u.ok) return res.status(400).json(u); melding = { id, aan: !!q('archiveer') }; }
       if (q('vorm') === 'toestel') { const s=await DS.leesDashboardSessie(kv,req);return res.status(200).json({ok:true,toestel:!!s,sessie:!!s,telegram:false}); }
       if(q('vorm')==='sturing' && q('dag')) { const O=await import('../lib/outcome-regie.js');const u=await O.leesDagPrognoses(kv,String(q('dag')));const id=String(q('project')||'');return res.status(u.ok?200:400).json({...u,...(u.rijen?{rijen:id?u.rijen.filter(r=>r.id===id):u.rijen}:{})}); }
-      const d = await D.dashData(kv, { dagen: q('dagen') || q('periode'), alleenLezen:q('vorm')==='sturing' });
+      const d = await D.dashData(kv, { dagen: q('dagen') || q('periode'), alleenLezen:['sturing','continuiteit'].includes(q('vorm')) });
+      if(q('vorm')==='continuiteit'){const C=await import('../lib/continuiteit.js');return res.status(200).json(C.continuiteitData(d,Date.now(),String(q('account')||'chatgpt')));}
       if(q('vorm')==='sturing'){
         const O=await import('../lib/outcome-regie.js');let bewaard=null;
         if(q('bewaar')==='1'){bewaard=await O.bewaarDagPrognose(kv,d);d.sturing=O.maakSturing(d,await O.leesOutcomeRegie(kv),d.vol);const P=await import('../lib/projectregie.js');P.koppelProjectRegie(d,await P.leesProjectRegie(kv));}
-        const id=String(q('project')||'');return res.status(bewaard?.ok===false?503:200).json({...d.sturing,rijen:id?d.sturing.rijen.filter(r=>r.id===id):d.sturing.rijen,...(bewaard?{bewaard}:{})});
+        const id=String(q('project')||'');const C=await import('../lib/continuiteit.js');return res.status(bewaard?.ok===false?503:200).json({...d.sturing,rijen:id?d.sturing.rijen.filter(r=>r.id===id):d.sturing.rijen,continuiteit:C.continuiteitData(d),...(bewaard?{bewaard}:{})});
       }
       if (q('vorm') === 'rooster') return res.status(200).json({ ok: true, rooster: T.roosterStand(d.taken || { taken: [] }) });
       if (q('vorm') === 'json') return res.status(200).json(d);
@@ -766,8 +767,9 @@ export default async function handler(req, res) {
       const {gwStand}=await import('../lib/sealed-gw.js');
       const stand=await gwStand(kv), half=stand.ontmoetHalfuur, periode=half.sindsUTC;
       const prefix='gw:myway:half:';
+      const {metHalfuurhistorie}=await import('../lib/myway-halfuurhistorie.js');
       const bestaand=await kv.get(prefix+periode);
-      if(bestaand)return res.status(200).json(bestaand);
+      if(bestaand)return res.status(200).json(await metHalfuurhistorie(kv,bestaand));
       const vorige=new Date(Date.parse(periode+':00Z')-1800000).toISOString().slice(0,16);
       const oud=await kv.get(prefix+vorige);
       const cijfers=stand.trechter7d, vergelijkbaar=oud && oud.at.slice(0,10)===stand.bijgewerkt.slice(0,10);
@@ -780,7 +782,7 @@ export default async function handler(req, res) {
       const {zetChat}=await import('../lib/dashboard.js');
       await zetChat(kv,'sealed',{naam:'Dialogen per halfuur',waar:record.les,wacht:[],volgende:'Vergelijk vervolgantwoorden en bevestigde contacten na de wijziging.'},'myway-halfuur');
       await kv.set(prefix+periode,record,{ex:30*86400});
-      return res.status(200).json(record);
+      return res.status(200).json(await metHalfuurhistorie(kv,record));
     }
     if (op === 'wachtuur') {
       res.setHeader('cache-control', 'no-store');
