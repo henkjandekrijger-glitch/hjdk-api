@@ -1,6 +1,10 @@
 <!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Screen · Projecttaak</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#162c24;font:16px/1.45 system-ui,sans-serif}main{margin:auto;max-width:780px;padding:22px clamp(16px,4vw,36px) 28px}header,footer,.tools,#connection{display:flex;align-items:center;gap:10px}header{font-size:16px;font-weight:650}.brand,footer small{color:#53655d;font-size:13px}.brand{margin-left:auto}h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.045em;line-height:1.1;margin:24px 0 18px}label{font-size:14px;font-weight:650;display:block;margin:14px 0 6px}select,textarea{font:inherit;background:#fff;border:1px solid #aab8ae;border-radius:10px;color:inherit;padding:10px 12px}select{max-width:100%;min-width:12rem}textarea{width:100%;resize:vertical}select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #42816c;outline-offset:2px}#capture{display:grid;place-items:center;background:#e6eae5;border:1px solid #c4cfc6;border-radius:12px;overflow:hidden;margin-top:18px;min-height:55px}canvas{display:block;max-width:100%;max-height:36vh;object-fit:contain;cursor:crosshair;touch-action:none}.tools{min-height:30px;justify-content:space-between;color:#54635d;font-size:13px}button{font:inherit;cursor:pointer}#undo,#connection button{background:transparent;border:none;text-decoration:underline;color:#285744;font-size:14px;padding:6px}footer{justify-content:space-between;margin-top:14px}footer small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#submit{border:0;border-radius:999px;padding:12px 23px;font-weight:650;background:#173f31;color:#fff;flex-shrink:0}#submit:disabled{opacity:.48}#status{margin:9px 0;font-size:14px;color:#254d3b}#status.error{color:#9f301c}[hidden]{display:none!important}
 
 .project-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#change,#follow{font:inherit;font-size:14px;color:#1c493b;background:transparent;border:0;text-decoration:underline;cursor:pointer}#follow{display:inline-block;margin-top:10px}
+.note-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 6px}.note-heading label{margin:0}
+#dictate{display:inline-flex;align-items:center;gap:6px;border:1px solid #bdc8c2;border-radius:999px;background:white;color:#193d31;padding:7px 13px;font-size:14px;font-weight:600}
+#dictate[aria-pressed="true"]{color:white;background:#194a38;border-color:#194a38}
+#speech-preview,#speech-status,#note-limit{margin:5px 0;font-size:14px}#speech-preview{font-style:italic;overflow-wrap:anywhere}#note-limit{color:#9f301c}
 </style><script type="module">const dashboardHost = 'hjdk-api-henq.vercel.app';
 const dashboardHosts = new Set(['hnkjn.me', dashboardHost]);
 const aliases = {
@@ -70,12 +74,144 @@ function projectMatch(address, projects) {
   if (aliases[host]) return found(aliases[host], 'Projectdomein');
   return { project: '', reden: 'Kies het project voor deze pagina' };
 }
+// Final phrases go into the ordinary editable note. Interim guesses stay separate.
+function insertDictatedText(field, phrase) {
+  const words = phrase.trim();
+  if (!words) return;
+  const start = field.selectionStart, end = field.selectionEnd;
+  const before = field.value.slice(0, start), after = field.value.slice(end);
+  const left = before && !/[\s([{“‘]$/.test(before) && !/^[.,!?;:)]/.test(words) ? ' ' : '';
+  const right = after && !/^[\s.,!?;:)\]}]/.test(after) ? ' ' : '';
+  field.setRangeText(left + words + right, start, end, 'end');
+  field.dispatchEvent(new field.ownerDocument.defaultView.Event('input', { bubbles: true }));
+}
+
+const speechErrors = {
+  'not-allowed': 'Geef Chrome toegang tot je microfoon en kies opnieuw Inspreken.',
+  'audio-capture': 'Chrome vindt geen microfoon. Controleer je microfoon en probeer opnieuw.',
+  'no-speech': 'Geen spraak gehoord. Kies Inspreken om het opnieuw te proberen.',
+  'network': 'Spraakherkenning heeft geen verbinding. Probeer opnieuw of gebruik de dicteerfunctie van je toetsenbord.',
+  'service-not-allowed': 'Gebruik de dicteerfunctie van je toetsenbord in het tekstveld.',
+  'language-not-supported': 'Nederlands is hier niet beschikbaar. Gebruik de dicteerfunctie van je toetsenbord.',
+};
+
+function bindDictation({ field, button, status, preview, onActive }) {
+  const doc = field.ownerDocument;
+  const win = doc.defaultView;
+  const label = button.querySelector('span');
+  let session = null;
+
+  function announce(text) {
+    status.textContent = text;
+    status.hidden = !text;
+  }
+
+  function showInterim(text) {
+    preview.textContent = text;
+    preview.hidden = !text;
+  }
+
+  function finish(run, notice = '') {
+    if (session !== run) return;
+    session = null;
+    clearTimeout(run.timer);
+    if (run.interim) {
+      insertDictatedText(field, run.interim);
+      if (!notice) notice = 'Controleer de laatste woorden.';
+    }
+    showInterim('');
+    button.disabled = false;
+    button.setAttribute('aria-pressed', 'false');
+    label.textContent = 'Inspreken';
+    announce(notice);
+    onActive(false);
+    if (doc.activeElement === button) field.focus();
+  }
+
+  function stop() {
+    const run = session;
+    if (!run) return false;
+    if (run.stopping) return true;
+    run.stopping = true;
+    label.textContent = 'Afronden…';
+    announce('De laatste woorden worden verwerkt.');
+    // Keep the note usable if a browser stops producing events while disconnecting.
+    run.timer = setTimeout(() => {
+      finish(run);
+      try { run.recognition.abort(); } catch {}
+    }, 4000);
+    try { run.recognition.stop(); } catch {
+      finish(run);
+      try { run.recognition.abort(); } catch {}
+    }
+    return true;
+  }
+
+  button.addEventListener('click', () => {
+    if (stop()) return;
+    const Recognition = win.SpeechRecognition || win.webkitSpeechRecognition;
+    if (!Recognition) {
+      announce('Gebruik de dicteerfunctie van je toetsenbord in het tekstveld.');
+      field.focus();
+      return;
+    }
+    let recognition;
+    try { recognition = new Recognition(); } catch {
+      announce('Chrome kan spraakherkenning niet openen. Gebruik de dicteerfunctie van je toetsenbord.');
+      field.focus();
+      return;
+    }
+    const run = { recognition, nextFinal: 0, interim: '', stopping: false, timer: null };
+    session = run;
+    recognition.lang = 'nl-NL';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+    recognition.onstart = () => {
+      if (run !== session) { try { recognition.abort(); } catch {} return; }
+      if (run.stopping) { try { recognition.stop(); } catch {} return; }
+      announce('Spreek nu. Kies Stop als je klaar bent.');
+    };
+    recognition.onresult = event => {
+      if (run !== session) return;
+      const results = Array.from(event.results);
+      while (run.nextFinal < results.length && results[run.nextFinal].isFinal) {
+        insertDictatedText(field, results[run.nextFinal][0].transcript);
+        run.nextFinal++;
+      }
+      run.interim = results.slice(run.nextFinal).map(r => r[0].transcript.trim()).filter(Boolean).join(' ');
+      showInterim(run.interim);
+    };
+    recognition.onerror = event => {
+      if (session !== run) return;
+      finish(run, speechErrors[event.error] || (event.error === 'aborted' ? '' : 'Inspreken is onderbroken. Je kunt verder typen of opnieuw inspreken.'));
+      if (event.error !== 'aborted') { try { recognition.abort(); } catch {} }
+    };
+    recognition.onend = () => finish(run);
+    button.setAttribute('aria-pressed', 'true');
+    label.textContent = 'Stop inspreken';
+    announce('Microfoon openen…');
+    onActive(true);
+    try { recognition.start(); } catch (err) {
+      finish(run, err.name === 'NotAllowedError' ? speechErrors['not-allowed'] : 'Chrome kon de microfoon niet starten. Probeer opnieuw.');
+    }
+  });
+
+  doc.addEventListener('visibilitychange', () => { if (doc.hidden) stop(); });
+  win.addEventListener('pagehide', () => {
+    const run = session;
+    if (!run) return;
+    finish(run);
+    try { run.recognition.abort(); } catch {}
+  });
+  return { stop };
+}
 
 const chrome = {
   storage:{local:{get:async()=>({}),set:async()=>{}}},
   runtime:{sendMessage:async({type})=>{
     if(type==='projects')return {projecten:[{id:'curacao',naam:'Curaçao Day',site:'https://curacao.day'},{id:'wam',naam:'We Are Many',site:'https://wearemany.now'}]};
     if(type==='draft'){
+      if(new URLSearchParams(location.search).get('invoer')==='tekst')return {url:'https://curacao.day/voorbeeld',zonderBeeld:true};
       const c=document.createElement('canvas');c.width=760;c.height=200;const g=c.getContext('2d');
       g.fillStyle='white';g.fillRect(0,0,760,200);g.fillStyle='#172521';g.font='18px system-ui';g.fillText('Curaçao Day',25,42);
       g.font='bold 30px system-ui';g.fillText('Wanneer wordt mijn grofvuil opgehaald?',25,92);
@@ -86,12 +222,24 @@ const chrome = {
   }}
 };
 
+
 const by=id=>document.getElementById(id);
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),image=new Image(),arrows=[];
-let draft,ready=false,busy=false,pending;
+const note=by('note');
+let draft,ready=false,busy=false,dictating=false,pending;
 const request=async (type,fields={})=>{const r=await chrome.runtime.sendMessage({type,...fields});if(!r||r.error)throw Error(r?.error||'Geen antwoord ontvangen.');return r;};
 const message=(s,bad=false)=>{by('status').textContent=s;by('status').className=bad?'error':'';};
-const enable=()=>{by('submit').disabled=busy||!ready||!image.naturalWidth||!by('project').value||!by('note').value.trim();};
+function enable(){
+  const extra=note.value.trim().length-note.maxLength;
+  by('note-limit').hidden=extra<=0;
+  by('note-limit').textContent=extra>0?'Kort je opdracht met '+extra+' tekens in om te versturen.':'';
+  const evidenceReady=draft && (draft.zonderBeeld || image.naturalWidth>0);
+  by('submit').disabled=busy || dictating || !ready || !evidenceReady || !by('project').value || !note.value.trim() || extra>0;
+  by('dictate').disabled=busy;
+  note.readOnly=busy;
+}
+const speech=bindDictation({field:note,button:by('dictate'),status:by('speech-status'),preview:by('speech-preview'),
+  onActive(active){dictating=active;enable();}});
 function point(event){const r=canvas.getBoundingClientRect();return {x:(event.clientX-r.left)*canvas.width/r.width,y:(event.clientY-r.top)*canvas.height/r.height};}
 function draw(){
   if(!image.naturalWidth)return;ctx.drawImage(image,0,0,canvas.width,canvas.height);
@@ -142,23 +290,32 @@ by('change').onclick=()=>{by('pick').hidden=false;by('change').hidden=true;by('p
 by('retry').onclick=()=>projects(true);
 by('login').onclick=()=>request('login').catch(e=>message(e.message,true));
 by('project').onchange=()=>{manual=true;showProject(by('project').value,'Kies een project');enable();};
-by('note').oninput=enable;
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!by('submit').disabled){e.preventDefault();document.querySelector('form').requestSubmit();}if(e.key==='Escape'&&!busy)window.close();});
+note.oninput=enable;
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){
+    e.preventDefault();
+    if(!speech.stop() && !by('submit').disabled)document.querySelector('form').requestSubmit();
+  }
+  if(e.key==='Escape'&&!busy){e.preventDefault();if(!speech.stop())window.close();}
+});
 document.querySelector('form').onsubmit=async e=>{
   e.preventDefault();if(by('submit').disabled)return;
   busy=true;enable();message('Taak versturen…');
   try{
     const project=by('project').value;
-    let jpeg=canvas.toDataURL('image/jpeg',.85);
-    if(jpeg.length>1200000)jpeg=canvas.toDataURL('image/jpeg',.58);
-    if(jpeg.length>1200000)throw Error('De uitsnede is te groot. Selecteer een kleiner deel.');
-    const result=await request('send',{project,keuze:manual?'handmatig':'herkend',note:by('note').value.trim(),jpeg});
+    const payload={project,keuze:manual?'handmatig':'herkend',note:note.value.trim()};
+    if(!draft.zonderBeeld){
+      payload.jpeg=canvas.toDataURL('image/jpeg',.85);
+      if(payload.jpeg.length>1200000)payload.jpeg=canvas.toDataURL('image/jpeg',.58);
+      if(payload.jpeg.length>1200000)throw Error('De uitsnede is te groot. Selecteer een kleiner deel.');
+    }
+    const result=await request('send',payload);
     const accepted = [...by('project').options].find(p=>p.value===(result.project || project));
     message(result.voorbeeld ? 'In het echt krijg je hier je taaknummer.' : 'Taak '+result.taak+' staat bij '+(accepted?.text || result.project)+'.');
     if(result.volg){by('follow').href=result.volg;by('follow').hidden=false;}
     by('submit').textContent='Ontvangen ✓';
     if(manual && (!result.project || result.project===project)){
-      const choices=(await chrome.storage.local.get('pageChoices')).pageChoices || [];
+      const choices=(await chrome.storage.local.get('pageChoices').catch(()=>({}))).pageChoices || [];
       await chrome.storage.local.set({pageChoices:[{url:draft.url,project},...choices.filter(c=>c.url!==draft.url)].slice(0,60)}).catch(()=>{});
     }
     await request('clear').catch(()=>{});if(!result.voorbeeld)setTimeout(()=>window.close(),2200);
@@ -166,17 +323,25 @@ document.querySelector('form').onsubmit=async e=>{
 };
 (async()=>{
   try{draft=await request('draft');by('source').textContent=new URL(draft.url).hostname;
-    image.onload=()=>{canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;draw();enable();};image.src=draft.jpeg;
-    await projects();by('note').focus();
+    if(!draft.zonderBeeld){
+      by('with-image').hidden=false;
+      image.onload=()=>{canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;draw();enable();};
+      image.src=draft.jpeg;
+    }
+    if(document.activeElement===document.body)note.focus();
+    await projects();
   }catch(e){message(e.message,true);}
 })();
 </script></head><body>
 <main><header><img src="data:image/png;base64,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" alt="" width="32" height="32"><span>Smart Screen</span><span class="brand">hnkjn.me</span></header>
 <p>Open Smart Screen via het puzzelstukje rechts van de adresbalk. Klik op de punaise om de knop vast te zetten.</p><p><strong>Interactief voorbeeld</strong> · Je kunt hieronder een melding uitproberen.</p><h1>Wat moet er veranderen?</h1>
 <form><div class="project-row"><strong id="project-name">Project herkennen…</strong><button type="button" id="change" hidden>Wijzig project</button></div><div id="pick" hidden><label for="project">Project</label><select id="project" required><option value="">Kies project…</option></select></div>
-<div id="capture"><canvas aria-label="Je uitsnede. Klik om de punt van een pijl te plaatsen of sleep een pijl."></canvas></div>
+<div id="with-image" hidden><div id="capture"><canvas aria-label="Je uitsnede. Klik om de punt van een pijl te plaatsen of sleep een pijl."></canvas></div>
 <div class="tools"><span>Klik of sleep in de uitsnede voor een pijl.</span><button type="button" id="undo" hidden>Verwijder laatste pijl</button></div>
-<label for="note">Jouw wijziging</label><textarea id="note" maxlength="400" rows="3" required placeholder="Wat wil je hier anders zien?" autofocus></textarea>
+</div><div class="note-heading"><label for="note">Jouw wijziging</label>
+<button type="button" id="dictate" aria-pressed="false" aria-controls="note" title="Dicteer in het Nederlands"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5.5 10v1.1a6.5 6.5 0 0 0 13 0V10M12 18v4m-3 0h6"/></svg><span>Inspreken</span></button></div>
+<textarea id="note" maxlength="2000" rows="3" required placeholder="Typ hier of kies Inspreken" autofocus></textarea>
+<p id="speech-preview" hidden></p><p id="speech-status" role="status" hidden></p><p id="note-limit" role="status" hidden></p>
 <div id="connection" hidden><button type="button" id="login">Open dashboardlogin</button><button type="button" id="retry">Opnieuw verbinden</button></div>
 <a id="follow" target="_blank" rel="noopener" hidden>Volg deze taak</a><p id="status" role="status" aria-live="polite"></p>
 <footer><small id="source"></small><button id="submit" type="submit" disabled>Probeer de melding</button></footer>

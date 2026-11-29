@@ -2,9 +2,12 @@
 <main><header><img src="icon48.png" alt="" width="32" height="32"><span>Smart Screen</span><span class="brand">hnkjn.me</span></header>
 <h1>Wat moet er veranderen?</h1>
 <form><div class="project-row"><strong id="project-name">Project herkennen…</strong><button type="button" id="change" hidden>Wijzig project</button></div><div id="pick" hidden><label for="project">Project</label><select id="project" required><option value="">Kies project…</option></select></div>
-<div id="capture"><canvas aria-label="Je uitsnede. Klik om de punt van een pijl te plaatsen of sleep een pijl."></canvas></div>
+<div id="with-image" hidden><div id="capture"><canvas aria-label="Je uitsnede. Klik om de punt van een pijl te plaatsen of sleep een pijl."></canvas></div>
 <div class="tools"><span>Klik of sleep in de uitsnede voor een pijl.</span><button type="button" id="undo" hidden>Verwijder laatste pijl</button></div>
-<label for="note">Jouw wijziging</label><textarea id="note" maxlength="400" rows="3" required placeholder="Wat wil je hier anders zien?" autofocus></textarea>
+</div><div class="note-heading"><label for="note">Jouw wijziging</label>
+<button type="button" id="dictate" aria-pressed="false" aria-controls="note" title="Dicteer in het Nederlands"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5.5 10v1.1a6.5 6.5 0 0 0 13 0V10M12 18v4m-3 0h6"/></svg><span>Inspreken</span></button></div>
+<textarea id="note" maxlength="2000" rows="3" required placeholder="Typ hier of kies Inspreken" autofocus></textarea>
+<p id="speech-preview" hidden></p><p id="speech-status" role="status" hidden></p><p id="note-limit" role="status" hidden></p>
 <div id="connection" hidden><button type="button" id="login">Open dashboardlogin</button><button type="button" id="retry">Opnieuw verbinden</button></div>
 <a id="follow" target="_blank" rel="noopener" hidden>Volg deze taak</a><p id="status" role="status" aria-live="polite"></p>
 <footer><small id="source"></small><button id="submit" type="submit" disabled>Los op en zet live</button></footer>

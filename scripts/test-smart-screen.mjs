@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projectPage, projectMatch } from '../extensions/smart-screen/project.js';
-import { schermOplevering } from '../lib/schermtaak.js';
+import { schermOplevering, valideer } from '../lib/schermtaak.js';
+import { bindDictation } from '../extensions/smart-screen/dictation.js';
 
 const h='https://hjdk-api-henq.vercel.app';
 const projects=Object.entries({
@@ -43,4 +44,60 @@ test('a live receipt requires the current lease, a project-owned production URL 
   for(const patch of [{pakT:'verouderd'},{link:'https://vreemd.example/'},{output:'ander'},{bewijs:{...proof,omgeving:'preview'}},{bewijs:{}}]){
     assert.ok((await schermOplevering(kv,task,{...fields,...patch})).fout);
   }
+});
+
+test('a note-only task is explicit, keeps all 2,000 characters and has no image',()=>{
+  const fields={id:'04a3f26e-4be4-4450-90ee-70912af5c0ef',project:'wam',url:'https://wearemany.now/nl',note:'x'.repeat(2000)};
+  const note=valideer({...fields,zonderBeeld:true});
+  assert.equal(note.note,fields.note);
+  assert.equal('jpeg' in note,false);
+  assert.equal(valideer(fields),null);
+  assert.equal(valideer({...fields,zonderBeeld:true,note:'  '}),null);
+  assert.equal(valideer({...fields,zonderBeeld:true,note:fields.note+'x'}),null);
+  assert.equal(valideer({...fields,zonderBeeld:true,jpeg:'geen beeld'}),null);
+});
+
+test('dictation keeps typed edits, inserts each final result once and waits for the last words',()=>{
+  const doc=new EventTarget(), win=new EventTarget(), field=new EventTarget(), button=new EventTarget();
+  const status={}, preview={}, label={}, states=[];
+  doc.defaultView=win;field.ownerDocument=doc;win.Event=Event;
+  let recognizer;
+  win.webkitSpeechRecognition=class {
+    start(){recognizer=this;}
+    stop(){}
+    abort(){}
+  };
+  button.querySelector=()=>label;
+  button.setAttribute=()=>{};
+  field.value='Maak de';
+  field.selectionStart=field.selectionEnd=field.value.length;
+  field.setRangeText=(words,start,end)=>{
+    field.value=field.value.slice(0,start)+words+field.value.slice(end);
+    field.selectionStart=field.selectionEnd=start+words.length;
+  };
+  const speech=bindDictation({field,button,status,preview,onActive:value=>states.push(value)});
+  assert.equal(recognizer,undefined);
+  button.dispatchEvent(new Event('click'));
+  assert.equal(recognizer.lang,'nl-NL');
+  const result=(transcript,isFinal)=>Object.assign([{transcript}],{isFinal});
+  const tell=(...results)=>recognizer.onresult({results});
+  tell(result('knob',false));
+  assert.equal(field.value,'Maak de');assert.equal(preview.textContent,'knob');
+  tell(result('knop',true),result('gro',false));
+  field.setRangeText(' hier',field.value.length,field.value.length);
+  tell(result('knop',true),result('groter',false));
+  assert.equal(field.value,'Maak de knop hier');
+  speech.stop();
+  assert.deepEqual(states,[true]);
+  tell(result('knop',true),result('groter.',true));
+  recognizer.onend();
+  assert.equal(field.value,'Maak de knop hier groter.');
+  assert.deepEqual(states,[true,false]);
+  const first=recognizer;
+  button.dispatchEvent(new Event('click'));
+  first.onresult({results:[result('oud resultaat',true),result('oud',true),result('ook oud',true)]});
+  recognizer.onerror({error:'not-allowed'});
+  assert.match(status.textContent,/microfoon/);
+  assert.equal(field.value,'Maak de knop hier groter.');
+  assert.deepEqual(states,[true,false,true,false]);
 });

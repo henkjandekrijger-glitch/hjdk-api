@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Smart Screen voor hnkjn.me",
-  "description": "Wijs een wijziging op de pagina aan en stuur de uitsnede naar het juiste project.",
-  "version": "1.1.0",
+  "description": "Wijs iets aan, typ of dicteer je opdracht en stuur die naar het juiste project op hnkjn.me.",
+  "version": "1.2.0",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["https://hjdk-api-henq.vercel.app/*"],
   "background": {"service_worker": "worker.js", "type": "module"},
