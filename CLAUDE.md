@@ -201,3 +201,7 @@ De overdracht is de complete werking en stand (Henkjan 19 okt: "Zorg dat op verc
 - Altijd eerst `git pull --rebase`, daarna pushen naar main (Vercel rolt uit). Commit met expliciete bestandsnamen (nooit `git add -A`). Sleutels nooit in code, pagina's of URL's.
 - Harde grenzen (hoogstens $10 per dag per campagne; hoogstens $100 per dag per saldo zonder gegarandeerde omzet; geen conversie-postback naar PropellerAds voor de Amazon-blanket) staan in de handover en in de skill. Binnen die grenzen geldt mandaat B (Henkjan 27 nov 2026: "Ja B"): geen vraag, wel achteraf melden met `zelf`. Daarbuiten, een uitzondering erop, of campagnes in bulk herstarten: altijd zijn ja.
 
+## Volledig ingevulde projectschermen (Henkjan, 29 november 2026)
+
+Vul bestaande doelen en mijlpalen vanuit besluiten en projectbronnen in; laat Henkjan deze niet opnieuw opgeven. Dag/week kan een afgesproken outcome (bestaand-doel), berekend benodigd tempo (benodigd) of concrete dagoutput (uitvoering) zijn; label het verschil. Geen verzonnen bronwaarde of forecast. Hoofdscherm: stand → doel + datum, Dag/Week, concrete output en huidig/volgend herstel met eigenaar/toets. Echte outputregistraties van de Curaçaose dag aanvullen; een wachttaak is geen levering. Details bevat planning, bronnen en langere horizon. Projectkeuze behoudt zijn URL bij verversen. Huidige afspraakhorizonnen bij routine-updates van dezelfde doelversie behouden.
+

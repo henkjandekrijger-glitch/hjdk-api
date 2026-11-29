@@ -55,7 +55,7 @@ const children=n=>n.children.flatMap(x=>[x,...children(x)]);
 const find=(f,text)=>children(f.nodes.conversation).find(x=>x.textContent===text);
 function withRow(r){return{sturing:{rijen:[r]},projecten:[{id:r.id,naam:r.naam}],klaar:[]}}
 test('een cijferactie opent concrete projectinformatie en stuurt de juiste meetopdracht',async()=>{
- const f=browser(withRow(row()),undefined,'?project=kdp');assert.ok(f.nodes.conversation.innerHTML.includes('10.000'));assert.ok(f.nodes.conversation.innerHTML.includes('nog te bevestigen'));assert.ok(f.nodes.conversation.innerHTML.includes('Kosten ontbreken'));
+ const f=browser(withRow(row()),undefined,'?project=kdp');assert.ok(f.nodes.conversation.innerHTML.includes('10.000'));assert.ok(f.nodes.conversation.innerHTML.includes('<strong>onbekend</strong>'));assert.ok(f.nodes.conversation.innerHTML.includes('Kosten ontbreken'));
  await f.nodes.conversation.handlers.click({target:{closest:q=>q==='[data-doelo-action]'?{dataset:{doeloAction:'meting'}}:null}});const b=JSON.parse(JSON.parse(f.requests[0].o.body).doe);
  assert.equal(b.coach.project,'kdp');assert.equal(b.coach.actie,'bericht');assert.match(b.coach.tekst,/bestaand-v1/);assert.match(b.coach.tekst,/Herstel de outcome-meting/);
 });

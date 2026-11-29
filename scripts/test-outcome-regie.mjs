@@ -32,7 +32,7 @@ test('reading and pure steering never write, sum outcome units, or manufacture a
   assert.equal(s.rijen[0].doel.status, 'bestaand'); assert.equal(s.rijen[0].doel.datum, '2026-12-14');
   assert.equal(s.rijen[0].nu.waarde, null); assert.equal(s.rijen[0].nu.kwaliteit, 'gemengd');
   assert.equal(s.rijen[0].verwacht.waarde, null); assert.equal(s.rijen[0].verwacht.kans, null); assert.equal(s.rijen[0].tekort, null);
-  assert.deepEqual(s.rijen[0].output, { gemaakt: 5, beoordeeld: 2 }); assert.match(s.samenvatting.uitleg, /niet opgeteld/);
+  assert.deepEqual(s.rijen[0].output, { gemaakt: 5, beoordeeld: 2, vandaag:0, leveringen:[] }); assert.match(s.samenvatting.uitleg, /niet opgeteld/);
 });
 test('agents may propose and review; payload claims cannot approve, even with reviews', async () => {
   const kv = memory(), versie = await propose(kv);
@@ -244,4 +244,14 @@ test('vage willekeurige reviewrollen vervangen strategie uitvoering en data niet
 });
 test('bestaande doelen met afgekorte expliciete maand behouden hun einddatum',()=>{
  const d=dataset();d.projecten[0].doel='500 volgers op 31 dec 2026';assert.equal(maakSturing(d).rijen[0].doel.datum,'2026-12-31');
+});
+
+
+test('output van de echte Curaçaose dag verschijnt zonder automatisch uitrollen of de vorige dag als levering te tellen',()=>{
+ const d=dataset();d.projecten[0].output.items=[{id:'today',wat:'Werkelijk geregistreerde reparatie',t:iso(NOW-1000),link:'https://example.org/live'},{id:'yesterday',wat:'Oude output',t:'2026-11-28T02:00:00Z'},{id:'future',wat:'Nog niet geleverd',t:iso(NOW+1000)},{id:'auto',auto:true,wat:'Automatische uitrol',t:iso(NOW-1000)}];
+ const r=maakSturing(d).rijen[0];assert.equal(r.output.vandaag,1);assert.equal(r.output.leveringen[0].id,'today');assert.equal(r.nu.waarde,null);assert.equal(r.verwacht.onderbouwd,false);
+});
+test('een historische bezoekenteller wordt geen USD-provisie als de bron het meetgat expliciet noemt',()=>{
+ const d=dataset();Object.assign(d.projecten[0],{id:'content',doel:'500 USD provisie op 31 december 2026',doelgetal:500,eenheid:'USD verdiende provisie',nu:16,gemeten:'ONBEKEND: geen verdiende USD-provisiebron. Oude16 was bezoek, geen dollarbedrag.'});
+ const r=maakSturing(d).rijen[0];assert.equal(r.nu.waarde,null);assert.equal(r.nu.kwaliteit,'onbekend');assert.equal(r.doel.waarde,500);
 });

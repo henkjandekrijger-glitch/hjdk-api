@@ -54,3 +54,12 @@ test('openratio gebruikt hetzelfde bezorgde cohort en verbergt inconsistenties n
  let r=koppelProjectRegie(data(),await leesProjectRegie(kv)).sturing.rijen[0].regie;assert.equal(r.mailOpenratio.waarde,10);
  await zetProjectRegie(kv,meting('2026-11-26',5,{...mail,metriek:'mail-bezorgd',gezien:iso(NOW)}),'mail',NOW);r=koppelProjectRegie(data(),await leesProjectRegie(kv)).sturing.rijen[0].regie;assert.equal(r.mailOpenratio.waarde,null);assert.match(r.mailOpenratio.reden,/inconsistent/);
 });
+
+
+test('dag/week bewaart uitvoering en benodigd tempo zonder nieuwe outcome of verlies bij een routine-update',async()=>{
+ const kv=memory(),a=afspraak();a.afspraak.horizonnen={dag:{type:'benodigd',waarde:29,eenheid:'netto bevestigingen/dag',tekst:'Rekenpad, geen voorspelling'},week:{type:'bestaand-doel',waarde:300,eenheid:'bevestigde adressen',einddatum:'2026-12-06'}};
+ assert.equal((await zetProjectRegie(kv,a,'agent',NOW)).ok,true);
+ assert.equal((await zetProjectRegie(kv,afspraak(),'routine',NOW+1000)).ok,true);
+ let r=(await leesProjectRegie(kv)).afspraken.p;assert.equal(r.horizonnen.dag.type,'benodigd');assert.equal(r.horizonnen.week.waarde,300);assert.equal(r.doelversie,'doel-v1');
+ const next=afspraak();next.afspraak.doelversie='doel-v2';assert.equal((await zetProjectRegie(kv,next,'routine',NOW+2000)).ok,true);r=(await leesProjectRegie(kv)).afspraken.p;assert.equal(r.horizonnen,undefined);
+});
