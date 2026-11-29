@@ -1,5 +1,11 @@
 # Werkafspraak voor elke chat in deze repo
 
+## Doelo-UX en bruikbaar leergeheugen (Henkjan, 29 nov 2026)
+
+De getoonde Doelo-UX is goedgekeurd voor live: outcome + datum → nu + bron → eindverwachting → getimed output/lekherstel → volgende toets. Gebruik de ronde, toegankelijke eigen keuzelijst. Tijden, capaciteit, kosten en verwachte bijdrage komen uit de echte uitvoering; het voorbeeld is geen planning. Leg het dagplan via projectregie actie=dagplan vast bij de actuele doelversie (schema in sturing&protocol=1). Output ×2 en lekken 2× sneller zijn eerst een voorstel met capaciteits-/kostentoets, geen automatische budgetverhoging of verdubbelde outcome.
+
+Bewaar alle enigszins beslisrelevante context, inclusief tegenbewijs, afgewezen opties en onbekenden, bron/definitie/venster, oorspronkelijke verwachting, gekozen inzet, daadwerkelijke levering, lekherstel, UX-keuzes en werkelijk resourcegebruik. Bestaande specialistische bronnen blijven leidend. lib/doelo-geheugen.js registreert compacte wijzigingen, ontdubbelt op inhoud, filtert geheimen/onnodige persoonsgegevens en begrenst opslag: detail90d, dagtellingen400d, maximaal250 feiten/project/dag en8KiB/feit. Dagplannen90d, bestaande meting400d/prognose180d blijven. Relevante bewezen lessen en tegenvoorbeelden vóór verval naar het bestaande playbook; lees maximaal drie toepasselijke lessen vóór een keuze. Geen extra cron/model/dienst of sessieopname voor logging. Centrale opdracht lib/gebruikbeleid.js geldt ook voor opgeslagen eigen leerprompts en bestaande projectrondes. Nieuwe doelen/mandaten blijven apart beschermd; geen Telegram.
+
 ## Eenmalige projectafspraak, permanente dagelijkse regie (Henkjan, 28 nov 2026; nieuwste verduidelijking)
 
 De campagne/opens-instructie was een voorbeeld van herhaald aansturen, geen nieuwe losse campagneopdracht. Stel per project eenmaal vast: gewenste uitkomst + eenheid + termijn, nulmeting, dagelijkse leveringen en eigenaar, meetbronnen en bestaande mandaten. Onderzoek ontbrekende gegevens zelf; scherp de afspraak aan naarmate bewijs groeit. Gewone uitvoering en het toepassen van lessen vragen niet opnieuw dezelfde instructie. Vraag alleen een echte nieuwe doelkeuze, bevoegdheid of materiële afweging. Bestaande projectrondes blijven de uitvoerders; centrale regie bewaakt afwijkingen en stilgevallen uitvoering zonder dubbele crons/campagnes.

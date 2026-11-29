@@ -10,7 +10,7 @@ async function seed(kv){assert.equal((await zetProjectRegie(kv,afspraak(),'agent
 test('een vaste afspraak is herhaalbaar en kan geen doel budget of persoonlijke toestemming aanmaken',async()=>{
  const kv=memory(),o=afspraak();o.afspraak.doel=999;o.afspraak.budget=999;o.afspraak.henkjan=true;
  assert.equal((await zetProjectRegie(kv,o,'agent',NOW)).ok,true);assert.equal((await zetProjectRegie(kv,o,'agent',NOW+1000)).bestaand,true);
- const s=await leesProjectRegie(kv);assert.equal(s.afspraken.p.doel,undefined);assert.equal(s.afspraken.p.budget,undefined);assert.equal(s.afspraken.p.henkjan,undefined);assert.equal(s.afspraken.p.ritme,'dagelijks');assert.equal(kv.h.size,2);
+ const s=await leesProjectRegie(kv);assert.equal(s.afspraken.p.doel,undefined);assert.equal(s.afspraken.p.budget,undefined);assert.equal(s.afspraken.p.henkjan,undefined);assert.equal(s.afspraken.p.ritme,'dagelijks');assert.ok([...kv.h.keys()].every(k=>k===AFSPRAKEN||k===LAATSTE||k.startsWith('mm:doelo:')));
 });
 test('onvolledige afspraken en ongeldige dagmetingen worden geweigerd',async()=>{
  const kv=memory();for(const change of [{dagoutput:[]},{dagoutput:[{wat:'Maak iets'}]},{bron:'http://example.org'},{doelversie:''}])assert.equal((await zetProjectRegie(kv,{...afspraak(),afspraak:{...afspraak().afspraak,...change}},'agent',NOW)).ok,false);
@@ -37,7 +37,7 @@ test('mailcohorten vereisen gelijke leeftijd en maken opens nooit tot bewezen le
 });
 test('de nieuwste waarde loopt niet terug door backfill of oudere updates en lezen schrijft niets',async()=>{
  const kv=memory();await seed(kv);await zetProjectRegie(kv,meting('2026-11-27',5),'agent',NOW);await zetProjectRegie(kv,meting('2026-11-24',99),'agent',NOW);assert.equal((await zetProjectRegie(kv,meting('2026-11-27',10),'agent',NOW)).ok,false);
- const start=kv.calls.length,s=await leesProjectRegie(kv);assert.equal(s.metingen['p|organisch'].waarde,5);assert.deepEqual(kv.calls.slice(start).map(x=>x[0]),['HGETALL','HGETALL']);assert.ok(kv.calls.some(x=>x[0]==='EXPIRE'&&x[2]===400*86400));
+ const start=kv.calls.length,s=await leesProjectRegie(kv);assert.equal(s.metingen['p|organisch'].waarde,5);assert.deepEqual(kv.calls.slice(start).map(x=>x[0]),['HGETALL','HGETALL','HGETALL']);assert.ok(kv.calls.some(x=>x[0]==='EXPIRE'&&x[2]===400*86400));
 });
 test('een gewijzigd doel of ontbrekende meetlat maakt de startafspraak weer onvolledig',async()=>{
  const kv=memory();await seed(kv);let d=data();d.sturing.rijen[0].doel.versie='doel-v2';assert.equal(koppelProjectRegie(d,await leesProjectRegie(kv)).sturing.rijen[0].regie.compleet,false);

@@ -1,3 +1,5 @@
+// Doelo: echte planning, onbekenden, leerretentie en persoonlijke keuzes.
+{ const { spawnSync } = await import('node:child_process'); const r=spawnSync(process.execPath,['--test',new URL('./test-doelo.mjs',import.meta.url).pathname,new URL('./test-projectregie.mjs',import.meta.url).pathname,new URL('./test-outcome-regie.mjs',import.meta.url).pathname],{encoding:'utf8'});process.stdout.write(r.stdout||'');if(r.status!==0){console.error(r.stderr||'Doelo-controle mislukt');process.exit(1);} }
 // Bestaande Vercel-login, automatische browsersessie en bescherming van persoonlijke POST-acties.
 { const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--test', new URL('./test-dashboard-sessie.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Dashboard-sessiecontrole mislukt'); process.exit(1); } }
 // De centrale coach wordt voor iedere uitrol functioneel gecontroleerd.

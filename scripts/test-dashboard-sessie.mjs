@@ -32,7 +32,7 @@ test('volledige lijst krijgt dezelfde bescherming op gewone POST-formulieren',()
  const x=metDashboardCsrf('<form method="post"><button>Ja</button></form><form method="get"></form>','a'.repeat(48));assert.equal((x.match(/name="csrf"/g)||[]).length,1);assert.ok(x.includes('value="'+'a'.repeat(48)+'"'));
 });
 function browser(extra={},reply,search){
- class El{constructor(tag='div'){this.tag=tag;this.style={};this.children=[];this.dataset={};this.value='';this.attrs={};this.textContent='';}appendChild(e){this.children.push(e);return e;}replaceChildren(){this.children=[];}setAttribute(k,v){this.attrs[k]=v;}focus(){}addEventListener(){}querySelectorAll(q){return this.children.flatMap(e=>[...(q==='button'&&e.tag==='button'?[e]:[]),...e.querySelectorAll(q)])}}
+ class El{constructor(tag='div'){this.tag=tag;this.style={};this.children=[];this.dataset={};this.value='';this.attrs={};this.textContent='';}appendChild(e){this.children.push(e);return e;}replaceChildren(){this.children=[];}setAttribute(k,v){this.attrs[k]=v;}focus(){}addEventListener(t,fn){this.handlers=this.handlers||{};this.handlers[t]=fn;}querySelectorAll(q){return this.children.flatMap(e=>[...(q==='button'&&e.tag==='button'?[e]:[]),...e.querySelectorAll(q)])}}
  const names=['conversation','status','message','compose','memory','project-picker','project-list','refresh','exec-state'];const nodes=Object.fromEntries(names.map(n=>[n,new El()])),caption=new El(),option=new El();option.dataset.project='';
  nodes['project-list'].querySelectorAll=()=>[option];nodes['exec-state'].textContent=JSON.stringify({csrf:'fixture-csrf',gemaakt:new Date().toISOString(),geheugen:{focus:'',detail:'kort',schoonNa:3,keuzes:0,patronen:[]},projecten:[],vragen:[],schoon:[],geparkeerd:[],feedback:[{titel:'Advies',tekst:'Advies'}],berichten:[],klaar:[],werk:{bezig:0,wacht:0},...extra});
  const doc={getElementById:id=>nodes[id],createElement:tag=>new El(tag),querySelector:()=>caption,querySelectorAll:q=>q==='[data-project]'?[option]:[],addEventListener(){}};
@@ -55,14 +55,13 @@ const children=n=>n.children.flatMap(x=>[x,...children(x)]);
 const find=(f,text)=>children(f.nodes.conversation).find(x=>x.textContent===text);
 function withRow(r){return{sturing:{rijen:[r]},projecten:[{id:r.id,naam:r.naam}],klaar:[]}}
 test('een cijferactie opent concrete projectinformatie en stuurt de juiste meetopdracht',async()=>{
- const f=browser(withRow(row()));assert.ok(find(f,'10.000'));assert.ok(find(f,'Onbekend'));
- find(f,'KDP-boeken').onclick();assert.ok(find(f,'Kosten ontbreken')===undefined);assert.ok(find(f,'Controleer alle advertenties en overige kosten'));
- await find(f,'Herstel dit cijfer').onclick();const b=JSON.parse(JSON.parse(f.requests[0].o.body).doe);
+ const f=browser(withRow(row()),undefined,'?project=kdp');assert.ok(f.nodes.conversation.innerHTML.includes('10.000'));assert.ok(f.nodes.conversation.innerHTML.includes('Onbekend'));assert.ok(f.nodes.conversation.innerHTML.includes('Kosten ontbreken'));
+ await f.nodes.conversation.handlers.click({target:{closest:q=>q==='[data-doelo-action]'?{dataset:{doeloAction:'meting'}}:null}});const b=JSON.parse(JSON.parse(f.requests[0].o.body).doe);
  assert.equal(b.coach.project,'kdp');assert.equal(b.coach.actie,'bericht');assert.match(b.coach.tekst,/bestaand-v1/);assert.match(b.coach.tekst,/Herstel de outcome-meting/);
 });
 test('vaststellen met bezwaren vereist ook in de interface een expliciete eigen keuze',async()=>{
  const r=row();r.voorstel={waarde:10000,eenheid:r.doel.eenheid,datum:r.doel.datum,tekst:r.doel.tekst,versie:'c'.repeat(20),reviews:['strategie','uitvoering','data'].map((rol,i)=>({rol,agent:'agent-'+i,wie:'agent-'+i,onafhankelijk:true,oordeel:i===0?'aanpassen':'akkoord',toelichting:'Echte broncontrole met bezwaar'}))};
- const f=browser(withRow(r),{ok:false,fout:'Ververs voor een actuele keuze'});find(f,'KDP-boeken').onclick();find(f,'Bekijk outcomevoorstel').onclick();
+ const f=browser(withRow(r),{ok:false,fout:'Ververs voor een actuele keuze'},'?project=kdp');await f.nodes.conversation.handlers.click({target:{closest:q=>q==='[data-doelo-action]'?{dataset:{doeloAction:'doelen'}}:null}});
  let b=find(f,'Stel deze outcome vast');assert.equal(b.disabled,true);const checkbox=children(f.nodes.conversation).find(x=>x.type==='checkbox');assert.ok(checkbox);
  checkbox.checked=true;checkbox.onchange();assert.equal(b.disabled,false);await b.onclick();
  const out=JSON.parse(JSON.parse(f.requests[0].o.body).doe).outcome;assert.equal(out.risicoAanvaard,true);assert.equal(out.versie,r.voorstel.versie);assert.equal(out.project,'kdp');
