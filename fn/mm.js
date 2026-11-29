@@ -335,6 +335,14 @@ export default async function handler(req, res) {
       if (r && r.ok && /^https:\/\/(accounts\.google\.com\/|[a-z0-9.-]+\.vercel\.app\/api\/gads\/auth\/start\?n=[a-f0-9]{32}$)/.test(String(r.link || ''))) { /* de link gaat eerst langs propellerads-mcp (eenmalige nonce), die stuurt door naar Google */ res.setHeader('location', r.link); return res.status(302).end(); }
       return res.status(502).json({ ok: false, fout: (r && r.fout) || 'geen inloglink' });
     }
+    if (op === 'propellerarchief') {
+      if (!beschermd(req)) return res.status(403).json({ok:false,fout:'beschermde host vereist'});
+      const A = await import('../lib/propeller-archief.js');
+      res.setHeader('cache-control','no-store');
+      if (q('run')==='1') return res.status(200).json(await A.run());
+      if (q('id')) return res.status(200).json(await A.data(String(q('id')),q('deel')||'campaign_id',q('pagina')||'1'));
+      return res.status(200).json({stand:await A.status(),voorbeeld:await A.benchmarks()});
+    }
     if (op === 'campagnes') { // campagne-archief: alle data van de netwerken naast eigen uitkomsten (lib/cmcamp.js, Henkjan 26 nov 2026)
       const C = await import('../lib/cmcamp.js'); res.setHeader('cache-control', 'no-store'); cors(res);
       if (q('inhaal')) { // historie inhalen (lib/cmcamp.js inhaal): cron elke 5 minuten, starten op de beschermde host met &van=&tot=
