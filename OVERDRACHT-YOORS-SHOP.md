@@ -9,6 +9,29 @@ Levend document voor collega's en voor elke chat die aan de Yoors Shop-campagnes
 
 Lezen: https://hjdk-api-henq.vercel.app/api/shop/overdracht (met web_fetch_vercel_url). Als platte tekst voor een chat: `?vorm=tekst`. Gebruik bij het werk ook de skills campagnes-henkjan en clickmind.
 
+## Kosten van Kadoly
+
+Stand van 29 november 2026, 15:14 Curaçao. De novemberbronnen dekken verschillende perioden. In de gecontroleerde advertentiebronnen staat samen **€453,92 en US$346,65**. Beide bedragen staan in hun oorspronkelijke valuta. Het volledige bedrag voor alle bedrijfskosten en de nettowinst over november zijn nog onbekend.
+
+| Advertentiebron | Werkelijke uitgaven in bron | Dekking en controle |
+| --- | --- | --- |
+| Google Ads, KADOLY SHOPPING NL | €138,16 | 20–27 nov, 330 klikken. T/m 26 nov €127,12 voor 307 klikken. Op 27 nov €11,04 voor 23 klikken. Deze campagnereeks geeft geen klikprijs voor een individuele bestelling. |
+| TikTok Ads | €189,99 | Ads Manager sinds de start, 1.137 klikken, twee verkochte orders. De bestedingsgrens werd op 25 nov bereikt. Het bedrag van €148,55 uit de eerdere import valt binnen deze reeks. |
+| Pinterest Ads, @kadolyshop | €35,04 | Nieuwe adverteerder 549771018228, 25–29 nov. Dagbedragen €4,66, €7,09, €7,89, €8,77 en voorlopig €6,63. Uitgaven en verplichtingen bij de oude adverteerder zijn nog niet afgestemd. Het resterende bedrag van het proefmandaat van €100 is daarom onbekend. |
+| MGID | €90,73 | Drie Kadoly-campagnes in de oorspronkelijke EUR-historie op 4, 5 en 6 nov. Dagtotaal €28,56, €54,10 en €8,07. Het archief toont dezelfde uitgaven omgerekend als US$104,80. |
+| PropellerAds | US$281,71 | Aan Kadoly toegeschreven uitgaven in het campagnearchief over 1–28 nov. |
+| Meta via Whop | US$53,52 | Drie Kadoly-campagneregels in het campagnearchief over 1–28 nov. |
+| Mondiad | US$11,42 | Aan Kadoly toegeschreven uitgaven in het campagnearchief over 1–28 nov. |
+| RichAds en Clickadu | Onbekend | Deze twee aansluitingen leveren geen Kadoly-bedragen aan het campagnearchief. |
+ 
+**Inkoop, bezorging en betaling.** Voor de twee tafelhaarden van 25 nov (€69,95 ontvangen) vermeldt de leveranciersorder bij Orderchamp €27,90 inkoop, €9,00 verzending en €0,85 overige kosten. Samen €37,75 exclusief btw, €45,68 inclusief btw. Voor de Soeji-mand van 29 nov (€75,60 ontvangen) staat €21,40 inkoop in de catalogus. De klant betaalde daarin €18,15 voor bezorging. Het betaalmodel schat de transactiekosten op €2,49 en de bijdrage vóór advertenties op €38,59. De werkelijke leveranciersverzending en de afrekening van de betaaldienst ontbreken voor deze order. De €18,15 zit al in de ontvangen €75,60.
+
+**Vaste en overige kosten.** Voor Droppery Markets vermeldt de overdracht €39 per maand plus 1,5% per toepasselijke order. Een factuur met periode, toepasselijke orders en toegewezen bedrag ontbreekt hier. Voor overige leveranciersorders, betaalproviderafrekeningen, retouren, terugboekingen, verpakking, platformabonnementen en het aan Kadoly toerekenbare deel van hosting en AI ontbreken de volledige facturen of verdeelsleutels. Daarmee blijven deze posten open. De btw op een leveranciersfactuur staat apart om dubbeltelling te voorkomen.
+
+**Controle in de volgende bestaande ronde.** Vergelijk nieuwe dagregels per campagne, datum en valuta. Vervang voorlopige cijfers door de platformafrekening en koppel inkoop, bezorging en transactiekosten per order aan de factuur. De verwachte uitkomst is een controleerbare bijdrage per order. De zes betaalde novemberorders tot dit meetmoment (€343,09 ontvangen) zijn de noemer voor de aansluiting op leveranciers- en betaalafrekeningen. Deze kostenstanden zijn cumulatief en leveren geen nieuwe boeking op.
+
+Bronnen voor de volgende controle: https://hjdk-api-henq.vercel.app/api/mm?op=campagnes&project=kadoly&dagen=28 en https://hjdk-api-henq.vercel.app/api/mm?op=campagnes&campagne=gads:g24521637835&dagen=28 . Het bestaande geldoverzicht op https://hjdk-api-henq.vercel.app/api/geld?vorm=json toont dag- en weekbedragen voor een deel van de kanalen. Voor de orderbron en bezoektijd: https://hjdk-api-henq.vercel.app/api/shop?op=kassalek&dagen=3&bezoektijd=1 .
+
 ## Kassalek met echte periode (29 november 2026 middag)
 
 op=kassalek?dagen=7 begrensde alleen gedragsdagtellers, maar telde alle historische orders mee (29 nov: 26 orders, inclusief verlopen PayPal van10nov). Nu dezelfde UTC-startdatum als de dagtellers; selectie op created_at vóór limiet200 en bronlookup, tot het meetmoment. Betaaldatum vervangt de aanmaaktijd niet. Periode/basis en uitgesloten/onbekende datums/afkapping staan expliciet in de JSON. Dit meet een bestelcohort binnen de ontvangen feed, geen unieke checkoutconversie: gedragsstappen kunnen herhaald en van andere bezoeken zijn. FeedFout en ontbrekende bron blijven onbekend. Geen betaling, betaalmethode of campagne gewijzigd. Zeven tests inclusief de echte handler met lokale feedstubs in scripts/test-kassa-periode.mjs draaien in rooktest.
@@ -237,6 +260,8 @@ Alleen onderzoek en overdracht, geen winkel- of campagnecode gewijzigd. Clickmin
 - hjdk-api: dagkeuze `lib/shopkies.js` (+ VAST_DAG in `fn/shop.js`), teksten `lib/shopteksten-hand.js` en `lib/shoptekst.js`, bots `lib/shopbot.js`, niet geladen `lib/shopniet.js`, archief `lib/shcarchief.js`, kassadoel `lib/shopdirect.js`.
 
 ## Logboek (nieuwste bovenaan, één regel per wijziging)
+
+- 29 nov 2026 — Kadoly-kosten per kanaal, leverancierskosten en ontbrekende afrekeningen bijeengebracht. De Google Ads-dag van 27 nov verrekent €11,04 voor 23 klikken.
 - 29novmiddag groei: kassalek-periodefilter hersteld, historische orders vóór gekozen UTC-venster uitgesloten. Order75,60 GoogleAds bevestigd en apart van organisch gehouden. Geen betaalroute/campagne gewijzigd.
 - 29 november groei: onderscheid lege dagteller en leesfout toegevoegd aan orgstand, zonder wijziging aan campagnes, betaling of bestaande tellers. Gesloten motorbalans met herkomstbeperkingen in groeioverdracht.
 - 2026-11-28 14:10 UTC (kadoly-shopify-chat, Henkjan: "gidsen helemaal in kadoly design ... meteen afrekenen blok ... 10 x beter" en "Maak de gidsen toch ... tijdelijk naar bol verwijzen"): 14 zoekgidsen als voorbeeld, NIET live: /api/gids?op=zoekgids (beschermde host). Code lib/gidsen-zoek.js (inhoud, AI-vragen, specs, bol-picks) en lib/gids-shop.js (design kadoly.com, koopblok met Nu kopen via /naar/<pid>?a=k naar de kassa, vaste koopbalk). 6 nieuw met Kadoly-producten (gouden oorbellen, gouden ketting dames, zilveren ketting, parelketting, dienblad, hanglamp eettafel), 4 nieuw met bol.com-producten via partnerlink Site-ID 1229920 subid gk_<gids>-<plek> (herenhorloge, tulpenvaas, aroma diffuser, wasmand 3 vakken; de Menthe à l'eau-horloges gingen 25 nov uit de winkel), 4 bestaande in nieuw design (oplaadbare tafellamp, bloempot binnen, lantaarn, bijzettafel). Live na Henkjans ja: zie de taak in zijn lijst.
