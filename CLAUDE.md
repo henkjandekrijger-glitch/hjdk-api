@@ -1,5 +1,13 @@
 # Werkafspraak voor elke chat in deze repo
 
+## Eenmalige projectafspraak, permanente dagelijkse regie (Henkjan, 28 nov 2026; nieuwste verduidelijking)
+
+De campagne/opens-instructie was een voorbeeld van herhaald aansturen, geen nieuwe losse campagneopdracht. Stel per project eenmaal vast: gewenste uitkomst + eenheid + termijn, nulmeting, dagelijkse leveringen en eigenaar, meetbronnen en bestaande mandaten. Onderzoek ontbrekende gegevens zelf; scherp de afspraak aan naarmate bewijs groeit. Gewone uitvoering en het toepassen van lessen vragen niet opnieuw dezelfde instructie. Vraag alleen een echte nieuwe doelkeuze, bevoegdheid of materiële afweging. Bestaande projectrondes blijven de uitvoerders; centrale regie bewaakt afwijkingen en stilgevallen uitvoering zonder dubbele crons/campagnes.
+
+Code: lib/projectregie.js, via bestaande projectregie-actie in de takeningang; protocol op `/api/mm/dashboard?vorm=sturing&protocol=1`. De interface toont Projectafspraken, dagoutput/eigenaar en vergelijkbare dagresultaten. Configuratie verandert geen doelen, budgetten of rechten. Bij een gewijzigde doelversie wordt de dagoutput opnieuw aangesloten. De oorspronkelijke doelvaststelling en CSRF blijven gelden.
+
+Dagelijks output én outcome meten. Streef dagelijks verbetering; verberg nooit een daling en garandeer geen monotone groei. Een achterstand vraagt herstelactie, eigenaar, nameting en nieuwe verwachting, niet een lager doel. Organisch per volledige vergelijkbare dag en zeven dagen; betaald apart. Mail dagelijks op gelijke cohortleeftijd 24u/72u/D7, met verzonden/bezorgd/unieke gemeten opens en ratio/kliks/reacties/bounces/stops. Privacyopens zijn geen bewezen lezers. Compounding betekent lessen vooraf benutten, elders opnieuw toetsen, verslechterende regels intrekken en ook het rendement van de leerlus zelf meten.
+
 ## Outcome, output, lekken en dagverwachting (Henkjan, 28 nov 2026)
 
 Het dashboard toont per project Doel, Nu, Verwacht op de einddatum, Tekort en één concrete vervolgstap. “Outcome = Output − Lekken” is het stuurprincipe; reken alleen met dezelfde eenheid en periode. Output telt niet automatisch als resultaat. Eén getal, één meetlat, één termijn; tests, eigen gebruik, bots, kosten, bron en meetdekking expliciet.

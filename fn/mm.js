@@ -599,7 +599,7 @@ export default async function handler(req, res) {
       const d = await D.dashData(kv, { dagen: q('dagen') || q('periode'), alleenLezen:q('vorm')==='sturing' });
       if(q('vorm')==='sturing'){
         const O=await import('../lib/outcome-regie.js');let bewaard=null;
-        if(q('bewaar')==='1'){bewaard=await O.bewaarDagPrognose(kv,d);d.sturing=O.maakSturing(d,await O.leesOutcomeRegie(kv),d.vol);}
+        if(q('bewaar')==='1'){bewaard=await O.bewaarDagPrognose(kv,d);d.sturing=O.maakSturing(d,await O.leesOutcomeRegie(kv),d.vol);const P=await import('../lib/projectregie.js');P.koppelProjectRegie(d,await P.leesProjectRegie(kv));}
         const id=String(q('project')||'');return res.status(bewaard?.ok===false?503:200).json({...d.sturing,rijen:id?d.sturing.rijen.filter(r=>r.id===id):d.sturing.rijen,...(bewaard?{bewaard}:{})});
       }
       if (q('vorm') === 'rooster') return res.status(200).json({ ok: true, rooster: T.roosterStand(d.taken || { taken: [] }) });

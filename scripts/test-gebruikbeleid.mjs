@@ -79,3 +79,7 @@ test('central learning loop joins channels, times lessons and gates steering', (
   assert.ok(G.LEER_RONDE.includes('80% bewezen richting en 20% verkenning'));
   assert.ok(G.LEER_RONDE.includes('nieuws, cultuur of taal'));
 });
+
+test('de permanente regie geldt ook bij bestaande opgeslagen prompts zonder dubbele injectie',()=>{
+ const old='Bestaande projectspecifieke aanwijzing.';const a=G.metGebruiksbeleid(old);assert.ok(a.includes(G.REGIE_BELEID));assert.equal(G.metGebruiksbeleid(a),a);assert.ok(a.includes(old));assert.ok(G.GEBRUIK_KORT.includes(G.REGIE_KORT));
+});
