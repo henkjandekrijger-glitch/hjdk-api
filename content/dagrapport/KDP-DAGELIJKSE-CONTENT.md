@@ -50,3 +50,16 @@ Elke ronde schrijft bron, meetvenster, uitvoering, controlelink, les, concept/li
 De drie genoemde taken zijn bijgewerkt en ingeschakeld, volgende uitvoertijden teruggelezen. PR17 is live (d8537719); beide boekdomeinen accepteren eigen meetlinks en echte302 behoudt UTM/mmc. Botcontroles staan buiten echte klikken en buiten groeicijfers. Dit is geen retroactief herstel van de oude26pins.
 
 Eerste Short is volledig gerenderd en als concept bewaard: kdp-lc-first-week-20261128. Video/copy https://hjdk-api-henq.vercel.app/voorstel?id=kdp-lc-youtube-start-1128 . Media https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/lastingchange-first-week-20261128-concept.mp4 . Lees de volledige metadata in2026-11-28-kdp-content.json. Nog geen kanaal/provider-ID of publicatie. De kanaalaanmaak wacht op het apart gevraagde akkoord op YouTube-voorwaarden. Daarna pas werkelijke kanaal-ID in de workflow zetten. De profielroute https://lastingchange.works/m/9ddv4 is voorbereid, maar nog niet op het kanaal geplaatst. Niet als individuele video-attributie gebruiken.
+
+
+## Nieuwe boeken krijgen altijd content, Henkjan 29 november 2026
+
+Henkjan: "Zet regel bij KDP organic dat nieuw boek ook altijd content krijgt dus zoek dat iedere week op want we brengen er twee op de markt iedere week."
+
+- Iedere maandag in de bestaande ochtendronde inventariseert kdp-content de nieuwe boeken van de afgelopen zeven dagen uit de actuele KDP-overdracht, bestaande boekkalender en verifieerbare listings. Is die controle langer dan zeven dagen geleden of onvolledig, dan voert de eerstvolgende bestaande ronde haar alsnog uit. Geen extra taak, cron of betaalde scan.
+- Twee nieuwe boeken per week is Henkjans gemelde productieritme, geen bewijs dat precies twee titels werkelijk live zijn. Controleer titel, ASIN/editie, taal/markt, echte publicatiestatus/datum, omslag/inkijk, eigen bestemming en beschikbaarheid. Hardcover/nieuwe editie niet blind als nieuw onderwerp dubbel tellen.
+- Ieder geverifieerd nieuw boek krijgt één contentfamilie (boek:<ASIN>), een passende inhoudelijke vind-/distributie-ingang, één concrete contentlevering en een verantwoordelijke binnen de bestaande artikel- of distributieronde. Toon de bruikbare eigen inhoud, boekroute en volledige preview eerst. Geen dunne landingspagina of ongezien publicatiequotum.
+- Clickmind met medium en doel vooraf; bij video ook Videomind. Gebruik echte omslag/inkijk, één eerdere toepasbare les, één verbetering, hypothese, primaire maat, controle en volgende toets. Geen verzonnen prijs, review, voorraad, zoekvolume of prestatiegarantie.
+- Bewaar in het bestaande dagboek de lijst met gevonden titels en per titel bron/peildatum, contentfamilie, ontbrekende gegevens, preview/akkoord, planning, echte provider/publicatie-ID en nameting. Een open contentgat blijft zichtbaar en wordt meegenomen, ook als een ander boek die week al content kreeg.
+- Kadoly-stop, eerst-zien, taal-/accountgrenzen en bestaande scopes blijven gelden. Geen automatische mail, ads, nieuwe kanalen of andere accounts. Onbevestigde nieuwe titels krijgen status te verifiëren, nooit fictief live.
+- Eerste weekcontrole: maandag30nov2026 in de bestaande ochtendronde. Video48uur/7dagen en inhoud14tot21dagen vanaf echte publicatie plus voldoende vergelijkbare data; verkoop, uitkliks en aankomsten apart.
