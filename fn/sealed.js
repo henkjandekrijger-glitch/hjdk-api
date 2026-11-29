@@ -1,3 +1,4 @@
+import { dialoogStand, balansHtml } from '../lib/sealed-dialoog.js';
 import { anonymousService, CHANNELS } from '../lib/sealed-anonymous.js';
 // Sealed Intent (sealedintent.com). Alle verzoeken op die host komen via vercel.json hier binnen.
 // Pagina's: / (voordeur), /nl /de /en (hub), /<taal>/<slug> (landingspagina). Verder robots.txt, sitemap.xml, llms.txt, zicht.json,
@@ -103,6 +104,13 @@ export default async function handler(req, res) {
   if(op==='growth'){const days=Array.from({length:7},(_,i)=>new Date(Date.now()-i*864e5).toISOString().slice(0,10)),counts={};for(const d of days){counts[d]={};for(const c of CHANNELS){const k='si:conversion:'+d+':'+c;counts[d][c]={browserSignals:+(await kv.get('si:visit:'+d+':'+c).catch(()=>0))||0,submissions:+(await kv.get(k).catch(()=>0))||0,intentSubmissions:+(await kv.get(k+':intent').catch(()=>0))||0,sampleReplySubmissions:+(await kv.get(k+':partner').catch(()=>0))||0,buyerCriteriaSubmissions:+(await kv.get('si:buyer-conv:'+d+':'+c).catch(()=>0))||0};}}return stuur(res,200,'application/json',JSON.stringify({basis:'Aggregate browser signals, not verified unique humans or confirmed search clicks. Anonymous submissions and buyer criteria are reported separately; test is an explicit QA channel.',segmentation:'Mode-specific anonymous counts start on 2026-11-17; earlier anonymous submissions remain only in submissions.',days:counts}),'no-store');}
   if(op==='visit'&&req.method==='POST'){const b=await leesBody(req);if(!CHANNELS.includes(b.channel)||/bot|crawler|spider|headless/i.test(String(req.headers['user-agent']||'')))return stuur(res,400,'application/json','{"ok":false}','no-store');const k='si:visit:'+new Date().toISOString().slice(0,10)+':'+b.channel;try{await kv.incr(k);await kv.raw(['EXPIRE',k,100*86400]);}catch{}return stuur(res,200,'application/json','{"ok":true}','no-store');}
   if (req.method === 'OPTIONS') return stuur(res, 204, 'text/plain', '', 'no-store');
+  if(op==='gwbalans'){
+    try{
+      const b=await dialoogStand(kv,q.get('dagen')==='30'?30:7);
+      if(q.get('vorm')==='json')return stuur(res,200,'application/json; charset=utf-8',JSON.stringify(b),'no-store');
+      return stuur(res,200,'text/html; charset=utf-8',balansHtml(b),'no-store','nl','noindex, nofollow');
+    }catch{return stuur(res,503,'text/plain; charset=utf-8','De dialoogmeting is tijdelijk niet beschikbaar.','no-store');}
+  }
   if(op==='gwagentpagina')return stuur(res,200,'text/html; charset=utf-8',agentPagina(),'private, no-store','en','noindex, nofollow');
   if(op==='gwagent'){
     res.setHeader('X-Robots-Tag','noindex, nofollow');

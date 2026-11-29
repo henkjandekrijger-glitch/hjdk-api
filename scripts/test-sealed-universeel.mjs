@@ -1,3 +1,4 @@
+import { dialoogStand, dialoogSignaal } from '../lib/sealed-dialoog.js';
 import { beoordeel, weegOpties, voorstelHtml } from '../lib/sealed-voorstel.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -11,7 +12,7 @@ import { gwStap, gwKaart, gwTrek, gwStatusPagina, gwProef } from '../lib/sealed-
 import { agentActie, reacties, agentPagina } from '../lib/sealed-agent.js';
 import { verbergContact } from '../lib/sealed-contact.js';
 
-function geheugen(){const M=new Map(),H=new Map(),L=new Map();return{M,H,L,get:async k=>structuredClone(M.get(k)??null),set:async(k,v)=>{M.set(k,structuredClone(v));},mget:async(...ks)=>ks.map(k=>structuredClone(M.get(k)??null)),del:async ks=>[].concat(ks).forEach(k=>M.delete(k)),raw:async([c,k,...r])=>{if(c==='HINCRBY'){const h=H.get(k)||new Map();h.set(r[0],(h.get(r[0])||0)+Number(r[1]));H.set(k,h);return h.get(r[0]);}if(c==='HGETALL')return[...(H.get(k)||new Map())].flatMap(([k,v])=>[k,String(v)]);if(c==='LPUSH'){const l=L.get(k)||[];l.unshift(r[0]);L.set(k,l);return l.length;}if(c==='LTRIM'){L.set(k,(L.get(k)||[]).slice(+r[0],+r[1]+1));return'OK';}if(c==='LRANGE')return(L.get(k)||[]).slice(+r[0],+r[1]+1);return 1;}}}
+function geheugen(){const M=new Map(),H=new Map(),L=new Map();return{M,H,L,get:async k=>structuredClone(M.get(k)??null),set:async(k,v)=>{M.set(k,structuredClone(v));},mget:async(...ks)=>ks.map(k=>structuredClone(M.get(k)??null)),del:async ks=>[].concat(ks).forEach(k=>M.delete(k)),raw:async([c,k,...r])=>{if(c==='EVAL'&&k.includes('myway:bewaar-reactie')){const [,lijst,once,json,id]=r;if(M.has(once))return M.get(once);const l=M.get(lijst)||[];if(l.length>=30)return null;M.set(lijst,[...l,JSON.parse(json)]);M.set(once,id);return id;}if(c==='HSET'){const h=H.get(k)||new Map();h.set(r[0],r[1]);H.set(k,h);return 1;}if(c==='HMGET')return r.map(f=>H.get(k)?.get(f)||null);if(c==='HINCRBY'){const h=H.get(k)||new Map();h.set(r[0],(h.get(r[0])||0)+Number(r[1]));H.set(k,h);return h.get(r[0]);}if(c==='HGETALL')return[...(H.get(k)||new Map())].flatMap(([k,v])=>[k,String(v)]);if(c==='LPUSH'){const l=L.get(k)||[];l.unshift(r[0]);L.set(k,l);return l.length;}if(c==='LTRIM'){L.set(k,(L.get(k)||[]).slice(+r[0],+r[1]+1));return'OK';}if(c==='LRANGE')return(L.get(k)||[]).slice(+r[0],+r[1]+1);return 1;}}}
 let n=0;const check=(naam,fn)=>{fn();n++;console.log('ok',naam)};
 check('productcodes blijven behouden terwijl contact wordt verborgen',()=>{assert.match(verbergContact('EAN: 8712345678901. Bel 0612345678 of mail qa@voorbeeld.nl'),/8712345678901/);assert.ok(!verbergContact('Bel 0612345678 of mail qa@voorbeeld.nl').includes('0612345678'));});
 check('productcode als antwoord op een productvraag blijft intact',()=>assert.equal(verbergContact('8712345678901',400,'ean'),'8712345678901'));
@@ -114,6 +115,25 @@ assert.ok(!(await agentActie(kv,{actie:'weging',i,s:sleutel,voorkeur:'willekeuri
 assert.ok((await agentActie(kv,{actie:'weging',i,s:sleutel,voorkeur:'pause'})).ok);
 assert.equal((await gwKaart(kv,i,sleutel)).weging,'pause');
 assert.ok((await agentActie(kv,{actie:'weging',i,s:sleutel,voorkeur:'auto'})).ok);
+const feedbackUrl=new URL(reactie.ervaringLink),bewijs=feedbackUrl.hash.slice(1).split('/')[3];
+const bericht={i,id:reactie.id,actie:'ervaring',vraag:'resultaat',antwoord:'ja'};
+assert.ok(!(await agentActie(kv,{...bericht,bewijs:'verkeerd'})).ok);
+assert.ok(!(await agentActie(kv,{...bericht,s:sleutel,antwoord:'anders'})).ok);
+assert.ok((await agentActie(kv,{...bericht,bewijs})).ok);
+assert.ok((await agentActie(kv,{...bericht,s:sleutel,antwoord:'deels'})).ok);
+assert.ok(!nogeens.ervaringLink);
+assert.equal((await dialoogStand(kv)).reacties,0);
+const echteKv=geheugen(),at=new Date().toISOString(),rec={proef:false},id=reactie.id;
+await dialoogSignaal(echteKv,rec,at,id,'reactie');
+await dialoogSignaal(echteKv,rec,at,id,'respondent_resultaat','ja');
+await dialoogSignaal(echteKv,rec,at,id,'respondent_resultaat','ja');
+let stand=await dialoogStand(echteKv);
+assert.equal(stand.reacties,1);assert.equal(stand.vragen.resultaat.eenzijdig,1);assert.equal(stand.vragen.resultaat.aandeelBeidenJa,null);
+await dialoogSignaal(echteKv,rec,at,id,'eigenaar_resultaat','deels');
+stand=await dialoogStand(echteKv);assert.equal(stand.vragen.resultaat.verschillend,1);
+await dialoogSignaal(echteKv,rec,at,id,'eigenaar_resultaat','ja');
+stand=await dialoogStand(echteKv);assert.equal(stand.vragen.resultaat.beidenJa,1);assert.equal(stand.vragen.resultaat.beidenGeantwoord,1);assert.equal(stand.vragen.regie.geenFeedback,1);
+check('dialoog meet dezelfde reactie aan twee kanten, met herstel, ontbrekende feedback en aparte proefdata',()=>{});
 const verlopen=await agentActie(kv,{actie:'uitnodiging',i,s:sleutel});await kv.set('gw:agent:'+createHash('sha256').update(verlopen.token).digest('hex'),{i,tot:'2020-01-01T00:00:00Z'});assert.ok(!(await agentActie(kv,{actie:'lees',token:verlopen.token})).ok);
 check('een verlopen uitnodiging geeft geen toegang',()=>{});
 const kaart=await gwKaart(kv,i,sleutel);const html=gwStatusPagina('nl',kaart);
