@@ -1,0 +1,339 @@
+{
+  "datum": "2026-11-29",
+  "familie": "kadoly-organisch-motorbalans",
+  "gemeten": "2026-11-29T09:49:52Z",
+  "doelversie": "bestaand-7bed50d00dcdb2c6cad4",
+  "periodeKoop": {
+    "van": "2026-11-22T04:00:00Z",
+    "tot": "2026-11-29T04:00:00Z",
+    "betaald": 1,
+    "bedrag": 69.95,
+    "bron": "onbekend",
+    "organischBewezen": 0,
+    "werkelijkOrganisch": null
+  },
+  "dagdetailsUTC": [
+    {
+      "dag": "2026-11-15",
+      "orgHashAanwezig": false,
+      "org": null,
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 5,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 1
+    },
+    {
+      "dag": "2026-11-16",
+      "orgHashAanwezig": true,
+      "org": {
+        "fb|profiel": 1,
+        "fb|voorbeeld": 14,
+        "fb|uit": 3,
+        "pin|uit": 1,
+        "pin|voorbeeld": 3
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 3,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 0
+    },
+    {
+      "dag": "2026-11-17",
+      "orgHashAanwezig": true,
+      "org": {
+        "fb|voorbeeld": 30,
+        "fb|uit": 7
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 3,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 6
+    },
+    {
+      "dag": "2026-11-18",
+      "orgHashAanwezig": true,
+      "org": {
+        "fb|voorbeeld": 60,
+        "fb|uit": 12
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 7,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 14
+    },
+    {
+      "dag": "2026-11-19",
+      "orgHashAanwezig": true,
+      "org": {
+        "pin|uit": 3
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 24,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 20
+    },
+    {
+      "dag": "2026-11-20",
+      "orgHashAanwezig": true,
+      "org": {
+        "pin|voorbeeld": 1,
+        "fb|voorbeeld": 63,
+        "fb|uit": 7
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 12,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 17
+    },
+    {
+      "dag": "2026-11-21",
+      "orgHashAanwezig": false,
+      "org": null,
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 9,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 2
+    },
+    {
+      "dag": "2026-11-22",
+      "orgHashAanwezig": true,
+      "org": {
+        "fb|uit": 7,
+        "fb|voorbeeld": 17
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 17,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 0
+    },
+    {
+      "dag": "2026-11-23",
+      "orgHashAanwezig": true,
+      "org": {
+        "fb|voorbeeld": 37,
+        "fb|uit": 6
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 15,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 188
+    },
+    {
+      "dag": "2026-11-24",
+      "orgHashAanwezig": true,
+      "org": {
+        "fb|voorbeeld": 31,
+        "fb|uit": 9,
+        "ig|profiel": 1
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 11,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 182
+    },
+    {
+      "dag": "2026-11-25",
+      "orgHashAanwezig": false,
+      "org": null,
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 5,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 291
+    },
+    {
+      "dag": "2026-11-26",
+      "orgHashAanwezig": true,
+      "org": {
+        "tt|profiel": 1,
+        "yt|gids": 2,
+        "ig|profiel": 1
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 7,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 305
+    },
+    {
+      "dag": "2026-11-27",
+      "orgHashAanwezig": true,
+      "org": {
+        "tt|profiel": 1,
+        "yt|uit": 4,
+        "fb|voorbeeld": 26,
+        "fb|uit": 2
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 10,
+      "gidsBronloos": 0,
+      "gidsRuweDoorsturen": 249
+    },
+    {
+      "dag": "2026-11-28",
+      "orgHashAanwezig": true,
+      "org": {
+        "yt|profiel": 5,
+        "yt|hoek": 5,
+        "yt|uit": 4,
+        "fb|voorbeeld": 11,
+        "fb|uit": 3
+      },
+      "gidsHashAanwezig": true,
+      "gidsBrowserEvents": 14,
+      "gidsBronloos": 1,
+      "gidsRuweDoorsturen": 191
+    }
+  ],
+  "kanalenCumulatief": {
+    "facebook": {
+      "kliks": 53,
+      "echt": 21,
+      "actie": 2,
+      "mandje": 3
+    },
+    "pinterest": {
+      "kliks": 3
+    },
+    "youtube": {
+      "kliks": 8
+    },
+    "gids": {
+      "kliks": 1493,
+      "echt": 1,
+      "actie": 1
+    }
+  },
+  "google": {
+    "status": "beschrijvend",
+    "voor": 0,
+    "na": 0,
+    "verschil": 0,
+    "procent": null,
+    "eenheid": "klikken",
+    "vertoningen": {
+      "voor": 1,
+      "na": 7,
+      "verschil": 6,
+      "procent": 600
+    },
+    "klikken": {
+      "voor": 0,
+      "na": 0,
+      "verschil": 0,
+      "procent": null
+    },
+    "voorPeriode": [
+      "2026-11-13",
+      "2026-11-19"
+    ],
+    "naPeriode": [
+      "2026-11-20",
+      "2026-11-26"
+    ],
+    "reden": "Niet-overlappende weken. Dit bewijst geen oorzakelijk optimalisatie-effect."
+  },
+  "ai": {
+    "status": "panelmeting",
+    "dag": "2026-11-29",
+    "model": "perplexity/sonar",
+    "panel": "fc590a7f69780fdf",
+    "geslaagd": 8,
+    "geciteerd": 0,
+    "rate": 0,
+    "reden": "Bestaande ZICHT-dagmeting, apart van de vroegere immutable gids-snapshot; vast model/vragenpanel, geen alle-LLMs-meting."
+  },
+  "pins": {
+    "tv": {
+      "post_id": "6b083a2d58833ba789e0e2f8",
+      "content": "Een 65 inch tv heeft bij 16:9 een beeld van ongeveer 144 cm breed. De behuizing en voet komen daar nog bij. Bereken de beeldmaat en een richtlijn voor de meubelbreedte; vergelijk daarna de maten met je eigen tv.",
+      "status": "published",
+      "published_at": "2026-11-26T18:45:58.163Z",
+      "sync_status": "synced",
+      "metrics": {
+        "impressions": 5,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 1,
+        "clicks": 0,
+        "views": 0,
+        "engagement_rate": 20
+      },
+      "platforms": [
+        {
+          "platform": "pinterest",
+          "username": "kadolyshop",
+          "status": "published",
+          "post_url": "https://www.pinterest.com/pin/271060471319766759/",
+          "sync_status": "synced",
+          "metrics": {
+            "impressions": 5,
+            "reach": 0,
+            "likes": 0,
+            "comments": 0,
+            "shares": 0,
+            "saves": 1,
+            "clicks": 0,
+            "views": 0,
+            "engagement_rate": 20
+          }
+        }
+      ]
+    },
+    "plant": {
+      "post": {
+        "id": "6b083a2d58833ba789e0e2ff",
+        "status": "scheduled",
+        "content": "Een lege woning of woon je er nog? Vergelijk echte planten en kunstplanten voor home staging. De gids helpt kiezen op plek, maat en onderhoud, met actuele producten en hun beperkingen.",
+        "title": "Planten bij home staging: echt of kunst kiezen",
+        "scheduled_for": "2026-11-29T18:45:00.000Z",
+        "timezone": "UTC",
+        "media_urls": [
+          "https://go.kadoly.com/api/shop/beeld/oc_4174003512573953/g.jpg?s=gids&tk=Echt%20of%20kunst%3F&u=Groen%20in%20een%20lege%20woning&e=Kies%20op%20plek%2C%20maat%20en%20onderhoud&r=Bekijk%20de%20plantenkeuze&g=Afgebeeld%3A%20Raphis%20kunstplant%20van%20150%20cm.%20Geen%20eigen%20producttest."
+        ],
+        "targets": [
+          {
+            "platform": "pinterest",
+            "account_id": "6afb8a5d86e8bb18f844fc95",
+            "username": "kadolyshop",
+            "status": "pending"
+          }
+        ]
+      }
+    }
+  },
+  "les": [
+    "Ruwe doorsturen zijn geen mensen; eigengebruik/filterdekking ontbreekt.",
+    "Een hersteld technisch eventpad bewijst nog geen echt verkeer of koop.",
+    "Pinbereik/save/outbound en Kadoly-aankomst verschillen; betaalde proeven niet als organisch opnemen."
+  ],
+  "afweging": [
+    {
+      "actie": "Extra content/pins maken",
+      "gekozen": false,
+      "reden": "Gidsenplan/social doen dit al; meetgat blijft."
+    },
+    {
+      "actie": "Betaalde Pinterestproef aanpassen",
+      "gekozen": false,
+      "reden": "Buiten organisch mandaat; bestaande eigenaar volgt."
+    },
+    {
+      "actie": "Gesloten motorbalans en tellerdekking herstellen",
+      "gekozen": true,
+      "reden": "Binnen mandaat gratis intern; voorkomt schijnnul en maakt volgende vergelijking beter."
+    }
+  ],
+  "verwachting": "Lege gelezen teller en mislukte leesactie onderscheidbaar; afgesloten UTC-dagen herkenbaar. Geen verkeer of omzet door meetreparatie verwacht.",
+  "ingreep": "orgStand dagdekking + tijdzone zonder nieuwe reads/storage; centrale dagmetingen met onbekende dekking aangesloten.",
+  "nameting": "Na deploy live15daglabels controleren; geen events simuleren.",
+  "onzekerheid": [
+    "Daghashes UTC, koopvenster Curaçao.",
+    "Voorweek omvat meetstart; geen groeipercentage.",
+    "Organische kwalificatie en betalingstoekenning onbekend.",
+    "Geen familie-effect of causaliteit uit deze metadata afgeleid."
+  ],
+  "volgendeToets": "29novmiddag: dagdekking en echte events;30nov weekbalans, geen herhaling van social/gidsenplan.",
+  "extern": "https://developers.pinterest.com/docs/analytics-and-reports/metrics-glossary/",
+  "diensten": "Bestaande Vercel Functions/KV en connector; geen nieuwe dienst of betaalde AI; uitvoeringsmodel geërfd, verbruik onbekend."
+}

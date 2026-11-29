@@ -9,6 +9,10 @@ Levend document voor collega's en voor elke chat die aan de Yoors Shop-campagnes
 
 Lezen: https://hjdk-api-henq.vercel.app/api/shop/overdracht (met web_fetch_vercel_url). Als platte tekst voor een chat: `?vorm=tekst`. Gebruik bij het werk ook de skills campagnes-henkjan en clickmind.
 
+## Dagdekking organische tellers (29 november 2026)
+
+op=orgstand levert naast de bestaande dagen/kanalen/posts per gevraagd daglabel `dagdekking` en `tijdzone: UTC`. Gelezen lege teller verschilt van onbekend bij een mislukte/onleesbare read; huidige UTC-dag is open. Geen extra KV-reads of nieuw event. Gebruik alleen afgesloten vensters met gelezen tellers om geregistreerde gebeurtenissen te vergelijken. Dit maakt onbekende menselijke bezoekers, test/eigengebruik of ontbrekende koopherkomst niet alsnog bekend. Kanaalketen blijft cumulatief sinds 16 november. Controle scripts/test-org-dagdekking.mjs in rooktest.
+
 ## Gidsherkomst bij winkelklik (28 november 2026)
 
 `op=gidsuit` geeft `gidsHerkomst` uit lib/gids-herkomst.js mee als `extra` aan de bestaande direct-route. Alleen aangegeven organische bron, medium en campagne uit een volledige HTTPS-referer op gids.kadoly.com komen in rec.q en Clickmind q. De bestaande hj-code, gids-/partnercampagne en kanaaltotalen behouden hun werking. Geen extra cookies of historie achteraf; ontbrekende/ingekorte referer blijft onbekend. Deze URL-velden zijn door de bezoeker opgegeven, geen onafhankelijk platformbewijs. De echte betaalroute en betalingstoekenning zijn hiermee nog niet bevestigd. Zes regressies in de rooktest.
@@ -227,6 +231,7 @@ Alleen onderzoek en overdracht, geen winkel- of campagnecode gewijzigd. Clickmin
 - hjdk-api: dagkeuze `lib/shopkies.js` (+ VAST_DAG in `fn/shop.js`), teksten `lib/shopteksten-hand.js` en `lib/shoptekst.js`, bots `lib/shopbot.js`, niet geladen `lib/shopniet.js`, archief `lib/shcarchief.js`, kassadoel `lib/shopdirect.js`.
 
 ## Logboek (nieuwste bovenaan, één regel per wijziging)
+- 29 november groei: onderscheid lege dagteller en leesfout toegevoegd aan orgstand, zonder wijziging aan campagnes, betaling of bestaande tellers. Gesloten motorbalans met herkomstbeperkingen in groeioverdracht.
 - 2026-11-28 14:10 UTC (kadoly-shopify-chat, Henkjan: "gidsen helemaal in kadoly design ... meteen afrekenen blok ... 10 x beter" en "Maak de gidsen toch ... tijdelijk naar bol verwijzen"): 14 zoekgidsen als voorbeeld, NIET live: /api/gids?op=zoekgids (beschermde host). Code lib/gidsen-zoek.js (inhoud, AI-vragen, specs, bol-picks) en lib/gids-shop.js (design kadoly.com, koopblok met Nu kopen via /naar/<pid>?a=k naar de kassa, vaste koopbalk). 6 nieuw met Kadoly-producten (gouden oorbellen, gouden ketting dames, zilveren ketting, parelketting, dienblad, hanglamp eettafel), 4 nieuw met bol.com-producten via partnerlink Site-ID 1229920 subid gk_<gids>-<plek> (herenhorloge, tulpenvaas, aroma diffuser, wasmand 3 vakken; de Menthe à l'eau-horloges gingen 25 nov uit de winkel), 4 bestaande in nieuw design (oplaadbare tafellamp, bloempot binnen, lantaarn, bijzettafel). Live na Henkjans ja: zie de taak in zijn lijst.
 - 2026-11-28 13:45 UTC (kadoly-shopify-chat): adrescampagnes per plek: 25-28 nov $11,84 voor 20 adressen, alle 20 van 11 plekken; 90 plekken van $0,02+ zonder adres geblokkeerd in de 5 lopende campagnes, doelPerAdres $0,05 in mm:instelling, dagkopie doet dit voortaan zelf (kadoly/adressen-dagkopie.md).
 - 28 november 2026 groei: aanvullende gidsherkomst in bestaande klikmetadata, geen wijziging aan betaalde campagnes of checkout. Geen organische koop uit een onbekende bron afgeleid.

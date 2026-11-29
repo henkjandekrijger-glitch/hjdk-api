@@ -126,12 +126,21 @@ const ORG_ABC = 'bcdfghjkmnpqrstvwxz23456789'; // korte organische links (op=org
 const KAN_ORG = { fb: 'facebook', ig: 'instagram', pin: 'pinterest', tt: 'tiktok', th: 'threads', x: 'x', li: 'linkedin', yt: 'youtube', tg: 'telegram', wa: 'whatsapp', gbp: 'google-business', nb: 'nieuwsbrief', bs: 'bluesky', rd: 'reddit', g: 'gids' }; // organische kanalen (op=org, 16 nov); g = gids.kadoly.com (op=gidsuit, 21 nov)
 // stand van het organische verkeer via Clickmind (op=orgstand en op=socoverdracht): kliks per dag, keten per kanaal en per post
 async function orgStand(kv, n) {
-  const uit = {}; for (let i = 0; i < n; i++) { const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10); const h = await kv.raw(['HGETALL', 'org:d:' + d]).catch(() => null); if (h && h.length) { const o = {}; for (let j = 0; j < h.length; j += 2) o[h[j]] = Number(h[j + 1]); uit[d] = o; } }
+  const uit = {}, dagdekking = {}, vandaag = new Date().toISOString().slice(0, 10);
+  for (let i = 0; i < n; i++) {
+    const d = new Date(Date.now() - i * 864e5).toISOString().slice(0, 10);
+    try {
+      const h = await kv.raw(['HGETALL', 'org:d:' + d]);
+      if (!Array.isArray(h) || h.length % 2 || h.some((v, j) => j % 2 && (!Number.isFinite(Number(v)) || Number(v) < 0))) throw Error('ongeldige dagteller');
+      dagdekking[d] = { status: 'gelezen', leeg: !h.length, afgesloten: d < vandaag };
+      if (h.length) { const o = {}; for (let j = 0; j < h.length; j += 2) o[h[j]] = Number(h[j + 1]); uit[d] = o; }
+    } catch { dagdekking[d] = { status: 'onbekend', afgesloten: d < vandaag, reden: 'Dagteller niet leesbaar; niet als nul gebruiken.' }; }
+  }
   const ST = ['dv', 'dm', 'da', 'cart', 'koop']; const NAAM = { dv: 'kliks', dm: 'echt', da: 'actie', cart: 'mandje', koop: 'koop' };
   const reeks = async pre => { const v = await kv.mget(...ST.map(x => pre + '-' + x)).catch(() => []); const o = {}; ST.forEach((x, i) => { const m = Number(v[i]) || 0; if (m) o[NAAM[x]] = m; }); return o; };
   const kanalen = {}; for (const k of Object.keys(KAN_ORG)) { const o = await reeks('c:sh-x-zo' + k); if (Object.keys(o).length) kanalen[KAN_ORG[k]] = o; }
   const posts = {}; let lijst = []; try { lijst = ((await kv.raw(['SMEMBERS', 'org:posts'])) || []).slice(0, 300); } catch (e) {} for (const p of lijst) { const o = await reeks('c:sh-x-k' + p); if (Object.keys(o).length) posts[p] = o; }
-  return { dagen: uit, kanalen, posts };
+  return { dagen: uit, kanalen, posts, dagdekking, tijdzone: 'UTC' };
 }
 function orgRegels(st) {
   const ket = o => ['kliks', 'echt', 'actie', 'mandje', 'koop'].filter(x => o[x]).map(x => o[x] + ' ' + x).join(', ');
