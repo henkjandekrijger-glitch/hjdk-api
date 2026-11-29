@@ -34,10 +34,10 @@ test('volledige lijst krijgt dezelfde bescherming op gewone POST-formulieren',()
 function browser(extra={},reply,search){
  class El{constructor(tag='div'){this.tag=tag;this.style={};this.children=[];this.dataset={};this.value='';this.attrs={};this.textContent='';}appendChild(e){this.children.push(e);return e;}replaceChildren(){this.children=[];}setAttribute(k,v){this.attrs[k]=v;}focus(){}addEventListener(t,fn){this.handlers=this.handlers||{};this.handlers[t]=fn;}querySelectorAll(q){return this.children.flatMap(e=>[...(q==='button'&&e.tag==='button'?[e]:[]),...e.querySelectorAll(q)])}}
  const names=['conversation','status','message','compose','memory','project-picker','project-list','refresh','exec-state'];const nodes=Object.fromEntries(names.map(n=>[n,new El()])),caption=new El(),option=new El();option.dataset.project='';
- nodes['project-list'].querySelectorAll=()=>[option];nodes['exec-state'].textContent=JSON.stringify({csrf:'fixture-csrf',gemaakt:new Date().toISOString(),geheugen:{focus:'',detail:'kort',schoonNa:3,keuzes:0,patronen:[]},projecten:[],vragen:[],schoon:[],geparkeerd:[],feedback:[{titel:'Advies',tekst:'Advies'}],berichten:[],klaar:[],werk:{bezig:0,wacht:0},...extra});
- const doc={getElementById:id=>nodes[id],createElement:tag=>new El(tag),querySelector:()=>caption,querySelectorAll:q=>q==='[data-project]'?[option]:[],addEventListener(){}};
+ const nav=new El('button');nav.dataset.mode='gesprek';nodes['project-list'].querySelectorAll=()=>[option];nodes['exec-state'].textContent=JSON.stringify({csrf:'fixture-csrf',gemaakt:new Date().toISOString(),geheugen:{focus:'',detail:'kort',schoonNa:3,keuzes:0,patronen:[]},projecten:[],vragen:[],schoon:[],geparkeerd:[],feedback:[{titel:'Advies',tekst:'Advies'}],berichten:[],klaar:[],werk:{bezig:0,wacht:0},...extra});
+ const doc={getElementById:id=>nodes[id],createElement:tag=>new El(tag),querySelector:()=>caption,querySelectorAll:q=>q==='[data-project]'?[option]:q==='[data-mode]'?[nav]:[],addEventListener(){}};
  const requests=[];const fetch=async(url,o={})=>{requests.push({url,o});return {ok:true,status:200,redirected:false,headers:{get:()=> 'application/json'},json:async()=>reply||({ok:true,bericht:'Staat in je lijst.'})}};
- vm.runInNewContext(EXECUTIVE_SCRIPT,{document:doc,fetch,AbortSignal,Set,Date,Error,Intl,URL,URLSearchParams,console,...(search?{location:{search}}:{})});return {nodes,requests};
+ vm.runInNewContext(EXECUTIVE_SCRIPT,{document:doc,fetch,AbortSignal,Set,Date,Error,Intl,URL,URLSearchParams,console,...(search?{location:{search}}:{})});return {nodes,requests,nav};
 }
 test('chatopdracht gaat meteen met sessiebescherming naar de server',async()=>{
  const f=browser();f.nodes.message.value='Onderzoek de marge van dit boek';await f.nodes.compose.onsubmit({preventDefault(){}});
@@ -73,4 +73,12 @@ test('ingebedde tekst met hoekhaken blijft dezelfde tekst en breekt de JSON niet
 
 test('de directe projectafspraaklink opent de juiste selectie zonder schermtaakparameter',()=>{
  const f=browser(withRow(row()),undefined,'?regieview=afspraak&project=kdp');assert.ok(find(f,'Eén keer afspreken. Dagelijks beter sturen.'));assert.ok(find(f,'KDP-boeken'));assert.ok(find(f,'Laat afspraak of dagplan aanscherpen'));assert.equal(f.requests.length,0);
+});
+
+
+test('automatisch opgestelde opdrachten worden kort getoond met volledige tekst achter Details',()=>{
+ const tekst='Outcome-regie kdp. '+ 'Technische opdracht en bronversie. '.repeat(25),f=browser({berichten:[{rol:'jij',project:'kdp',tekst}],projecten:[{id:'kdp',naam:'KDP-boeken'}]});
+ f.nav.onclick();const message=f.nodes.conversation.children.find(x=>x.className==='me');
+ assert.equal(message.children[0].textContent,'Opdracht voor KDP-boeken');
+ const detail=message.children.find(x=>x.tag==='details');assert.equal(detail.children[0].textContent,'Details');assert.equal(detail.children[1].textContent,tekst);
 });
