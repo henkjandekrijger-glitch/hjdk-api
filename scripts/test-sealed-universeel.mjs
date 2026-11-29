@@ -99,6 +99,12 @@ check('open harde eis en onvergelijkbare prijzen worden herkend',()=>{
   assert.equal(beoordeel(voorwaarden,anders,'date').top.r.omschrijving,'Standaard');
   assert.equal(beoordeel(voorwaarden,[anders[1],anders[1]]).top,null);
 });
+check('expliciet prijsplafond weegt zwaarder dan een vroege datum of een herhaalde leveranciersclaim',()=>{
+  const kaart={budget:'maximaal 76 euro per stuk',criteria:voorwaarden.criteria};
+  const r=beoordeel(kaart,offertes,'date');assert.equal(r.top.r.omschrijving,'Standaard');assert.equal(r.rijen[1].teDuur.length,1);
+  const r2=beoordeel({budget:'max EUR 14000 totaal'},offertes,'price');assert.equal(r2.top,null);
+  assert.equal(beoordeel({budget:'up to GBP 15000 total'},offertes,'price').top,null);
+});
 check('afweging toont bedrag en datum en behandelt invoer als tekst',()=>{
   const html=voorstelHtml(voorwaarden,[{...offertes[0],omschrijving:'<unsafe>'},offertes[1]],'price','nl');
   assert.match(html,/15\.000/);assert.match(html,/15\.600/);assert.match(html,/2099-03-07/);assert.ok(!html.includes('<unsafe>'));
