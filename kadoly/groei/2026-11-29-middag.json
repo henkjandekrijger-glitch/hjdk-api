@@ -1,0 +1,94 @@
+{
+  "datum": "2026-11-29",
+  "ronde": "middag",
+  "familie": "kadoly-bestelbron-betaaluitval",
+  "doel": {
+    "status": "bestaand",
+    "waarde": 15,
+    "eenheid": "bevestigde organische aankopen per 7 dagen",
+    "datum": "2026-12-20",
+    "tekst": "15 bevestigde organische aankopen per 7 dagen uiterlijk 20 december 2026; eerste nieuwe organische aankoop uiterlijk 6 december. Daarnaast minimaal 10 bevestigde aankopen via social en betaald verkeer samen uiterlijk 31 december 2026, apart toegeschreven en ontdubbeld.",
+    "versie": "bestaand-2e0896bd899a7eff4edf",
+    "richting": "omhoog"
+  },
+  "verwachting": "Kassalek-orders gebruiken dezelfde23nov00UTC-tot-meetmoment periode als de gekozen7dagtellers;verwacht2orders in ontvangenfeed ipv26historisch. Geen conversie-/omzetgroei voorspeld.",
+  "bewijs": {
+    "org": {
+      "kanalen": {
+        "facebook": {
+          "kliks": 53,
+          "echt": 21,
+          "actie": 2,
+          "mandje": 3
+        },
+        "pinterest": {
+          "kliks": 3
+        },
+        "youtube": {
+          "kliks": 11
+        },
+        "gids": {
+          "kliks": 1578,
+          "echt": 1,
+          "actie": 1
+        }
+      },
+      "tijdzone": "UTC",
+      "daglabels": 15
+    },
+    "betaald": [
+      {
+        "at": "2026-11-29T16:52:43+00:00",
+        "bedrag": 75.6,
+        "bron": "google-ads",
+        "methode": "ideal"
+      },
+      {
+        "at": "2026-11-25T07:30:52+00:00",
+        "bedrag": 69.95,
+        "bron": "onbekend",
+        "methode": "ideal"
+      }
+    ],
+    "oudeKassalek": {
+      "dagen": 7,
+      "bestellingen": 26,
+      "oudste": "2026-11-03T19:29:34+00:00",
+      "feedFout": null
+    },
+    "gclidBewijs": {
+      "bron": "google-ads",
+      "via": "gclid (laatste bezoek, Clickmind)",
+      "zeker": 2,
+      "bezoeken": 4,
+      "eerst": "google-ads"
+    }
+  },
+  "afweging": [
+    {
+      "actie": "Meer content",
+      "gekozen": false,
+      "reden": "Bestaande gids/socialrondes niet verdubbelen; meetfout blijft."
+    },
+    {
+      "actie": "Betaalmethode/campagne wijzigen",
+      "gekozen": false,
+      "reden": "Buiten organisch mandaat, geen cohortbewijs."
+    },
+    {
+      "actie": "Kassalek-periode herstellen",
+      "gekozen": true,
+      "reden": "Bewezen meetfout, gratis intern terugdraaibaar."
+    }
+  ],
+  "ingreep": "Pureselectie opcreated_at,bestaandeUTC-dagen/openvandaag; vóór200limiet enlookup,datagatenexpliciet.",
+  "tests": "7tests,inclusief echtehandlerlokaal; geen betaal/gebruikerseventsgemaakt.",
+  "onzekerheid": [
+    "Onbekende bron69,95 geen organische0claim.",
+    "Countersgeenuniekecheckoutcohort.",
+    "Bron75,60GoogleAds teltapart;betaaldespecialistboektgeld.",
+    "Meetcorrectiegeenconversieverbetering."
+  ],
+  "volgendeToets": "Na uitrol live-kassalek7dagen:2orders,oudstenov25,geen oude expired. Morgen echte betaaluitval opvolgen.",
+  "modelEnDienst": "Eigenaccountmodel, bestaandeVercelFunction/KV/feed; geen nieuwe dienst/kosten, exacte tokens/buildkosten onbekend."
+}

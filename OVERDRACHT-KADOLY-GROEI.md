@@ -375,6 +375,15 @@ Vraag ze één voor één, in deze volgorde, en alleen als het werk erop wacht.
 
 ## Dagupdates (nieuwste bovenaan)
 
+### Middagcontrole zondag 29 november 2026
+
+- Nieuwste besluit gelezen en behouden:15bevestigde organische aankopen/7dagen uiterlijk20dec, eerste nieuwe organische aankoop uiterlijk6dec; daarnaast10via social/betaald samen uiterlijk31dec, apart en ontdubbeld. Dagplan onder actuele doelversie aangesloten vóór de ingreep. Bestaande uitvoerders en horizonten behouden; geen nieuwe taak, cron, toestemming of geld.
+- Ochtendwijziging geeft15/15gelezen daglabels in orgstand met UTC/open-dag onderscheid. Facebook53kliks/21echt/3mandjes en Pinterest3kliks gelijk; YouTube8naar11winkelkliks. Gids1493naar1578doorsturen, nog1echt/1actie. Geen mensen- of koopgroei uit technische doorsturen afgeleid. Koopfeed nu twee betalingen: EUR69,95van25nov onbekende bron en [nieuwe orderstatus](https://hjdk-api-henq.vercel.app/api/shop?op=koperprofiel&dagen=8) EUR75,60van29nov16:52:43UTC via Google Ads, bevestigd door gclid in Clickmind. Die telt niet als organisch. Geen organische koop bewezen; werkelijke brondekking blijft onvolledig. Paid-specialist heeft de nieuwe order al gemeld, geen dubbel kasboek.
+- Tweede stuk af: bestelbron en betaaluitval gecontroleerd. op=kassalek&dagen=7 presenteerde26bestellingen uit de hele feed, waaronder verlopen orders van10nov, naast gedragsdagtellers van7dagen. Dit was een bewezen meetfout. Filter nu op aanmaaktijd binnen hetzelfde UTC-dagtellervenster, inclusief open vandaag; vóór de200-orderlimiet en herkomstlookup. Periode, datumgaten, buitenperiode en afkapping expliciet. Verwachting bij dezelfde feed:2orders binnen23nov00:00UTC tot nu, geen oude PayPal-vervalorders als huidige uitval. Dit is een meetcorrectie, geen conversieverbetering of checkoutreparatie.
+- Zeven tests slagen, inclusief de echte kassalek-handler met lokale feed/Clickmindstubs; tests voor datumboundaries, tijdzones, betaaldatum, onbekende tijd en afkapping. Opgenomen in rooktest. Rooktest inclusief commentaarcheck en routercheck geslaagd. Gedragsstappen zijn herhaalbare gebeurtenissen, geen unieke checkoutcohort;239betaalknop-events naast24afrekenpagina-events bij TikTok is geen betaalconversie. De nieuwe iDEAL-order bewijst dat één echte betaling slaagt, niet dat alle uitval opgelost is.
+- Afweging: extra content/plaatsing verdubbelt bestaande gidsenplan/socialrondes; campagne of betaalmethode wijzigen valt buiten dit organische mandaat. Eerst het concrete vergelijkingslek afgemaakt. Les vóór volgende betaalanalyse: gelijke bestelperiode en brondefinitie toetsen vóór een conversieratio of uitvalconclusie; betaalde aankoop niet als organische winst boeken. Bron69,95 blijft onbekend; geen historische herlabeling.
+- Morgen: op dezelfde nieuwe periode eerste echte uitval en herkomst opvolgen, plus vergelijkbare weekbalans. Gids-/socialrondes doen bestaande planning; plantpin na18:45UTC controleren via bestaande distributieronde. Deze middag is vóór publicatietijd, geen liveclaim. Pushmeldingen, tokens en aparte bouwkosten onbekend. Snapshot `kadoly/groei/2026-11-29-middag.json`. Geen nieuwe vraag aan Henkjan.
+
 ### Kadoly groei, zondag 29 november
 
 1. **Uitkomst:** geen organische aankoop bewezen. De betaling van EUR69,95 op 25 november blijft onbekende herkomst. De 8-dagenfeed omvat het gesloten venster 22 november 04:00 tot 29 november 04:00 UTC, maar sluitende organische bronkoppeling ontbreekt. Op hnkjn.me zijn outcome en gekwalificeerd organisch bezoek daarom als onbekende dagmeting aangesloten bij de bestaande doelversie, niet als bewezen nul. Doel blijft 15 bevestigde organische aankopen per 7 dagen op 20 december. De oorspronkelijke verwachting van 28 november blijft ongewijzigd onbekend.
@@ -494,18 +503,11 @@ Vraag ze één voor één, in deze volgorde, en alleen als het werk erop wacht.
 - Volgende controle: echte betaalattributie en botlogs; pas na akkoord de deelconcepten exporteren en elk bericht aan een merk afzonderlijk voorleggen. Pushinstelling nog steeds niet uitleesbaar. Geen vaste frequentie verhoogd en geen onderzoek of advertenties ingekocht.
 
 
-### Kadoly groei, maandag 23 november
-
-1. **Uitkomst:** cumulatief sinds 16 november Facebook 33 kliks, 9 echt, 2 acties en 1 mandje; gids 6 kliks, 1 echt en 1 actie; Pinterest 3 kliks. Gisteren registreerde Facebook 7 uitgaande kliks. Organische verkopen niet geregistreerd. Kooproute organisch nog niet bewezen. Adressen per kanaal en een week-op-week-vergelijking ontbreken; geen verzonnen pijl.
-2. **Opgeleverd:** eerste nulmeting `kadoly/groei/2026-11-23.json`, [volledig verslag](https://github.com/henkjandekrijger-glitch/hjdk-api/blob/main/docs/kadoly-groei-ochtendronde-2026-11-23.md), seizoenprioriteiten in de bestaande gids- en socialopdrachten, concrete attributie- en retourvragen in de shopoverdracht. Geen nieuwe openbare tool of derdenbericht. Lootjesconcept alleen ter beoordeling en uitgesloten van productie.
-3. **Geleerd:** twee TikTok-kopen staan in Clickmind, samen € 91,36. Dit bewijst de algemene betaalroute voor TikTok, niet de organische attributie of alle feedorders. `v-kerstfinds` gaf één echt mens en één mandje; te klein voor opschalen. De gids heeft 6 geïndexeerde pagina's uit 68 bekeken adressen; het Perplexity-panel met 8 vragen geeft nog geen citaat van de gids.
-4. **Grootste lek:** browser/Pinterest-header 200, Facebook/Bing/Google-header 403. Nagebootste headers bewijzen geen echte crawlerblokkade. Beheerderstaak en logtijd klaargezet, beheerder gevraagd. Volgende oordeel in de middagronde om 17:43 UTC, mits echte log-/inspectiedata beschikbaar is. Metingslek direct afgevangen door cumulatieve cijfers te labelen en de nulmeting te bewaren.
-5. **Vandaag en morgen:** middag controleert bottoegang en shopattributie, volgt de bestaande redactie/socialronde en verwerkt reactie beheerder. Morgen snapshots vergelijken en alleen na akkoord de lootjestool verder bouwen. Rooktest inclusief syntax, vercel.json en commentaarcheck geslaagd. Twee taken actief om 05:43 en 13:43 Curaçao; pushinstelling niet bevestigd.
-6. **Reactie Henkjan:** Tim beheert de firewall. Op zijn verzoek is een kort bericht voor Tim gemaakt en in de chat getoond. Niet verstuurd, want de opdracht was het bericht maken. Concept en beheerderstaak staan in het verslag; vervolg wacht op de echte log-/inspectie-uitkomst.
-
-**Weekbalans:** week 1 start vandaag. Streefwaarde 150 echte bezoekers en 30 adressen met toestemming. De bestaande bron geeft daarvoor nog geen vergelijkbare weekstand of adresuitsplitsing; dit is de nulmeting. Frequentie blijft gelijk en geen motor wordt op één datapunt tot winnaar verklaard.
-
 ## Logboek (nieuwste bovenaan)
+
+- Archief: Kadoly groei, maandag 23 november. Eerdere uitvoering blijft in githistorie.
+
+- 29novmiddag: bestelbron GoogleAds-order75,60 bevestigd, niet organisch; kassalek7dagen mengde26historische orders met dagtellers. Periodefilter vóór limiet/lookup met7regressies hersteld. Geen betaalroute/geld/campagne gewijzigd; onbekende koopbron69,95 blijft onbekend.
 
 - 29 november ochtend: gesloten motorbalans en onbekende outcome/organische dagmeting op hnkjn.me aangesloten. orgstand maakt lege dag en leesfout onderscheidbaar met dagdekking/UTC; drie echte-functieregressies in rooktest. Geen nieuwe productie of koopgroeiclaim; oorspronkelijke verwachting behouden.
 
