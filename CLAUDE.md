@@ -1,5 +1,10 @@
 # Werkafspraak voor elke chat in deze repo
 
+## Hnkjn.me: Projecten en Facilitair, één rustige stijl (Henkjan, 29 nov 2026)
+
+De nieuwste UX-opdracht gaat vóór eerdere lettertrappen: ChatGPT-achtig, één lettergrootte voor tekst/koppen/cijfers, zwarte tekst op wit, vrijwel geen grijze tekst en minimale vormvariabelen. Hiërarchie met volgorde, ruimte en vet. Ronde invoer en echte knoppen blijven. Onder Projecten de business-outcomes; onder Facilitair Clickmind, Mailmind, mail, Videomind, campagnebeheer, regie en kosten/lussen, plus DemandRadar, ZICHT, sociale distributie/Zernio en leerlus. Bronindeling lib/projectrollen.js, zichtbaar in overzicht/menu/Doelo/sturing. Doelen en historie behouden; bijdrage en kosten per ontvangend project, business-outcome niet dubbeltellen. Korte projectingangen verwijzen naar volledige leerprompt in plaats van steeds de complete leerlus te herhalen.
+
+
 ## Doelo-UX en bruikbaar leergeheugen (Henkjan, 29 nov 2026)
 
 De getoonde Doelo-UX is goedgekeurd voor live: outcome + datum → nu + bron → eindverwachting → getimed output/lekherstel → volgende toets. Gebruik de ronde, toegankelijke eigen keuzelijst. Tijden, capaciteit, kosten en verwachte bijdrage komen uit de echte uitvoering; het voorbeeld is geen planning. Leg het dagplan via projectregie actie=dagplan vast bij de actuele doelversie (schema in sturing&protocol=1). Output ×2 en lekken 2× sneller zijn eerst een voorstel met capaciteits-/kostentoets, geen automatische budgetverhoging of verdubbelde outcome.
