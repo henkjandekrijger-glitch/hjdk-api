@@ -24,3 +24,6 @@ document.addEventListener('hnkjn-yt-ophalen',()=>{
   });
 });
 document.dispatchEvent(new Event('hnkjn-yt-klaar'));
+
+document.addEventListener('hnkjn-yt-bronnen',()=>chrome.runtime.sendMessage({type:'subscriptionPage'}));
+chrome.runtime.onMessage.addListener(m=>{if(m?.type==='channelsUpdated')document.dispatchEvent(new Event('hnkjn-yt-bijgewerkt'))});

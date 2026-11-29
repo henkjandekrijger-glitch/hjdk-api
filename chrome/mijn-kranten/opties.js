@@ -1,4 +1,4 @@
-const papers={'ad.nl':'AD','volkskrant.nl':'de Volkskrant','telegraaf.nl':'De Telegraaf','nrc.nl':'NRC','trouw.nl':'Trouw','parool.nl':'Het Parool',"nytimes.com": "The New York Times", "finance.yahoo.com": "Yahoo Finance", "zerohedge.com": "ZeroHedge", "cnn.com": "CNN", "youtube.com": "YouTube-abonnementen"};
+const papers={'ad.nl':'AD','volkskrant.nl':'de Volkskrant','telegraaf.nl':'De Telegraaf','nrc.nl':'NRC','trouw.nl':'Trouw','parool.nl':'Het Parool',"nytimes.com": "The New York Times", "finance.yahoo.com": "Yahoo Finance", "zerohedge.com": "ZeroHedge", "cnn.com": "CNN"};
 for(const [domain,name] of Object.entries(papers)){
   const grant={origins:['https://*.'+domain+'/*']}, wrap=document.createElement('p'),b=document.createElement('button');
   let allowed=false;

@@ -7,7 +7,7 @@ async function openReader(){
   if(existing && new URL(existing.url).pathname==='/news'){await chrome.tabs.update(existing.id,{active:true});return existing.id;}
   return (await chrome.tabs.create({url})).id;
 }
-chrome.action.onClicked.addListener(()=>{openReader().catch(()=>{});});
+
 chrome.contextMenus.onClicked.addListener(async(info,tab)=>{
   if(info.menuItemId!=='analyse'||!info.pageUrl||!info.selectionText)return;
   const article=new URL(info.pageUrl), domain=Object.keys(papers).find(d=>article.hostname===d||article.hostname.endsWith('.'+d));
@@ -78,44 +78,37 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
   openArticleText(m.url,sender.tab).then(t=>respond(t),()=>respond(''));return true;
 });
 
-function subscriptionCards() {
-  if(location.pathname!=='/feed/subscriptions')return [];
-  const area=document.querySelector('ytd-browse[page-subtype=subscriptions]') || document.querySelector('main, ytd-page-manager');
-  if(!area)return [];
-  const cards=area.querySelectorAll('ytd-rich-item-renderer,ytd-grid-video-renderer,ytd-video-renderer,yt-lockup-view-model');
-  const entries=new Map();
-  for(const card of cards){
-    if(card.closest('ytd-ad-slot-renderer,ytd-promoted-video-renderer,ytd-rich-shelf-renderer,[hidden]'))continue;
-    const link=card.querySelector('a#video-title-link,a#video-title,a.yt-lockup-metadata-view-model__title,a[href*="/watch?v="][title],h3 a[href*="/watch?v="]');
-    if(!link)continue;
-    const url=new URL(link.href,location.href);
-    const id=url.searchParams.get('v');
-    if(url.pathname!=='/watch'||!/^[-\w]{11}$/.test(id||''))continue;
-    const title=(link.title||link.textContent||'').trim();
-    const creator=card.querySelector('ytd-channel-name a,a[href^="/@"],a[href^="/channel/"]');
-    const channel=(creator?.textContent||'').trim();if(!title||!channel)continue;
-    const desc=card.querySelector('#description-text,#description,#description-snippet')?.innerText?.trim()||'';
-    entries.set(id,{id:'yt-'+id,source:'yt',title:title.slice(0,350),url:'https://www.youtube.com/watch?v='+id,channel:channel.slice(0,100),category:'Video',intro:desc.slice(0,800),body:'',date:null});
-    if(entries.size===36)break;
-  }
-  return [...entries.values()];
-}
-async function subscribedVideos(tabInfo){
-  const url='https://www.youtube.com/feed/subscriptions';
-  if(!await chrome.permissions.contains({origins:['https://*.youtube.com/*']}))return {status:'toestemming',items:[]};
-  const existing=(await chrome.tabs.query({url:url+'*',windowId:tabInfo.windowId}))[0];
-  const tab=existing||await chrome.tabs.create({url,active:false,windowId:tabInfo.windowId});
-  try {
-    for(const wait of [200,450,850,1500,2300,3500,4000]){
-      await new Promise(r=>setTimeout(r,wait));
-      const t=await chrome.tabs.get(tab.id);if(!t.url||!t.url.startsWith(url))continue;
-      const result=await chrome.scripting.executeScript({target:{tabId:t.id},func:subscriptionCards}).catch(()=>[]);
-      if(result[0]?.result?.length)return {status:'ok',items:result[0].result};
+async function captureChannels(){
+  if(location.hostname!=='www.youtube.com'||location.pathname!=='/feed/channels')return [];
+  const area=document.querySelector('ytd-browse[page-subtype=channels],ytd-page-manager ytd-browse:not([hidden]),main');if(!area)return [];
+  const list=new Map(),start=window.scrollY;let before=-1,unchanged=0;
+  try{
+    for(let pass=0;pass<36&&unchanged<3&&list.size<1500;pass++){
+      const cards=area.querySelectorAll('ytd-channel-renderer,ytd-grid-channel-renderer,yt-lockup-view-model');
+      for(const card of cards){
+        const link=[...card.querySelectorAll('a[href]')].find(a=>/^\/(?:@[\w.%–~-]+|channel\/UC[\w-]{22})\/?$/iu.test(new URL(a.href,location.href).pathname));
+        if(!link)continue;const path=new URL(link.href,location.href).pathname.replace(/\/$/,'');
+        let key;try{key=decodeURIComponent(path.split('/').pop())}catch{continue}if(key.length>100)continue;
+        const name=(card.querySelector('#channel-title,#text-container #text,h3')?.textContent||link.title||key).trim().slice(0,100);list.set(key,{key,name});
+      }
+      unchanged=before===list.size?unchanged+1:0;before=list.size;
+      const last=cards[cards.length-1];if(last)last.scrollIntoView({block:'end'});else window.scrollTo(0,document.documentElement.scrollHeight);
+      await new Promise(r=>setTimeout(r,450));
     }
-    return {status:'leeg',items:[]};
-  } finally {if(!existing){const t=await chrome.tabs.get(tab.id).catch(()=>null);if(t&&!t.active)await chrome.tabs.remove(tab.id).catch(()=>{});}}
+  }finally{window.scrollTo(0,start)}
+  return [...list.values()];
 }
+async function toolbar(tab){
+  if(tab?.url && new URL(tab.url).origin+new URL(tab.url).pathname==='https://www.youtube.com/feed/channels'){
+    const res=await chrome.scripting.executeScript({target:{tabId:tab.id},func:captureChannels});
+    const items=res[0]?.result||[];
+    if(items.length){await chrome.storage.local.set({ytChannels:items});const id=await openReader();await chrome.tabs.sendMessage(id,{type:'channelsUpdated'}).catch(()=>{});return;}
+  }
+  await openReader();
+}
+chrome.action.onClicked.addListener(tab=>toolbar(tab).catch(()=>{}));
 chrome.runtime.onMessage.addListener((m,sender,respond)=>{
-  if(m?.type!=='subscriptions'||!sender.tab||!sender.url||new URL(sender.url).origin+new URL(sender.url).pathname!==reader)return;
-  subscribedVideos(sender.tab).then(respond,()=>respond({status:'tijdelijk',items:[]}));return true;
+  if(!sender.tab||!sender.url||new URL(sender.url).origin+new URL(sender.url).pathname!==reader)return;
+  if(m?.type==='subscriptions'){chrome.storage.local.get('ytChannels').then(v=>respond({channels:v.ytChannels||[],status:v.ytChannels?.length?'ok':'kanalen'}),()=>respond({channels:[],status:'tijdelijk'}));return true;}
+  if(m?.type==='subscriptionPage'){chrome.tabs.create({url:'https://www.youtube.com/feed/channels',windowId:sender.tab.windowId,active:true});}
 });
