@@ -1,3 +1,4 @@
+import { beoordeel, weegOpties, voorstelHtml } from '../lib/sealed-voorstel.js';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { writeFileSync, mkdtempSync } from 'node:fs';
@@ -83,6 +84,30 @@ check('een voorstel is geen geverifieerd mandaat, match, levering of bestelling'
 assert.ok(!(await agentActie(kv,{...voorstel,requestId:'negatieve-prijs',prijs:-1})).ok);
 assert.ok(!(await agentActie(kv,{...voorstel,requestId:'ongeldige-datum',leverdatum:'2030-02-31'})).ok);
 check('ongeldige bedragen en onmogelijke kalenderdatums worden geweigerd',()=>{});
+const voorwaarden={criteria:[{id:'aansluiting',label:'Aansluiting',waarde:'USB-C',hard:true}]};
+const offertes=[{omschrijving:'Standaard',aantal:200,munt:'EUR',prijs:15000,leverdatum:'2099-03-14',antwoorden:{aansluiting:'USB-C'}},{omschrijving:'Sneller',aantal:200,munt:'EUR',prijs:15600,leverdatum:'2099-03-07',antwoorden:{aansluiting:'USB-C'}}];
+check('eigen prioriteit bepaalt de vergelijking en is omkeerbaar',()=>{
+  assert.equal(beoordeel(voorwaarden,offertes).top,null);
+  assert.equal(beoordeel(voorwaarden,offertes,'price').top.r.omschrijving,'Standaard');
+  assert.equal(beoordeel(voorwaarden,offertes,'date').top.r.omschrijving,'Sneller');
+  assert.equal(beoordeel(voorwaarden,offertes,'pause').top,null);
+});
+check('open harde eis en onvergelijkbare prijzen worden herkend',()=>{
+  const anders=[offertes[0],{...offertes[1],munt:'USD',antwoorden:{aansluiting:'USB-A'}}];
+  assert.ok(!weegOpties(voorwaarden,anders).includes('price'));
+  assert.ok(!weegOpties(voorwaarden,[offertes[0],{...offertes[1],aantal:50}]).includes('price'));
+  assert.equal(beoordeel(voorwaarden,anders,'date').top.r.omschrijving,'Standaard');
+  assert.equal(beoordeel(voorwaarden,[anders[1],anders[1]]).top,null);
+});
+check('afweging toont bedrag en datum en behandelt invoer als tekst',()=>{
+  const html=voorstelHtml(voorwaarden,[{...offertes[0],omschrijving:'<unsafe>'},offertes[1]],'price','nl');
+  assert.match(html,/15\.000/);assert.match(html,/15\.600/);assert.match(html,/2099-03-07/);assert.ok(!html.includes('<unsafe>'));
+});
+assert.ok(!(await agentActie(kv,{actie:'weging',i,s:'fout',voorkeur:'pause'})).ok);
+assert.ok(!(await agentActie(kv,{actie:'weging',i,s:sleutel,voorkeur:'willekeurig'})).ok);
+assert.ok((await agentActie(kv,{actie:'weging',i,s:sleutel,voorkeur:'pause'})).ok);
+assert.equal((await gwKaart(kv,i,sleutel)).weging,'pause');
+assert.ok((await agentActie(kv,{actie:'weging',i,s:sleutel,voorkeur:'auto'})).ok);
 const verlopen=await agentActie(kv,{actie:'uitnodiging',i,s:sleutel});await kv.set('gw:agent:'+createHash('sha256').update(verlopen.token).digest('hex'),{i,tot:'2020-01-01T00:00:00Z'});assert.ok(!(await agentActie(kv,{actie:'lees',token:verlopen.token})).ok);
 check('een verlopen uitnodiging geeft geen toegang',()=>{});
 const kaart=await gwKaart(kv,i,sleutel);const html=gwStatusPagina('nl',kaart);
