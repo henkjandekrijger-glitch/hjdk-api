@@ -11,7 +11,9 @@ function geheugen(){
   throw Error(cmd);
  }};
 }
-test('Invoer bevat twee cijfermatige ramingen voor de lokale dag en de komende zeven dagen',async()=>{
+test('Invoer bevat twee cijfermatige ramingen voor de lokale dag en de komende zeven dagen',async(t)=>{
+ const vercel=process.env.VERCEL;delete process.env.VERCEL;
+ t.after(()=>{if(vercel!==undefined)process.env.VERCEL=vercel});
  const kv=geheugen();
  const p=await planBijBericht(kv,'test01','Onderzoek het afhaakmoment','',{},Date.parse('2026-11-30T01:30:00Z'));
  assert.equal(p.dagTot,'2026-11-29');assert.equal(p.weekTot,'2026-12-05');
