@@ -1,0 +1,111 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Screen · Projecttaak</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#162c24;font:16px/1.45 system-ui,sans-serif}main{margin:auto;max-width:780px;padding:22px clamp(16px,4vw,36px) 28px}header,footer,.tools,#connection{display:flex;align-items:center;gap:10px}header{font-size:16px;font-weight:650}.brand,footer small{color:#53655d;font-size:13px}.brand{margin-left:auto}h1{font-size:clamp(26px,5vw,36px);letter-spacing:-.045em;line-height:1.1;margin:24px 0 18px}label{font-size:14px;font-weight:650;display:block;margin:14px 0 6px}select,textarea{font:inherit;background:#fff;border:1px solid #aab8ae;border-radius:10px;color:inherit;padding:10px 12px}select{max-width:100%;min-width:12rem}textarea{width:100%;resize:vertical}select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #42816c;outline-offset:2px}#capture{display:grid;place-items:center;background:#e6eae5;border:1px solid #c4cfc6;border-radius:12px;overflow:hidden;margin-top:18px;min-height:55px}canvas{display:block;max-width:100%;max-height:36vh;object-fit:contain;cursor:crosshair;touch-action:none}.tools{min-height:30px;justify-content:space-between;color:#54635d;font-size:13px}button{font:inherit;cursor:pointer}#undo,#connection button{background:transparent;border:none;text-decoration:underline;color:#285744;font-size:14px;padding:6px}footer{justify-content:space-between;margin-top:14px}footer small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#submit{border:0;border-radius:999px;padding:12px 23px;font-weight:650;background:#173f31;color:#fff;flex-shrink:0}#submit:disabled{opacity:.48}#status{margin:9px 0;font-size:14px;color:#254d3b}#status.error{color:#9f301c}[hidden]{display:none!important}
+</style></head><body>
+<main><header><img src="data:image/png;base64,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" alt="" width="32" height="32"><span>Smart Screen</span><span class="brand">Interactief voorbeeld · hnkjn.me</span></header>
+<h1>Wat moet er veranderen?</h1>
+<form><label for="project">Project</label><select id="project" required><option value="">Projecten ophalen…</option></select>
+<div id="capture"><canvas aria-label="Je uitsnede. Klik om de punt van een pijl te plaatsen of sleep een pijl."></canvas></div>
+<div class="tools"><span>Klik of sleep in de uitsnede voor een pijl.</span><button type="button" id="undo" hidden>Verwijder laatste pijl</button></div>
+<label for="note">Jouw wijziging</label><textarea id="note" maxlength="400" rows="3" required placeholder="Wat wil je hier anders zien?" autofocus></textarea>
+<div id="connection" hidden><button type="button" id="login">Open dashboardlogin</button><button type="button" id="retry">Opnieuw verbinden</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<footer><small id="source"></small><button id="submit" type="submit" disabled>Probeer versturen</button></footer>
+</form></main><script>const by=id=>document.getElementById(id);
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),image=new Image(),arrows=[];
+let draft,ready=false,busy=false,pending;
+const demoStorage = {get:async()=>({}),set:async()=>{}};
+async function request(type){
+ if(type==='projects')return {projecten:[{id:'curacao',naam:'curacao.day',site:'https://curacao.day'},{id:'dashboard',naam:'Dashboard',site:'https://hnkjn.me'}]};
+ if(type==='draft'){
+  const c=document.createElement('canvas');c.width=780;c.height=236;const g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,780,236);g.fillStyle='#33483c';g.font='17px system-ui';g.fillText('curacao.day',25,36);
+  g.fillStyle='#112f25';g.font='bold 34px system-ui';g.fillText('Wanneer zet ik mijn grofvuil buiten?',25,91);
+  g.font='20px system-ui';g.fillText('Zoek je wijk in het schema van Selikor.',25,135);
+  g.fillStyle='#193f76';g.fillRect(25,159,205,51);g.font='bold 19px system-ui';g.fillStyle='white';g.fillText('Zoek mijn wijk',53,191);
+  return {url:'https://curacao.day/nl/wereld/voorbeeld',jpeg:c.toDataURL('image/jpeg')};
+ }
+ return {ok:true,taak:'voorbeeld'};
+}
+const message=(s,bad=false)=>{by('status').textContent=s;by('status').className=bad?'error':'';};
+const enable=()=>{by('submit').disabled=busy||!ready||!image.naturalWidth||!by('project').value||!by('note').value.trim();};
+const normalize=h=>h.toLowerCase().replace(/^www\./,'');
+function matchProjects(url,rows) {
+  const page=new URL(url), host=normalize(page.hostname);
+  if(['hnkjn.me','hjdk-api-henq.vercel.app'].includes(host) && rows.some(p=>p.id===draft.routeProject))return draft.routeProject;
+  const routes={ 'hnkjn.me':['dashboard','/'], 'kadoly.com':['kadoly','/'], 'lastingchange.works':['content','/'], 'whichtobuy.best':['keuzehulpen','/'], 'kaufberater.best':['keuzehulpen','/'], 'ai.todayin.email':['youandai','/'] };
+  let scores=rows.map(p=>{
+    try{
+      const u=new URL(p.site),path=u.pathname.replace(/\/$/,'')||'/';
+      if(normalize(u.hostname)!==host || !(path==='/'||page.pathname===path||page.pathname.startsWith(path+'/')))return [p.id,0];
+      return [p.id,10+path.length];
+    }catch{return [p.id,0];}
+  });
+  const alias=routes[host];
+  if(alias)scores=scores.map(([id,s])=>[id,Math.max(s,id===alias[0]?1:0)]);
+  if(['keuzehulp.best','whichtobuy.best','kaufberater.best'].includes(host)&&/^\/(?:(?:nl|en|de)\/)?(?:surgery|chirurgie)(?:\/|$)/.test(page.pathname)){
+    const specialized=rows.filter(p=>['chirurgie','surgery'].includes(p.id));
+    if(specialized.length===1)return specialized[0].id;
+    return '';
+  }
+  const high=Math.max(0,...scores.map(x=>x[1])),best=scores.filter(x=>x[1]===high);
+  return high&&best.length===1?best[0][0]:'';
+}
+function point(event){const r=canvas.getBoundingClientRect();return {x:(event.clientX-r.left)*canvas.width/r.width,y:(event.clientY-r.top)*canvas.height/r.height};}
+function draw(){
+  if(!image.naturalWidth)return;ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  const width=Math.max(3,Math.min(canvas.width,canvas.height)/52);
+  for(const [a,b] of pending?[...arrows,pending]:arrows){
+    const angle=Math.atan2(b.y-a.y,b.x-a.x),length=width*4;
+    ctx.lineJoin='round';ctx.lineCap='round';
+    for(const [color,line] of [['white',width+3],['#d8401c',width]]){
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      ctx.moveTo(b.x-length*Math.cos(angle-.52),b.y-length*Math.sin(angle-.52));
+      ctx.lineTo(b.x,b.y);ctx.lineTo(b.x-length*Math.cos(angle+.52),b.y-length*Math.sin(angle+.52));
+      ctx.strokeStyle=color;ctx.lineWidth=line;ctx.stroke();
+    }
+  }
+  by('undo').hidden=!arrows.length;
+}
+canvas.onpointerdown=e=>{if(busy||!image.naturalWidth)return;canvas.setPointerCapture(e.pointerId);const p=point(e);pending=[p,p];};
+canvas.onpointermove=e=>{if(!pending)return;pending[1]=point(e);draw();};
+canvas.onpointercancel=()=>{pending=null;draw();};
+canvas.onpointerup=e=>{if(!pending)return;const b=point(e);let a=pending[0];if(Math.hypot(a.x-b.x,a.y-b.y)<5){const d=Math.min(56,canvas.width*.22,canvas.height*.25);a={x:b.x+(b.x<canvas.width/2?d:-d),y:b.y+(b.y<canvas.height/2?d:-d)};}arrows.push([a,b]);pending=null;draw();by('note').focus();};
+by('undo').onclick=()=>{arrows.pop();draw();};
+async function projects(){
+  ready=false;enable();
+  try{
+    const {projecten}=await request('projects');const key='project:'+new URL(draft.url).origin;
+    const previous=by('project').value,stored=(await demoStorage.get(key))[key];
+    const select=by('project');select.replaceChildren(new Option('Kies project…',''));
+    for(const p of projecten)select.add(new Option(p.naam,p.id));
+    const guess=matchProjects(draft.url,projecten);
+    select.value=previous || guess || stored || '';
+    if(!projecten.some(p=>p.id===select.value))select.value='';
+    ready=true;by('connection').hidden=true;message('');enable();
+  }catch(e){by('connection').hidden=false;message(e.message,true);}
+}
+by('retry').onclick=projects;
+by('login').onclick=()=>request('login').catch(e=>message(e.message,true));
+by('project').onchange=enable;by('note').oninput=enable;
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'&&!by('submit').disabled){e.preventDefault();document.querySelector('form').requestSubmit();}if(e.key==='Escape'&&!busy)window.close();});
+document.querySelector('form').onsubmit=async e=>{
+  e.preventDefault();if(by('submit').disabled)return;
+  busy=true;enable();message('Taak versturen…');
+  try{
+    const project=by('project').value;
+    let jpeg=canvas.toDataURL('image/jpeg',.85);
+    if(jpeg.length>1200000)jpeg=canvas.toDataURL('image/jpeg',.58);
+    if(jpeg.length>1200000)throw Error('De uitsnede is te groot. Selecteer een kleiner deel.');
+    const result=await request('send',{project,note:by('note').value.trim(),jpeg});
+    message('Taak '+result.taak+' staat bij '+by('project').selectedOptions[0].text+'.');
+    by('submit').textContent='Ontvangen ✓';
+    await demoStorage.set({['project:'+new URL(draft.url).origin]:project}).catch(()=>{});
+    message('Zo zie je de ontvangstbevestiging. In dit voorbeeld is niets verstuurd.');
+  }catch(err){busy=false;enable();message(err.message,true);by('connection').hidden=false;}
+};
+(async()=>{
+  try{draft=await request('draft');by('source').textContent=new URL(draft.url).hostname;
+    image.onload=()=>{canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;draw();enable();};image.src=draft.jpeg;
+    await projects();by('note').value='Zet de wijkknop direct onder het antwoord.';enable();by('note').focus();
+  }catch(e){message(e.message,true);}
+})();
+</script></body></html>
