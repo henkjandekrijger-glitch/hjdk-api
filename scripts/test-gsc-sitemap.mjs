@@ -30,4 +30,5 @@ assert.match(kz,/\[Tandimplantaatkosten en offertecheck\]\(https:\/\/keuzehulp\.
 assert.match(surgery,/les:'nl-implantaat-directe-ontdekking',dag:'2026-11-29'/);
 assert.match(voorkant,/\['\/chirurgie\/nl', 'Kosten van een ingreep, ook in het buitenland'\]/);
 assert.match(voorkant,/\['\/chirurgie\/nl\/tandimplantaat-kosten', 'Tandimplantaatkosten en offertecheck'\]/);
+assert.match(voorkant,/if \(mk === 'nl'\) rijen\.push\(\['\/chirurgie\/nl\/tandimplantaat-kosten', 'Tandimplantaatkosten en offertecheck'\]\)/);
 console.log('ok scoped chirurgie sitemap, canonical ZICHT/GSC scope, root-urlset, exact implant quote discovery and visible homepage links');
