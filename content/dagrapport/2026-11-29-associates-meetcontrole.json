@@ -1,0 +1,66 @@
+{
+  "family": "kdp-associates-measurement",
+  "observed_at": "2026-11-29T13:53:46.387Z",
+  "associates": {
+    "store_id": "yoors01-20",
+    "store_id_kind": "Existing US store ID verified in first-party correspondence, not newly created or assigned",
+    "current_eligibility": null,
+    "active_tracking_id_for_content": null,
+    "commission_earned_after_adjustments": null,
+    "window": {
+      "from": "2026-12-01",
+      "through": "2026-12-31",
+      "christmas_checkpoint": "2026-12-25",
+      "dates_are_work_interpretation": true
+    },
+    "source_observations": [
+      {
+        "source": "First-party Amazon Associates closure notice",
+        "date": "2026-10-19",
+        "observation": "Existing US store closed; no reinstatement confirmed."
+      },
+      {
+        "source": "First-party automated account-specific update",
+        "date": "2026-11-25",
+        "observation": "Later automated report identifies same store; it is not an explicit reinstatement decision or eligible commission proof."
+      },
+      {
+        "source": "Existing internal Amazon meter",
+        "date": "2026-11-28",
+        "observation": "No tag rows for day; unknown, not0."
+      }
+    ],
+    "privacy": "Raw mail bodies, private amounts, recipients and personal data not saved in shared repo/log.",
+    "next": "Verify current eligible status and registered destinations using existing authenticated cloud account source; no new account/tag, mail or token search."
+  },
+  "fix": {
+    "family": "kdp-associates-measurement",
+    "chosen_leak": "Legacy dashboard16pageopens shown as16USDcommission/3percent",
+    "evidence": {
+      "legacy_nu": 16,
+      "goal": 500,
+      "unit": "USD earned US Associates commission",
+      "underlying_old_unit": "registered pageopenings26Nov",
+      "sturing_nu": null,
+      "setter_code": "lib/dashboard.js b.nu!=null guard rejects clearing; display fallback uses old value",
+      "source_blob": "5d8ca41649e3e9d7745412b1b6514dd69b22695e"
+    },
+    "expected": "After repair all dashboardviews show unknown/no percent until matched Decembercommission source; notrafficlift predicted",
+    "action": "Prepared exact before/after protected preview and four regression cases; no live code change in this round",
+    "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-provisie-meetlat-1129",
+    "checks": [
+      "Unknownresetacceptedwithoutcoercing0",
+      "Existing historical16pageopensretained",
+      "Confirmedreal0still0",
+      "Sturing/legacycard/bijconsistent"
+    ],
+    "outcome": "Concept saved200/noindex, CMconcept no metrics. Current legacy16not yet repaired; warning/context retained.",
+    "next_test": "Technical unknownreset/renderer checks before rollout, by2Dec"
+  },
+  "original_bad_value_preserved": {
+    "value": 16,
+    "old_unit": "pageopenings",
+    "new_unit_invalid": "USDcommission"
+  },
+  "new_live_code": false
+}
