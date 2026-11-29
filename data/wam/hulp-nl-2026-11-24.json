@@ -117,33 +117,92 @@
     "seoTitel": "Brief van Flanderijn: bedrag, bezwaar en incassokosten | WAM",
     "titel": "Begin met het soort brief en de opbouw van het bedrag",
     "anker": "controle",
-    "bijgewerkt": "2026-11-24",
+    "bijgewerkt": "2026-11-29",
     "kort": "Bepaal eerst welke brief je hebt. Controleer daarna de rekening, kosten, betaalbewijzen en reactietermijn.",
     "antwoord": "Flanderijn onderscheidt betaalverzoeken, dagvaardingen, vonnissen en dwangbevelen. Die vragen niet allemaal om dezelfde reactie. Controleer wie het oorspronkelijke bedrag vraagt, waarvoor dat is en welke kosten erbij staan. Gebruik de route bij jouw document en houd de daarin genoemde termijn aan.",
-    "actie": {"naam": "Welke brief heb ik ontvangen?", "url": "https://www.flanderijn.nl/betalen/advies-of-bezwaar/post-of-exploot-ontvangen/"},
+    "actie": {
+      "naam": "Welke brief heb ik ontvangen?",
+      "url": "https://www.flanderijn.nl/betalen/advies-of-bezwaar/post-of-exploot-ontvangen/"
+    },
     "stappenTitel": "Onze controlelijst bij een betaalverzoek",
     "stappen": [
       "Leg de brief naast de oorspronkelijke rekening en de betaalbewijzen. Noteer concreet welk bedrag of welke betaling volgens jou niet klopt.",
+      "Heb je al een deel van de hoofdsom betaald? Leg het betaalbewijs naast de betaaldatum op de afrekening. Vraag welk bedrag bij het einde van de betaaltermijn nog aan hoofdsom openstond en of de incassokosten daarop zijn herberekend.",
       "Vraag om een uitsplitsing van de hoofdsom, rente en incassokosten als die niet duidelijk is. Het totaalbedrag alleen vertelt niet waar de kosten vandaan komen.",
       "Vergelijk de afzonderlijke incassokosten met de wettelijke staffel. Bekijk ook of het om één rekening of terugkerende termijnbetalingen gaat; daarvoor kunnen andere regels gelden.",
       "Controleer de ontvangst van de consumentenaanmaning en de gegeven betaaltermijn. Die controle is iets anders dan vaststellen of de hele vordering terecht is."
     ],
     "routes": [
-      {"situatie": "Bedrag of rekening klopt niet", "route": "Flanderijn: advies en bezwaar per fase", "url": "https://www.flanderijn.nl/betalen/advies-of-bezwaar/"},
-      {"situatie": "Eén losse consumentenrekening, incassokosten controleren", "route": "Bereken de wettelijke staffel", "url": "/incassokosten-berekenen"},
-      {"situatie": "Klacht over de behandeling", "route": "De eigen klachtenroute, apart van bezwaar tegen de rekening", "url": "https://www.flanderijn.nl/betalen/advies-of-bezwaar/"}
+      {
+        "situatie": "Oneens met het bedrag in een betaalverzoek",
+        "route": "Flanderijn: bezwaar tegen een betaalverzoek",
+        "url": "https://www.flanderijn.nl/betalen/advies-of-bezwaar/bezwaar/bezwaar-sommatie"
+      },
+      {
+        "situatie": "Eén losse consumentenrekening, incassokosten controleren",
+        "route": "Bereken de wettelijke staffel",
+        "url": "/incassokosten-berekenen"
+      },
+      {
+        "situatie": "Klacht over de behandeling",
+        "route": "De eigen klachtenroute, apart van bezwaar tegen de rekening",
+        "url": "https://www.flanderijn.nl/betalen/advies-of-bezwaar/"
+      }
     ],
     "noot": "Een betaalverzoek is geen dagvaarding. Bij een dagvaarding, vonnis of dwangbevel passen andere stappen dan alleen de kosten narekenen. Gebruik de uitleg bij dat document en vraag zo nodig juridische hulp.",
-    "extra": {"kop": "Veertien dagen: het startmoment telt", "tekst": "Voor de consumentenaanmaning gaat het om veertien volle dagen vanaf de dag na ontvangst. De datum bovenaan de brief is dus niet automatisch het begin. De Rechtspraak noemt ook een formulering met vijftien dagen na ontvangst. Beoordeel daarom het startmoment en de volledige tekst, niet alleen het getal veertien of vijftien."},
+    "extra": {
+      "kop": "Veertien dagen: het startmoment telt",
+      "tekst": "Voor de consumentenaanmaning gaat het om veertien volle dagen vanaf de dag na ontvangst. De datum bovenaan de brief is dus niet automatisch het begin. De Rechtspraak noemt ook een formulering met vijftien dagen na ontvangst. Beoordeel daarom het startmoment en de volledige tekst, niet alleen het getal veertien of vijftien."
+    },
     "bronnen": [
-      {"naam": "Flanderijn: advies en bezwaar", "url": "https://www.flanderijn.nl/betalen/advies-of-bezwaar/", "uitleg": "Het bedrijf beschrijft verschillende documenten en maakt onderscheid tussen bezwaar tegen de vordering en een klacht over de behandeling."},
-      {"naam": "Rijksoverheid: incasso en aanmaningen", "url": "https://www.rijksoverheid.nl/themas/economie/bescherming-van-consumenten/vraag-en-antwoord/schulden/wanneer-incassobureau", "uitleg": "Voorwaarden rond de consumentenaanmaning en het verschil tussen incasso en deurwaardershandelingen."},
-      {"naam": "Rechtspraak: aanbeveling over de veertiendagenbrief", "url": "https://www.rechtspraak.nl/binaries/_rts_1768561338960/content/assets/lov/ri/lov-ri-aanbeveling-over-de-veertiendagenbrief.pdf", "uitleg": "Aanbeveling na het arrest van de Hoge Raad van 25 november 2016: volledige termijn en aansluiting bij ontvangst van de brief."}
+      {
+        "naam": "Flanderijn: advies en bezwaar",
+        "url": "https://www.flanderijn.nl/betalen/advies-of-bezwaar/",
+        "uitleg": "Het bedrijf beschrijft verschillende documenten en maakt onderscheid tussen bezwaar tegen de vordering en een klacht over de behandeling."
+      },
+      {
+        "naam": "Rijksoverheid: incasso en aanmaningen",
+        "url": "https://www.rijksoverheid.nl/themas/economie/bescherming-van-consumenten/vraag-en-antwoord/schulden/wanneer-incassobureau",
+        "uitleg": "Voorwaarden rond de consumentenaanmaning en het verschil tussen incasso en deurwaardershandelingen."
+      },
+      {
+        "naam": "Rechtspraak: aanbeveling over de veertiendagenbrief",
+        "url": "https://www.rechtspraak.nl/binaries/_rts_1768561338960/content/assets/lov/ri/lov-ri-aanbeveling-over-de-veertiendagenbrief.pdf",
+        "uitleg": "Aanbeveling na het arrest van de Hoge Raad van 25 november 2016: volledige termijn en aansluiting bij ontvangst van de brief."
+      },
+      {
+        "naam": "Hoge Raad, 25 november 2016, ECLI:NL:HR:2016:2704, punt 3.8",
+        "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI%3ANL%3AHR%3A2016%3A2704",
+        "uitleg": "Na een tijdige deelbetaling is het onbetaalde deel van de hoofdsom de grondslag voor de gewone staffel."
+      },
+      {
+        "naam": "Staatsblad 2012, 141, artikel 2",
+        "url": "https://zoek.officielebekendmakingen.nl/stb-2012-141.html",
+        "uitleg": "De gewone staffel begint bij 15% en heeft een minimum van €40."
+      },
+      {
+        "naam": "Staatsblad 2024, 44, artikel 3.1",
+        "url": "https://zoek.officielebekendmakingen.nl/stb-2024-44.html",
+        "uitleg": "Bij bepaalde terugkerende termijnbetalingen geldt een aparte regeling."
+      }
     ],
     "vragen": [
-      {"vraag": "Een brief van Flanderijn ontvangen, hoe controleer ik de incassokosten?", "antwoord": "Controleer eerst het soort brief en de onderliggende rekening. Vergelijk daarna de apart vermelde incassokosten met de wettelijke staffel en de toepasselijke aanmaning. De rekenhulp van WAM berekent de staffel voor één losse consumentenrekening; zij beoordeelt niet of de vordering terecht is."},
-      {"vraag": "Is een klacht over Flanderijn hetzelfde als bezwaar tegen het bedrag?", "antwoord": "Nee. Flanderijn beschrijft bezwaar tegen de vordering en een klacht over de behandeling als verschillende routes. Maak duidelijk welke rekening of welk bedrag je betwist en welke klacht je eventueel daarnaast hebt."},
-      {"vraag": "Begint de veertiendagentermijn op de datum van de brief?", "antwoord": "Voor de consumentenaanmaning begint de volledige termijn op de dag na ontvangst. De formulering en de ontvangst zijn dus van belang; alleen de dagtekening geeft niet het hele antwoord. Voor gerechtelijke documenten gelden andere procedures en termijnen."}
+      {
+        "vraag": "Ik heb binnen de veertiendagentermijn een deel betaald. Waarover worden de incassokosten berekend?",
+        "antwoord": "Bij één losse consumentenrekening met een geldige aanmaning bereken je de kosten over de hoofdsom die bij het einde van de termijn nog openstond. Rekenvoorbeeld: van €600 betaal je op tijd €400 op de hoofdsom. Dan blijft €200 over. Bij de gewone staffel komt dat door het minimum op €40, exclusief eventuele btw, tegenover €90 als de volledige €600 was blijven openstaan. Betaal je de hele hoofdsom op tijd, dan zijn er voor die aanmaning geen incassokosten. Bij terugkerende termijnen kan een aparte regeling gelden. Vraag bij twijfel om een uitsplitsing van betalingen, hoofdsom, rente en kosten."
+      },
+      {
+        "vraag": "Een brief van Flanderijn ontvangen, hoe controleer ik de incassokosten?",
+        "antwoord": "Controleer eerst het soort brief en de onderliggende rekening. Vergelijk daarna de apart vermelde incassokosten met de wettelijke staffel en de toepasselijke aanmaning. De rekenhulp van WAM berekent de staffel voor één losse consumentenrekening; zij beoordeelt niet of de vordering terecht is."
+      },
+      {
+        "vraag": "Is een klacht over Flanderijn hetzelfde als bezwaar tegen het bedrag?",
+        "antwoord": "Nee. Flanderijn beschrijft bezwaar tegen de vordering en een klacht over de behandeling als verschillende routes. Maak duidelijk welke rekening of welk bedrag je betwist en welke klacht je eventueel daarnaast hebt."
+      },
+      {
+        "vraag": "Begint de veertiendagentermijn op de datum van de brief?",
+        "antwoord": "Voor de consumentenaanmaning begint de volledige termijn op de dag na ontvangst. De formulering en de ontvangst zijn dus van belang; alleen de dagtekening geeft niet het hele antwoord. Voor gerechtelijke documenten gelden andere procedures en termijnen."
+      }
     ]
   },
   "postnl": {

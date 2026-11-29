@@ -1,0 +1,194 @@
+{
+  "dag": "2026-11-29",
+  "tijdzone": "America/Curacao",
+  "doel": {
+    "datum": "2026-12-31",
+    "organischPerDag": 1000
+  },
+  "familie": "wam-flanderijn-deelbetaling",
+  "vraag": "Ik heb na een veertiendagenbrief van Flanderijn een deel van de hoofdsom op tijd betaald. Over welk bedrag worden de incassokosten berekend?",
+  "url": "https://wearemany.now/bedrijven/flanderijn#controle",
+  "dagen": [
+    {
+      "dag": "2026-11-22",
+      "volledig": false,
+      "bezoeken": 14,
+      "paginaWeergaven": 16,
+      "botWeergaven": 0,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 14,
+        "verwijzing": 0,
+        "directOnbekend": 0,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {}
+    },
+    {
+      "dag": "2026-11-23",
+      "volledig": false,
+      "bezoeken": 12,
+      "paginaWeergaven": 13,
+      "botWeergaven": 1,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 12,
+        "verwijzing": 0,
+        "directOnbekend": 0,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {}
+    },
+    {
+      "dag": "2026-11-24",
+      "volledig": false,
+      "bezoeken": 12,
+      "paginaWeergaven": 12,
+      "botWeergaven": 14,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 12,
+        "verwijzing": 0,
+        "directOnbekend": 0,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {}
+    },
+    {
+      "dag": "2026-11-25",
+      "volledig": true,
+      "bezoeken": 315,
+      "paginaWeergaven": 482,
+      "botWeergaven": 125,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 310,
+        "verwijzing": 1,
+        "directOnbekend": 4,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {
+        "modal|samen": 1
+      }
+    },
+    {
+      "dag": "2026-11-26",
+      "volledig": true,
+      "bezoeken": 675,
+      "paginaWeergaven": 1150,
+      "botWeergaven": 257,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 662,
+        "verwijzing": 7,
+        "directOnbekend": 6,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {
+        "ikook|a": 1,
+        "leger|lknop-b": 2,
+        "leger|nee-blendle": 1
+      }
+    },
+    {
+      "dag": "2026-11-27",
+      "volledig": true,
+      "bezoeken": 166,
+      "paginaWeergaven": 204,
+      "botWeergaven": 145,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 161,
+        "verwijzing": 4,
+        "directOnbekend": 1,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {
+        "vast|a": 1
+      }
+    },
+    {
+      "dag": "2026-11-28",
+      "volledig": true,
+      "bezoeken": 143,
+      "paginaWeergaven": 193,
+      "botWeergaven": 47,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 139,
+        "verwijzing": 1,
+        "directOnbekend": 3,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {
+        "vast|volgknop-b": 1
+      }
+    }
+  ],
+  "dekking": {
+    "volledigeDagen": 4,
+    "weekdagen": 7,
+    "weekTotaal": null,
+    "gemiddeldeOrganischVolledigeDagen": 0,
+    "bezoeken": 1299,
+    "paginaWeergaven": 2029,
+    "botWeergaven": 574,
+    "perKanaal": {
+      "organisch": 0,
+      "ai": 0,
+      "betaald": 0,
+      "campagneOnbekend": 1272,
+      "verwijzing": 13,
+      "directOnbekend": 14,
+      "internOnbekend": 0
+    }
+  },
+  "gsc": {
+    "datum": "2026-11-29",
+    "bekeken": 34,
+    "geindexeerd": 6,
+    "vensterDagen": 28,
+    "vertoningen": 1,
+    "klikken": 0
+  },
+  "ai": {
+    "naam": "wam-flanderijn-20261129",
+    "model": "perplexity/sonar",
+    "gelukt": 1,
+    "grondslagCorrect": true,
+    "vastPanelGelukt": 4,
+    "vastPanelWamCitaties": 0
+  },
+  "aanmelden": {
+    "serverBevestigdVast": 1,
+    "serverBevestigdModal": 0,
+    "organischeRatio": null,
+    "proefRonde": 4,
+    "aGezien": 201,
+    "aAanmeldingen": 0,
+    "bGezien": 196,
+    "bAanmeldingen": 3,
+    "modalVertoningenCumulatief": 226,
+    "modalAanmeldingenCumulatief": 1,
+    "testsGeslaagd": 6,
+    "besluit": "geen winnaar"
+  },
+  "bewijs": "Demand Radar-snapshot 23 november: 14.800 geschatte NL-maandzoekopdrachten voor ‘incasso flanderijn’, geen volume of 24u/7d/30d-trend voor de exacte vervolgvraag. Radar-gaps bevatte geen passende vraag. ZICHT één Perplexity/sonar-antwoord gaf de juiste grondslag maar zonder staffelminimum, rekenvoorbeeld of geschilroute. Vast panel 4/4 geslaagd, 0 WAM-citaties, geen bewijs van een breed AI-gat. GSC-snapshot 29 november: 6/34 geïndexeerd (28 november 5/33); siteprestatie in het 28-daagse ZICHT-venster 1 vertoning, 0 klikken. Negen SEO-proeven lopen.",
+  "verwachting": "Verwachting vooraf: het antwoord is direct in server-HTML te lezen; voor 24 uur, 72 uur en zeven dagen zijn bereik, gekwalificeerd bezoek, lezen en doelactie onbekend bij gebrek aan betrouwbaar paginaverleden. Geen stijging ingeboekt. Eerste toets 30 november: nieuwe vraag en antwoord zichtbaar, kostenvoorbeeld klopt, bezwaarroute opent. Op 1 december indexering en zoekvragen controleren; voor dit antwoord opnieuw toetsen op D14 en D28 als er voldoende dekking is.",
+  "les": "Les en volgende toets: maak een correct algemeen AI-antwoord concreet met bewijsstuk, rekenvoorbeeld en handelingsroute. Volg vindbaarheid en taakafronding apart. Nieuwe pagina, herhaling NS en wijziging van aanmeldvarianten afgevallen: bestaande URL past, NS gisteren al verdiept en de aanmeldproeven hebben te weinig bewijs.",
+  "volgendeControle": "2026-12-01"
+}
