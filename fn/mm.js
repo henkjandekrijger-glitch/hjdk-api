@@ -544,6 +544,10 @@ export default async function handler(req, res) {
       res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(V.verderHtml(d)); }
     if (op === 'adsfair') { const A = await import('../lib/adsfair.js'); return A.adsfairHandler(req, res, kv, { beschermd, q, leesJson }); } // adsfair.xyz: pagina, weekupdate en goedkeuring (27 nov 2026, lib/adsfair.js)
     if (op === 'dashboard') { // dashboard voor alle projecten (Henkjan 25 nov 2026): doel, voortgang, planning, overdracht en logboek per project; ?zet=<JSON> werkt bij, ?vorm=json|tekst, ?project=<id>
+      if (q('scherm')) {
+        const { schermRoute } = await import('../lib/schermtaak.js');
+        return schermRoute(req, res, kv, q('scherm'), url);
+      }
       if (q('rooster') === '1') { // 08:17 Curaçao: alleen taken klaarzetten, geen betaalde AI of campagne-API
         const cron = !!process.env.CRON_SECRET && req.headers.authorization === 'Bearer ' + process.env.CRON_SECRET;
         if (!cron && !beschermd(req)) return res.status(403).json({ ok: false, fout: 'alleen de beschermde host of het echte cron-geheim' });
