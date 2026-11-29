@@ -27,3 +27,53 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
   })().then(respond,()=>respond(null));
   return true;
 });
+function zichtbaarArtikel(){
+  const title=document.querySelector('h1')?.innerText?.trim();
+  if(!title)return '';
+  // A blocking consent or subscription dialog requires interaction at the publisher.
+  const visible=e=>e.checkVisibility?e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}):e.getClientRects().length>0;
+  if([...document.querySelectorAll('dialog[open],[aria-modal=true],[id*=paywall i],[class*=paywall-overlay i]')].some(e=>visible(e)&&e.getBoundingClientRect().height>60))return '';
+  const root=document.querySelector('[itemprop=articleBody],article')||document.querySelector('main');
+  if(!root)return '';
+  const blocks=[...root.querySelectorAll('p')].filter(p=>{
+    if(!visible(p)||p.closest('aside,nav,footer,form,[hidden],[aria-hidden=true],[inert],[role=dialog],[class*=recommend i],[class*=related i]'))return false;
+    const box=p.getBoundingClientRect();
+    if(box.width<70||box.height<8)return false;
+    for(let a=p;a&&a!==document.documentElement;a=a.parentElement){
+      const css=getComputedStyle(a),clip=a.getBoundingClientRect();
+      if(css.visibility==='hidden'||Number(css.opacity)<.1||css.display==='none')return false;
+      if(['hidden','clip'].includes(css.overflowY)&&box.bottom>clip.bottom+2)return false;
+    }
+    return true;
+  }).map(p=>p.innerText.trim()).filter(t=>t.length>35);
+  const body=[...new Set(blocks)].join('\n\n').slice(0,20000);
+  if(body.length<420 || /log in om (verder|dit artikel)|neem een abonnement om (verder|dit artikel)|abonneer om (verder|dit artikel)/i.test(body))return '';
+  return body;
+}
+async function openArticleText(raw,readerTab){
+  const u=new URL(raw),domain=Object.keys(papers).find(d=>u.hostname===d||u.hostname==='www.'+d);
+  if(!domain||u.protocol!=='https:'||u.username||u.password||u.port||u.pathname.length<7)return '';
+  const pattern='https://*.'+domain+'/*';
+  if(!await chrome.permissions.contains({origins:[pattern]}))return '';
+  const key=v=>{const a=new URL(v);return a.hostname.replace(/^www\./,'')+a.pathname.replace(/\/$/,'')};
+  const existing=(await chrome.tabs.query({url:pattern,windowId:readerTab.windowId})).find(t=>t.url&&key(t.url)===key(raw));
+  const tab=existing||await chrome.tabs.create({url:u.href,active:false,windowId:readerTab.windowId});
+  try{
+    for(const delay of [0,450,850,1400,1900,2200]){
+      if(delay)await new Promise(r=>setTimeout(r,delay));
+      const current=await chrome.tabs.get(tab.id);if(current.status!=='complete'||!current.url)continue;
+      if(key(current.url)!==key(raw))return '';
+      const result=await chrome.scripting.executeScript({target:{tabId:tab.id},func:zichtbaarArtikel});
+      if(result[0]?.result)return result[0].result;
+    }
+    return '';
+  }finally{
+    if(!existing){const t=await chrome.tabs.get(tab.id).catch(()=>null);if(t&&!t.active)await chrome.tabs.remove(tab.id).catch(()=>{});}
+  }
+}
+chrome.runtime.onMessage.addListener((m,sender,respond)=>{
+  if(!sender.tab||!sender.url||new URL(sender.url).origin+new URL(sender.url).pathname!==reader)return;
+  if(m?.type==='settings'){chrome.runtime.openOptionsPage();return;}
+  if(m?.type!=='article')return;
+  openArticleText(m.url,sender.tab).then(t=>respond(t),()=>respond(''));return true;
+});
