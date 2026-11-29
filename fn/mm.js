@@ -613,6 +613,11 @@ export default async function handler(req, res) {
       if (q('vorm') === 'skill') { const t = D.skillTekst(String(q('naam') || '')); res.setHeader('content-type', 'text/markdown; charset=utf-8'); return t ? res.status(200).send(t) : res.status(404).send('skill niet gevonden; overzicht: ' + D.SKILLS.map(s => s.naam).join(', ')); }
       if (q('vorm') === 'leerprompt') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send((await D.leesLeerprompt(kv)).tekst + '\n'); }
       if (q('vorm') === 'sturing' && q('protocol') === '1') { const W=await import('../lib/outcome-werkwijze.js');res.setHeader('content-type','text/plain; charset=utf-8');return res.status(200).send(W.OUTCOME_WERKWIJZE); }
+      if(q('vorm')==='outputstatus'){
+        const R=await import('../lib/output-regie.js');
+        const u=await R.leesOutputKaarten(kv,leesJson(q('kaarten')||'null'));
+        return res.status(u.ok?200:400).json(u);
+      }
       if(q('vorm')==='leerdata'){const M=await import('../lib/doelo-geheugen.js');const day=String(q('dag')||new Date(Date.now()-4*3600000).toISOString().slice(0,10));const u=await M.leesLeerfeiten(kv,String(q('project')||''),day,q('max'));return res.status(u.ok?200:400).json(u);}
       if (q('zet')) { let b = null; try { b = JSON.parse(q('zet')); } catch (e) {} const u = b && typeof b === 'object' ? (T.isTaken(b) && !b.project ? await T.zetTaken(kv, b, q('wie') || '') : await D.zetDash(kv, b, q('wie') || '')) : { ok: false, fout: 'zet=<JSON> met project en de velden die veranderen' }; return res.status(u.ok ? 200 : 400).json(u); }
       let melding = null; // archiveren en terugzetten met één tik op de pagina (Henkjan 25 nov)

@@ -24,3 +24,66 @@ test('korte coachpunten blijven aparte velden; technische verantwoording blijft 
 test('projectregie biedt de forecast-ingang binnen dezelfde ronde',async()=>{const kv=memory();await seed(kv);const u=await zetProjectRegie(kv,{actie:'output',project:'p',output:{actie:'voorspel',ref:'plan:2026-11-29:werk-1',verwachting:forecast()}},'agent',NOW);assert.equal(u.ok,true);});
 test('technische historie zonder korte titel blijft buiten de uitvoerkaarten',()=>{const d=data();d.sturing.rijen[0].regie.dagplan.werk=[work()];d.projecten[0].output.items=[{id:'oud001',wat:'Intern testverslag met code 737abc en regressies',t:new Date(NOW).toISOString()}];koppelOutputRegie(d);const html=maakDoeloHtml(d,{project:'p'}),front=html.split('<details class="proof">')[0];assert.equal((front.match(/class="output-card"/g)||[]).length,1);assert.ok(!front.includes('Intern testverslag'));assert.ok(html.includes('Intern testverslag'));});
 test('een gewijzigd doel laat een oude rijpe nameting open op de oorspronkelijke meetlat',async()=>{const kv=memory();await seed(kv);const a=await predict(kv);await kv.raw(['HSET','mm:projectregie:afspraken:v1','p',JSON.stringify({doelversie:'v2'})]);const d=data();d.sturing.rijen[0].doel.versie='v2';d.sturing.rijen[0].regie.dagplan=null;koppelOutputRegie(d,await leesOutputRegie(kv,[{id:'p'}]),LATER);const due=d.sturing.outputregie.teToetsen.find(x=>x.voorspelling===a.voorspelling);assert.equal(due.doelversie,'v1');assert.equal(due.oudeDoelversie,true);assert.equal((await outputRegieActie(kv,'p',evaluation(a.voorspelling),'agent',LATER)).ok,true);const again=koppelOutputRegie(d,await leesOutputRegie(kv,[{id:'p'}]),LATER);assert.ok(!again.sturing.outputregie.teToetsen.some(x=>x.voorspelling===a.voorspelling));assert.equal(again.sturing.rijen[0].doel.versie,'v2');});
+
+test('kaartstatus na een klik, na herladen en na uitvoerdersbevestiging gebruikt dezelfde bron',async()=>{
+ const kv=memory();await seed(kv);
+ const {leesOutputKaarten}=await import('../lib/output-regie.js');
+ const ref={project:'p',ref:'plan:2026-11-29:werk-1'};
+ const [start]=(await leesOutputKaarten(kv,[ref])).kaarten;
+ const sign=await coachActie(kv,{actie:'output',...ref,versie:start.versie,wens:'eerder'},'Henkjan',NOW,{henkjan:true});
+ assert.ok(sign.geenStand);assert.equal(sign.kaart.sturing.status,'opdracht-opgeslagen');
+ const [saved]=(await leesOutputKaarten(kv,[ref])).kaarten;
+ assert.deepEqual(saved,sign.kaart);
+ const draw=kaart=>maakDoeloHtml(data(),{kaart});
+ assert.match(draw(saved),/data-output-action="eerder" aria-pressed="true"/);
+ assert.match(draw(saved),/Voorrang opgeslagen/);assert.match(draw(saved),/Wacht op bevestiging/);
+ await outputRegieActie(kv,'p',{actie:'uitvoering',ref:ref.ref,opdrachtT:saved.sturing.t,status:'geblokkeerd',bewijs:'https://example.org/status',reden:'De bron geeft nog geen schrijfrechten.'},'uitvoerder',LATER);
+ const [blocked]=(await leesOutputKaarten(kv,[ref])).kaarten;
+ assert.match(draw(blocked),/Voorrang geblokkeerd/);assert.match(draw(blocked),/geen schrijfrechten/);
+ assert.equal((await leesOutputKaarten(kv,Array(6).fill(ref))).ok,false);
+});
+
+test('actiekaart vergelijkt raming, voorwaardelijk scenario en nameting op eigen meetlat',async()=>{
+ const kv=memory();await seed(kv);
+ const scenario={van:10,naar:0,eenheid:'euro actief dagbudget',als:'als alle campagnes gepauzeerd zijn'};
+ assert.equal((await predict(kv,{}, {scenario:{...scenario,naar:'0'}})).ok,false);
+ const a=await predict(kv,{}, {scenario});assert.ok(a.ok);
+ const e=evaluation(a.voorspelling);
+ e.resultaat.scenarioMeting={waarde:10,voorwaardeVervuld:false,bron:'https://example.org/actief'};
+ assert.ok((await outputRegieActie(kv,'p',e,'agent',LATER)).ok);
+ const d=koppelOutputRegie(data(),await leesOutputRegie(kv,[{id:'p'}]),LATER);
+ const html=maakDoeloHtml(d,{project:'p'});
+ for(const t of ['Verwacht: +2 aankopen (0–4)','10 → 0 euro actief dagbudget','10 euro actief dagbudget · voorwaarde nog open','afwijking -2'])assert.ok(html.includes(t),t);
+});
+
+test('open nameting toont de nieuwe toets, een nieuwe versie houdt de vorige bevinding zichtbaar',async()=>{
+ const kv=memory();await seed(kv);const a=await predict(kv),e=evaluation(a.voorspelling);
+ Object.assign(e.resultaat,{waarde:null,dekking:'onbekend',toerekening:'onbekend',volgendeToets:'2026-11-30T13:00:00Z'});
+ assert.ok((await outputRegieActie(kv,'p',e,'agent',LATER)).ok);
+ const get=async()=>koppelOutputRegie(data(),await leesOutputRegie(kv,[{id:'p'}]),LATER).sturing.rijen[0].output.inzet[0];
+ let card=await get();assert.match(maakDoeloHtml(data(),{kaart:card}),/Volgende toets<\/strong> 30 nov\.? · 09:00/);
+ const f={...forecast(),waarde:null,laag:null,hoog:null,meetmoment:'2026-11-30T14:00:00Z'};
+ assert.ok((await predict(kv,{waarom:'Nieuwe bron met later meetmoment'},f)).ok);
+ card=await get();assert.equal(card.evaluatie,null);assert.equal(card.vorigeEvaluatie.voorspelling,a.voorspelling);
+ assert.match(maakDoeloHtml(data(),{kaart:card}),/Vorige toets/);
+});
+
+test('een gevraagde vervolgstap blijft achter haar open voorwaarde op beide schermen',async()=>{
+ const kv=memory(),d=data(),p=plan(),follow=p.werk[0],gate=p.werk[1];
+ follow.afhankelijkVan=[gate.id];follow.vraag='Welke bevestiging telt voor jou?';
+ gate.soort='controle';gate.toets='1 van 1 testgebeurtenis eenmalig gekoppeld';
+ p.werk=[follow,gate];d.sturing.rijen[0].regie.dagplan=p;
+ await seed(kv);await kv.raw(['HSET','mm:doelo:plan:v1:2026-11-29','p',JSON.stringify(p)]);
+ const ref='plan:2026-11-29:'+follow.id;
+ const records={p:{[ref]:{sturing:{wens:'eerder',t:new Date(NOW).toISOString(),status:'opdracht-opgeslagen'}}}};
+ koppelOutputRegie(d,records,NOW);
+ for(const opt of [{},{project:'p'}]){
+  const html=maakDoeloHtml(d,opt);assert.ok(html.indexOf('data-output-ref="plan:2026-11-29:'+gate.id)<html.indexOf('data-output-ref="'+ref));
+  assert.match(html,/Wacht op een eerdere stap/);assert.match(html,/Welke bevestiging telt voor jou/);
+ }
+ let {leesOutputKaarten}=await import('../lib/output-regie.js');
+ let [f]=(await leesOutputKaarten(kv,[{project:'p',ref}])).kaarten;
+ assert.deepEqual(f.wachtOp,[gate.titel]);
+ gate.status='klaar';await kv.raw(['HSET','mm:doelo:plan:v1:2026-11-29','p',JSON.stringify(p)]);
+ [f]=(await leesOutputKaarten(kv,[{project:'p',ref}])).kaarten;assert.deepEqual(f.wachtOp,[]);
+});
