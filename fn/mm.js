@@ -338,8 +338,8 @@ export default async function handler(req, res) {
     if(op==='mywaypilot'){
       if(!beschermd(req))return res.status(403).json({ok:false});
       const action=q('actie')||'inspect',market=q('markt')||'uk';
-      if(!['uk','us'].includes(market)||!['inspect','prepare'].includes(action))return res.status(400).json({ok:false});
-      if(action==='prepare'){
+      if(!['uk','us'].includes(market)||!['inspect','prepare','launch','finish'].includes(action))return res.status(400).json({ok:false});
+      if(action==='prepare'||action==='launch'){
         const {leesVoorstel}=await import('../lib/trend.js');
         if((await leesVoorstel('myway-contact-'+market+'-dec02'))?.status!=='ja')return res.status(409).json({ok:false,fout:'voorstel wacht op akkoord'});
       }
@@ -767,6 +767,15 @@ export default async function handler(req, res) {
       if (!isCron && !beschermd(req)) return res.status(403).json({ ok: false, fout: 'alleen cron of de beschermde vercel.app-host' });
       // MyWay pilot: report the last closed hour via the existing hourly dashboard round.
       const mwNow = Date.now();
+      if(isCron && mwNow<Date.parse('2026-12-10T04:00:00Z')){
+        const {herhaal}=await import('../lib/myway-propeller.js');await herhaal(kv).catch(()=>{});
+        if(mwNow>=Date.parse('2026-12-03T04:00:00Z') && !await kv.get('gw:myway:pilot-afgelopen')){
+          const replies=await Promise.all(['uk','us'].map(async market=>{
+            const r=await fetch('https://propellerads-mcp.vercel.app/api/myway-pilot',{method:'POST',headers:{'content-type':'application/json','x-shop-sleutel':process.env.SHOP_SLEUTEL},body:JSON.stringify({action:'finish',market}),signal:AbortSignal.timeout(30000)});return r.ok;
+          })).catch(()=>[]);
+          if(replies.length===2 && replies.every(Boolean))await kv.set('gw:myway:pilot-afgelopen',1);
+        }
+      }
       if ((isCron || q('myway') === '1') && mwNow >= Date.parse('2026-11-29T12:00:00Z') && mwNow < Date.parse('2026-12-03T05:00:00Z')) {
         try {
           const hour = new Date(mwNow - 3600000).toISOString().slice(0,13);
