@@ -83,6 +83,10 @@ export default async function handler(req, res) {
         rows = Array.isArray(j) ? j : (j.results || j.items || j.data || j.rows || []);
         if (to !== today) { try { await kv.set(cacheKey, { at: Date.now(), rows }); } catch (e) {} }
       }
+      if(url.searchParams.get('only')==='wam-c2b'){
+        const {koopRapport}=await import('../lib/wam-kooprapport.js');
+        return res.status(200).json({ok:true,what,from,to,...koopRapport(what,rows)});
+      }
       if (url.searchParams.get('raw')) return res.status(200).json({ ok: true, what, from, to, n: rows.length, rows });
       const num = v => Number(v) || 0;
       // samenvatting: per dag, per site en per subid-groep (br_<slug>, t_<page>, pick, overig)
@@ -115,6 +119,13 @@ export default async function handler(req, res) {
       const t = await getToken('report'); if (t.error) return res.status(200).json({ ok: false, error: t.error });
       const pull = async path => { const r = await fetch(REP + path + '?startDate=' + from + '&endDate=' + to, { headers: { authorization: 'Bearer ' + t.token, accept: 'application/json' } }); const txt = await r.text(); if (!r.ok) throw new Error('bol report ' + r.status + ' ' + txt.slice(0, 120)); const j = JSON.parse(txt); return Array.isArray(j) ? j : (j.results || j.items || j.data || []); };
       const [orders, promo] = await Promise.all([pull('/order-report'), pull('/promotion-report')]);
+      const {meldGoedgekeurdeKopen} = await import('../lib/wam-kooprapport.js');
+      const wamC2b = await meldGoedgekeurdeKopen(kv,orders,async(click,bedrag)=>{
+        const url = new URL('https://ad.propellerads.com/conversion.php');
+        url.search = new URLSearchParams({aid:'3772727',pid:'',tid:'151850',visitor_id:click,goal:'2',payout:bedrag.toFixed(2)}).toString();
+        const r = await fetch(url,{signal:AbortSignal.timeout(7000)});
+        return r.ok;
+      });
       const num = v => Number(v) || 0;
       const parse = s => { s = String(s || '');
         const m = s.match(/^(br|t)_([a-z0-9-]+?)-Z(\d+)-([a-z])(?:-([a-z0-9]{10}))?$/i); if (m) return { kind: m[1], page: m[2], zone: m[3], layout: m[4], code: m[5] || '' };
@@ -156,7 +167,7 @@ export default async function handler(req, res) {
       const exclude = zoneList.filter(z => z.clicks >= minClicks && z.orders === 0).sort((a, b) => b.clicks - a.clicks).map(z => z.zone);
       const keep = zoneList.filter(z => z.orders > 0).sort((a, b) => (b.commissionPer1000 || 0) - (a.commissionPer1000 || 0));
       const pageRank = Object.entries(pages).map(([page, x]) => Object.assign({ page }, x)).sort((a, b) => (b.commissionPer1000 || 0) - (a.commissionPer1000 || 0) || b.clicks - a.clicks);
-      const out = { ok: true, from, to, days, orders: orders.length, matched, unmatched, posted, postedList, byPct, minClicks, advies: { zonesUitsluiten: exclude, zonesMetOrders: keep, paginasOpCommissie: pageRank, layouts }, zones, pageZone };
+      const out = { ok: true, from, to, days, orders: orders.length, matched, unmatched, posted, postedList, wamC2b, byPct, minClicks, advies: { zonesUitsluiten: exclude, zonesMetOrders: keep, paginasOpCommissie: pageRank, layouts }, zones, pageZone };
       try { await kv.set('hjdk:learn:v1', { at: Date.now(), from, to, zones, pages, layouts, byPct }); } catch (e) {}
       return res.status(200).json(out);
     }
