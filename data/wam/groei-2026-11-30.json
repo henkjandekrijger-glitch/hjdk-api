@@ -1,0 +1,289 @@
+{
+  "dag": "2026-11-30",
+  "tijdzone": "America/Curacao",
+  "familie": "wam-postnl-bezorgbewijs",
+  "url": "https://wearemany.now/bedrijven/postnl#pakket-niet-ontvangen",
+  "doel": {
+    "datum": "2026-12-31",
+    "organischPerDag": 1000
+  },
+  "dagen": [
+    {
+      "dag": "2026-11-23",
+      "volledig": false,
+      "bezoeken": 12,
+      "paginaWeergaven": 13,
+      "botWeergaven": 1,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 12,
+        "verwijzing": 0,
+        "directOnbekend": 0,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {}
+    },
+    {
+      "dag": "2026-11-24",
+      "volledig": false,
+      "bezoeken": 12,
+      "paginaWeergaven": 12,
+      "botWeergaven": 14,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 12,
+        "verwijzing": 0,
+        "directOnbekend": 0,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {}
+    },
+    {
+      "dag": "2026-11-25",
+      "volledig": true,
+      "bezoeken": 315,
+      "paginaWeergaven": 482,
+      "botWeergaven": 125,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 310,
+        "verwijzing": 1,
+        "directOnbekend": 4,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {
+        "modal|samen": 1
+      }
+    },
+    {
+      "dag": "2026-11-26",
+      "volledig": true,
+      "bezoeken": 675,
+      "paginaWeergaven": 1150,
+      "botWeergaven": 257,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 662,
+        "verwijzing": 7,
+        "directOnbekend": 6,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {
+        "ikook|a": 1,
+        "leger|lknop-b": 2,
+        "leger|nee-blendle": 1
+      }
+    },
+    {
+      "dag": "2026-11-27",
+      "volledig": true,
+      "bezoeken": 166,
+      "paginaWeergaven": 204,
+      "botWeergaven": 145,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 161,
+        "verwijzing": 4,
+        "directOnbekend": 1,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {
+        "vast|a": 1
+      }
+    },
+    {
+      "dag": "2026-11-28",
+      "volledig": true,
+      "bezoeken": 143,
+      "paginaWeergaven": 193,
+      "botWeergaven": 47,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 139,
+        "verwijzing": 1,
+        "directOnbekend": 3,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {
+        "vast|volgknop-b": 1
+      }
+    },
+    {
+      "dag": "2026-11-29",
+      "volledig": true,
+      "bezoeken": 15,
+      "paginaWeergaven": 15,
+      "botWeergaven": 1,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 15,
+        "verwijzing": 0,
+        "directOnbekend": 0,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {}
+    }
+  ],
+  "week": {
+    "volledig": 5,
+    "bezoeken": 1314,
+    "paginaWeergaven": 2044,
+    "botWeergaven": 575,
+    "per": {
+      "organisch": 0,
+      "ai": 0,
+      "betaald": 0,
+      "campagneOnbekend": 1287,
+      "verwijzing": 13,
+      "directOnbekend": 14,
+      "internOnbekend": 0
+    },
+    "aanmeldingen": 7
+  },
+  "weekTotaal": null,
+  "organischeAanmeldratio": null,
+  "zicht": {
+    "dag": "2026-11-30",
+    "site": "wam",
+    "host": "wearemany.now",
+    "gsc": {
+      "imp": 1,
+      "clicks": 0
+    },
+    "index": {
+      "dag": "2026-11-30",
+      "inSitemap": 34,
+      "bekeken": 34,
+      "geindexeerd": 10
+    },
+    "aiBots": null,
+    "zoekvragen": {
+      "dagen": 0,
+      "regels": 0
+    },
+    "bezoek": null,
+    "llmPanel": "1a4a702f92150cae",
+    "llm": [
+      {
+        "vraag": "Blendle schrijft jaarlijks geld af voor een vergeten abonnement. Welke gegevens moet ik controleren?",
+        "model": "perplexity/sonar",
+        "genoemd": false,
+        "geciteerd": false,
+        "bronnen": [
+          "blendle.support",
+          "goedkoop.nl"
+        ]
+      },
+      {
+        "vraag": "ANP Fair Licensing fotoclaim ontvangen. Hoe controleer ik de opbouw van het bedrag?",
+        "model": "perplexity/sonar",
+        "genoemd": false,
+        "geciteerd": false,
+        "bronnen": [
+          "fotoclaimhulp.nl"
+        ]
+      },
+      {
+        "vraag": "Hosting opgezegd maar toch weer een factuur ontvangen. Wat moet ik controleren?",
+        "model": "perplexity/sonar",
+        "genoemd": false,
+        "geciteerd": false,
+        "bronnen": [
+          "mijndomein.zendesk.com",
+          "my.mozout.com",
+          "transip.nl"
+        ]
+      },
+      {
+        "vraag": "Hoe kan ik de VriendenLoterij rechtstreeks online opzeggen?",
+        "model": "perplexity/sonar",
+        "genoemd": false,
+        "geciteerd": false,
+        "bronnen": [
+          "stichting-aad.nl"
+        ]
+      }
+    ],
+    "llmRate": 0,
+    "llmCitatie": {
+      "model": "perplexity/sonar",
+      "panel": "1a4a702f92150cae",
+      "geslaagd": 4,
+      "perVraag": [
+        {
+          "id": "f7c0f8a2f7f057cb",
+          "geciteerd": false
+        },
+        {
+          "id": "63e6f90c3e5687e1",
+          "geciteerd": false
+        },
+        {
+          "id": "559aed9462413086",
+          "geciteerd": false
+        },
+        {
+          "id": "5b66f8434fa91d69",
+          "geciteerd": false
+        }
+      ],
+      "geciteerd": 0,
+      "rate": 0
+    },
+    "winnaars": [
+      [
+        "blendle.support",
+        1
+      ],
+      [
+        "goedkoop.nl",
+        1
+      ],
+      [
+        "fotoclaimhulp.nl",
+        1
+      ],
+      [
+        "mijndomein.zendesk.com",
+        1
+      ],
+      [
+        "my.mozout.com",
+        1
+      ],
+      [
+        "transip.nl",
+        1
+      ],
+      [
+        "stichting-aad.nl",
+        1
+      ]
+    ]
+  },
+  "volgknop": {
+    "aGezien": 201,
+    "aAanmeldingen": 0,
+    "bGezien": 200,
+    "bAanmeldingen": 3
+  },
+  "modal": {
+    "vertoningenCumulatief": 229,
+    "aanmeldingenCumulatief": 1
+  },
+  "volgendeToets": "2026-12-01"
+}
