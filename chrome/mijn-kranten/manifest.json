@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Mijn kranten · Hnkjn",
   "description": "Open je persoonlijke krantenoverzicht of neem geselecteerde artikeltekst mee voor een analyse.",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "minimum_chrome_version": "102",
   "permissions": [
     "contextMenus",

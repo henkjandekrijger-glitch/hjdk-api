@@ -15,7 +15,7 @@ document.addEventListener('hnkjn-krant-lees',e=>{
   if(!ask||typeof ask.url!=='string'||typeof ask.id!=='string')return;
   chrome.runtime.sendMessage({type:'article',url:ask.url}).catch(()=>'').then(article=>{
     const data=typeof article==='string'?{tekst:article}:article||{};
-    document.dispatchEvent(new CustomEvent('hnkjn-krant-tekst',{detail:JSON.stringify({id:ask.id,tekst:data.tekst||'',volledig:data.volledig===true,beeld:data.beeld||null})}));
+    document.dispatchEvent(new CustomEvent('hnkjn-krant-tekst',{detail:JSON.stringify({id:ask.id,tekst:data.tekst||'',volledig:data.volledig===true,beeld:data.beeld||null,beelden:data.beelden||[]})}));
   });
 });
 document.documentElement.dataset.krantenYoutube='1';

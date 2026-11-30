@@ -61,14 +61,13 @@ function zichtbaarArtikel(){
       /log in om (verder|dit artikel)|neem een abonnement om (verder|dit artikel)|abonneer om (verder|dit artikel)|(?:subscribe|sign in|log in) to (?:continue|read)/i.test(text)) return '';
 
   const photos = (article || body).querySelectorAll('figure img,[itemprop=image] img,img[itemprop=image]');
-  const photo = [...photos].find(img => /^https:\/\//i.test(img.currentSrc || img.src) &&
-    Math.max(img.naturalWidth, img.width) >= 320 && readable(img));
-  const beeld = photo ? {
+  const beelden = [...photos].filter(img => /^https:\/\//i.test(img.currentSrc || img.src) &&
+    Math.max(img.naturalWidth, img.width) >= 320 && readable(img)).slice(0,32).map(photo => ({
     url: photo.currentSrc || photo.src,
     alt: photo.alt || '',
     bijschrift: photo.closest('figure')?.querySelector('figcaption')?.innerText.trim() || ''
-  } : null;
-  return {tekst:text, volledig:true, beeld};
+  }));
+  return {tekst:text, volledig:true, beeld:beelden[0] || null, beelden};
 }
 async function openArticleText(raw,readerTab){
   const u=new URL(raw),domain=Object.keys(papers).find(d=>u.hostname===d||u.hostname.endsWith('.'+d));

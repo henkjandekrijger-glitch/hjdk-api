@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@vercel/og": "0.8.5",
+    "parse5": "7.3.0",
     "redis": "^4.7.0",
     "sharp": "^0.33.5",
     "@vercel/blob": "2.8.0"

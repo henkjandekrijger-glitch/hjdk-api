@@ -43,6 +43,22 @@ test('a restricted publisher article supplies the preview and photograph only', 
     assert.doesNotMatch(result.tekst, /slotzin/);
   }
 });
+
+test('publisher-declared free HTML supplies all article paragraphs and editorial figures', () => {
+  const first = 'De eerste volledig zichtbare alinea staat in het artikel. '.repeat(4).trim();
+  const liveHtml = '<script type="application/ld+json">{"@type":"NewsArticle","isAccessibleForFree":true}</script>' +
+    '<article><div itemprop="articleBody"><p>' + first + '</p><p hidden>Verborgen tekst</p>' +
+    '<figure><img src="https://images.news.example/first.jpg"><figcaption>Eerste foto</figcaption></figure>' +
+    '<figure><img src="https://images.news.example/second.jpg"><figcaption>Tweede foto</figcaption></figure>' +
+    '<h2>Een tussenkop</h2><p>Ook de korte alinea aan het eind moet meekomen.</p></div></article>';
+  const result = leesBronHtml(liveHtml,publisherUrl);
+  assert.equal(result.volledig,true);
+  assert.equal(result.tekst,first + '\n\nEen tussenkop\n\nOok de korte alinea aan het eind moet meekomen.');
+  assert.deepEqual(result.beelden.map(photo=>photo.bijschrift),['Eerste foto','Tweede foto']);
+  const blocked = leesBronHtml(liveHtml.replace('<p hidden>', '<p class="premium-content" hidden>'),publisherUrl);
+  assert.equal(blocked.volledig,false);
+  assert.equal(blocked.tekst,'');
+});
 const input = {
   aanvraag: 'a'.repeat(32),
   artikel: {
@@ -152,6 +168,27 @@ test('a long original is rendered through the last paragraph', async () => {
   const page = await visit(link.token);
   assert.match(page.body, /De laatste regel &lt;slot&gt;\./);
   assert.equal(page.body.match(/Dit is een alinea met voorbeeldinhoud\./g)?.length, 2400);
+});
+
+test('a recipient sees the selected photos and credits above the original and responses', async () => {
+  const {kv,visit} = fixture();
+  const card = await maakDeelLink(kv,{...input,beelden:[
+    {url:'https://images.news.example/first.jpg?width=1000',alt:'Eerste foto',bijschrift:'Bron & fotograaf'},
+    {url:'https://images.news.example/first.jpg?width=600'},
+    {url:'https://cdn.news.example/picture?id=2',alt:'Tweede foto'},
+    {url:'https://.news.example/image'},
+    {url:'https://images.news.example/private.jpg?access_token=private'},
+    {url:'https://127.0.0.1/image'},
+    {url:'javascript:alert(1)'}
+  ]});
+  const page = await visit(card.token);
+  assert.equal(page.status,200);
+  const srcs = [...page.body.matchAll(/<img src="([^"]+)"/g)].map(match=>match[1]);
+  assert.deepEqual(srcs,['https://images.news.example/first.jpg?width=1000','https://cdn.news.example/picture?id=2']);
+  assert.match(page.body, /Bron &amp; fotograaf/);
+  assert.ok(page.body.indexOf('<img src') < page.body.indexOf('Eerste alinea.'));
+  assert.ok(page.body.indexOf('Eerste alinea.') < page.body.indexOf('id="reacties"'));
+  assert.match(page.headers['Content-Security-Policy'],/img-src https:\/\/images\.news\.example https:\/\/cdn\.news\.example/);
 });
 
 test('previously published summary-only links still open and accept replies', async () => {
