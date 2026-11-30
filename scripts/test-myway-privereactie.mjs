@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {kiesAdvertentieIngang, lokaleThemas} from '../lib/myway-advertentie-ingang.js';
 import {agentActie,lokaleAntwoordlink} from '../lib/sealed-agent.js';
-import {gwKaart,gwStatusPagina,gwStap} from '../lib/sealed-gw.js';
+import {gwKaart,gwStatusPagina,gwStap,gwPagina} from '../lib/sealed-gw.js';
 import {lokaleStap} from '../lib/myway-propeller.js';
 import {delenVoor} from '../lib/myway-deelvoorstel.js';
 
@@ -91,6 +91,14 @@ for (const [id,serie] of Object.entries(lokaleThemas)) {
 }
 const groepen = Array.from({length:512},(_,i)=>kiesAdvertentieIngang({...ad,click:'example_click_'+i},'en',lokaleThemas).arm);
 assert.ok(groepen.filter(x=>x==='advertentie').length>200 && groepen.filter(x=>x==='algemeen').length>200);
+const qaQuery = new URLSearchParams({voor:'bedrijf',gebied:'local',proef:'1',campaignid:ad.campaign,creativeid:preview.creative,ingang:'advertentie'});
+const eersteHtml = q => gwPagina('en',{zoek:q,open:['General choice']}).split('<script>')[0];
+const eerste = eersteHtml(qaQuery);
+assert.match(eerste,/<h1>When can you take on new work\?<\/h1>/);
+assert.ok(eerste.includes('Next week') && eerste.includes('Something else') && !eerste.includes('General choice'));
+qaQuery.set('ingang','algemeen');
+assert.ok(eersteHtml(qaQuery).includes('<h1>What does your business need or supply?</h1>'));
+assert.ok(eersteHtml(null).includes('General choice'));
 const nBetaald = hashes.size;
 const proefBeurt = (ctx, extra) => gwStap(kv,{taal:'en',proef:true,ctx,...extra},req,{universeel:true});
 const keuzeCap = await proefBeurt(preview,{keuze:['Next week']});
