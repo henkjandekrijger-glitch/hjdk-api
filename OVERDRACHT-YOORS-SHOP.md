@@ -24,7 +24,7 @@ Stand van 29 november 2026, 15:14 Curaçao. De novemberbronnen dekken verschille
 | Mondiad | US$11,42 | Aan Kadoly toegeschreven uitgaven in het campagnearchief over 1–28 nov. |
 | RichAds en Clickadu | Onbekend | Deze twee aansluitingen leveren geen Kadoly-bedragen aan het campagnearchief. |
  
-**Inkoop, bezorging en betaling.** Voor de twee tafelhaarden van 25 nov (€69,95 ontvangen) vermeldt de leveranciersorder bij Orderchamp €27,90 inkoop, €9,00 verzending en €0,85 overige kosten. Samen €37,75 exclusief btw, €45,68 inclusief btw. Voor de Soeji-mand van 29 nov (€75,60 ontvangen) staat €21,40 inkoop in de catalogus. De klant betaalde daarin €18,15 voor bezorging. Het betaalmodel schat de transactiekosten op €2,49 en de bijdrage vóór advertenties op €38,59. De werkelijke leveranciersverzending en de afrekening van de betaaldienst ontbreken voor deze order. De €18,15 zit al in de ontvangen €75,60.
+**Inkoop, bezorging en betaling.** Voor de twee tafelhaarden van 25 nov (€69,95 ontvangen) vermeldt de leveranciersorder bij Orderchamp €27,90 inkoop, €9,00 verzending en €0,85 overige kosten. Samen €37,75 exclusief btw, €45,68 inclusief btw. Voor de Soeji-mand van 29 nov (€75,60 ontvangen) is de leveranciersbevestiging van Orderchamp op 30 nov op dezelfde winkelorder aangesloten. Voor één mand rekent Orderchamp €34,50 inkoop, €15,00 verzending en €1,14 verwerking. Totaal €50,64 met €0,00 leveranciers-btw. Van de ontvangst resteert €24,96 vóór verkoop-btw, kosten van de betaaldienst en advertenties. De catalogus vermeldt €21,40 inkoop voor de productfamilie. Voor deze verkoop geldt de leveranciersbevestiging. De €18,15 bezorging voor de klant zit al in het ontvangen bedrag. De definitieve afrekening van de betaaldienst en de aan deze order toerekenbare advertentiekosten staan open.
 
 **Vaste en overige kosten.** Voor Droppery Markets vermeldt de overdracht €39 per maand plus 1,5% per toepasselijke order. Een factuur met periode, toepasselijke orders en toegewezen bedrag ontbreekt hier. Voor overige leveranciersorders, betaalproviderafrekeningen, retouren, terugboekingen, verpakking, platformabonnementen en het aan Kadoly toerekenbare deel van hosting en AI ontbreken de volledige facturen of verdeelsleutels. Daarmee blijven deze posten open. De btw op een leveranciersfactuur staat apart om dubbeltelling te voorkomen.
 
@@ -260,6 +260,8 @@ Alleen onderzoek en overdracht, geen winkel- of campagnecode gewijzigd. Clickmin
 - hjdk-api: dagkeuze `lib/shopkies.js` (+ VAST_DAG in `fn/shop.js`), teksten `lib/shopteksten-hand.js` en `lib/shoptekst.js`, bots `lib/shopbot.js`, niet geladen `lib/shopniet.js`, archief `lib/shcarchief.js`, kassadoel `lib/shopdirect.js`.
 
 ## Logboek (nieuwste bovenaan, één regel per wijziging)
+
+- 30 nov 2026 — Taak 7xz37v koppelde de Orderchamp-bevestiging van €50,64 aan de Google Shopping-order van €75,60. Inkoop, leveranciersverzending en verwerking zijn in het kostenoverzicht bijgewerkt.
 
 - 29 nov 2026 — Kadoly-kosten per kanaal, leverancierskosten en ontbrekende afrekeningen bijeengebracht. De Google Ads-dag van 27 nov verrekent €11,04 voor 23 klikken.
 - 29novmiddag groei: kassalek-periodefilter hersteld, historische orders vóór gekozen UTC-venster uitgesloten. Order75,60 GoogleAds bevestigd en apart van organisch gehouden. Geen betaalroute/campagne gewijzigd.
