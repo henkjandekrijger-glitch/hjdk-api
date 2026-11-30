@@ -37,9 +37,10 @@ const own=(c,v)=>({veld:c.id,bewijs:v});
 function field(key,language,priority,required=true){
   return {...criterium(key,language),nodig:required,hard:required,prioriteit:priority};
 }
-export function* situaties(){
-  for(const [familyIndex,f] of families.entries()){
-    for(let n=0;n<200;n++){
+export function* situaties({families:collection=families,count=200}={}){
+  for(const [familyIndex,f] of collection.entries()){
+    const limit=typeof count==='function'?count(f):count;
+    for(let n=0;n<limit;n++){
       const lang=talen[(n+familyIndex)%3], z=copy[lang], mode=modes[n%10];
       const round=Math.floor(n/10), swap=round%2===1;
       const target=field(swap?f.tweede:f.eerste,lang,10);
@@ -93,3 +94,4 @@ export function* situaties(){
     }
   }
 }
+
