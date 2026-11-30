@@ -20,6 +20,7 @@ export default async function handler(req, res) {
   res.setHeader('cache-control', 'no-store'); res.setHeader('x-robots-tag', 'noindex'); res.setHeader('access-control-allow-origin', '*'); res.setHeader('access-control-allow-headers', 'content-type,authorization,x-hjdk-token');
   if (req.method === 'OPTIONS') return res.status(204).end();
   const q = Object.assign({}, req.query || {}, typeof req.body === 'object' && req.body ? req.body : {}); const op = q.op || 'regels';
+  if (op === 'aisent-monitor') return (await import('../lib/aisent-intake.js')).default(req, res);
   try {
     if (op === 'mailmind') return await (await import('../lib/mailmind.js')).mailmindOp({ req, res, q: new URL(req.url, 'http://x').searchParams }); // Mailmind: één lerende mailmotor voor alle projecten (25 nov 2026)
     if (op === 'tkmc') return await (await import('../lib/tkmc.js')).tkmcOp({ req, res, q: new URL(req.url, 'http://x').searchParams }); // oude Mailchimp-lijst van Tania opnieuw vragen (25 nov 2026), uit tot Henkjans woord
