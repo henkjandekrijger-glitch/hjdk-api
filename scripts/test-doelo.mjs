@@ -48,10 +48,22 @@ test('het gedeelde OnO-bord onderscheidt een geplande start, een levering en een
  assert.match(bord(),/In het plan · starttijd open/);assert.match(bord(),/Start nog niet bevestigd/);assert.match(bord(),/Uitslag ontbreekt voor de controle van 29 nov.? · 12:30/);
  assert.match(bord(),/Geplande oplevering<\/strong> 30 nov.? · 18:00/);assert.match(bord(),/Lage zekerheid · rekenvoorbeeld/);
  x.planBegin='2026-11-30T16:00:00Z';assert.match(bord(),/Start gepland op 30 nov.? · 12:00/);
- x.status='bezig';assert.match(bord(),/De uitvoerder heeft de start gemeld/);assert.doesNotMatch(bord(),/Start nog niet bevestigd/);
+ x.status='bezig';assert.match(bord(),/Gestart volgens het dagplan/);assert.doesNotMatch(bord(),/Start nog niet bevestigd/);
  assert.deepEqual(onoRaming(r,s.sturing.dag,'week').waarden,[0,3,5]);assert.deepEqual(onoRaming(r,s.sturing.dag,'week','plus10').waarden,[0,6,10]);
  assert.deepEqual(onoRaming(r,s.sturing.dag,'dag').waarden,[0,1,2]);assert.deepEqual(onoRaming(r,s.sturing.dag,'week','kaart').waarden,[0,3,6]);
  assert.deepEqual(onoRaming(r,'2026-12-07','week').waarden,[null,null,null]);
  const ander={...r,id:'ander'};assert.deepEqual(onoRaming(ander,s.sturing.dag,'week').waarden,[null,null,null]);
  ander.verwacht={onderbouwd:true,datum:'2026-12-06',waarde:0,laag:0,hoog:2};assert.deepEqual(onoRaming(ander,s.sturing.dag,'week').waarden,[0,0,2]);assert.deepEqual(onoRaming(ander,s.sturing.dag,'dag').waarden,[null,null,null]);
+});
+
+test('een project koppelt de dagactie aan de week en toont een nog niet begonnen doelmaand',async()=>{
+ const {maakOnOBord}=await import('../lib/ono-bord.js');
+ const s=state(),r=s.sturing.rijen[0];s.sturing.dag='2026-11-30';s.gemaakt='2026-11-30T16:00:00Z';
+ r.nu={waarde:0,kwaliteit:'nog-niet-begonnen',label:'De doelmaand is nog niet begonnen.'};r.regie.horizonnen={week:{type:'benodigd',waarde:120,eenheid:'USD winst',einddatum:'2026-12-06',output:'De advertentieproef afsluiten'}};
+ r.regie.weekwerk=[{dag:'2026-11-30',titel:'Klikken meten',bijdrage:'0–3 klikken'}];
+ r.output={inzet:[{ref:'plan:2026-11-30:proef',project:r.id,versie:'1',status:'bezig',eigenaar:'Boekenronde',titel:'Klikken meten',wat:'Test de drie termen',weekbijdrage:'Na afloop kosten en bestellingen vergelijken.',intentie:'0–3 klikken uit de proef',toets:'Klikken uit de advertentiebron vastleggen.'}]};
+ r.periodeRamingen={dag:{tot:'2026-11-30',waarden:[30,45,80],model:'kdp-royalty',eenheid:'USD royalty'},week:{van:'2026-11-30',tot:'2026-12-06',waarden:[150,200,400],model:'kdp-royalty',eenheid:'USD royalty'}};
+ const dag=maakOnOBord(s,{project:r.id,periode:'dag'}),week=maakOnOBord(s,{project:r.id,periode:'week'});
+ assert.match(dag,/Dag-OnO/);assert.match(dag,/Verwachte weekuitkomst/);assert.match(dag,/200 USD royalty/);assert.match(dag,/0–3 klikken/);assert.match(dag,/Bijdrage aan de week/);assert.match(dag,/De doelmaand is nog niet begonnen/);
+ assert.doesNotMatch(dag,/Gemeten stand · 0/);assert.match(week,/De advertentieproef afsluiten/);assert.match(week,/Verwachte daguitkomst/);assert.match(week,/Dag-OnO’s in deze week/);
 });
