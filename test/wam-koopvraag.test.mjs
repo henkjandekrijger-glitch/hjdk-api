@@ -71,3 +71,16 @@ test('orderregels, terugboekingen en eigen verkeer blijven toerekenbaar; afgekeu
   assert.equal((await meldGoedgekeurdeKopen(kv,rows,send)).verzonden,0);
   assert.deepEqual(sent,[['test-only',3]]);
 });
+
+test('referentiekoers en open commissie kunnen nooit een bewezen winst opleveren',async()=>{
+  const {koopBijdrage}=await import('../lib/wam-koopbijdrage.js');
+  const c={ok:true,betaald:{goedgekeurdEUR:12,openEUR:100}};
+  assert.equal(koopBijdrage(0,c,null,null).bijdragenaAdvertentiesEUR,12);
+  const indicatie=koopBijdrage(11,c,null,{eurUsd:1.1,eurUsdBron:'eigen'});
+  assert.equal(indicatie.bijdragenaAdvertentiesEUR,2);assert.equal(indicatie.winstgevend,null);
+  const afschrift={mediaUSD:11,mediaEUR:10.5,overigeEUR:1,bron:'https://example.org/verantwoording'};
+  assert.equal(koopBijdrage(11,c,afschrift,null).nettowinstEUR,.5);
+  assert.equal(koopBijdrage(11.2,c,afschrift,null).nettowinstEUR,null);
+  assert.equal(koopBijdrage(11,{ok:false},afschrift,null).nettowinstEUR,null);
+  assert.equal(koopBijdrage(11,{ok:true,betaald:{goedgekeurdEUR:-2}},afschrift,null).nettowinstEUR,-13.5);
+});
