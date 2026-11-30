@@ -1,5 +1,15 @@
 # Overdracht we are many now: de dossiersite
 
+## 29 november 2026, avondcontrole: Postcode Loterij na opzegging
+
+Familie `wam-postcodeloterij-laatste-trekking`. [Bekijk de uitleg](https://wearemany.now/bedrijven/postcodeloterij#opzeggen). Flanderijn van de ochtend opnieuw live geverifieerd. De bestaande opzegpagina onderscheidt nu de verwerking van opzegging en de incassostart voor de laatste trekking, noemt de uitzondering voor een nieuwe aanmelding die vóór de eerste incassostart wordt geannuleerd en opent de vraag welke versie geldt vanaf 1 december. Officiële PDF versie 91 art. 7–8 rechtstreeks gelezen. De algemene opzegpagina en de afzonderlijke telefoonpagina verschilden in de officiële zoekindex, en rechtstreeks openen via de onderzoeksverbinding gaf 404. Het verschil staat met bron op de pagina; geen beltest of ingelogde test. Versie 92 is aangekondigd per 1 december; de tekst ervan werd niet onafhankelijk vastgesteld.
+
+Selectie: 42 gemeten paginaweergaven op 28 november en 22.200 geschatte maandzoekopdrachten voor de bredere Radar-term (cache 23 november). Exact volume en trend onbekend, geen passende exacte vraag in de openbare Radar-gaps en geen nieuwe betaalde scan. Hypothese: het onderscheid helpt lezers een laatste trekking te controleren. Geen brede AI-gatclaim. Geen nieuw artikel, case of distributie.
+
+Vooraf: één bronverdieping op de bestaande URL; controleer zichtbare tekst, bruikbare bronroute en overeenkomstige FAQ. Lokale rendercheck geslaagd. Het effect op zoeklandingen, leestijd, volgers en cases is nog onbekend; bij 0 gemeten organische bezoeken is 0 als korte werkverwachting aannemelijk maar onzeker, geen doelverlaging. Volgende toets 1 december: versie 92 en zoek/indexstatus; D7: eigen zoeklandingen en doelactie indien meetbaar. Les voor de gedeelde media-aanpak: noem ingangsdatum, bronversie en publiek vindbare conflicten bij een veranderende consumentenroute.
+
+Clickmind bevestigt dezelfde volledige dag 28 november: 143 bezoeken, 0 organisch/AI/herkenbaar betaald, 139 onbekende campagne, 1 verwijzing, 3 direct/onbekend, 47 botweergaven en 1 vaste serveraanmelding. Week 22–28: 4/7 volledig, 1.299 bezoeken, 0 organisch, 7 nieuwe inschrijvingen over de gemeten dagen; weektotaal onbekend. Aanmeldtest 6/6 in proefnaamruimte. A 201 blootstellingen/0 aanmeldingen, B 197/3; geen winnaar. Modal cumulatief 229 vertoningen/1 aanmelding over meerdere versies. Organische aanmeldratio onbekend. ZICHT-snapshot blijft 29 november: 6/34 geïndexeerd, 1 vertoning/0 klikken in het beschikbare zoekvenster, 4/4 AI-panel zonder citaat. Projectstand 7/500 volgers; voortgang van 2 opgeloste zaken en 6 nieuwe lezersdossiers en bevestigde kruisbestuiving niet aangetoond in deze ronde.
+
 ## Dagronde 29 november 2026: Flanderijn: incassokosten na een tijdige deelbetaling
 
 Familie: `wam-flanderijn-deelbetaling` · [Bekijk de aangepaste uitleg](https://wearemany.now/bedrijven/flanderijn#controle).
