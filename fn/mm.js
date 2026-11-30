@@ -844,7 +844,10 @@ export default async function handler(req, res) {
             const sum=k=>rows.reduce((a,x)=>a+(Number(x[k])||0),0);
             return m.toUpperCase()+' '+sum('impressions')+' vertoningen, '+sum('clicks')+' kliks, USD '+sum('cost').toFixed(2);
           }).join('; '):'Advertentiecijfers ontbreken voor dit uur.';
-          const note='MyWay '+hour+':00 UTC. '+output+'. '+network+'. Doel: twee bevestigde contacten op 2 december. Controleer de overgang van vertoning naar klik, eerste antwoord en reactie van een ontvanger.';
+          const localNetwork=delivery?.local?.campaign===12205961 && delivery.local.coverage==='provider-hour'
+            ? (()=>{const rows=delivery.rows.filter(x=>x.market==='local'&&x.campaign===12205961);const sum=k=>rows.reduce((a,x)=>a+Number(x[k]),0);return 'Lokale B2B-campagne apart: '+sum('impressions')+' vertoningen, '+sum('clicks')+' kliks, USD '+sum('cost').toFixed(3)+'. Dit zijn providercijfers; echte landingen, stadsherkomst en contacten apart toetsen.';})()
+            : 'Lokale B2B-levering onbekend: dit uurbericht heeft geen lokale providerdekking.';
+          const note='MyWay '+hour+':00 UTC. '+output+'. '+network+'. '+localNetwork+' Doel: twee bevestigde contacten op 2 december. Controleer de overgang van vertoning naar klik, eerste antwoord en reactie van een ontvanger.';
           const {zetChat} = await import('../lib/dashboard.js');
           await zetChat(kv,'sealed',{naam:'goalo-uur',waar:note,wacht:[],volgende:'Controleer campagne-ID’s, levering en beide kanten van het gesprek.'},'sealed-goalo');
           await kv.set('gw:goalo:rapport:'+hour,{hour,output:n,delivery,note},{ex:30*86400});
