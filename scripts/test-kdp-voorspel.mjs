@@ -106,5 +106,9 @@ test('dag- en weekraming blijven bruikbaar met late regels zonder royalty als wi
  const dinsdag=kdpPeriodeOnos([...rows,{dag:'2026-11-30',royalty:50,afgesloten:true}],'2026-12-01',{laag:0,bedrag:40,hoog:50},maand);
  assert.equal(dinsdag.week.van,p.week.van);assert.deepEqual(dinsdag.dag.waarden,[0,40,50]);
  assert.deepEqual(dinsdag.week.waarden,[50+1842.15*5/31,50+40+3847.92*5/31,50+50+5149.54*5/31].map(x=>Math.round(x*100)/100));
+ const metLosseDag=kdpPeriodeOnos([...rows,{dag:'2026-11-29',royalty:91.63,afgesloten:true}],'2026-11-30',null,maand);
+ assert.deepEqual(metLosseDag.dag.waarden,p.dag.waarden);
+ assert.match(metLosseDag.dag.reden,/2026-11-21 t.m 2026-11-27/);
+ assert.equal(metLosseDag.laatsteBron,'2026-11-29');
  assert.equal(kdpPeriodeOnos(rows,'2026-12-15',null,maand),null);
 });
