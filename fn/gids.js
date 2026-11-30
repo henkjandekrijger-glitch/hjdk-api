@@ -749,11 +749,30 @@ async function nieuwsOp(op, req, res, q, host, ua) {
 <form class="wf" method="post" action="/nieuws/winnaar?t=${esc(t)}"><div class="wo" role="radiogroup" aria-label="Kies je product">${opties.map((o, i) => `<label><input type="radio" name="pid" value="${esc(o.pid)}"${i === 0 ? ' required' : ''}>${o.img ? `<img src="${esc(o.img)}" alt="" loading="lazy" width="56" height="56">` : ''}<span><b>${esc(o.naam)}</b>uit de keuzehulp ${esc(o.gids)} · waarde ${euro(o.prijs)}</span></label>`).join('')}</div>
 <input type="text" name="voornaam" autocomplete="given-name" placeholder="Voornaam" required aria-label="Voornaam"><input type="text" name="achternaam" autocomplete="family-name" placeholder="Achternaam" required aria-label="Achternaam"><input type="text" name="adres" autocomplete="street-address" placeholder="Straat en huisnummer" required aria-label="Straat en huisnummer"><div class="twee"><input type="text" name="postcode" autocomplete="postal-code" placeholder="Postcode" required aria-label="Postcode" maxlength="7"><input type="text" name="plaats" autocomplete="address-level2" placeholder="Plaats" required aria-label="Plaats"></div>
 <label class="vk"><input type="checkbox" name="toestemming" value="1"><span>Je mag mijn voornaam en woonplaats noemen in de mail van Kadoly en bij Alle trekkingen.</span></label><button class="btn knop" type="submit">Stuur mijn prijs</button><p class="meta">Je hebt tot ${esc(new Date(w.at + 14 * 864e5).toLocaleDateString('nl-NL', { timeZone: 'Europe/Amsterdam', day: 'numeric', month: 'long' }))} om te kiezen. <a href="/nieuws/spelregels">Spelregels</a></p></form>`); }
+  if (op === 'nieuws' && q.get('editie') === 'tafellamp') {
+    const cadeau = await import('../lib/kadoly-cadeaumail.js');
+    const variant = ['a', 'b'].includes(q.get('variant')) ? q.get('variant') : 'direct';
+    if (req.method === 'GET' || req.method === 'HEAD') {
+      const voorbeeld = cadeau.cadeauVoorbeeld(process.env.WAM_GOOGLE_CLIENT_ID, variant);
+      return html(200, 'Een lichtje voor de eettafel', voorbeeld.tekst, voorbeeld.script);
+    }
+    if (req.method !== 'POST') return res.status(405).json({ ok: false });
+    if (isBot(ua)) return res.status(403).json({ ok: false });
+    const body = await leesBody(req);
+    const ip = String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim();
+    try {
+      const { geblokkeerd } = await import('../lib/mailmind.js');
+      const uit = await cadeau.cadeauAanmelding({ body, origin: req.headers.origin, variant, ip, nieuwsbrief: NB, geblokkeerd });
+      return res.status(uit.status).json({ ok: uit.ok });
+    } catch {
+      return res.status(503).json({ ok: false });
+    }
+  }
   if (op === 'nieuws' && req.method !== 'POST') { // voorbeeldmail: precies wat een abonnee krijgt
     const mail = NB.mailWeek(NB.gidsenNieuw().slice(0, 3), (await NB.nieuwsItems()).slice(-2).reverse(), '#', k => HOST + '/' + (GIDSEN[k] ? k : '')).replace('<head>', '<head><base target="_top">');
     return html(200, 'Voorbeeld van de Kadoly-mail', `<p class="kicker">Kadoly-nieuws</p><h1>Zo ziet de mail eruit</h1><p>Dit is precies wat je krijgt: op vrijdag de nieuwe keuzehulpen en het nieuws van Kadoly, hooguit één mail per week. Is er niets nieuws, dan sturen we niets.</p><iframe title="Voorbeeldmail van Kadoly" srcdoc="${esc(mail)}" style="width:100%;height:1150px;border:1px solid var(--line);border-radius:18px;background:#E8F4FD" loading="lazy"></iframe>${NB.blok('_home', { mail: MAILK, info: NBI })}`, NB.NB_SCRIPT); }
   if (op === 'nieuws') { if (!vanHier() || isBot(ua)) return res.status(403).json({ ok: false }); const b = await leesBody(req); const ip = String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim();
-    try { const r = await NB.aanmelden({ ...b, waar: waar(b) }, ip); return res.status(r.ok ? 200 : r.fout === 'druk' ? 429 : 400).json(r); } catch (e) { console.error('nieuws aanmelden', String(e && e.message || e).slice(0, 160)); return res.status(503).json({ ok: false, fout: 'mail' }); } }
+    try { const r = await NB.aanmelden({ ...b, direct: false, waar: waar(b) }, ip); return res.status(r.ok ? 200 : r.fout === 'druk' ? 429 : 400).json(r); } catch (e) { console.error('nieuws aanmelden', String(e && e.message || e).slice(0, 160)); return res.status(503).json({ ok: false, fout: 'mail' }); } }
   if (op === 'nbbevestig') { const t = String(q.get('t') || '');
     if (req.method === 'POST') { const s = await NB.bevestig(t); if (!s) return ongeldig();
       const vk = s.vt ? '/nieuws/voorkeur?t=' + s.vt : '', sp = s.belofte === 'spaarkaart';
