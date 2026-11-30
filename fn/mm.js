@@ -362,8 +362,9 @@ export default async function handler(req, res) {
       if(q('wamc2b')){
         if(!beschermd(req))return res.status(403).json({ok:false});
         const actie=String(q('wamc2b'));
-        if(!['stand','voorbereiden'].includes(actie))return res.status(400).json({ok:false,fout:'Onbekende WAM-actie'});
-        try{const {wamKoopProef}=await import('../lib/wam-koopcampagne.js');return res.status(200).json(await wamKoopProef(actie));}
+        if(!['stand','voorbereiden','kosten'].includes(actie))return res.status(400).json({ok:false,fout:'Onbekende WAM-actie'});
+        if(actie==='kosten' && req.method!=='POST')return res.status(405).json({ok:false});
+        try{const {wamKoopProef}=await import('../lib/wam-koopcampagne.js');return res.status(200).json(await wamKoopProef(actie,actie==='kosten'?leesJson(req.body):null));}
         catch(e){return res.status(422).json({ok:false,fout:String(e.message||e).slice(0,500)});}
       }
       if(q('myway')){
