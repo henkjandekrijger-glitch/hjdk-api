@@ -120,7 +120,14 @@ export default async function handler(req, res) {
       const pull = async path => { const r = await fetch(REP + path + '?startDate=' + from + '&endDate=' + to, { headers: { authorization: 'Bearer ' + t.token, accept: 'application/json' } }); const txt = await r.text(); if (!r.ok) throw new Error('bol report ' + r.status + ' ' + txt.slice(0, 120)); const j = JSON.parse(txt); return Array.isArray(j) ? j : (j.results || j.items || j.data || []); };
       const [orders, promo] = await Promise.all([pull('/order-report'), pull('/promotion-report')]);
       const {meldGoedgekeurdeKopen} = await import('../lib/wam-kooprapport.js');
-      const wamC2b = await meldGoedgekeurdeKopen(kv,orders,async(click,bedrag)=>{
+      // bol can finalise these orders well after the initial seven-day window.
+      let wamOrders = orders;
+      if (from > '2026-11-30' && to <= '2027-03-06') {
+        const begin=new Date('2026-11-30T00:00:00Z'),einde=to<'2026-12-06'?to:'2026-12-06';
+        const response=await fetch(REP+'/order-report?startDate='+day(begin)+'&endDate='+einde,{headers:{authorization:'Bearer '+t.token,accept:'application/json'}});
+        if(response.ok){const json=await response.json();const cohort=Array.isArray(json)?json:(json.results||json.items||json.data||[]);wamOrders=cohort;}
+      }
+      const wamC2b = await meldGoedgekeurdeKopen(kv,wamOrders,async(click,bedrag)=>{
         const url = new URL('https://ad.propellerads.com/conversion.php');
         url.search = new URLSearchParams({aid:'3772727',pid:'',tid:'151850',visitor_id:click,goal:'2',payout:bedrag.toFixed(2)}).toString();
         const r = await fetch(url,{signal:AbortSignal.timeout(7000)});
