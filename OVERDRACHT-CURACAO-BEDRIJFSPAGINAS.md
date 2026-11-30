@@ -1,5 +1,9 @@
 # Overdracht: organisch verkeer uit de bedrijfspagina's van curacao.day
 
+## 30 november 2026
+
+De bedrijvengids en keuzehulpen van Curaçao Day halen dezelfde korte navigatie als de rest van de site op via `w=kop`. De kerninformatie, lijst of bedrijfsacties staan bovenaan. Inhoudelijke gidslinks en de chat staan na de hoofdinhoud. Taalkeuze, bronfoto’s, contactknoppen en de bestaande terugval blijven beschikbaar.
+
 Gemaakt 21 nov 2026. Live: https://hjdk-api-henq.vercel.app/curacao-gids?op=bzoverdracht (met de Vercel-tool `web_fetch_vercel_url`), en als bestand `OVERDRACHT-CURACAO-BEDRIJFSPAGINAS.md` in de repo hjdk-api. Werk dit bestand bij in dezelfde commit als elke wijziging, met een regel in het logboek onderaan (nieuwste bovenaan).
 
 ## Actueel: uitgevoerd op 23 november 2026
