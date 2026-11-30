@@ -1,5 +1,5 @@
 // Test van het voorstel voor de gratis vermeldingen (lib/gratisvoorstel.js, taak dxy7ri). Draai: node scripts/test-gratisvoorstel.mjs
-import { analyseer, leesFeed, naarMarkt, voorstelHtml } from '../lib/gratisvoorstel.js';
+import { analyseer, leesFeed, vergelijkFeedVelden, naarMarkt, voorstelHtml } from '../lib/gratisvoorstel.js';
 const ok = (c, n) => { if (!c) { console.log('FOUT', n); process.exitCode = 1; } else console.log('ok', n); };
 
 ok(naarMarkt(134.58) === 133.95 && naarMarkt(15) === 14.95 && naarMarkt(42.30) === 41.95, 'voorstelprijs net onder de markt op ,95');
@@ -46,3 +46,7 @@ ok(ng[2].id === 'k3' && ng[2].lijktOp.length === 0 && a2.merk.metAanwijzing === 
 const h2 = voorstelHtml(a2);
 ok(/Na te gaan door de winkel: 3 producten/.test(h2) && /<b>Mica<\/b> \(2\)/.test(h2) && /geen ander merk met dit begin/.test(h2) && /7 \/ 1/.test(h2) && !/—|–/.test(h2), 'pagina toont de lijst met code, aanwijzing en vertoningen');
 ok(!/Na te gaan door de winkel/.test(voorstelHtml({ ...a2, merk: { teCorrigeren: 0, rijen: [] } })), 'oude bewaarde stand zonder lijst geeft geen fout');
+
+const veldcheck = vergelijkFeedVelden(leesFeed('<item><g:id>z</g:id><g:price>12.00 EUR</g:price><g:availability>in stock</g:availability></item><item><g:id>y</g:id><g:price>12 USD</g:price><g:availability>backorder</g:availability></item>'), [{id:'z',p:12,vr:false,lt:4},{id:'y',p:12}]);
+ok(veldcheck.steekproef === 2 && veldcheck.samenvatting.prijs.gelijk === 1 && veldcheck.samenvatting.prijs.onbekend === 1, 'vergelijk alleen geldige EUR-basisprijs');
+ok(veldcheck.samenvatting.voorraad.verschil === 1 && veldcheck.samenvatting.voorraad.onbekend === 1 && veldcheck.samenvatting.levertijd.onbekend === 2, 'voorraadverschil en onbekende levertijd');

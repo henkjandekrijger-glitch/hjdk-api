@@ -139,15 +139,36 @@ async function orgStand(kv, n) {
     } catch { dagdekking[d] = { status: 'onbekend', afgesloten: d < vandaag, reden: 'Dagteller niet leesbaar; niet als nul gebruiken.' }; }
   }
   const ST = ['dv', 'dm', 'da', 'cart', 'koop']; const NAAM = { dv: 'kliks', dm: 'echt', da: 'actie', cart: 'mandje', koop: 'koop' };
-  const reeks = async pre => { const v = await kv.mget(...ST.map(x => pre + '-' + x)).catch(() => []); const o = {}; ST.forEach((x, i) => { const m = Number(v[i]) || 0; if (m) o[NAAM[x]] = m; }); return o; };
-  const kanalen = {}; for (const k of Object.keys(KAN_ORG)) { const o = await reeks('c:sh-x-zo' + k); if (Object.keys(o).length) kanalen[KAN_ORG[k]] = o; }
-  const posts = {}; let lijst = []; try { lijst = ((await kv.raw(['SMEMBERS', 'org:posts'])) || []).slice(0, 300); } catch (e) {} for (const p of lijst) { const o = await reeks('c:sh-x-k' + p); if (Object.keys(o).length) posts[p] = o; }
-  return { dagen: uit, kanalen, posts, dagdekking, tijdzone: 'UTC' };
+  const reeks = async pre => {
+    const waarden = await kv.mget(...ST.map(x => pre + '-' + x)).catch(() => null);
+    if (!Array.isArray(waarden) || waarden.length !== ST.length || waarden.some(v => v != null && (v === '' || !Number.isFinite(Number(v)) || Number(v) < 0))) return null;
+    return Object.fromEntries(ST.flatMap((x, i) => Number(waarden[i]) > 0 ? [[NAAM[x], Number(waarden[i])]] : []));
+  };
+  const kanalen = {}, posts = {}, kanaalDekking = {};
+  for (const [k, naam] of Object.entries(KAN_ORG)) {
+    const o = await reeks('c:sh-x-zo' + k);
+    kanaalDekking[naam] = o === null ? 'onbekend' : Object.keys(o).length ? 'gelezen' : 'geen events';
+    if (o && Object.keys(o).length) kanalen[naam] = o;
+  }
+  const lijst = await kv.raw(['SMEMBERS', 'org:posts']).catch(() => null);
+  const postDekking = { status: Array.isArray(lijst) ? 'gelezen' : 'onbekend', afgekapt: Array.isArray(lijst) ? lijst.length > 300 : null, onbekend: [] };
+  if (Array.isArray(lijst)) {
+    for (const p of lijst.slice(0, 300)) {
+      const o = await reeks('c:sh-x-k' + p);
+      if (o === null) postDekking.onbekend.push(p);
+      else if (Object.keys(o).length) posts[p] = o;
+    }
+  }
+  const meetbasis = {
+    dagen: 'Dagelijkse linkevents, begrensd door dagen. Vandaag is open.',
+    kanalenEnPosts: 'Cumulatieve Clickmind-events sinds 16 november 23:00 UTC, onafhankelijk van dagen. Geen unieke bezoekers of gezamenlijke cohorten.',
+  };
+  return { dagen: uit, kanalen, posts, dagdekking, kanaalDekking, postDekking, meetbasis, tijdzone: 'UTC' };
 }
 function orgRegels(st) {
   const ket = o => ['kliks', 'echt', 'actie', 'mandje', 'koop'].filter(x => o[x]).map(x => o[x] + ' ' + x).join(', ');
   const r = ['## Live stand Clickmind (nu, ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC)', ''];
-  const kn = Object.entries(st.kanalen || {}); r.push('Per kanaal sinds 16 nov: ' + (kn.length ? kn.map(([k, o]) => k + ' ' + ket(o)).join('; ') : 'nog niets') + '.');
+  const kn = Object.entries(st.kanalen || {}); r.push('Cumulatief per kanaal sinds 16 november, geen weekcijfers of unieke bezoekers: ' + (kn.length ? kn.map(([k, o]) => k + ' ' + ket(o)).join('; ') : 'geen kanaalevents beschikbaar') + '.');
   const ds = Object.entries(st.dagen || {}).sort((a, b) => b[0] < a[0] ? -1 : 1).slice(0, 7);
   if (ds.length) { r.push('', 'Kliks per dag (uit = klik naar de shop, voorbeeld = linkvoorvertoning door een bot):'); for (const [d, o] of ds) r.push('- ' + d + ': ' + Object.entries(o).map(([k, v]) => k.replace('|', ' ') + ' ' + v).join(', ')); }
   const ps = Object.entries(st.posts || {}).sort((a, b) => ((b[1].koop || 0) * 100 + (b[1].mandje || 0) * 10 + (b[1].echt || 0) * 2 + (b[1].kliks || 0)) - ((a[1].koop || 0) * 100 + (a[1].mandje || 0) * 10 + (a[1].echt || 0) * 2 + (a[1].kliks || 0))).slice(0, 12);
@@ -258,14 +279,32 @@ async function bewaarCatalogus(items, bron, extra) {
 }
 // 25 nov 2026 (Henkjan: "Zorg dat je niets meer mist en altijd bron kan vinden !"): leest de betaalde bestellingen uit de datapagina van de shop,
 // bepaalt per bestelling de bron (lib/herkomst.js) en zet elke nieuwe verkoop eenmaal in het werklog (mm:handover:log, wie=verkoopwacht) en in hjdk:verkoop:log.
+function selecteerVerkooporders(orders, vanaf, tot) {
+  const idVan = o => String(o.order_id || o.id || '').replace(/[^A-Za-z0-9_|:+.-]/g, '').slice(0, 60);
+  const teruggedraaid = o => /refund|return|retour|cancel|chargeback|annul|terugbetaald/i.test([o.status, o.shop_status].join(' '));
+  const ongeldig = new Set(orders.filter(teruggedraaid).map(idVan).filter(Boolean));
+  const gekozen = new Map();
+  let zonderOrderId = 0, zonderDatum = 0, dubbel = 0, teruggedraaidAantal = 0;
+  for (const o of orders) {
+    if (!/^(paid|betaald)$/i.test(String(o.status || '').trim())) continue;
+    const at = Date.parse(o.paid_at || o.created_at || '');
+    if (!Number.isFinite(at)) { zonderDatum++; continue; }
+    if (at < vanaf || at > tot) continue;
+    const id = idVan(o);
+    if (!id) { zonderOrderId++; continue; }
+    if (ongeldig.has(id)) { teruggedraaidAantal++; continue; }
+    if (gekozen.has(id)) { dubbel++; continue; }
+    gekozen.set(id, o);
+  }
+  return { regels: [...gekozen], dekking: { zonderOrderId, zonderDatum, dubbel, teruggedraaid: teruggedraaidAantal } };
+}
 async function verkoopWacht(alleenLezen = false, dagen = 3) {
   let orders = [], feedFout = null; try { const r = await fetch(SHOP + '/api/lus-feed', { headers: shopKop(), signal: AbortSignal.timeout(20000) }); if (r.ok) { const j = await r.json(); orders = Array.isArray(j.orders) ? j.orders : []; } else feedFout = 'HTTP ' + r.status; } catch (e) { feedFout = String(e.message || e).slice(0, 80); }
   const hulp = { getRec: hj => kv.get(K.rec(hj)), zoekEm: async o => { const u = gebruikerVan(o); return (u.em || u.ph) ? await cmZoek(kv, u) : ''; }, bezoekVan: async o => { const u = gebruikerVan(o); if (!u.em) return null; const v = await kv.get('cmv:em:' + u.em); return v ? await kv.get('cmv:' + v) : null; } };
-  const vanaf = Date.now() - dagen * 864e5, lijst = []; let nieuw = 0;
-  for (const o of orders.slice(0, 300)) {
-    if (!/paid|betaald/i.test(String(o.status || ''))) continue;
-    const at = Date.parse(o.paid_at || o.created_at || '') || 0; if (at && at < vanaf) continue;
-    const id = String(o.order_id || o.id || (o.created_at || '') + '|' + (o.product_id || '')).replace(/[^A-Za-z0-9_|:+.-]/g, '').slice(0, 60);
+  const tot = Date.now(), vanaf = tot - dagen * 864e5, lijst = [];
+  const { regels, dekking } = selecteerVerkooporders(orders.filter(o => o && typeof o === 'object'), vanaf, tot);
+  let nieuw = 0;
+  for (const [id, o] of regels.slice(0, 300)) {
     const b = await bronVan(o, hulp);
     const v = { emHash: !!gebruikerVan(o).em, velden: Object.keys(o).slice(0, 40).join(','), id, at: o.paid_at || o.created_at || null, bedrag: num(o.amount), product: String(o.product_id || '').slice(0, 30), titel: String(o.product_title || o.product_name || o.title || '').slice(0, 70), stuks: num(o.quantity || 1), methode: String(o.payment_method || ''), ...b };
     lijst.push(v);
@@ -275,7 +314,7 @@ async function verkoopWacht(alleenLezen = false, dagen = 3) {
   let log = []; try { log = ((await kv.raw(['LRANGE', 'hjdk:verkoop:log', '0', '19'])) || []).map(x => { try { return typeof x === 'string' ? JSON.parse(x) : x; } catch (e) { return null; } }).filter(Boolean); } catch (e) {}
   const onbekend = lijst.filter(v => v.bron === 'onbekend').length;
   let clickmind = {}; try { const h = (await kv.raw(['HGETALL', 'cmv:tel'])) || []; for (let i = 0; i < h.length; i += 2) clickmind[h[i]] = Number(h[i + 1]) || 0; } catch (e) {}
-  return { ok: !feedFout, at: new Date().toISOString(), dagen, feedFout, betaald: lijst.length, nieuwGemeld: nieuw, onbekend, perBron: perBron(lijst), clickmindBezoeken: clickmind, lijst, gemeld: log };
+  return { ok: !feedFout, at: new Date().toISOString(), dagen, feedFout, orderDekking: { ...dekking, afgekapt: regels.length > 300, vanaf: new Date(vanaf).toISOString(), tot: new Date(tot).toISOString() }, betaald: lijst.length, nieuwGemeld: nieuw, onbekend, perBron: perBron(lijst), clickmindBezoeken: clickmind, lijst, gemeld: log };
 }
 async function haalFeed() {
   // datapagina van de shop (briefing bovenaan Babita's pagina): inkoop per product en de bestellingen met kenmerk
@@ -2005,8 +2044,26 @@ export default async function handler(req, res) {
       // hoeveel 'Invalid image format' blokkeren, gratis kliks/vertoningen 7 dagen en betaalde bestellingen met srsltid 7 dagen. Cron 1x per dag schrijft het werklog; drempel: >2% af, een blokkerende beeldfout of 5% minder goedgekeurd dan de vorige meting = ALARM.
       const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0]; const ua = String(req.headers['user-agent'] || ''); const cron = /vercel-cron/i.test(ua);
       if (!(cron || /\.vercel\.app$/i.test(host) || (process.env.CRON_SECRET && req.headers.authorization === 'Bearer ' + process.env.CRON_SECRET))) return res.status(404).send('Niet gevonden');
+      const vormG = url.searchParams.get('vorm');
+      if (vormG === 'veldcheck') {
+        if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
+        const { leesFeed, vergelijkFeedVelden } = await import('../lib/gratisvoorstel.js');
+        res.setHeader('cache-control', 'no-store');
+        try {
+          const [r, cat] = await Promise.all([
+            fetch('https://cdn.kadoly.com/uploads/feeds/google-shopping-nl.xml', { signal: AbortSignal.timeout(25000) }),
+            catalog(),
+          ]);
+          if (!r.ok || !cat.items?.length) return res.status(503).json({ ok: false, fout: 'Feed of winkelcatalogus niet beschikbaar.' });
+          const feed = leesFeed(await r.text());
+          if (!feed.length) return res.status(503).json({ ok: false, fout: 'Geen leesbare feedregels.' });
+          return res.status(200).json({ ok: true, gemetenOm: new Date().toISOString(), ...vergelijkFeedVelden(feed, cat.items) });
+        } catch {
+          return res.status(503).json({ ok: false, fout: 'Feed of winkelcatalogus niet leesbaar.' });
+        }
+      }
       const M = await import('../lib/merchant.js'); const { token } = await import('../lib/gsc.js'); const tk = await token(String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || ''), 'https://www.googleapis.com/auth/content');
-      const vormG = url.searchParams.get('vorm'); if (vormG === 'voorstel' || vormG === 'diag') { // taak dxy7ri (27 nov): oorzaak en voorstel voor Henkjan (prijs, merk), alleen lezen; 3 uur bewaard, &vers=1 opnieuw
+      if (vormG === 'voorstel' || vormG === 'diag') { // taak dxy7ri (27 nov): oorzaak en voorstel voor Henkjan (prijs, merk), alleen lezen; 3 uur bewaard, &vers=1 opnieuw
         const GV = await import('../lib/gratisvoorstel.js'); const CK = 'kd:gratis:voorstel'; let d = null; if (url.searchParams.get('vers') !== '1') { try { d = await kv.get(CK); } catch (e) {} if (d && Date.now() - d.t > 3 * 3600e3) d = null; }
         if (!d) { const fouten = []; const vang = (naam, p, leeg) => p.then(x => { if (x && x.fout) fouten.push(naam + ': ' + String(x.fout).slice(0, 80)); return x; }).catch(e => { fouten.push(naam + ': ' + String(e.message || e).slice(0, 80)); return leeg; });
           const [pr28, dag28, prijs, xml, cat] = await Promise.all([vang('prestaties', M.prestaties(tk, '5876502305', 28), { producten: {} }), vang('per dag', M.prestatiesPerDag(tk, '5876502305', 28), { perDag: {} }), vang('marktprijs', M.prijsAdvies(tk, '5876502305').then(x => Object.assign({}, x, { fout: x.foutBenchmark || null })), { producten: {} }),

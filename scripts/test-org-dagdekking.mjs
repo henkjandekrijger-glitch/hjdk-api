@@ -33,3 +33,41 @@ test('nul-events blijven geldig en een week geeft exact zeven daglabels', async 
   assert.equal(r.dagdekking['2026-11-28'].status, 'gelezen');
   assert.equal(r.kanalen && Object.keys(r.kanalen).length, 0);
 });
+
+test('kanaal- en postleesmislukkingen worden onderscheiden van geen events', async () => {
+  const metKanalen = vm.runInNewContext('(' + fn + ')', { Date: Clock, KAN_ORG: { fb: 'facebook', ig: 'instagram', g: 'gids' } });
+  const r = await metKanalen({
+    raw: async a => a[0] === 'SMEMBERS' ? ['a', 'b'] : [],
+    mget: async k => {
+      if (k === 'c:sh-x-zofb-dv') return ['9', '1', null, null, null];
+      if (k === 'c:sh-x-zog-dv' || k === 'c:sh-x-ka-dv') throw Error('offline');
+      return Array(5).fill(null);
+    },
+  }, 1);
+  assert.equal(r.kanalen.facebook.kliks, 9);
+  assert.equal(r.kanaalDekking.instagram, 'geen events');
+  assert.equal(r.kanaalDekking.gids, 'onbekend');
+  assert.equal(r.postDekking.onbekend.join(','), 'a');
+  assert.match(r.meetbasis.kanalenEnPosts, /onafhankelijk van dagen/);
+});
+
+test('verkooprapport telt een bevestigde order één keer en sluit refunds, unpaid en ongedateerde regels uit', () => {
+  const bron = source.slice(source.indexOf('function selecteerVerkooporders('), source.indexOf('async function verkoopWacht('));
+  const selecteer = vm.runInNewContext('(' + bron + ')', { Date });
+  const at = '2026-11-29T09:00:00Z';
+  const regels = [
+    {order_id:'a',status:'paid',paid_at:at},
+    {order_id:'a',status:'paid',paid_at:at},
+    {order_id:'b',status:'unpaid',paid_at:at},
+    {order_id:'c',status:'paid',paid_at:at},
+    {order_id:'c',status:'refunded',paid_at:at},
+    {order_id:'d',status:'paid'},
+    {status:'paid',paid_at:at},
+  ];
+  const r = selecteer(regels, Date.parse('2026-11-29T00:00:00Z'), Date.parse('2026-11-30T00:00:00Z'));
+  assert.equal(r.regels.map(([id]) => id).join(','), 'a');
+  assert.equal(r.dekking.dubbel, 1);
+  assert.equal(r.dekking.teruggedraaid, 1);
+  assert.equal(r.dekking.zonderDatum, 1);
+  assert.equal(r.dekking.zonderOrderId, 1);
+});
