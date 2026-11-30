@@ -23,7 +23,7 @@ test('action shows concrete work, acceptance, decision and lesson; never demands
  for(const text of ['Output</strong> Vergelijk betalingen','Je krijgt</strong> Elke betaling','Daarna</strong> Bij een verschil','Te leren</strong> Welke stap'])assert.ok(html.includes(text),text);
  assert.ok(!html.includes('Kies Nu eerst'));assert.ok(!DOELO_CSS.includes('#f3f3f3'));
  kaart.evaluatie={waarde:0,eenheid:'bestellingen',dekking:'volledig',toerekening:'direct',les:'Een betaalstatus is nog geen bevestigde bestelling.',gezien:'2026-11-30T09:00:00Z'};
- html=maakDoeloHtml({gemaakt:'2026-11-30T10:00:00Z'},{kaart});assert.ok(html.includes('Geleerd</strong> Een betaalstatus'));assert.ok(html.includes('Gemeten</strong> 0 bestellingen'));
+ html=maakDoeloHtml({gemaakt:'2026-11-30T10:00:00Z'},{kaart});assert.ok(html.includes('Geleerd</strong> Een betaalstatus'));assert.ok(html.includes('Werkelijk</strong> 0 bestellingen'));
  kaart.evaluatie.waarde=null;html=maakDoeloHtml({gemaakt:'2026-11-30T10:00:00Z'},{kaart});assert.ok(html.includes('Voorlopige les · effect onbekend'));
 });
 test('the existing dayplan preserves decision and learning question without changing rights',()=>{

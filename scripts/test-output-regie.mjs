@@ -53,7 +53,7 @@ test('actiekaart vergelijkt raming, voorwaardelijk scenario en nameting op eigen
  assert.ok((await outputRegieActie(kv,'p',e,'agent',LATER)).ok);
  const d=koppelOutputRegie(data(),await leesOutputRegie(kv,[{id:'p'}]),LATER);
  const html=maakDoeloHtml(d,{project:'p'});
- for(const t of ['Outcome verwacht</strong> +2 aankopen (0–4)','10 → 0 euro actief dagbudget','10 euro actief dagbudget · voorwaarde nog open','afwijking -2'])assert.ok(html.includes(t),t);
+ for(const t of ['Outcome verwacht</strong> +2 aankopen (0–4)','10 → 0 euro actief dagbudget','10 euro actief dagbudget · voorwaarde nog open','Verschil</strong> -2'])assert.ok(html.includes(t),t);
 });
 
 test('open nameting toont de nieuwe toets, een nieuwe versie houdt de vorige bevinding zichtbaar',async()=>{
