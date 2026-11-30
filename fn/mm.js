@@ -847,13 +847,13 @@ export default async function handler(req, res) {
           const localNetwork=delivery?.local?.campaign===12205961 && delivery.local.coverage==='provider-hour'
             ? (()=>{const rows=delivery.rows.filter(x=>x.market==='local'&&x.campaign===12205961);const sum=k=>rows.reduce((a,x)=>a+Number(x[k]),0);return 'Lokale B2B-campagne apart: '+sum('impressions')+' vertoningen, '+sum('clicks')+' kliks, USD '+sum('cost').toFixed(3)+'. Dit zijn providercijfers; echte landingen, stadsherkomst en contacten apart toetsen.';})()
             : 'Lokale B2B-levering onbekend: dit uurbericht heeft geen lokale providerdekking.';
-          const lokaal=['zichtbaar','gestart','vervolg'].map(k=>k+' '+(n['local:'+k]||0)).join(', ');
-          const dekking=hour<'2026-11-30T15'?'Eerste volledige meetuur na publicatie apart beoordelen. ':'';
-          const note='MyWay '+hour+':00 UTC. '+output+'. '+network+'. '+localNetwork+' Lokale betaalde route, gemeten gebeurtenissen: '+lokaal+'. '+dekking+'Controleer de overgang van vertoning naar zichtbare pagina, eerste antwoord en reactie van een ontvanger.';
+          const {lokaleUurDekking,lokaleUurTekst}=await import('../lib/myway-uurdekking.js');
+          const localFunnel=lokaleUurDekking(hour,n);
+          const note='MyWay '+hour+':00 UTC. '+output+'. '+network+'. '+localNetwork+' '+lokaleUurTekst(localFunnel)+' Controleer de overgang van vertoning naar zichtbare pagina, eerste antwoord en reactie van een ontvanger.';
           const {zetChat} = await import('../lib/dashboard.js');
           await zetChat(kv,'sealed',{naam:'goalo-uur',waar:note,wacht:[],volgende:'Controleer campagne-ID’s, levering en beide kanten van het gesprek.'},'sealed-goalo');
-          await kv.set('gw:goalo:rapport:'+hour,{hour,output:n,delivery,note},{ex:30*86400});
-          if(q('myway')==='1') return res.status(200).json({ok:true,hour,output:n,delivery,note});
+          await kv.set('gw:goalo:rapport:'+hour,{hour,output:n,delivery,localFunnel,note},{ex:30*86400});
+          if(q('myway')==='1') return res.status(200).json({ok:true,hour,output:n,delivery,localFunnel,note});
         } catch(e) { if(q('myway')==='1')return res.status(503).json({ok:false,fout:'uurmeting niet beschikbaar'}); console.log('MyWay uurmeting niet beschikbaar'); }
       }
       // Kadoly-lekketen van gisteren eenmaal per dag naar Nexy rond 07:00 NL (29 okt; alleen als NEXY_WEBHOOK_URL bestaat)
