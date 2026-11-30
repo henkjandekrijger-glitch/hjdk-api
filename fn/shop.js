@@ -1,3 +1,4 @@
+import { googleMail } from '../lib/kadoly-google-mail.js';
 // YOORS SHOP-LUS — betaald verkeer (PropellerAds + Mondiad) naar yoo.rs/shop, volledig lerend. Draait op Vercel, los van Claude-account en laptop.
 //   /shop  en  /shop/<product>   landingspagina: meet per advertentieplek, advertentie en product wie aankomt, wie een echt mens is, wie blijft en wie doorklikt
 //   /api/shop/uit                doorklik naar yoo.rs/shop: telt, en meldt de conversie aan het advertentienetwerk (postback)
@@ -824,12 +825,7 @@ async function winAanmeld(req, res) {
   return res.status(r.ok ? 200 : r.fout === 'druk' ? 429 : 400).json({ ok: !!r.ok, fout: r.ok ? undefined : r.fout, mee: !!(r.ok && r.al) || undefined, ref: ref || undefined });
 }
 // Google One Tap: Google controleert het token (tokeninfo); alleen een bevestigd adres voor onze client telt (zelfde client als We Are Many, env WAM_GOOGLE_CLIENT_ID)
-async function googleMail(cred) {
-  const cid = process.env.WAM_GOOGLE_CLIENT_ID; if (!cid || !cred) return null; let j = null;
-  try { const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(String(cred).slice(0, 4000)), { signal: AbortSignal.timeout(8000) }); j = r.ok ? await r.json() : null; } catch (e) {}
-  if (!j || j.aud !== cid || !/^(https:\/\/)?accounts\.google\.com$/.test(String(j.iss || '')) || String(j.email_verified) !== 'true' || Number(j.exp) * 1000 < Date.now()) return null;
-  const m = String(j.email || '').trim().toLowerCase(); return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m) ? m : null;
-}
+
 
 // ---------------- cadeau-keuzehulpen (keuzehulp.best/cadeau/<gids>) ----------------
 async function hulp(req, res, url) {
