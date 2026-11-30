@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
-import { dagModel, decemberModel, winstModel, zetKdpData, voorspelRonde, voorspelStand, voorspelHtml, localDay } from '../lib/kdp-voorspel.js';
+import { kdpPeriodeOnos, dagModel, decemberModel, winstModel, zetKdpData, voorspelRonde, voorspelStand, voorspelHtml, localDay } from '../lib/kdp-voorspel.js';
 import { zetOversight, ovStand, ovHtml, ovTekst } from '../lib/oversight.js';
 const NOW = Date.parse('2026-11-28T14:00:00Z'), DAY = 864e5;
 const shift = n => new Date(Date.parse('2026-11-28T00:00:00Z') + n * DAY).toISOString().slice(0, 10);
@@ -92,4 +92,19 @@ test('Oversight integration preserves the KDP card and escapes imported text', a
   assert.match(ovTekst(st), /KDP VOORSPELLING/); assert.match(voorspelHtml(f), /&lt;script&gt;/);
   assert.equal((await voorspelStand(kv, NOW + 2 * DAY)).oud, true);
   assert.equal((await zetOversight(kv, { kdpdata: { dagen: [] } })).ok, true);
+});
+
+test('dag- en weekraming blijven bruikbaar met late regels zonder royalty als winst te tellen',()=>{
+ const dates=['21','22','23','24','25','26','27'];
+ const rows=dates.map((d,i)=>({dag:'2026-11-'+d,royalty:[34.61,91.62,38.26,61.95,93.13,54.94,41.46][i],afgesloten:true}));
+ rows.push({dag:'2026-11-28',royalty:6000,afgesloten:false},{dag:'2026-12-02',royalty:999,afgesloten:true});
+ const maand={maand:'2026-12',laag:1842.15,bedrag:3847.92,hoog:5149.54};
+ const p=kdpPeriodeOnos(rows,'2026-11-30',null,maand);
+ assert.deepEqual(p.dag.waarden,[34.61,59.42,93.13]);assert.equal(p.dag.eenheid,'USD royalty vóór advertenties en overige kosten');
+ assert.deepEqual(p.week.waarden,[34.61+1842.15*6/31,59.424285714285716+3847.92*6/31,93.13+5149.54*6/31].map(x=>Math.round(x*100)/100));
+ assert.deepEqual([p.week.van,p.week.tot],['2026-11-30','2026-12-06']);
+ const dinsdag=kdpPeriodeOnos([...rows,{dag:'2026-11-30',royalty:50,afgesloten:true}],'2026-12-01',{laag:0,bedrag:40,hoog:50},maand);
+ assert.equal(dinsdag.week.van,p.week.van);assert.deepEqual(dinsdag.dag.waarden,[0,40,50]);
+ assert.deepEqual(dinsdag.week.waarden,[50+1842.15*5/31,50+40+3847.92*5/31,50+50+5149.54*5/31].map(x=>Math.round(x*100)/100));
+ assert.equal(kdpPeriodeOnos(rows,'2026-12-15',null,maand),null);
 });
