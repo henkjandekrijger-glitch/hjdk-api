@@ -22,6 +22,7 @@ const kv={get:async k=>structuredClone(rows.get(k)),set:async(k,v)=>rows.set(k,s
   }
   if(op==='SET'){if(!rows.has(script))rows.set(script,JSON.parse(args[0]));return 'OK';}
   if(op==='HMGET')return args.map(()=>null);
+  if(['LRANGE','HGETALL'].includes(op))return [];
   if(['HSET','HINCRBY','EXPIRE','LPUSH','LTRIM'].includes(op))return 1;
   throw Error('Unexpected operation '+op);
 }};
@@ -64,4 +65,13 @@ await gwStap(kv,view,req);await gwStap(kv,view,req);assert.equal([...hashes].fin
 assert.equal(await lokaleStap(kv,ad,'gestart','GB'),true);assert.equal(await lokaleStap(kv,ad,'gestart','GB'),false);
 assert.equal(await lokaleStap(kv,ad,'vervolg','GB'),true);
 assert.ok(![...rows.keys(),...hashes.keys()].join(' ').includes(ad.click));
+const input={taal:'nl',proef:true,tekst:'Ik zoek twaalf bureaus voor mijn werkplaats.'};
+const draft=await gwStap(kv,input,req,{universeel:true});
+assert.equal(draft.concept.tekst,input.tekst);
+const wijzig={...input,sid:draft.sid,conceptVan:draft.concept.versie,tekst:'Ik zoek vier stoelen voor mijn werkplaats.'};
+const revised=await gwStap(kv,wijzig,req,{universeel:true});assert.ok(revised.ok);
+assert.equal(revised.concept.tekst,wijzig.tekst);assert.equal(revised.herzienStappen.filter(x=>x.wie==='bezoeker').length,1);
+assert.ok(!JSON.stringify(await kv.get('gw:s:'+draft.sid)).includes('twaalf bureaus'));
+const back=await gwStap(kv,{actie:'hervat',sid:draft.sid},req);assert.equal(back.concept.tekst,wijzig.tekst);
+assert.equal((await gwStap(kv,wijzig,req,{universeel:true})).ok,false);
 console.log('PASS private original card, email replay, alternative chat time, quantities 12/8/4, owner controls, expiry/revocation, local funnel deduplication and QA isolation.');
