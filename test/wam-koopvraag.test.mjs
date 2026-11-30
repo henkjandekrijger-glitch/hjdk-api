@@ -84,3 +84,18 @@ test('referentiekoers en open commissie kunnen nooit een bewezen winst opleveren
   assert.equal(koopBijdrage(11,{ok:false},afschrift,null).nettowinstEUR,null);
   assert.equal(koopBijdrage(11,{ok:true,betaald:{goedgekeurdEUR:-2}},afschrift,null).nettowinstEUR,-13.5);
 });
+
+test('een door bol getelde winkelklik wordt alleen met een echt zichtbaar bezoek en een eigen keuze een primair signaal',async()=>{
+  const {meldWinkelklikken}=await import('../lib/wam-kooprapport.js');
+  const kv=geheugen(), code='123456abcdef';
+  const rij={subId:'wkc2b_p-bank-0-'+code,clicks:4,siteCode:1547300};
+  await kv.set('wam:c2b:cid:'+code,{click:'stub-click',campaign:101,creative:202});
+  const ontvangen=[],verzend=async c=>{ontvangen.push(c);return true};
+  assert.equal((await meldWinkelklikken(kv,[rij],verzend)).verzonden,0);
+  await kv.set('wam:c2b:een:'+code+':zichtbaar',1);await kv.set('wam:c2b:een:'+code+':keuze-0',1);
+  const rest=[{...rij,siteCode:42},{...rij,clicks:0},{...rij,subId:rij.subId.replace('_p-','_o-')}];
+  assert.equal((await meldWinkelklikken(kv,rest,verzend)).verzonden,0);
+  assert.equal((await meldWinkelklikken(kv,[rij,rij],verzend)).verzonden,1);
+  assert.equal((await meldWinkelklikken(kv,[rij],verzend)).verzonden,0);
+  assert.deepEqual(ontvangen,['stub-click']);
+});

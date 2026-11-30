@@ -119,7 +119,7 @@ export default async function handler(req, res) {
       const t = await getToken('report'); if (t.error) return res.status(200).json({ ok: false, error: t.error });
       const pull = async path => { const r = await fetch(REP + path + '?startDate=' + from + '&endDate=' + to, { headers: { authorization: 'Bearer ' + t.token, accept: 'application/json' } }); const txt = await r.text(); if (!r.ok) throw new Error('bol report ' + r.status + ' ' + txt.slice(0, 120)); const j = JSON.parse(txt); return Array.isArray(j) ? j : (j.results || j.items || j.data || []); };
       const [orders, promo] = await Promise.all([pull('/order-report'), pull('/promotion-report')]);
-      const {meldGoedgekeurdeKopen} = await import('../lib/wam-kooprapport.js');
+      const {meldGoedgekeurdeKopen,meldWinkelklikken} = await import('../lib/wam-kooprapport.js');
       // bol can finalise these orders well after the initial seven-day window.
       let wamOrders = orders;
       if (from > '2026-11-30' && to <= '2027-03-06') {
@@ -127,12 +127,19 @@ export default async function handler(req, res) {
         const response=await fetch(REP+'/order-report?startDate='+day(begin)+'&endDate='+einde,{headers:{authorization:'Bearer '+t.token,accept:'application/json'}});
         if(response.ok){const json=await response.json();const cohort=Array.isArray(json)?json:(json.results||json.items||json.data||[]);wamOrders=cohort;}
       }
-      const wamC2b = await meldGoedgekeurdeKopen(kv,wamOrders,async(click,bedrag)=>{
+      const meldWam=async(click,goal)=>{
         const url = new URL('https://ad.propellerads.com/conversion.php');
-        url.search = new URLSearchParams({aid:'3772727',pid:'',tid:'151850',visitor_id:click,goal:'2',payout:bedrag.toFixed(2)}).toString();
-        const r = await fetch(url,{signal:AbortSignal.timeout(7000)});
+        const p = new URLSearchParams({aid:'3772727',pid:'',tid:'151850',visitor_id:click});
+        if(goal)p.set('goal',goal);
+        url.search=p.toString();
+        const r=await fetch(url,{signal:AbortSignal.timeout(7000)});
         return r.ok;
-      });
+      };
+      const [winkelklikken,goedgekeurdeKopen]=await Promise.all([
+        meldWinkelklikken(kv,promo,click=>meldWam(click,null)),
+        meldGoedgekeurdeKopen(kv,wamOrders,click=>meldWam(click,'2'))
+      ]);
+      const wamC2b={winkelklikken,goedgekeurdeKopen};
       const num = v => Number(v) || 0;
       const parse = s => { s = String(s || '');
         const m = s.match(/^(br|t)_([a-z0-9-]+?)-Z(\d+)-([a-z])(?:-([a-z0-9]{10}))?$/i); if (m) return { kind: m[1], page: m[2], zone: m[3], layout: m[4], code: m[5] || '' };
