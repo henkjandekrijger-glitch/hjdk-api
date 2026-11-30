@@ -362,7 +362,7 @@ export default async function handler(req, res) {
       if(q('myway')){
         if(!beschermd(req))return res.status(403).json({ok:false});
         const actie=String(q('myway'));
-        if(!['stand','voorbereiden'].includes(actie))return res.status(400).json({ok:false,fout:'Onbekende Clickmind-actie'});
+        if(!['stand','voorbereiden','toetsbudget','bijsturen'].includes(actie))return res.status(400).json({ok:false,fout:'Onbekende Clickmind-actie'});
         try{return res.status(200).json(await C.lokaleMywayProef(actie));}
         catch(e){return res.status(422).json({ok:false,fout:String(e.message||e).slice(0,400)});}
       }
@@ -796,6 +796,14 @@ export default async function handler(req, res) {
     if (op === 'mywayhalfuur') {
       if (!beschermd(req) && !(process.env.CRON_SECRET && req.headers.authorization === 'Bearer '+process.env.CRON_SECRET)) return res.status(403).json({ok:false});
       const {gwStand}=await import('../lib/sealed-gw.js');
+      const tijd=Date.now(), geldigCron=process.env.CRON_SECRET && req.headers.authorization==='Bearer '+process.env.CRON_SECRET;
+      if(geldigCron && tijd>=Date.parse('2026-11-30T15:00:00Z') && tijd<Date.parse('2026-12-04T04:00:00Z') && await kv.get('cm:proef:myway:local-b2b-r2:concept')){
+        const uur=new Date(tijd).toISOString().slice(0,13), key='cm:proef:myway:local-b2b-r2:ronde:'+uur;
+        if(!await kv.get(key)){
+          try {const C=await import('../lib/cmcamp.js'); const r=await C.lokaleMywayProef('bijsturen'); if(r.ok)await kv.set(key,r.tijd,{ex:3*86400});}
+          catch(e){console.error('Clickmind MyWay-proef: '+String(e.message||e).slice(0,180));}
+        }
+      }
       if(process.env.CRON_SECRET && req.headers.authorization==='Bearer '+process.env.CRON_SECRET && Date.now()>=Date.parse('2026-11-30T04:00:00Z') && Date.now()<Date.parse('2026-12-03T04:00:00Z') && !await kv.get('gw:b2b:local-transfer:complete')){
         const response=await fetch('https://propellerads-mcp.vercel.app/api/myway-pilot',{method:'POST',headers:{'content-type':'application/json','x-shop-sleutel':process.env.SHOP_SLEUTEL},body:JSON.stringify({market:'uk',action:'move-local'}),signal:AbortSignal.timeout(45000)}).catch(()=>null);
         const result=response?.ok?await response.json().catch(()=>null):null;
@@ -852,7 +860,7 @@ export default async function handler(req, res) {
             return m.toUpperCase()+' '+sum('impressions')+' vertoningen, '+sum('clicks')+' kliks, USD '+sum('cost').toFixed(2);
           }).join('; '):'Advertentiecijfers ontbreken voor dit uur.';
           const localNetwork=delivery?.local?.campaign===12205961 && delivery.local.coverage==='provider-hour'
-            ? (()=>{const rows=delivery.rows.filter(x=>x.market==='local'&&x.campaign===12205961);const sum=k=>rows.reduce((a,x)=>a+Number(x[k]),0);return 'Lokale B2B-campagne apart: '+sum('impressions')+' vertoningen, '+sum('clicks')+' kliks, USD '+sum('cost').toFixed(3)+'. Dit zijn providercijfers; echte landingen, stadsherkomst en contacten apart toetsen.';})()
+            ? (()=>{const rows=delivery.rows.filter(x=>x.market==='local'&&[12205961,12209496].includes(x.campaign));const sum=k=>rows.reduce((a,x)=>a+Number(x[k]),0);return 'Lokale B2B-campagne apart: '+sum('impressions')+' vertoningen, '+sum('clicks')+' kliks, USD '+sum('cost').toFixed(3)+'. Dit zijn providercijfers; echte landingen, stadsherkomst en contacten apart toetsen.';})()
             : 'Lokale B2B-levering onbekend: dit uurbericht heeft geen lokale providerdekking.';
           const {lokaleUurDekking,lokaleUurTekst}=await import('../lib/myway-uurdekking.js');
           const localFunnel=lokaleUurDekking(hour,n);
