@@ -763,6 +763,7 @@ async function nieuwsOp(op, req, res, q, host, ua) {
     try {
       const { geblokkeerd } = await import('../lib/mailmind.js');
       const uit = await cadeau.cadeauAanmelding({ body, origin: req.headers.origin, variant, ip, nieuwsbrief: NB, geblokkeerd });
+      if (uit.nieuw) await tel('_home', 'cadeaulid-' + variant);
       return res.status(uit.status).json({ ok: uit.ok });
     } catch {
       return res.status(503).json({ ok: false });
