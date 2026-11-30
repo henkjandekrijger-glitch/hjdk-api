@@ -1,3 +1,4 @@
+import { localSupplyCity } from '../lib/myway-localsupply-city.js';
 import { dialoogStand, balansHtml } from '../lib/sealed-dialoog.js';
 import { anonymousService, CHANNELS } from '../lib/sealed-anonymous.js';
 // Sealed Intent (sealedintent.com). Alle verzoeken op die host komen via vercel.json hier binnen.
@@ -125,8 +126,8 @@ export default async function handler(req, res) {
     const eligible=[];
     for(const rec of records.filter(Boolean)){
       if(rec.proef || rec.status!=='uitgezet' || rec.kaart?.richting!=='zoekt' || !rec.kwaliteit?.bevestigd || !rec.kwaliteit?.gereed || !(Date.parse(rec.expires)>Date.now()))continue;
-      const city=rec.businessCity;
-      if(!['Cambridge, UK','Ann Arbor, Michigan'].includes(city))continue;
+      const city=localSupplyCity(rec.kaart?.waar || rec.businessCity);
+      if(!city)continue;
       const mailbox=await kv.get('gw:km:'+rec.id);
       if(!mailbox?.mail)continue;
       const brief=rec.kaart;
