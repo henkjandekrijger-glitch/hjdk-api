@@ -804,6 +804,10 @@ export default async function handler(req, res) {
       if (!beschermd(req) && !(process.env.CRON_SECRET && req.headers.authorization === 'Bearer '+process.env.CRON_SECRET)) return res.status(403).json({ok:false});
       const {gwStand}=await import('../lib/sealed-gw.js');
       const tijd=Date.now(), geldigCron=process.env.CRON_SECRET && req.headers.authorization==='Bearer '+process.env.CRON_SECRET;
+      if(tijd>=Date.parse('2026-11-30T12:00:00Z') && tijd<Date.parse('2026-12-07T04:00:00Z') && (geldigCron || (beschermd(req) && q('wam')==='1'))){
+        try {const {wamHalfuur}=await import('../lib/wam-koopcampagne.js');const wm=await wamHalfuur(tijd);if(!geldigCron && q('wam')==='1')return res.status(200).json(wm);}
+        catch(e){if(!geldigCron && q('wam')==='1')return res.status(422).json({ok:false,fout:String(e.message||e).slice(0,240)});console.error('WAM-koopmeting: '+String(e.message||e).slice(0,120));}
+      }
       if(geldigCron && tijd>=Date.parse('2026-11-30T15:00:00Z') && tijd<Date.parse('2026-12-04T04:00:00Z') && await kv.get('cm:proef:myway:local-b2b-r2:concept')){
         const uur=new Date(tijd).toISOString().slice(0,13), key='cm:proef:myway:local-b2b-r2:ronde:'+uur;
         if(!await kv.get(key)){
