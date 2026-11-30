@@ -13,6 +13,11 @@ const kv = {
   del: async ks => { ks.forEach(k => mem.delete(k)); return ks.length; },
   raw: async a => {
     const [c, k, ...r] = a;
+    if(c==='EVAL' && k.includes('myway:concept-update')){
+      const [,key,version,json]=r, current=mem.has(key)?JSON.parse(mem.get(key)):null;
+      if(current?.concept?.versie!==version)return 0;
+      mem.set(key,json);return 1;
+    }
     if (c === 'HINCRBY') { const h = H.get(k) || new Map(); h.set(r[0], (h.get(r[0]) || 0) + Number(r[1])); H.set(k, h); return h.get(r[0]); }
     if (c === 'HGETALL') { const h = H.get(k) || new Map(); return [...h].flatMap(([f, v]) => [f, String(v)]); }
     if (c === 'LPUSH') { const l = L.get(k) || []; l.unshift(r[0]); L.set(k, l); return l.length; }
