@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-11-30T15:35:19.782Z",
+  "round": "interactive_kdp_organic",
+  "project": "kdp",
+  "requests": [
+    "Zet bij KDP ook OnOs voor KDP organic.",
+    "Geen vid beschikbaar."
+  ],
+  "source": {
+    "central": "https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=leerprompt",
+    "project": "https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=bij&project=kdp",
+    "workflow_sha": "46e81575c5b40a3412e0121994e96420f359081b"
+  },
+  "expectation": {
+    "organic_business_profit": null,
+    "reason": "No linked organic sale/cost baseline.160pageopenings4Dec and10Amazonoutclicks/week6Dec are existing milestones, not predictions.",
+    "financial_goal_preserved": {
+      "status": "bestaand",
+      "waarde": 10000,
+      "eenheid": "$ winst in 2026-12",
+      "datum": "2026-12-31",
+      "tekst": "Minimaal $10.000 KDP-winst in december 2026: royalty minus alle advertenties en overige KDP-kosten. Doorlopend daarna minstens $200 royalty per dag in januari. Nieuwe boeken en reviews blijven onderdeel van de uitvoering.",
+      "versie": "bestaand-a3fa7f6e9be5aaa24aa7",
+      "richting": "omhoog"
+    }
+  },
+  "outputs": [
+    {
+      "begin": null,
+      "eind": null,
+      "werkMinuten": null,
+      "kosten": null,
+      "munt": "",
+      "afhankelijkVan": [],
+      "aantal": 1,
+      "id": "organic-bronmeting-1130",
+      "soort": "lek",
+      "titel": "KDP organic: meet bezoekers en Amazon-uitkliks",
+      "wat": "Controleer de bestaande meetketen bron → eigen boekpagina → vrijwillige Amazonklik; rapporteer gesloten dagen per site. Oude26pins apart als outbound onbekend.",
+      "waarom": "29nov8pagina-openingen,1Google;26pins missen bevestigde organische outbound en landingen.32rawredirects bewijzen geenklanten.",
+      "toets": "Uiterlijk2dec12u: route behoudtUTM/mmc; controles/scanners uitgesloten; echte bron/klik apart of onbekend met reden.",
+      "bijsturen": "Bij ontbrekende join eerst meetherstel binnen bestaand akkoord; nieuwe zichtbareUX eerst tonen. Geen conversieratio uitrawrequests.",
+      "eigenaar": "kdp-content, bestaande ochtendronde09:15",
+      "status": "gepland",
+      "eenheid": "gecontroleerde meetketen",
+      "bijdrage": "Verkeers- en uitklikbijdrage worden toetsbaar. Extra winst en provisie onbekend zonder gekoppelde verkoop/kosten.",
+      "beperking": "Geen nieuwe toestemming, ads of metingenalsmens. USAssociates-geschiktheid blijft teverifiëren.",
+      "meetmoment": "2026-12-02T16:00:00Z",
+      "weekbijdrage": "Meet huidige160pagina-openingen/dag4dec en10Amazon-uitkliks/week6dec op eigen juiste meetlat; doelen geen prognose."
+    },
+    {
+      "begin": null,
+      "eind": null,
+      "werkMinuten": null,
+      "kosten": null,
+      "munt": "",
+      "afhankelijkVan": [],
+      "aantal": 1,
+      "id": "organic-artikel-1130",
+      "soort": "output",
+      "titel": "KDP organic: verbeter dagelijks artikel en boekgids",
+      "wat": "Bestaande23:41ronde: maximaaléén nuttigLCconcept enéénSBinhoudsverbetering. CMvooraf; huidigeconcepten hergebruiken, nieuweboekencontentgaten meenemen.",
+      "waarom": "LC3live/5concepten, weinig bewezen organische instroom. Geen extra dunnepagina voor een quotum; bestaandevoorbeelden liggenklaar.",
+      "toets": "Volledig beschermde preview, eigen voorbeeld, echte bronnen, passende boekroute en CMpaspoort; liveartikelen blijvenbehouden.",
+      "bijsturen": "Bij geen onbeantwoorde gemetenvraag bestaandconcept verbeteren. Nieuwe copy paspubliceren na exactakkoord; geen winnaar zondergenoegdata.",
+      "eigenaar": "kdp-content, bestaande artikelronde23:41",
+      "status": "gepland",
+      "eenheid": "dagelijkse artikel-/gidslevering",
+      "bijdrage": "Beoogd relevante organische aankomsten en boekkeuzekliks. Extra winst/provisie onbekend; contentopslag is geenverkeer.",
+      "beperking": "CMvooraf; geencheckout/mail/adswijziging. Inhoud14tot21dagen na echtepublicatie en voldoendevergelijkbaredata.",
+      "meetmoment": "2026-12-01T03:41:00Z",
+      "weekbijdrage": "Bestaande siteinhoud bruikbaarder maken; ieder geverifieerd nieuw boek eigen contentfamilie. Weeklyscanbestaatal."
+    },
+    {
+      "begin": null,
+      "eind": null,
+      "werkMinuten": null,
+      "kosten": null,
+      "munt": "",
+      "afhankelijkVan": [],
+      "aantal": 1,
+      "id": "organic-short-preview-1130",
+      "soort": "output",
+      "titel": "KDP organic: lever een bekijkbare Lasting Change-Short",
+      "wat": "Herstel toegang tot de volledigequote-Short. Bestaande15:37ronde levert één eigen Shortpreview metstem/muziek/ondertitels; CM+VMvooraf.",
+      "waarom": "Henkjan meldt geen video op de oude localhostspeler. Er bestaat wel een duurzame25secondenMP4; noggeenbevestigdeLastingChange-kanaalID.",
+      "toets": "Het volledigeMP4bestaat en heeftH264beeld+AACgeluid; directbekijk-/downloadlink. GeenYouTubeplaatsingclaim zonderproviderID.",
+      "bijsturen": "Previewherstel zelfstandig uitvoeren. Kanaal/upload alleen afhankelijk van bestaandjuridischbesluit en exactvideogoedkeuring; anderwerkloopt door.",
+      "eigenaar": "kdp-content, bestaande distributieronde15:37",
+      "status": "bezig",
+      "eenheid": "volledige Shortpreview",
+      "bijdrage": "Eerstbekijkbaarheid en goedkeuring, daarna48u/7dagenretentie. Extrawebsiteverkeer/winst onbekend; Shortslink is nietklikbaar.",
+      "beperking": "Geen nieuwkanaal alsomweg. Geennieuwepaidmediaaanroepvoorlinkherstel. Profielroute alleenkanaalniveau.",
+      "meetmoment": "2026-11-30T19:37:00Z",
+      "weekbijdrage": "Dagelijks1bruikbare eigen videopreview en echte goedgekeurde distributie; views apartvanwebverkeer."
+    }
+  ],
+  "weekly_new_book_ref": "plan:2026-11-30:nieuwe-boeken-content-1130",
+  "existing_rounds_unchanged": true,
+  "forecasts": [
+    {
+      "ref": "plan:2026-11-30:organic-short-preview-1130",
+      "id": "d5d518aae8e4daa04b6c",
+      "profit": null
+    },
+    {
+      "ref": "plan:2026-11-30:organic-bronmeting-1130",
+      "id": "9f0721b786cefa7c670c",
+      "profit": null
+    },
+    {
+      "ref": "plan:2026-11-30:organic-artikel-1130",
+      "id": "935bd0ccf91e7c3fae0a",
+      "profit": null
+    }
+  ],
+  "video_recovery": {
+    "id": "kdp-lc-one-promise-20261129",
+    "library_file_id": "libfile_fde3_f-ad3988e64fb08191805d0a10b57ba08f_c1a66c7dc6848191a282c0152b9010e3",
+    "file_id": "file_00000000438882108c3e4bebd96403b7",
+    "version": "0",
+    "name": "LastingChange_OnePromise_CONCEPT.mp4",
+    "size_bytes": 2236776,
+    "sha256": "b4152278d19f4a7b482805283bcf7c06832b6f89cc4e2d7ebd3a303882b003a2",
+    "media_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-ad3988e64fb08191805d0a10b57ba08f_c1a66c7dc6848191a282c0152b9010e3&account_id=personal",
+    "duration_seconds": 24.770188,
+    "width": 1080,
+    "height": 1920,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "status": "existing concept restored for direct attachment; no new video or public upload",
+    "validation": "Authorized same version retrieved; helper applied metadata; ffprobe confirms video/audio. No human audible-quality or user playback confirmation claimed.",
+    "old_link_problem": "localhost preview is session/device-dependent and was reported empty; no longer use as canonical link",
+    "publication_status": "concept",
+    "provider_id": null,
+    "channel_id": null
+  },
+  "lesson": {
+    "previous": "29Novvideo notes already warned that prior UI playback check was unconfirmed.",
+    "improvement": "Use actual durable MP4 and native attachment/direct owner link, not local server as canonical preview.",
+    "evidence": "Library read existingversion0/2236776bytes and ffprobe current retrievedbytes.",
+    "outcome": "Source delivery restored; user playback acceptance still unconfirmed; no traffic/sales effect.",
+    "next": "15:37existingdistributionround checks video acceptance/channel;2Dec12:00measurement;video48h/7dafterpublication,content14–21dayswithenoughdata."
+  },
+  "controls": {
+    "new_automations": false,
+    "ads": false,
+    "mail": false,
+    "telegram": false,
+    "payments": false,
+    "main_push": false,
+    "site_or_channel_publication": false,
+    "old_passports_preserved": true,
+    "finance_rows_preserved": true
+  }
+}
