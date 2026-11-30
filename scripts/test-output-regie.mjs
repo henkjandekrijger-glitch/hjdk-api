@@ -107,3 +107,20 @@ test('Nu eerst geeft een gedeelde voorwaarde voorrang tot het bewijs is geleverd
  assert.deepEqual(werkvolgorde(plans)('p',day,'proef').wachtOp,[]);
  pilot.voorwaarden[0].id='ontbreekt';assert.match(werkvolgorde(plans)('p',day,'proef').wachtOp[0],/bewijs ontbreekt/);
 });
+
+test('bijsturen na een meting maakt bij herhaling één gekoppelde vervolgopdracht',async()=>{
+ const kv=memory();
+ await seed(kv);
+ const voorspeld=await predict(kv);
+ const opdracht=evaluation(voorspeld.voorspelling);
+ opdracht.resultaat.vervolg={besluit:'bijsturen',actie:'Test de nieuwe koopknop bij de eerstvolgende bronmeting.'};
+ for(let poging=0;poging<2;poging++){
+  const antwoord=await outputRegieActie(kv,'p',opdracht,'bestaande-uitvoerder',LATER);
+  assert.equal(antwoord.ok,true,antwoord.fout);
+ }
+ const taken=await kv.raw(['HGETALL','mm:dash:taken']);
+ assert.equal(taken.length,2);
+ const meting=(await leesOutputRegie(kv,[{id:'p'}])).p[opdracht.ref].evaluaties[0];
+ assert.equal(meting.vervolg.taak,taken[0]);
+ assert.equal(JSON.parse(taken[1]).onoVervolg.ref,opdracht.ref);
+});
