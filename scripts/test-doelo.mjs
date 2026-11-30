@@ -37,3 +37,21 @@ test('de bronstand blijft als gemeld zichtbaar en de uitvoering wordt geen nieuw
  let h=maakDoeloHtml(s,{project:'p'});assert.match(h,/97 gemeld/);assert.match(h,/nodig: 29 netto adressen/);assert.ok(!h.includes('nog afspreken'));assert.equal((h.match(/<section>/g)||[]).length,3);assert.equal((h.match(/<summary>/g)||[]).length,1);
  r.nu.waarde=null;r.nu.kwaliteit='onbekend';h=maakDoeloHtml(s,{project:'p'});assert.ok(h.includes('<strong>onbekend</strong>'));assert.ok(!h.includes('<strong>0</strong>'));
 });
+
+test('het gedeelde OnO-bord onderscheidt een geplande start, een levering en een gemiste toets',async()=>{
+ const {maakOnOBord,onoRaming}=await import('../lib/ono-bord.js');
+ const s=state(),r=s.sturing.rijen[0];s.sturing.dag='2026-11-30';s.gemaakt='2026-11-30T15:00:00Z';
+ Object.assign(r,{id:'nexyplatform',doel:{waarde:5,eenheid:'activaties',datum:'2026-12-06',versie:'v1'}});
+ const x={project:r.id,ref:'plan:2026-11-29:route',versie:'1',titel:'Kernroute verbeteren',wat:'Route toetsen',status:'gepland',eigenaar:'Uitvoerder A',gepland:'2026-11-30T22:00:00Z',planMeetmoment:'2026-11-29T16:30:00Z'};
+ r.output={inzet:[x]};
+ const bord=()=>maakOnOBord(s,{project:r.id});
+ assert.match(bord(),/In het plan · starttijd open/);assert.match(bord(),/Start nog niet bevestigd/);assert.match(bord(),/Uitslag ontbreekt voor de controle van 29 nov.? · 12:30/);
+ assert.match(bord(),/Geplande oplevering<\/strong> 30 nov.? · 18:00/);assert.match(bord(),/Lage zekerheid · rekenvoorbeeld/);
+ x.planBegin='2026-11-30T16:00:00Z';assert.match(bord(),/Start gepland op 30 nov.? · 12:00/);
+ x.status='bezig';assert.match(bord(),/De uitvoerder heeft de start gemeld/);assert.doesNotMatch(bord(),/Start nog niet bevestigd/);
+ assert.deepEqual(onoRaming(r,s.sturing.dag,'week').waarden,[0,3,5]);assert.deepEqual(onoRaming(r,s.sturing.dag,'week','plus10').waarden,[0,6,10]);
+ assert.deepEqual(onoRaming(r,s.sturing.dag,'dag').waarden,[0,1,2]);assert.deepEqual(onoRaming(r,s.sturing.dag,'week','kaart').waarden,[0,3,6]);
+ assert.deepEqual(onoRaming(r,'2026-12-07','week').waarden,[null,null,null]);
+ const ander={...r,id:'ander'};assert.deepEqual(onoRaming(ander,s.sturing.dag,'week').waarden,[null,null,null]);
+ ander.verwacht={onderbouwd:true,datum:'2026-12-06',waarde:0,laag:0,hoog:2};assert.deepEqual(onoRaming(ander,s.sturing.dag,'week').waarden,[0,0,2]);assert.deepEqual(onoRaming(ander,s.sturing.dag,'dag').waarden,[null,null,null]);
+});
