@@ -359,6 +359,13 @@ export default async function handler(req, res) {
     }
     if (op === 'campagnes') { // campagne-archief: alle data van de netwerken naast eigen uitkomsten (lib/cmcamp.js, Henkjan 26 nov 2026)
       const C = await import('../lib/cmcamp.js'); res.setHeader('cache-control', 'no-store'); cors(res);
+      if(q('wamc2b')){
+        if(!beschermd(req))return res.status(403).json({ok:false});
+        const actie=String(q('wamc2b'));
+        if(!['stand','voorbereiden'].includes(actie))return res.status(400).json({ok:false,fout:'Onbekende WAM-actie'});
+        try{const {wamKoopProef}=await import('../lib/wam-koopcampagne.js');return res.status(200).json(await wamKoopProef(actie));}
+        catch(e){return res.status(422).json({ok:false,fout:String(e.message||e).slice(0,500)});}
+      }
       if(q('myway')){
         if(!beschermd(req))return res.status(403).json({ok:false});
         const actie=String(q('myway'));
