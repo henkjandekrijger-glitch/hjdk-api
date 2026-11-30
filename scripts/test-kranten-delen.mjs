@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { gedeeldArtikel, maakDeelLink, leesDeelLinks, verwijderDeelLink } from '../lib/kranten-delen.js';
 
@@ -84,6 +85,17 @@ test('the share saves the complete authorised text, summary and source on its ow
   assert.equal((await visit(link.token, 'GET', undefined, {host:'hjdk-api-henq.vercel.app'})).status, 404);
   assert.equal((await visit(link.token, 'HEAD')).body, undefined);
   assert.equal((await leesDeelLinks(kv)).items.length, 1);
+});
+
+test('the redirect to the private dashboard leaves shared article paths alone', async () => {
+  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const onDomain = rule => rule.has?.some(entry => entry.type === 'host' && entry.value === 'hnkjn.me');
+  const rewrite = config.rewrites.find(rule => onDomain(rule) && rule.source === '/news/gedeeld/:token');
+  assert.equal(rewrite?.destination, '/api/home?op=krant-gedeeld&token=:token');
+  const pattern = config.redirects.find(rule => onDomain(rule) && rule.source.startsWith('/:pad')).source;
+  const fallback = new RegExp('^' + (pattern.match(/^\/:pad\((.+)\)$/)?.[1] ?? '.*') + '$');
+  assert.equal(fallback.test('news/gedeeld/' + 'a'.repeat(48)), false);
+  assert.equal(fallback.test('overig/pad'), true);
 });
 
 test('text needs explicit permission and a regular share can omit it', async () => {

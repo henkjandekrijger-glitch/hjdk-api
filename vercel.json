@@ -3346,7 +3346,7 @@
       "permanent": false
     },
     {
-      "source": "/:pad*",
+      "source": "/:pad((?!news/gedeeld/).*)",
       "has": [
         {
           "type": "host",
