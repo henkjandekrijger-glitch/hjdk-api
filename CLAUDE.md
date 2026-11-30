@@ -1,5 +1,9 @@
 # Werkafspraak voor elke chat in deze repo
 
+## Vast OnO-protocol en gedeeld leren (Henkjan, 29 nov 2026)
+
+Lees `lib/ono-protocol.js` (live: `/api/mm/dashboard?vorm=onoprotocol`). Iedere actie toont Output, verwachte extra Outcome voor Dag/Week of de concrete ontbrekende meting, Lekken, Toets met als/dan en Geleerd. Maximaal drie relevante getoetste lessen uit alle projecten vooraf; na afloop verwacht/werkelijk/verschil/reden/les/volgende proef bewaren. Overdracht elders eerst toetsen, nul/schade/onbekend behouden. Meet betere voorspellingen en meer resultaat per tijd/geld; garandeer niet dat iedere volgende uitkomst hoger is. Gebruik bestaande registers/ronden en mandaten. Voorbeeldbedragen of een protocol zijn geen campagne-start of extra rechten. Oorspronkelijke doelen en voorspellingen blijven staan.
+
 ## Proactieve continuïteit (Henkjan, 29 nov 2026)
 
 De bestaande centrale uurcontrole leest `/api/mm/dashboard?vorm=continuiteit`: stille uitvoering, oude wachttaken, verlopen plancontroles en output die aan nameting toe is. Lees maximaal drie relevante lessen; controleer eerdere levering en gebruik dezelfde taak/ronde. Claim en hartslag zijn aanwezigheid, geen output. Herstel binnen mandaat zelf of werk met de bestaande bevoegde uitvoerder; accountgebonden werk niet stilzwijgend overnemen. Bewaar ook een teruggegeven poging met reden, effect/onbekend en volgende toets. Verplaats een verlopen meetmoment pas na echte bron-/uitvoercontrole. Bij één persoonlijke blokkade werken overige toegestane stappen door. Geen aandacht van Henkjan betekent geen nieuwe toestemming. Geen extra cron, campagne of budget. MyWay levert beide bestaande gesloten halfuren via `halfuren`, een ontbrekend halfuur blijft null. De eerder getoonde nieuwe lekselectiemethode blijft voorstel totdat Henkjan haar besluit.
