@@ -19,7 +19,13 @@ const THEMAS = [['keuken-klein', 'Slim kiezen voor een kleine keuken'], ['huisho
 const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export default async function handler(req, res) {
-  if (req.query?.op === 'kranten' || new URL(req.url, 'https://hjdk-api-henq.vercel.app').searchParams.get('op') === 'kranten') {
+  const params = new URL(req.url, 'https://hjdk-api-henq.vercel.app').searchParams;
+  if (req.query?.op === 'krant-gedeeld' || params.get('op') === 'krant-gedeeld') {
+    const { gedeeldArtikel } = await import('../lib/kranten-delen.js');
+    const { kv } = await import('../lib/db.js');
+    return gedeeldArtikel(kv, req, res, req.query?.token ?? params.get('token'));
+  }
+  if (req.query?.op === 'kranten' || params.get('op') === 'kranten') {
     const { kranten } = await import('../lib/kranten-feed.js');
     return kranten(req, res);
   }

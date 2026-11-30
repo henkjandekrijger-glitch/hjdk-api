@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { gedeeldArtikel, maakDeelLink, leesDeelLinks, verwijderDeelLink } from '../lib/kranten-delen.js';
+
+const postHeaders = {
+  host: 'hnkjn.me',
+  origin: 'https://hnkjn.me',
+  'content-type': 'application/x-www-form-urlencoded',
+  'sec-fetch-site': 'same-origin'
+};
+const input = {
+  aanvraag: 'a'.repeat(32),
+  artikel: {
+    titel: '<Nieuws>',
+    bron: 'Testuitgever',
+    datum: Date.UTC(2026, 10, 30, 15),
+    url: 'https://news.example/bericht?token=private&session=private&id=10#tekst',
+    samenvatting: 'Hier staat de uitleg in eigen woorden.',
+    analyse: [{ kop: 'Wat verandert er?', tekst: 'De analyse blijft bij het artikel.' }]
+  },
+  bericht: '<persoonlijk>',
+  tekst: 'Eerste alinea.\n\nAlle woorden uit de tweede alinea.',
+  magDelen: true
+};
+
+function fixture() {
+  const articles = new Map(), replies = new Map(), requests = new Map();
+  const kv = { async raw([verb, key, ...args]) {
+    if (verb === 'ZREVRANGE') return [...articles.values()].reverse().slice(args[0], args[1] + 1).map(x => x.token);
+    if (verb === 'HGET') return articles.get(key)?.[args[0]] ?? null;
+    if (verb === 'HLEN') return replies.get(key)?.size ?? 0;
+    if (verb === 'HVALS') return [...(replies.get(key)?.values() ?? [])];
+    if (verb !== 'EVAL') assert.fail('Unexpected command ' + verb);
+    const [number, articleKey, otherKey, thirdKey, ...values] = args;
+    if (key.includes("'ZADD'")) {
+      const [token, artikel, kaart] = values;
+      if (requests.has(thirdKey)) return requests.get(thirdKey);
+      requests.set(thirdKey, token);
+      articles.set(articleKey, { token, artikel, kaart, request: thirdKey });
+      return token;
+    }
+    if (key.includes("'ZREM'")) {
+      assert.equal(number, '4');
+      requests.delete(articles.get(articleKey)?.request);
+      articles.delete(articleKey);
+      replies.delete(thirdKey);
+      return 1;
+    }
+    if (!articles.has(articleKey)) return 'missing';
+    if (!replies.has(otherKey)) replies.set(otherKey, new Map());
+    if (!replies.get(otherKey).has(values[0])) replies.get(otherKey).set(values[0], values[1]);
+    return 'ok';
+  }};
+  async function visit(token, method = 'GET', body, headers = { host: 'hnkjn.me' }) {
+    const result = { headers: {} };
+    const res = {
+      setHeader(key, value) { result.headers[key] = value; },
+      status(value) { result.status = value; return res; },
+      send(value) { result.body = value; return res; },
+      end() { return res; }
+    };
+    await gedeeldArtikel(kv, { method, body, headers }, res, token);
+    return result;
+  }
+  return { kv, visit };
+}
+
+test('the share saves the complete authorised text, summary and source on its own page', async () => {
+  const { kv, visit } = fixture();
+  const link = await maakDeelLink(kv, input);
+  assert.match(link.url, /^https:\/\/hnkjn\.me\/news\/gedeeld\/[a-f0-9]{48}$/);
+  assert.deepEqual(await maakDeelLink(kv, input), link);
+  const page = await visit(link.token);
+  assert.equal(page.status, 200);
+  assert.match(page.body, /Eerste alinea\.\n\nAlle woorden uit de tweede alinea\./);
+  assert.match(page.body, /&lt;Nieuws&gt;/);
+  assert.match(page.body, /&lt;persoonlijk&gt;/);
+  assert.match(page.body, /Hier staat de uitleg in eigen woorden\./);
+  assert.match(page.body, /De analyse blijft bij het artikel\./);
+  assert.match(page.body, /https:\/\/news\.example\/bericht\?id=10"/);
+  assert.doesNotMatch(page.body, /session=|token=private/);
+  assert.match(page.headers['X-Robots-Tag'], /noindex/);
+  assert.equal(page.headers['Cache-Control'], 'private, no-store');
+  assert.equal((await visit(link.token, 'GET', undefined, {host:'hjdk-api-henq.vercel.app'})).status, 404);
+  assert.equal((await visit(link.token, 'HEAD')).body, undefined);
+  assert.equal((await leesDeelLinks(kv)).items.length, 1);
+});
+
+test('text needs explicit permission and a regular share can omit it', async () => {
+  const { kv, visit } = fixture();
+  assert.equal(await maakDeelLink(kv, {...input, magDelen:false}), null);
+  assert.equal(await maakDeelLink(kv, {...input, artikel:{...input.artikel, url:'javascript:alert(1)'}}), null);
+  const link = await maakDeelLink(kv, {...input, tekst:undefined, artikel:{...input.artikel, body:'Privétekst'}});
+  const page = await visit(link.token);
+  assert.match(page.body, /Samenvatting/);
+  assert.doesNotMatch(page.body, /Privétekst|Eerste alinea/);
+});
+
+test('an anonymous reader can reply below the article and a retry saves a single reply', async () => {
+  const { kv, visit } = fixture();
+  const link = await maakDeelLink(kv, input);
+  const initial = await visit(link.token);
+  const id = initial.body.match(/name="id" value="([a-f0-9]{32})"/)[1];
+  const body = new URLSearchParams({id, naam:'Lezer', reactie:'Mijn reactie <script>'}).toString();
+  const otherSite = await visit(link.token, 'POST', body, { ...postHeaders, origin:'https://elsewhere.example' });
+  assert.equal(otherSite.status, 403);
+  const empty = await visit(link.token, 'POST', { id, reactie:'  ' }, postHeaders);
+  assert.equal(empty.status, 400);
+  for (let i = 0; i < 2; i++) {
+    const posted = await visit(link.token, 'POST', body, postHeaders);
+    assert.equal(posted.status, 303);
+    assert.equal(posted.headers.Location, '/news/gedeeld/' + link.token + '#reacties');
+  }
+  const reloaded = await visit(link.token);
+  assert.equal(reloaded.body.match(/Mijn reactie &lt;script&gt;/g)?.length, 1);
+  assert.equal((await leesDeelLinks(kv)).items[0].reacties, 1);
+  await verwijderDeelLink(kv, link.token);
+  assert.equal((await visit(link.token)).status, 404);
+  assert.equal((await visit(link.token, 'POST', body, postHeaders)).status, 404);
+  assert.equal((await leesDeelLinks(kv)).items.length, 0);
+});

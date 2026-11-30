@@ -385,6 +385,7 @@
   ],
   "rewrites": [
     {"source":"/news","has":[{"type":"host","value":"hjdk-api-henq.vercel.app"}],"destination":"/api/home?op=kranten"},
+    {"source":"/news/gedeeld/:token","has":[{"type":"host","value":"hnkjn.me"}],"destination":"/api/home?op=krant-gedeeld&token=:token"},
     {
       "source": "/robots.txt",
       "has": [
