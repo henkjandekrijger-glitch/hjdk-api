@@ -536,6 +536,16 @@ function linker(item, all) { // geeft een functie die tekst escapet en de eerste
     return html; };
 }
 async function page(item, res, req) {
+  if (item.slug === 'robotstofzuiger' && new URL(req.url,'https://keuzehulp.best').searchParams.get('utm_campaign') === 'wam-c2b') {
+    if (String(req.headers.host || '').split(':')[0].toLowerCase() !== 'keuzehulp.best') {
+      const redirect = new URL('https://keuzehulp.best/robotstofzuiger');
+      for (const [k,v] of new URL(req.url,'https://keuzehulp.best').searchParams) if (!['op','slug'].includes(k)) redirect.searchParams.set(k,v);
+      res.setHeader('location',redirect.href);
+      return res.status(302).end();
+    }
+    const {koopPagina}=await import('../lib/wam-koopvraag.js');
+    return koopPagina(req,res,{kv,zoek:searchCached,bolLink});
+  }
   if (item.tool) { res.setHeader('location', DOMAIN + '/' + item.slug); return res.status(308).end(); }
   const all = await allItems(); const base = baseOf(req); const url = base + pathOf(req, '/keuzehulp/' + item.slug);
   // betaald verkeer (?utm_source=propellerads&zoneid=&clickid=&creativeid=) en mail (?utm_source=mail&m=&s=): bron bewaren voor conversies en tellers
@@ -830,6 +840,13 @@ export default async function handler(req, res) {
   try { const host = String(req.headers.host || ''); if (SITE.domain && host === SITE.domain && !domainSeen) { domainSeen = true; await kv.set('hjdk:kz:domainok', { at: Date.now() }); } } catch (e) {} /* eigen domein gezien -> mails linken ernaar */
   const slug = (url.searchParams.get('slug') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
   try {
+    if (op === 'koopgezien') {
+      res.setHeader('cache-control','no-store');
+      if(req.method!=='POST')return res.status(405).end();
+      const {koopZichtbaar}=await import('../lib/wam-koopvraag.js');
+      await koopZichtbaar(kv,url.searchParams.get('v')||'',req,url.searchParams.get('keuze'));
+      return res.status(204).end();
+    }
     if (op === 'advies') {
       res.setHeader('cache-control', 'no-store'); res.setHeader('access-control-allow-origin', '*');
       const item = await getItem(slug); if (!item) return res.status(404).json({ ok: false, error: 'onbekend' });
