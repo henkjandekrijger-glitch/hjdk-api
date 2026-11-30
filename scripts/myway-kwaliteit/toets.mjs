@@ -7,17 +7,20 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {writeFileSync} from 'node:fs';
 import {situaties} from './corpus.mjs';
+import {nieuweOnderwerpen} from './nieuwe-onderwerpen.mjs';
 
 const {gwStap} = await import(pathToFileURL(resolve(process.argv[2] || '.', 'lib/sealed-gw.js')));
 const split = process.argv[3] || 'all';
 const verify = process.argv.includes('--verify');
 const output = process.argv[4]==='--verify' ? null : process.argv[4];
-const cases = [...situaties()];
+const vers=process.argv.includes('--nieuwe');
+const cases = [...(vers?situaties({families:nieuweOnderwerpen,count:100}):situaties())];
 const checksums = {train:'8381559966832084fe2cad23b1ec7dcea2d392314402841e4fad08b5f276173d',dev:'85cb04001ee46ed7108cac6602a5f173c96e2d2af005bb5b1877798d11a75574',test:'26fe38f021c166ce8a80c0ee6d7066fa17171cce4d6670c0a715c5e8ce7ea7d3'};
-for(const [key,sha] of Object.entries(checksums)){
+for(const [key,sha] of Object.entries(vers?{}:checksums)){
   assert.equal(createHash('sha256').update(JSON.stringify(cases.filter(c=>c.split===key))).digest('hex'),sha);
 }
-assert.equal(new Set(cases.map(c=>c.text)).size,10000);
+assert.equal(new Set(cases.map(c=>c.text)).size,vers?1000:10000);
+if(vers)assert.equal(cases.filter(c=>c.split==='test').length,200);
 const openers={
   vraag:{nl:'Ik zoek een leverancier',en:'I need a supplier'},
   aanbod:{nl:'Ik lever producten of diensten',en:'I supply products or services'},

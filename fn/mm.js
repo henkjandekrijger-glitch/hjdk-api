@@ -828,7 +828,7 @@ export default async function handler(req, res) {
           if(replies.length===2 && replies.every(Boolean))await kv.set('gw:myway:pilot-afgelopen',1);
         }
       }
-      if ((isCron || q('myway') === '1') && mwNow >= Date.parse('2026-11-29T12:00:00Z') && mwNow < Date.parse('2026-12-03T05:00:00Z')) {
+      if ((isCron || q('myway') === '1') && mwNow >= Date.parse('2026-11-29T12:00:00Z')) {
         try {
           const hour = new Date(mwNow - 3600000).toISOString().slice(0,13);
           const counts = await kv.raw(['HGETALL','gw:goalo:hour:'+hour]);
@@ -847,7 +847,9 @@ export default async function handler(req, res) {
           const localNetwork=delivery?.local?.campaign===12205961 && delivery.local.coverage==='provider-hour'
             ? (()=>{const rows=delivery.rows.filter(x=>x.market==='local'&&x.campaign===12205961);const sum=k=>rows.reduce((a,x)=>a+Number(x[k]),0);return 'Lokale B2B-campagne apart: '+sum('impressions')+' vertoningen, '+sum('clicks')+' kliks, USD '+sum('cost').toFixed(3)+'. Dit zijn providercijfers; echte landingen, stadsherkomst en contacten apart toetsen.';})()
             : 'Lokale B2B-levering onbekend: dit uurbericht heeft geen lokale providerdekking.';
-          const note='MyWay '+hour+':00 UTC. '+output+'. '+network+'. '+localNetwork+' Doel: twee bevestigde contacten op 2 december. Controleer de overgang van vertoning naar klik, eerste antwoord en reactie van een ontvanger.';
+          const lokaal=['zichtbaar','gestart','vervolg'].map(k=>k+' '+(n['local:'+k]||0)).join(', ');
+          const dekking=hour<'2026-11-30T15'?'Eerste volledige meetuur na publicatie apart beoordelen. ':'';
+          const note='MyWay '+hour+':00 UTC. '+output+'. '+network+'. '+localNetwork+' Lokale betaalde route, gemeten gebeurtenissen: '+lokaal+'. '+dekking+'Controleer de overgang van vertoning naar zichtbare pagina, eerste antwoord en reactie van een ontvanger.';
           const {zetChat} = await import('../lib/dashboard.js');
           await zetChat(kv,'sealed',{naam:'goalo-uur',waar:note,wacht:[],volgende:'Controleer campagne-ID’s, levering en beide kanten van het gesprek.'},'sealed-goalo');
           await kv.set('gw:goalo:rapport:'+hour,{hour,output:n,delivery,note},{ex:30*86400});

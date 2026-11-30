@@ -19,7 +19,7 @@ import * as MAIL from '../lib/sealed-mail.js';
 import { prijsTekst } from '../lib/sealed-prijs.js';
 import { chatStart, chatEv, chatVrij, chatVraag, chatStand, chatStandTekst, chatLeer } from '../lib/sealed-chat.js';
 import { berichten, HAIKU, SONNET } from '../lib/ai.js';
-import { gwStap, gwStand, gwProef, gwPagina, gwVoorstelProef, gwStatusPagina, gwKaart, gwTrek, gwBewaking, openPills, geoUit, TALEN as GW_TALEN } from '../lib/sealed-gw.js';
+import { gwStap, gwStand, gwProef, gwPagina, gwVoorstelProef, gwDeelvoorstelProef, gwStatusPagina, gwKaart, gwTrek, gwBewaking, openPills, geoUit, TALEN as GW_TALEN } from '../lib/sealed-gw.js';
 import { helperStand, helperActie, helperPagina, ontwerpPagina } from '../lib/sealed-helper.js';
 import { agentActie, agentPagina, AGENT_PROTOCOL, lokaleAntwoordlink } from '../lib/sealed-agent.js';
 import { GROWTH_SCRIPT } from '../lib/sealed.js';
@@ -310,6 +310,7 @@ export default async function handler(req, res) {
   if (naar) { res.statusCode = 301; res.setHeader('Location', naar); res.setHeader('Cache-Control', 'public, max-age=3600'); res.setHeader('X-Robots-Tag', 'noindex'); return res.end(); }
   const info = infoPagina(taal, slug, { mail: await MAIL.mailAan(kv).catch(() => false) });
   if (info) return stuur(res, 200, 'text/html; charset=utf-8', renderChatPage(taal, null, { ...chatOpts, pagina: info, links: infoLinks(taal, slug) }), 'public, max-age=60, s-maxage=300', taal);
+  if (slug === 'start' && taal === 'nl' && q.get('proef') === 'deelvoorstel') return stuur(res, 200, 'text/html; charset=utf-8', gwDeelvoorstelProef(q), 'private, no-store', taal, 'noindex, nofollow');
   if (slug === 'start' && taal === 'nl' && q.get('proef') === 'voorstellen') return stuur(res, 200, 'text/html; charset=utf-8', gwVoorstelProef(q.get('weeg')), 'private, no-store', taal, 'noindex, nofollow');
   if (slug === 'start' && GW_TALEN.includes(taal)) return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(taal, { geo: geoUit(req), open: await openPills(kv, taal), growthScript: GROWTH_SCRIPT }), 'private, no-store', taal, 'noindex, follow');
   if (slug === 'k' && GW_TALEN.includes(taal)) return stuur(res, 200, 'text/html; charset=utf-8', gwStatusPagina(taal, await gwKaart(kv, q.get('i'), q.get('s'))), 'private, no-store', taal, 'noindex, nofollow');
