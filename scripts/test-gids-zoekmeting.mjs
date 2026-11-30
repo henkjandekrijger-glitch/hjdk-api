@@ -1,3 +1,4 @@
+import * as leeshoekModule from '../lib/kadoly-leeshoek.js';
 // Integratietest van de echte route en SSR met een geïsoleerde catalogus/database.
 import * as ritueel from '../lib/gids-ritueel.js';
 import assert from 'node:assert/strict';
@@ -33,7 +34,7 @@ const code=fs.readFileSync('fn/gids.js','utf8');
 const kvCalls=[];
 const kv={get:async k=>k==='hjdk:shop:cat'?{items:catalog}:null,set:async()=>{},raw:async cmd=>{kvCalls.push(cmd);return [];},mget:async(...keys)=>keys.map(()=>null)};
 const nb=Object.fromEntries([...new Set([...code.matchAll(/NB\.([\w]+)/g)].map(m=>m[1]))].map(k=>[k,/^[A-Z_]+$/.test(k)?'':k==='blok'?()=>'':k==='mailKlaar'?async()=>false:k==='blokInfo'?async()=>({}):async()=>[]]));
-const stubs={'../lib/kadoly-redactie.js':redactie,'../lib/kzux.js':{kzuxBlok:()=>''},'../lib/funnel.js':{funnelStap:async()=>null,funnelStand:async()=>({}),funnelHtml:()=>'',fnIdUitCookie:()=>null,isFnBot:()=>true,bronVan:()=>'',FN_JS:()=>''},'../lib/gidsen-alle.js':alle,'../lib/gids-indexnow.js':indexnow,'../lib/gids-catalogus.js':volledig,'../lib/db.js':{kv},'../lib/look.js':{lookNieuw:()=>''},'../lib/gidsen-kadoly.js':gidsen,'../lib/ai.js':{berichten:()=>{},HAIKU:'test'},'node:crypto':crypto,'../lib/kadoly-nieuws.js':nb,'../lib/gids-onderzoek.js':bewijs,'../lib/gids-groei.js':groei};
+const stubs={'../lib/kadoly-leeshoek.js':leeshoekModule,'../lib/kadoly-redactie.js':redactie,'../lib/kzux.js':{kzuxBlok:()=>''},'../lib/funnel.js':{funnelStap:async()=>null,funnelStand:async()=>({}),funnelHtml:()=>'',fnIdUitCookie:()=>null,isFnBot:()=>true,bronVan:()=>'',FN_JS:()=>''},'../lib/gidsen-alle.js':alle,'../lib/gids-indexnow.js':indexnow,'../lib/gids-catalogus.js':volledig,'../lib/db.js':{kv},'../lib/look.js':{lookNieuw:()=>''},'../lib/gidsen-kadoly.js':gidsen,'../lib/ai.js':{berichten:()=>{},HAIKU:'test'},'node:crypto':crypto,'../lib/kadoly-nieuws.js':nb,'../lib/gids-onderzoek.js':bewijs,'../lib/gids-groei.js':groei};
 stubs['../lib/tvrekenhulp.js']=tvreken;
 stubs['../lib/gids-ontdekking.js']=ontdekking;
 stubs['../lib/binnenkort.js']=binnenkort;
@@ -44,8 +45,8 @@ stubs['../lib/groepscadeau.js']={gcLijst:()=>[],gcLlms:()=>'',LIVE:new Set(),gcO
 stubs['../lib/gidsen-zoek.js']=zoek;
 stubs['../lib/gids-ritueel.js']=ritueel;
 const imports=[];
-const module=new vm.SourceTextModule(code,{context,importModuleDynamically:async name=>{imports.push(name);if(name==='../lib/openaifeed.js'){const m=synth(openaifeed);await m.link(()=>{});await m.evaluate();return m;}throw Error('Geen externe modules in routeproef');}});await module.link(name=>{assert.ok(stubs[name],name);return synth(stubs[name]);});await module.evaluate();
-async function render(query,host='gids.kadoly.com',opt={}){let body='',status=200;const headers={};const res={setHeader:(k,v)=>headers[k]=v,status(n){status=n;return this;},send(x){body=x;return this;},json(x){body=x;return this;},end(){return this;}};await module.namespace.default({url:'/api/gids?'+query,method:'GET',headers:{host,'user-agent':opt.ua||'render-test-bot'}},res);assert.equal(status,opt.status||200,typeof body==='string'?body.slice(0,200):JSON.stringify(body));if(typeof body==='string'&&body.includes('<html')){assert.equal((body.match(/<h1[ >]/g)||[]).length,1);for(const match of body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(match[1]);}return {body,headers};}
+const module=new vm.SourceTextModule(code,{context,importModuleDynamically:async name=>{imports.push(name);if(name==='../lib/gidsen-alle.js'||name==='../lib/openaifeed.js'||name==='../lib/gids-shop.js'){const m=synth(name==='../lib/gidsen-alle.js'?alle:name==='../lib/gids-shop.js'?{shopGidsHtml}:openaifeed);await m.link(()=>{});await m.evaluate();return m;}throw Error('Geen externe modules in routeproef');}});await module.link(name=>{assert.ok(stubs[name],name);return synth(stubs[name]);});await module.evaluate();
+async function render(query,host='gids.kadoly.com',opt={}){let body='',status=200;const headers={};const res={setHeader:(k,v)=>headers[k]=v,status(n){status=n;return this;},send(x){body=x;return this;},json(x){body=x;return this;},end(){return this;}};await module.namespace.default({url:'/api/gids?'+query,method:'GET',headers:{host,'user-agent':opt.ua||'render-test-bot',cookie:opt.cookie||''}},res);assert.equal(status,opt.status||200,typeof body==='string'?body.slice(0,200):JSON.stringify(body));if(typeof body==='string'&&body.includes('<html')){assert.equal((body.match(/<h1[ >]/g)||[]).length,1);for(const match of body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(match[1]);}return {body,headers};}
 
 // De server-HTML bevat alle zoekgidsen in de bestaande uitklaplijst, ook zonder JavaScript.
 const homeHtml=(await render('')).body;
@@ -86,3 +87,26 @@ assert.deepEqual(events,['v-pinterest']);
 for(const href of ['https://partner.bol.com/click/click?p=2','https://gids.kadoly.com/naar/oc_1?a=k','https://gids.kadoly.com/naar/oc_1?a=p']) clicked({target:{closest:()=>({getAttribute:()=>href})}});
 assert.deepEqual(events,['v-pinterest','bol','koop','details']);
 console.log('ok 14 zoekgidsen: tellerroute, bron-event, koop/bol/details en botfilter; geen live writes');
+
+
+// Leeshoek: vaste proefarm voert naar de keuzehulp of de bestaande gids, met aparte Clickmind-bronnen.
+const proefBezoek = { ua: 'Mozilla/5.0', cookie: 'kdlh=keuze' };
+const leeshoek = await render('slug=leeshoek&proef=1', 'gids.kadoly.com', proefBezoek);
+assert.match(leeshoek.body, /Licht voor je leeshoek/);
+assert.match(leeshoek.body, /g=leeshoek&b=leeshoek&a=k/);
+assert.equal(leeshoek.headers['cache-control'], 'no-store');
+const controle = await render('slug=leeshoek&proef=1', 'gids.kadoly.com', { ...proefBezoek, cookie: 'kdlh=gids' });
+assert.match(controle.body, /g=leeshoek-controle&(?:amp;)?b=/);
+assert.doesNotMatch(controle.body, /\/leeshoek\?proef=1/);
+const gast = await render('slug=leeshoek&lang=en');
+assert.match(gast.body, /Light for your reading nook/);
+assert.match(gast.body, /"meet":false/);
+assert.match(gast.body, /checkout\/oc_\d+\?lang=en/);
+const ingang = await render('slug=oplaadbare-tafellamp');
+assert.match(ingang.body, /\/leeshoek\?proef=1/);
+kvCalls.length = 0;
+for (const [g, s, ua] of [['leeshoek', 'mand-gevuld', 'Mozilla/5.0'], ['leeshoek-controle', 'v-pinterest', 'Mozilla/5.0'], ['leeshoek', 'koop', 'Mozilla/5.0'], ['leeshoek', 'advies-beide', 'Googlebot']]) {
+  await render('op=tel&g=' + g + '&s=' + s, 'gids.kadoly.com', { ua, status: 204 });
+}
+assert.deepEqual(kvCalls.filter(c => c[0] === 'HINCRBY').map(c => c[2]), ['leeshoek|mand-gevuld', 'leeshoek-controle|v-pinterest']);
+console.log('ok leeshoek: winkelroute, beide proefarmen, bron en mandje, Engelstalige rondleiding buiten de telling');

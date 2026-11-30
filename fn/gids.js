@@ -12,6 +12,7 @@ import * as GC from '../lib/groepscadeau.js'; // groepscadeaus per moment (21 no
 import { kv } from '../lib/db.js';
 import { funnelStap, funnelStand, funnelHtml, fnIdUitCookie, isFnBot, bronVan, FN_JS } from '../lib/funnel.js'; // funnel per persoon (18 nov 2026)
 import { lookNieuw } from '../lib/look.js';
+import { LEESHOEK, LEESHOEK_CONTROLE, TAFELLAMP_GIDS, leeshoekAanbod, leeshoekPagina, leeshoekProefLink } from '../lib/kadoly-leeshoek.js';
 import { GIDSEN, GIDS_IDS, vulPids } from '../lib/gidsen-kadoly.js';
 import { RITUEEL, ritueelTekst } from '../lib/gids-ritueel.js';
 import * as ZGS from '../lib/gidsen-zoek.js'; // zoekgidsen in kadoly.com-design (lib/gids-shop.js), live sinds 28 nov 2026 op Henkjans ja
@@ -400,7 +401,7 @@ async function beeldMaak(f) { // PNG van het hoofdbeeld van pagina f
   return null;
 }
 // zoekgids (28 nov 2026): de pagina in het design van kadoly.com, met koopblokken; voorbeeld = noindex en zonder meting (beschermde host)
-async function zoekGidsPagina(s, voorbeeld) {
+async function zoekGidsPagina(s, voorbeeld, leeshoekControle = false) {
   const ZG = ZGS; const cat = await catalogus();
   if (Object.hasOwn(RITUEEL, s)) {
     const g = RITUEEL[s];
@@ -439,7 +440,8 @@ async function zoekGidsPagina(s, voorbeeld) {
   let alle = []; if (def) { const re = new RegExp(def.re, 'i'), uit = def.uit ? new RegExp(def.uit, 'i') : null, inG = new Set(kI.map(x => x.id)); alle = Object.values(cat).filter(i => i && i.id && i.t && i.vr !== false && thuis(i) > 0 && i.img && !inG.has(i.id) && aanbevelingToegestaan(i) && re.test(i.t) && !(uit && uit.test(i.t))).sort((a, b) => N(b.mg) - N(a.mg)).map(i => ({ pid: i.id, naam: i.t, prijs: thuis(i), img: i.img })); }
   const bronnen = (nieuw || bolg) ? ZG.zoekBronnenHtml(g1.bronnen, esc) : ((g1.bronnen || []).length ? `<section><h2>Bronnen en beperkingen</h2>${bronnenHtml(g1.bronnen, g1.bronnenControle)}</section>` : '');
   const { shopGidsHtml } = await import('../lib/gids-shop.js');
-  return shopGidsHtml(g1, { esc, euro, leverDatum, nlDatum, items, alle, alleKop: def ? def.kop + ' bij Kadoly' : '', alleZoek: s.replace(/-/g, ' '), bronnenHtml: bronnen, datum: datumNl(ZG.ZOEK_DAG), voorbeeld: voorbeeld ? (nieuw ? 'Nieuwe gids.' : bolg ? 'Nieuwe gids, tijdelijk met producten van bol.com.' : 'Bestaande gids in het nieuwe design, met de AI-vraag als eerste vraag.') : '' });
+  return shopGidsHtml(leeshoekControle ? { ...g1, slug: LEESHOEK_CONTROLE } : g1, { esc, euro, leverDatum, nlDatum, items, alle,
+    bovenaan: s === TAFELLAMP_GIDS && !voorbeeld && !leeshoekControle ? leeshoekProefLink() : '', alleKop: def ? def.kop + ' bij Kadoly' : '', alleZoek: s.replace(/-/g, ' '), bronnenHtml: bronnen, datum: datumNl(ZG.ZOEK_DAG), voorbeeld: voorbeeld ? (nieuw ? 'Nieuwe gids.' : bolg ? 'Nieuwe gids, tijdelijk met producten van bol.com.' : 'Bestaande gids in het nieuwe design, met de AI-vraag als eerste vraag.') : '' });
 }
 async function gidsPagina(g, geforceerd) {
   const cat = await catalogus();
@@ -915,7 +917,12 @@ export default async function handler(req, res) {
       if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
       const st = await funnelStand(Math.min(60, Number(q.get('dagen')) || 7), Math.min(300, Number(q.get('n')) || 60)); res.setHeader('cache-control', 'no-store');
       if (q.get('vorm') === 'json') return res.status(200).json(st); res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(funnelHtml(st)); }
-    if (op === 'tel') { const g = String(q.get('g') || ''); const s = String(q.get('s') || '').replace(/[^a-z0-9-]/g, '').slice(0, 30); if ((GIDSEN[g] || ZOEK_LIVE.has(g) || BINNENKORT[g] || g === 'tv-rekenhulp' || ONDERZOEK.some(p => 'onderzoek-' + p.id === g) || g === 'onderzoek-en-bronnen' || g === '_home' || g === '_zoek' || g === '_nieuw' || g === 'catalogus' || /^r-[a-z0-9-]{2,30}$/.test(g) || (/^red-/.test(g) && (RED.ART[g.slice(4)] || g === 'red-_overzicht'))) && s && !isBot(ua)) { await tel(g, s); if (/^v-/.test(s) && (GIDSEN[g] || ZOEK_LIVE.has(g) || g === 'tv-rekenhulp' || /^r-/.test(g) || g === '_home')) { try { await kv.raw(['HINCRBY', 'gk:p:' + (g === '_home' ? 'home' : g), '_v', '1']); await kv.raw(['EXPIRE', 'gk:p:' + (g === '_home' ? 'home' : g), String(120 * 86400)]); } catch (e) {} } } return res.status(204).end(); }
+    if (op === 'tel') { const g = String(q.get('g') || ''); const s = String(q.get('s') || '').replace(/[^a-z0-9-]/g, '').slice(0, 30);
+      if (g === LEESHOEK || g === LEESHOEK_CONTROLE) {
+        const proefstap = /^v-[a-z0-9-]{1,25}$/.test(s) || /^(?:advies-(?:sfeer|beide)|geen-match-(?:reading|budget|stock)|mand-gevuld|naar-kassa)$/.test(s);
+        if (host === 'gids.kadoly.com' && proefstap && !isBot(ua)) await tel(g, s);
+        return res.status(204).end();
+      } if ((GIDSEN[g] || ZOEK_LIVE.has(g) || BINNENKORT[g] || g === 'tv-rekenhulp' || ONDERZOEK.some(p => 'onderzoek-' + p.id === g) || g === 'onderzoek-en-bronnen' || g === '_home' || g === '_zoek' || g === '_nieuw' || g === 'catalogus' || /^r-[a-z0-9-]{2,30}$/.test(g) || (/^red-/.test(g) && (RED.ART[g.slice(4)] || g === 'red-_overzicht'))) && s && !isBot(ua)) { await tel(g, s); if (/^v-/.test(s) && (GIDSEN[g] || ZOEK_LIVE.has(g) || g === 'tv-rekenhulp' || /^r-/.test(g) || g === '_home')) { try { await kv.raw(['HINCRBY', 'gk:p:' + (g === '_home' ? 'home' : g), '_v', '1']); await kv.raw(['EXPIRE', 'gk:p:' + (g === '_home' ? 'home' : g), String(120 * 86400)]); } catch (e) {} } } return res.status(204).end(); }
     if (op === 'kies') { const c = String(q.get('c') || '').replace(/[^a-z0-9-]/g, '').slice(0, 30), sb = String(q.get('s') || 'alle').replace(/[^a-z0-9-]/g, '').slice(0, 30), b = ['u25', '25-50', 'o50'].includes(q.get('b')) ? q.get('b') : 'alle', t = ['snel', 'week'].includes(q.get('t')) ? q.get('t') : 'alle';
       const r = await kies(c, sb, b, t); if (!r) return res.status(404).json({ ok: false });
       if (!isBot(ua)) { try { const d = 'gk:zq:' + DAG(); await kv.raw(['HINCRBY', d, 'k|' + [c, sb, b, t].join('|'), '1']); if (r.eerlijk) await kv.raw(['HINCRBY', d, '0|k|' + [c, sb, b, t].join('|'), '1']); await kv.raw(['EXPIRE', d, String(90 * 86400)]); } catch (e) {} }
@@ -1010,6 +1017,27 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true, gidsen: GIDS_IDS, perDag: uit, kliksPerProduct: geleerdPer, armproef: { kansAfrekenen: await armKans(), stand28d: await armStand(28) }, zoeken: { vragen: rij(/^(?!0\||o\||k\|)/), keuzes: rij(/^k\|/), zonderUitkomst: rij(/^0\|/), chatOnderwerpen: rij(/^o\|/) }, chatLaatste: chat, nieuws: await NB.stand(false).catch(() => null) }); }
     res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
     const slug = String(q.get('slug') || '');
+    if (slug === LEESHOEK) {
+      res.setHeader('cache-control', 'no-store');
+      res.setHeader('x-robots-tag', 'noindex, follow');
+      const lang = q.get('lang') === 'en' ? 'en' : 'nl';
+      const meet = host === 'gids.kadoly.com' && lang === 'nl' && q.get('proef') === '1' && !isBot(ua);
+      const huidig = String(req.headers.cookie || '').match(/(?:^|;\s*)kdlh=(keuze|gids)(?:;|$)/)?.[1];
+      const groep = huidig || (Math.random() < 0.5 ? 'keuze' : 'gids');
+      if (meet && !huidig) res.setHeader('set-cookie', 'kdlh=' + groep + '; Path=/leeshoek; Max-Age=1209600; SameSite=Lax; Secure; HttpOnly');
+      if (meet && groep === 'gids') {
+        const controle = await zoekGidsPagina(TAFELLAMP_GIDS, false, true);
+        if (controle) return res.status(200).send(controle);
+        return res.status(302).setHeader('location', '/' + TAFELLAMP_GIDS).end();
+      }
+      const aanbod = leeshoekAanbod(await catalogus(), {
+        thuis, geschikt: aanbevelingToegestaan, test: !meet, lang,
+        bezorging: (i, taal) => N(i.lt) > 0
+          ? (taal === 'en' ? leverDatum(i.lt).toLocaleDateString('en-GB', { timeZone: 'Europe/Amsterdam', weekday: 'long', day: 'numeric', month: 'long' }) : nlDatum(leverDatum(i.lt)))
+          : ''
+      });
+      return res.status(200).send(leeshoekPagina({ aanbod, lang, meet, bronScript }));
+    }
     if (slug === 'samen-sparen') { const SS = await import('../lib/samensparen.js'); if (SS.LIVE) return await SS.ssOp({ req, res, q, host, ua, kaal: await kaalKd(), leesBody, isBot }); }
     if (slug === 'spaaracties') { const SP = await import('../lib/spaaracties.js'); if (SP.LIVE) return await SP.spaarOp({ req, res, q, host, ua, kaal, schil, isBot, telBot, viaPad: true }); }
     if (GC.LIVE.has(slug)) { q.set('s', slug); await telBot(ua, 'gc-' + slug); return await GC.gcOp({ req, res, q, host, ua, kaal, schil, leesBody, isBot, viaPad: true }); }
