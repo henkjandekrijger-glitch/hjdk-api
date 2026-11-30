@@ -129,5 +129,281 @@
     "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=why-self-improvement-books-dont-work&concept=1",
     "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-white-elephant-host-1129"
   ],
-  "next_test": "2Decmeasurement;14to21daysafterapprovedpublicationwithenoughdata"
+  "next_test": "2Decmeasurement;14to21daysafterapprovedpublicationwithenoughdata",
+  "additions": [
+    {
+      "observed_at_utc": "2026-11-30T13:31:01.000Z",
+      "round": "morning",
+      "source": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+      "source_observed_at": "2026-11-30T13:23:24.924Z",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-11-30T13:23:24.924Z",
+        "dag": {
+          "meetdag": "2026-11-29",
+          "meetperiode": {
+            "vanaf": "2026-11-29T00:00:00.000Z",
+            "totExclusief": "2026-11-30T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 3,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 2
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 30
+            },
+            "lc": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 5
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 5
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 32,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-29": "gelezen",
+            "bs:klik:2026-11-29": "gelezen",
+            "bs:gosrc:2026-11-29": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-11-28",
+          "meetperiode": {
+            "vanaf": "2026-11-28T00:00:00.000Z",
+            "totExclusief": "2026-11-29T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 8,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 7,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 6
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 2
+                }
+              ],
+              "amazonVerzoeken": 2
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 1
+            }
+          },
+          "amazonVerzoeken": 3,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-28": "gelezen",
+            "bs:klik:2026-11-28": "gelezen",
+            "bs:gosrc:2026-11-28": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "comparison": {
+        "sb": 3,
+        "previous_sb": 8,
+        "lc": 5,
+        "previous_lc": 1,
+        "combined": 8,
+        "previous_combined": 9,
+        "difference": -1,
+        "organic": 1,
+        "previous_organic": 1,
+        "seven_day_average": null,
+        "reason": "No7equalcompleteclosed-daysbaseline; older missingLC remainsunknown."
+      },
+      "goals": {
+        "page_openings_day_2026_12_04": 160,
+        "gap_from_last_closed_day": 152,
+        "amazon_clicks_week_2026_12_06": 10,
+        "verified_amazon_clicks": null,
+        "associates_goal_usd_2026_12_31": 500,
+        "current_associates_commission": null,
+        "kdp_profit_not_overwritten": true
+      },
+      "google": {
+        "source": "https://hjdk-api-henq.vercel.app/api/zicht?op=zoekvragen&site=bookstuffers&dagen=7",
+        "definition": "Stored SearchConsole query-page daily subset; anonymized queries omitted; provider dates not equated with UTC site traffic; dataState all may revise",
+        "daily": [
+          {
+            "dag": "2026-11-25",
+            "zoekvragen": 11,
+            "imp": 11,
+            "kliks": 0
+          },
+          {
+            "dag": "2026-11-26",
+            "zoekvragen": 9,
+            "imp": 9,
+            "kliks": 0
+          },
+          {
+            "dag": "2026-11-27",
+            "zoekvragen": 16,
+            "imp": 19,
+            "kliks": 0
+          },
+          {
+            "dag": "2026-11-28",
+            "zoekvragen": 18,
+            "imp": 23,
+            "kliks": 0
+          },
+          {
+            "dag": "2026-11-29",
+            "zoekvragen": 15,
+            "imp": 18,
+            "kliks": 0
+          }
+        ],
+        "latest_site_cache": {
+          "observed_day": "2026-11-30",
+          "impressions": 87,
+          "clicks": 1,
+          "explicit_period": null,
+          "limit": "ZICHT meet stores g.site and drops g.periode; cannot label87/1 as29Nov daily or subtract57/0."
+        },
+        "lc_query_coverage": null,
+        "index": {
+          "source_date": "2026-11-29",
+          "indexed": 14,
+          "checked": 17,
+          "sitemap": 17
+        }
+      },
+      "ai_panel": {
+        "source_date": "2026-11-30",
+        "sb": {
+          "cited": 0,
+          "successful": 8,
+          "panel": "75c2eb86120adde0"
+        },
+        "lc": {
+          "cited": 0,
+          "successful": 4,
+          "panel": "94af3b369c8c22c9"
+        },
+        "limit": "Question panels differ; not market visibility or traffic."
+      },
+      "pinterest": {
+        "posts": 26,
+        "synced": 19,
+        "pending": 7,
+        "impressions": 222,
+        "saves": 15,
+        "generic_clicks": 5,
+        "organic_outbound_clicks": null,
+        "per_pin_landings": null,
+        "period": null,
+        "delta": null,
+        "source": "Zernio get_post_analytics all26exactproviderIDs",
+        "limits": "Unspecified snapshot window; genericclicks not organic OUTBOUND_CLICK; pending not0. No partial CM statistics or pinuitkomst.",
+        "detail": "2026-11-30-pin-overzicht.md"
+      },
+      "video": {
+        "concepts": 2,
+        "published": 0,
+        "channel_id": null,
+        "source": "https://hjdk-api-henq.vercel.app/api/videomind?project=kdp&vorm=json",
+        "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-lc-one-promise-1129",
+        "blocking": "Existing separate YouTubeTerms decision remains pending; no repeated question."
+      },
+      "commerce": {
+        "raw_amazon_requests": 32,
+        "bs_raw": 30,
+        "lc_raw": 2,
+        "pdf_sales": null,
+        "pdf_checkout": false,
+        "buyer_mail": false,
+        "associates": {
+          "existing_store_id": "yoors01-20",
+          "eligibility": null,
+          "commission": null,
+          "latest_checked_email_date": "2026-11-25T18:29:18Z",
+          "evidence": "Latest relevant search returns automated CreatorRewards report; no explicit reinstatement found after documented19Octclosure. Not proof active. No newtag/account."
+        },
+        "kdp_sales": "Existing KDP report29Nov91.63USDroyalty/26processedorders is separate provisional catalog result, not organic-attributed or commission."
+      },
+      "largest_proven_leak": {
+        "description": "All26historicpinrecords still lack verified organic outbound and per-pin landing join; newbook missing controlled owncontentroute.",
+        "evidence": "26freshproviderreads give genericclicks and noexplicitwindow; existingdiststand onlyunpublishedprofileconcept, no actualper-linkresult. Currentguide has no GiftSwap name.",
+        "action": "Reviewed existing provider tools/repo routes, preserved unknowns; completed weekly book inventory and one exact protected sample. No unsupported conversion calculation.",
+        "hypothesis": "A useful try-first sample on an existing guide can improve observable reader action once approved and measured.",
+        "control": "No other page/modal/account/oldpin changed.",
+        "next_test": "2Dec12:00Curaçao measurement first; content14–21days after true approved publication plus enoughdata."
+      },
+      "performed_changes": [
+        {
+          "status": "concept",
+          "description": "GiftSwap original sample saved and verified200/noindex; CMconceptreadback,metricsnull.",
+          "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-gift-swap-demo-1130"
+        },
+        {
+          "status": "internal",
+          "description": "Weeklyinventory,all26freshsnapshotsanddateddayrecordpreserved. CentralKDPexecutionupdatedafterpersistence."
+        }
+      ],
+      "concepts": [
+        "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-gift-swap-demo-1130",
+        "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=why-self-improvement-books-dont-work&concept=1",
+        "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-white-elephant-host-1129"
+      ],
+      "live_public_changes": [],
+      "lesson": "Publication notice is not retail availability. OneGoogleopeningunchanged and8vs9total show no trafficgrowth;222snapshotimpressions not websitevisitors. Newbookcontentneeds verifiededition and usable ownsample.",
+      "research_reference": "2026-11-30-traffic-onderzoek.md",
+      "weekly_reference": "2026-11-30-nieuwe-boeken.json",
+      "limits": [
+        "No paidRadar,researchloop,ads,budget,email,outreach,Telegram,mainpushorbuild.",
+        "Protectedpreviewreads/scannersnotcountedaspeople.",
+        "No expected100ximprovementguarantee."
+      ]
+    }
+  ]
 }

@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-11-30T13:31:01.000Z",
+  "round": "morning",
+  "project": "kdp",
+  "owner": "kdp-content",
+  "weekly_window": {
+    "from": "2026-11-23T00:00:00Z",
+    "to_exclusive": "2026-11-30T00:00:00Z",
+    "current_day_catchup": true,
+    "older_catchup": "22Nov publication notices checked for recent titles and edition deduplication."
+  },
+  "definition": "KDP publication email confirms publication or republished changes, not a first edition, US delivery, current inventory, sales or organic attribution. Two/week is user cadence, not verified count.",
+  "sources": [
+    "Current OVERDRACHT-KDP.md main SHA9226b7e2ccf03f31f130e998a4fc2b65b808b14d",
+    "https://hjdk-api-henq.vercel.app/api/wtb?op=kdpoverdracht observed30Nov13:26UTC",
+    "Gmail authorized Amazon publication search after2026/11/22 before2026/12/01;23messages,no next page; only operational title/date/status summary retained.",
+    "lib/bs-data.js existing catalog; kdp/bouw/buero_de/kdp.json; kdp/bouw/teens_de/kdp.json; lib/kdpreview.js BOEKEN"
+  ],
+  "books": [
+    {
+      "title": "The Gift Swap Bluff",
+      "author": "Elias Grant",
+      "language": "English",
+      "market": "US",
+      "kdp_setup_id": "4XG3APKQSSJ",
+      "isbn": "9798147252628",
+      "asin": null,
+      "family": "boek-kdp:4XG3APKQSSJ",
+      "family_note": "Provisional identity. Final boek:<ASIN> only after true edition ID verified; never invent it.",
+      "status": "KDP publication confirmed; ASIN/US availability still unverified",
+      "publication_confirmation_utc": "2026-11-30T01:05:44Z",
+      "first_publication_time": null,
+      "previous_status": "29Nov22:11 submitted/in review",
+      "cover": null,
+      "inside_preview": null,
+      "own_destination": "https://stockingbooks.com/white-elephant-gift-ideas",
+      "content": {
+        "status": "concept",
+        "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-gift-swap-demo-1130",
+        "passport": "bookdraft:gift-swap-demo-1130",
+        "delivery": "New original complete two-truths/one-lie warm-up; not a checked book excerpt. No invented cover/buy link/price.",
+        "owner": "kdp-content existing morning round",
+        "approval": null,
+        "public_post_id": null,
+        "next": "Existing distribution round checks edition/cover/US availability; existing article round incorporates only exactly approved text."
+      },
+      "metrics": {
+        "organic_landings": null,
+        "amazon_outbound": null,
+        "sales": null
+      },
+      "limits": [
+        "Public web search via two engines did not identify listing; Amazon robots denied retrieval.",
+        "KDP mail does not supply clear ASIN in parsed body. No tracked email links followed."
+      ]
+    },
+    {
+      "title": "Ich tu nur so, als ob",
+      "author": "David Warrior",
+      "language": "German",
+      "market": "DE",
+      "asin": "B0HSM844T2",
+      "family": "boek:B0HSM844T2",
+      "status": "Published; latest availability in existing source28Nov, not freshly reverified30Nov",
+      "publication_confirmation_utc": "2026-11-22T18:58:03Z",
+      "publication_date_precision": "earliest observed email, not exact first publication; older handover says23Nov, discrepancy retained",
+      "cover": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/main/kdp/bouw/buero_de/voorkant.jpg",
+      "inside_source": "kdp/bouw/buero_de/inhoud.py; metadata kdp.json,102pages",
+      "own_destination": null,
+      "content": {
+        "status": "content gap assigned",
+        "owner": "kdp-content existing article round",
+        "delivery": "Prepare one language-labelled office-gift sample based on actual Büro-Übersetzer; existing site/catalogue route must be verified first. No extra page or channel assumed.",
+        "approval": null,
+        "preview": null,
+        "public_post_id": null,
+        "next_review_round": "2026-11-30T23:41:00-04:00",
+        "delivery_date": null,
+        "capacity_limit": "Review gap in existing article round; produce at most one SB improvement per day. GiftSwap current preview has priority, no promise both German samples delivered tonight."
+      },
+      "metrics": {
+        "organic_landings": null,
+        "amazon_outbound": null,
+        "sales": null
+      }
+    },
+    {
+      "title": "Echt jetzt?!",
+      "author": "Elias Grant",
+      "language": "German",
+      "market": "DE",
+      "family": "boek:B0HSM3KSBN",
+      "family_note": "Verified hardcover identity; paperback linked conceptually by title/author, paperback ASIN still not verified. Editions not counted as separate topics.",
+      "hardcover_asin": "B0HSM3KSBN",
+      "paperback_asin": null,
+      "publication_confirmation": {
+        "paperback": "2026-11-23T00:28:18Z",
+        "hardcover": [
+          "2026-11-22T18:25:04Z",
+          "2026-11-22T22:39:19Z"
+        ]
+      },
+      "status": "Paperback publication notice; existing hardcover ASIN, current availability unverified",
+      "cover_source": "kdp/bouw/teens_de/kindle_cover.jpg (Kindle format, not a verified paperback preview)",
+      "inside_source": "kdp/bouw/teens_de/fakten1.txt..fakten4.txt; kdp.json",
+      "own_destination": null,
+      "content": {
+        "status": "content gap assigned",
+        "owner": "kdp-content existing article round",
+        "delivery": "One verified fact-and-answer sample for German-language gift readers, grouped editions; verify own route and paperback before a buy card.",
+        "approval": null,
+        "preview": null,
+        "public_post_id": null,
+        "next_review_round": "2026-11-30T23:41:00-04:00",
+        "delivery_date": null,
+        "capacity_limit": "Review gap in existing article round; produce at most one SB improvement per day. GiftSwap current preview has priority, no promise both German samples delivered tonight."
+      },
+      "metrics": {
+        "organic_landings": null,
+        "amazon_outbound": null,
+        "sales": null
+      }
+    },
+    {
+      "title": "Moment mal, das stimmt?! Für Männer",
+      "language": "German",
+      "market": "DE",
+      "hardcover_asin": "B0HSLVZT38",
+      "existing_paperback_asin": "B0HRY6CYMD",
+      "family": "boek:B0HRY6CYMD",
+      "status": "Hardcover notice22Nov; new format of existing title, no duplicate new-title count",
+      "publication_confirmation_utc": [
+        "2026-11-22T19:15:39Z",
+        "2026-11-22T22:38:29Z"
+      ],
+      "content": {
+        "status": "edition coverage to verify",
+        "owner": "kdp-content existing article round",
+        "delivery": "Check existing family content and current language-labelled route before extending with a format note.",
+        "preview": null,
+        "approval": null,
+        "public_post_id": null
+      }
+    },
+    {
+      "title": "2027 Vision Board Party Kit for Friends",
+      "language": "English",
+      "market": "US",
+      "asin": null,
+      "family": null,
+      "status": "Built concept per29Novhandover; no KDP concept/publication confirmed",
+      "content": {
+        "status": "idea, not live book",
+        "owner": "KDP book workflow; content review in existing round after edition confirmed",
+        "preview": null,
+        "approval": null,
+        "public_post_id": null
+      }
+    },
+    {
+      "title": "Choose Wisely, Darling",
+      "language": null,
+      "market": null,
+      "asin": null,
+      "family": null,
+      "status": "Calendar candidate only; publication not confirmed in current search",
+      "content": {
+        "status": "to verify, not a new published book",
+        "owner": "Existing KDP book workflow",
+        "preview": null,
+        "approval": null,
+        "public_post_id": null
+      }
+    }
+  ],
+  "existing_titles_with_publication_notices": [
+    "High Blood Pressure Diet Cookbook",
+    "Lean and Green Cookbook for Beginners",
+    "A DBT Workbook for Anxiety Relief",
+    "How to Analyze People with Psychology",
+    "Quantum Physics For Beginners",
+    "Airbnb Business",
+    "The Outdoor Griddle Bible",
+    "Bariatric Diet Cookbook",
+    "PIT BOSS Wood Pellet Grill and Smoker Cookbook",
+    "The Definitive Apocrypha",
+    "Lasting Change Workbook",
+    "Books Of Enoch",
+    "9000 Word Search Puzzle Book for Adults Large Print"
+  ],
+  "existing_title_note": "These titles already exist in catalog. Notices may be updates. No new-title or new-page quota inferred. Publication date/format and existing family coverage remain to verify, old content preserved.",
+  "previous_lesson": "29Nov host concept replaced abstract rules with a usable example; it is untested. Transfer of that design to a book demo is a hypothesis.",
+  "improvement": "A full playable online warm-up before commercial copy, without claiming an unchecked book excerpt.",
+  "hypothesis": "Readers who can try one sample can judge fit before an optional verified book route.",
+  "primary_metric": "confirmed browser reveal action per registered page opening after approved implementation",
+  "control": "Existing gift pages unchanged; observational comparison, no randomized causal claim.",
+  "next_tests": {
+    "delivery": "Preview HTTP200/noindex/read-back done30Nov",
+    "measurement": "2026-12-02T12:00:00-04:00",
+    "content": "14–21days after actual approved publication with sufficient comparable data",
+    "weekly_scan": "2026-12-07 existing morning, or catch-up in next allowed round if incomplete"
+  },
+  "business_prediction": {
+    "ref": "plan:2026-11-30:nieuwe-boeken-content-1130",
+    "id": "60a5079b4802c465e05e",
+    "extra_profit_usd": null,
+    "reason": "No approved live route, linked sales/cost source or performance baseline."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "concept",
+  "observed_at_utc": "2026-11-30T13:31:01.000Z",
+  "proposal": {
+    "id": "kdp-gift-swap-demo-1130",
+    "project": "kdp",
+    "medium": "site",
+    "titel": "The Gift Swap Bluff: speel eerst één ronde",
+    "uitleg": "CONCEPT voor de bestaande StockingBooks-cadeaugids. Amazon-publicatiemail30nov01:05UTC bevestigd; ASIN, omslag/inkijk en Amerikaanse leverbaarheid nog onbekend. Nieuwe eigen demoronde met primaire NASA-bron, geen boekfragment. Geen publicatie of koopknop. Voorstel toont alle copy; echte uitklap-UX volgt pas na akkoord op dit voorstel.",
+    "kosten": "Geen betaalde research of nieuwe media-aanroepen; geen mainpush/build.",
+    "meten": "Antwoordonthulling als browseractie per pagina-opening; Amazon-uitkliks apart. Eerst meetjoin controleren, geen scanner als bezoek.",
+    "stop": "Geen livegang zonder exact akkoord en gecontroleerde boekeditie/route. Geen Kadoly-pin of nieuwe taken.",
+    "items": [
+      {
+        "titel": "Two truths. One very confident lie.",
+        "tekst": "Before the gifts get opened, put the room to the test. Read the three statements below. Everyone chooses A, B, or C before the answer is revealed. One is invented. Your job is to spot it.",
+        "cta": "Choose A, B, or C",
+        "variant": "native",
+        "waarom": "Eerst een bruikbare handeling, daarna het boek. Nieuwe zelfstandige demoronde, geen gecontroleerd fragment uit het boek."
+      },
+      {
+        "titel": "A. The slow spin",
+        "tekst": "Venus takes about 243 Earth days to complete one rotation.",
+        "cta": "My answer is A",
+        "variant": "native",
+        "waarom": "Primaire bron NASA Venus Facts."
+      },
+      {
+        "titel": "B. The backward sunrise",
+        "tekst": "On Venus, the Sun would rise in the west and set in the east.",
+        "cta": "My answer is B",
+        "variant": "native",
+        "waarom": "Primaire bron NASA Venus Facts."
+      },
+      {
+        "titel": "C. The moon count",
+        "tekst": "Venus has two natural moons.",
+        "cta": "My answer is C",
+        "variant": "native",
+        "waarom": "Dit is de bewust verzonnen bewering in het spel; direct corrigeren bij de onthulling."
+      },
+      {
+        "titel": "Lock in your guess",
+        "tekst": "Say your answer out loud, or write A, B, or C on a scrap of paper. Let one person defend their choice. Now read the reveal. This is a warm-up, so there is no prize and no penalty.",
+        "cta": "Reveal the answer",
+        "variant": "native",
+        "waarom": "Ontwerp voor uitklapantwoord; voorstelpagina toont alle copy achter elkaar, geen live interactie of gemeten engagement."
+      },
+      {
+        "titel": "The lie is C",
+        "tekst": "Venus has no natural moons. Its nearby quasi-satellite Zoozve travels around the Sun, so it is not a Venus moon. A and B are true. The rotation figure refers to one turn, not the interval between sunrises.",
+        "cta": "Read the source",
+        "variant": "native",
+        "waarom": "https://science.nasa.gov/venus/venus-facts/ . Houd nuance sidereal rotation en quasi-satellite."
+      },
+      {
+        "titel": "One round down. Ready for the gift swap?",
+        "tekst": "The Gift Swap Bluff by Elias Grant is our own party-game book, built around 36 rounds of unusual facts and invented claims. This new online warm-up illustrates the format. It has not been checked against the final book and is not presented as a book excerpt.",
+        "cta": "Continue to gift ideas",
+        "variant": "native",
+        "waarom": "Voorgestelde eigen bestemming https://stockingbooks.com/white-elephant-gift-ideas . Geen ongeverifieerde Amazonknop, prijs of leverdatum."
+      },
+      {
+        "titel": "Voorstel voor plaatsing",
+        "tekst": "Voeg deze ene speelronde toe aan de bestaande White Elephant Gift Ideas-gids, vóór de boekkeuzes. Geen nieuwe dunne pagina. Maak de boekkaart pas compleet wanneer echte ASIN, omslag/inkijk en Amerikaanse levering zijn gecontroleerd.",
+        "cta": "Bekijk de volledige copy",
+        "variant": "native",
+        "waarom": "Niet live. Nieuw beeld/boekkaart blijft eerst-zien; Kadoly-boekpinstop blijft gelden."
+      },
+      {
+        "titel": "Verwachting en controle",
+        "tekst": "Hypothese: eerst zelf één ronde spelen helpt de lezer beoordelen of dit cadeauboek past. Primaire maat: bevestigde browseractie op antwoordonthulling per geregistreerde pagina-opening. Amazon-uitklik apart; geen gekoppelde verkoopclaim.",
+        "cta": "Toets na akkoord",
+        "variant": "native",
+        "waarom": "Andere cadeaupagina's ongewijzigd als observationele controle. Meetwerking2dec; inhoud14tot21dagen na echte publicatie plus voldoende data."
+      },
+      {
+        "titel": "Toegepaste vorige les",
+        "tekst": "Het hostvoorstel van29nov maakte een abstracte regel concreet met een voorbeeld. Deze versie past dat toe op een nieuw boek: speel eerst een volledige ronde. De eerder getoonde hosttekst is niet live getest; dit is een overdrachtsproef, geen bewezen verbetering.",
+        "cta": "Bewaar als concept",
+        "variant": "native",
+        "waarom": "CMsite/actie vooraf, historischecontentbehouden. Geen betrouwbaar actueel trendalternatief gevonden; niet als trend verzonnen."
+      }
+    ]
+  },
+  "passport": {
+    "id": "bookdraft:gift-swap-demo-1130",
+    "project": "kdp",
+    "medium": "site",
+    "doel": "actie",
+    "status": "concept",
+    "titel": "The Gift Swap Bluff: speel eerst één ronde",
+    "tekst": "Two truths. One very confident lie.\nBefore the gifts get opened, put the room to the test. Read the three statements below. Everyone chooses A, B, or C before the answer is revealed. One is invented. Your job is to spot it.\n\nA. The slow spin\nVenus takes about 243 Earth days to complete one rotation.\n\nB. The backward sunrise\nOn Venus, the Sun would rise in the west and set in the east.\n\nC. The moon count\nVenus has two natural moons.\n\nLock in your guess\nSay your answer out loud, or write A, B, or C on a scrap of paper. Let one person defend their choice. Now read the reveal. This is a warm-up, so there is no prize and no penalty.\n\nThe lie is C\nVenus has no natural moons. Its nearby quasi-satellite Zoozve travels around the Sun, so it is not a Venus moon. A and B are true. The rotation figure refers to one turn, not the interval between sunrises.\n\nOne round down. Ready for the gift swap?\nThe Gift Swap Bluff by Elias Grant is our own party-game book, built around 36 rounds of unusual facts and invented claims. This new online warm-up illustrates the format. It has not been checked against the final book and is not presented as a book excerpt.",
+    "pagina": "https://stockingbooks.com/white-elephant-gift-ideas",
+    "haak": "vraag",
+    "plek": "voorstel eigen speelbare ronde; voorlopige familie boek-kdp:4XG3APKQSSJ, definitief boek:ASIN pas na verificatie",
+    "publiek": "US English gift shoppers and party hosts",
+    "variant": "native"
+  },
+  "checks": {
+    "http": 200,
+    "noindex": true,
+    "cm_status": "concept",
+    "cm_metrics": null
+  },
+  "live": false
+}
