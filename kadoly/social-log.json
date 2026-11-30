@@ -822,9 +822,17 @@
       "tijdvak": "19:45",
       "via": "zernio",
       "zernio_id": "6b083a2d58833ba789e0e2f8",
-      "status": "gepland",
+      "status": "gepubliceerd",
       "bord": "Wonen en decoratie",
-      "code": "gids-tv-20261125"
+      "code": "gids-tv-20261125",
+      "gepubliceerd_op": "2026-11-26T18:45:58.163Z",
+      "post_url": "https://www.pinterest.com/pin/271060471319766759/",
+      "gemeten": "2026-11-30",
+      "vertoningen": 8,
+      "bewaard": 1,
+      "klikken": 0,
+      "publicatie_gecontroleerd": "2026-11-30T17:49:59Z",
+      "meetbeperking": "Platformkliks zijn geen bewezen aankomst of koop. Uitgaande bestemmingslink niet in get_post."
     },
     {
       "tijd": "2026-11-27T18:45:00Z",
@@ -836,9 +844,17 @@
       "tijdvak": "19:45",
       "via": "zernio",
       "zernio_id": "6b083a2d58833ba789e0e2ff",
-      "status": "gepland",
+      "status": "gepubliceerd",
       "bord": "Wonen en decoratie",
-      "code": "gids-planten-20261125"
+      "code": "gids-planten-20261125",
+      "gepubliceerd_op": "2026-11-29T18:45:47.896Z",
+      "post_url": "https://www.pinterest.com/pin/271060471319843401/",
+      "gemeten": "2026-11-30",
+      "vertoningen": 0,
+      "bewaard": 0,
+      "klikken": 0,
+      "publicatie_gecontroleerd": "2026-11-30T17:49:59Z",
+      "meetbeperking": "Platformkliks zijn geen bewezen aankomst of koop. Uitgaande bestemmingslink niet in get_post."
     },
     {
       "tijd": "2026-11-27T09:15:00Z",

@@ -1,5 +1,8 @@
 # Overdracht Kadoly social: Facebook, Instagram, Pinterest
 
+## Groei-nacontrole 30 november middag
+Beide goedgekeurde gids-pins onafhankelijk als gepubliceerd teruggelezen. Social-log noemde ze nog gepland: nu status, echte publicatietijd, openbare pin-URL en gemeten tellers bijgewerkt; oorspronkelijke planvelden blijven behouden. Tv26nov18:45:58UTC:8vertoningen,1save,0gemelde kliks; plant29nov18:45:47UTC:0gemelde vertoningen/kliks, nog geen24uur oud. Geen nieuwe plaatsing, geen vergelijking van verschillende leeftijden als winnaar. Bedoelde gidsbestemmingen met Pinterest-UTM geven200; get_post geeft de echte outboundlink niet terug, dus die blijft onbevestigd. Gegevens: kadoly/groei/2026-11-30-middag.json. Reguliere ochtend1dec, D7tv3dec14:45Curaçao en plant6dec14:45Curaçao. OnO-kanaalcontrole blijft deels open voor accountgebonden betaalde dekking; bestaande specialistische uitvoerders behouden.
+
 Stand 20 nov 2026 15:30 UTC. Geschreven door de chat kadoly-social (account Henkjan) voor wie dit in een ander account oppakt. Henkjan 20 nov: "Ja zet hier zodat delen."
 
 Regie (sinds 23 nov 2026): het groei-account van Kadoly is regisseur van alle organische groei en stuurt deze lus bij via `kadoly/taak-social.md`. Plan: `OVERDRACHT-KADOLY-GROEI.md`, live https://hjdk-api-henq.vercel.app/api/shop?op=groeioverdracht.

@@ -1,0 +1,298 @@
+{
+  "datum": "2026-11-30",
+  "ronde": "middag",
+  "kanaalBewijs": [{"kanaal":"facebook","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"3mandje-events,21echt","eersteOpenStap":"gekwalificeerde organische bronketen tot bevestigde koop ontbreekt"},{"kanaal":"instagram","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"pinterest","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"3Clickmindkliks en2gepubliceerde gids-pins","eersteOpenStap":"gekwalificeerde organische bronketen tot bevestigde koop ontbreekt"},{"kanaal":"tiktok","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"threads","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"x","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"linkedin","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"youtube","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"11winkelkliks","eersteOpenStap":"gekwalificeerde organische bronketen tot bevestigde koop ontbreekt"},{"kanaal":"telegram","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"whatsapp","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"google-business","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"nieuwsbrief","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"bluesky","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"reddit","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"kanaalread zonder events","eersteOpenStap":"bronbereik en aankomst niet bewezen; geen inactief-accountconclusie"},{"kanaal":"gids","bron":"https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7","venster":"cumulatief sinds16nov23:00UTC, geen7dagenbezoekcohort","laatsteBewijs":"1actie,1echt","eersteOpenStap":"gekwalificeerde organische bronketen tot bevestigde koop ontbreekt"}],
+  "gemeten": "2026-11-30T17:49:59Z",
+  "verwacht": {
+    "homeLinks": 10,
+    "publicatieRegistraties": 2,
+    "extraAankopenDag": null,
+    "extraAankopenWeek": null
+  },
+  "links": [
+    {
+      "slug": "gouden-oorbellen",
+      "aantal": 1
+    },
+    {
+      "slug": "gouden-ketting-dames",
+      "aantal": 1
+    },
+    {
+      "slug": "zilveren-ketting",
+      "aantal": 1
+    },
+    {
+      "slug": "parelketting",
+      "aantal": 1
+    },
+    {
+      "slug": "dienblad",
+      "aantal": 1
+    },
+    {
+      "slug": "hanglamp-eettafel",
+      "aantal": 1
+    },
+    {
+      "slug": "herenhorloge",
+      "aantal": 1
+    },
+    {
+      "slug": "tulpenvaas",
+      "aantal": 1
+    },
+    {
+      "slug": "aroma-diffuser",
+      "aantal": 1
+    },
+    {
+      "slug": "wasmand-3-vakken",
+      "aantal": 1
+    }
+  ],
+  "kanalen": {
+    "facebook": {
+      "kliks": 53,
+      "echt": 21,
+      "actie": 2,
+      "mandje": 3
+    },
+    "pinterest": {
+      "kliks": 3
+    },
+    "youtube": {
+      "kliks": 11
+    },
+    "gids": {
+      "kliks": 1952,
+      "echt": 1,
+      "actie": 1
+    }
+  },
+  "kanaalDekking": {
+    "facebook": "gelezen",
+    "instagram": "geen events",
+    "pinterest": "gelezen",
+    "tiktok": "geen events",
+    "threads": "geen events",
+    "x": "geen events",
+    "linkedin": "geen events",
+    "youtube": "gelezen",
+    "telegram": "geen events",
+    "whatsapp": "geen events",
+    "google-business": "geen events",
+    "nieuwsbrief": "geen events",
+    "bluesky": "geen events",
+    "reddit": "geen events",
+    "gids": "gelezen"
+  },
+  "meetbasis": {
+    "dagen": "Dagelijkse linkevents, begrensd door dagen. Vandaag is open.",
+    "kanalenEnPosts": "Cumulatieve Clickmind-events sinds 16 november 23:00 UTC, onafhankelijk van dagen. Geen unieke bezoekers of gezamenlijke cohorten."
+  },
+  "dagdekking": {
+    "2026-11-30": {
+      "status": "gelezen",
+      "leeg": true,
+      "afgesloten": false
+    },
+    "2026-11-29": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-28": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-27": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-26": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-25": {
+      "status": "gelezen",
+      "leeg": true,
+      "afgesloten": true
+    },
+    "2026-11-24": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    }
+  },
+  "pins": [
+    {
+      "id": "6b083a2d58833ba789e0e2f8",
+      "post": {
+        "id": "6b083a2d58833ba789e0e2f8",
+        "status": "published",
+        "content": "Een 65 inch tv heeft bij 16:9 een beeld van ongeveer 144 cm breed. De behuizing en voet komen daar nog bij. Bereken de beeldmaat en een richtlijn voor de meubelbreedte; vergelijk daarna de maten met je eigen tv.",
+        "title": "Tv-meubel voor 65 inch: bereken welke breedte past",
+        "scheduled_for": "2026-11-26T18:45:00.000Z",
+        "timezone": "UTC",
+        "published_at": "2026-11-26T18:45:58.163Z",
+        "media_urls": [
+          "https://go.kadoly.com/api/shop/beeld/dp_1022/g.jpg?s=gids&tk=65%20inch%20tv%3F&u=144%20cm&e=breed%20beeld%20bij%2016%3A9&r=Bereken%20je%20meubelbreedte&g=Zonder%20rand.%20Meet%20ook%20je%20tv-voet%2C%20diepte%20en%20draagvermogen."
+        ],
+        "targets": [
+          {
+            "platform": "pinterest",
+            "account_id": "6afb8a5d86e8bb18f844fc95",
+            "username": "kadolyshop",
+            "status": "published",
+            "post_url": "https://www.pinterest.com/pin/271060471319766759/"
+          }
+        ]
+      },
+      "analytics": {
+        "post_id": "6b083a2d58833ba789e0e2f8",
+        "content": "Een 65 inch tv heeft bij 16:9 een beeld van ongeveer 144 cm breed. De behuizing en voet komen daar nog bij. Bereken de beeldmaat en een richtlijn voor de meubelbreedte; vergelijk daarna de maten met je eigen tv.",
+        "status": "published",
+        "published_at": "2026-11-26T18:45:58.163Z",
+        "sync_status": "synced",
+        "metrics": {
+          "impressions": 8,
+          "reach": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "saves": 1,
+          "clicks": 0,
+          "views": 0,
+          "engagement_rate": 12.5
+        },
+        "platforms": [
+          {
+            "platform": "pinterest",
+            "username": "kadolyshop",
+            "status": "published",
+            "post_url": "https://www.pinterest.com/pin/271060471319766759/",
+            "sync_status": "synced",
+            "metrics": {
+              "impressions": 8,
+              "reach": 0,
+              "likes": 0,
+              "comments": 0,
+              "shares": 0,
+              "saves": 1,
+              "clicks": 0,
+              "views": 0,
+              "engagement_rate": 12.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "6b083a2d58833ba789e0e2ff",
+      "post": {
+        "id": "6b083a2d58833ba789e0e2ff",
+        "status": "published",
+        "content": "Een lege woning of woon je er nog? Vergelijk echte planten en kunstplanten voor home staging. De gids helpt kiezen op plek, maat en onderhoud, met actuele producten en hun beperkingen.",
+        "title": "Planten bij home staging: echt of kunst kiezen",
+        "scheduled_for": "2026-11-29T18:45:00.000Z",
+        "timezone": "UTC",
+        "published_at": "2026-11-29T18:45:47.896Z",
+        "media_urls": [
+          "https://go.kadoly.com/api/shop/beeld/oc_4174003512573953/g.jpg?s=gids&tk=Echt%20of%20kunst%3F&u=Groen%20in%20een%20lege%20woning&e=Kies%20op%20plek%2C%20maat%20en%20onderhoud&r=Bekijk%20de%20plantenkeuze&g=Afgebeeld%3A%20Raphis%20kunstplant%20van%20150%20cm.%20Geen%20eigen%20producttest."
+        ],
+        "targets": [
+          {
+            "platform": "pinterest",
+            "account_id": "6afb8a5d86e8bb18f844fc95",
+            "username": "kadolyshop",
+            "status": "published",
+            "post_url": "https://www.pinterest.com/pin/271060471319843401/"
+          }
+        ]
+      },
+      "analytics": {
+        "post_id": "6b083a2d58833ba789e0e2ff",
+        "content": "Een lege woning of woon je er nog? Vergelijk echte planten en kunstplanten voor home staging. De gids helpt kiezen op plek, maat en onderhoud, met actuele producten en hun beperkingen.",
+        "status": "published",
+        "published_at": "2026-11-29T18:45:47.896Z",
+        "sync_status": "synced",
+        "metrics": {
+          "impressions": 0,
+          "reach": 0,
+          "likes": 0,
+          "comments": 0,
+          "shares": 0,
+          "saves": 0,
+          "clicks": 0,
+          "views": 0,
+          "engagement_rate": 0
+        },
+        "platforms": [
+          {
+            "platform": "pinterest",
+            "username": "kadolyshop",
+            "status": "published",
+            "post_url": "https://www.pinterest.com/pin/271060471319843401/",
+            "sync_status": "synced",
+            "metrics": {
+              "impressions": 0,
+              "reach": 0,
+              "likes": 0,
+              "comments": 0,
+              "shares": 0,
+              "saves": 0,
+              "clicks": 0,
+              "views": 0,
+              "engagement_rate": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "bestemmingen": {
+    "tv": {
+      "url": "https://gids.kadoly.com/tv-meubel-breedte-berekenen?utm_source=pinterest&utm_medium=social&utm_campaign=gids-tv-20261125",
+      "status": 200
+    },
+    "plant": {
+      "url": "https://gids.kadoly.com/planten-home-staging?utm_source=pinterest&utm_medium=social&utm_campaign=gids-planten-20261125",
+      "status": 200
+    },
+    "beperking": "Dit zijn de bedoelde gidsbestemmingen, geen uit Pinterest teruggelezen outboundlinks. Zernio-get_post toont dat veld niet."
+  },
+  "koop": {
+    "betaald": 2,
+    "googleAdsEUR": 75.6,
+    "onbekendeBronEUR": 69.95,
+    "organischBewezen": 0,
+    "werkelijkOrganisch": null
+  },
+  "afweging": [
+    "Bestaande kanaalcontrole en bewijsregistratie afmaken: concrete afwijking2pins nog gepland in log, geen extra publiek of kosten.",
+    "Nieuwe pin of Short publiceren: bestaande specialist doet dit, niet verdubbelen.",
+    "Betaalde accountinstellingen wijzigen: specialistisch eigenaarschap, buiten deze organische ronde."
+  ],
+  "les": "Planning is geen publicatie. Bevestigde platformstatus en daadwerkelijk publicatiemoment terugzetten in hetzelfde social-log voorkomt achterhaalde planning.",
+  "volgendeToets": "1dec05:43Curaçao reguliere ochtend; plantenpin dan op vergelijkbare24u-leeftijd toetsen. TvD7op3dec14:45Curaçao, plantD7op6dec14:45Curaçao. GidsD7op7dec05:43Curaçao.",
+  "dekking": {
+    "paid": "Google en Pinterest specialistische rapporten gelezen, geen eigen volledige advertentieaccountcontrole of bevestigde kanaal-CPA.",
+    "pinKlikTotKoop": "onbekend",
+    "pushmelding": "niet onafhankelijk bevestigd",
+    "mobieleVisueleControle": "niet uitgevoerd"
+  },
+  "kosten": {
+    "nieuweDienstenEUR": 0,
+    "bouw": null,
+    "model": null
+  },
+  "bronnen": [
+    "https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7",
+    "https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=bij&project=kadoly",
+    "https://gids.kadoly.com/#gidsen"
+  ]
+}
