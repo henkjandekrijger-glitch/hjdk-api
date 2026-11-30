@@ -47,6 +47,6 @@ const h2 = voorstelHtml(a2);
 ok(/Na te gaan door de winkel: 3 producten/.test(h2) && /<b>Mica<\/b> \(2\)/.test(h2) && /geen ander merk met dit begin/.test(h2) && /7 \/ 1/.test(h2) && !/—|–/.test(h2), 'pagina toont de lijst met code, aanwijzing en vertoningen');
 ok(!/Na te gaan door de winkel/.test(voorstelHtml({ ...a2, merk: { teCorrigeren: 0, rijen: [] } })), 'oude bewaarde stand zonder lijst geeft geen fout');
 
-const veldcheck = vergelijkFeedVelden(leesFeed('<item><g:id>z</g:id><g:price>12.00 EUR</g:price><g:availability>in stock</g:availability></item><item><g:id>y</g:id><g:price>12 USD</g:price><g:availability>backorder</g:availability></item>'), [{id:'z',p:12,vr:false,lt:4},{id:'y',p:12}]);
-ok(veldcheck.steekproef === 2 && veldcheck.samenvatting.prijs.gelijk === 1 && veldcheck.samenvatting.prijs.onbekend === 1, 'vergelijk alleen geldige EUR-basisprijs');
+const veldcheck = vergelijkFeedVelden(leesFeed('<item><g:id>z</g:id><g:price>12.00 EUR</g:price><g:availability>in stock</g:availability></item><item><g:id>y</g:id><g:price>12 USD</g:price><g:availability>backorder</g:availability></item>'), [{id:'z',p:5.55,vk:6.45,vr:false,lt:4},{id:'y',p:12}]);
+ok(veldcheck.steekproef === 2 && veldcheck.samenvatting.prijs.gelijk === 1 && veldcheck.samenvatting.prijs.onbekend === 1, 'vergelijk alleen geldige EUR-prijs inclusief winkelverzending');
 ok(veldcheck.samenvatting.voorraad.verschil === 1 && veldcheck.samenvatting.voorraad.onbekend === 1 && veldcheck.samenvatting.levertijd.onbekend === 2, 'voorraadverschil en onbekende levertijd');
