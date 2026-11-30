@@ -251,6 +251,11 @@ export default async function handler(req, res) {
   // AI Gateway via OIDC: Vercel geeft het token per verzoek in een kop (lib/ai.js leest VERCEL_OIDC_TOKEN)
   const oidc = req.headers['x-vercel-oidc-token']; if (oidc) process.env.VERCEL_OIDC_TOKEN = String(oidc);
   try {
+    if (op==='koopadvies' || (op==='dpagina' && q('p')==='koopadvies')) {
+      const {koopOverzicht}=await import('../lib/wam-koopvraag.js');
+      res.setHeader('content-type','text/html; charset=utf-8');res.setHeader('cache-control','public,max-age=300');
+      return res.status(200).send(koopOverzicht());
+    }
     if (DOS.OPS.has(op)) return await DOS.handel(op, req, res, { q, beschermd: beschermd(host) && beschermd(String(req.headers.host || '').toLowerCase()), body: async () => leesBody(req) }); // async: de dossier-ops doen c.body().catch(), op een gewoon object gooide dat een fout en telde niets (26 nov 2026) // dossiersite (lib/wam-dossier.js)
     if (op === 'pagina') {
       const ua = String(req.headers['user-agent'] || ''); const land = String(req.headers['x-vercel-ip-country'] || '').toUpperCase().slice(0, 2);
