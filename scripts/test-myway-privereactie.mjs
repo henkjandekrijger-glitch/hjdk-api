@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {kiesAdvertentieIngang, lokaleThemas} from '../lib/myway-advertentie-ingang.js';
 import {agentActie,lokaleAntwoordlink} from '../lib/sealed-agent.js';
 import {gwKaart,gwStatusPagina,gwStap} from '../lib/sealed-gw.js';
 import {lokaleStap} from '../lib/myway-propeller.js';
@@ -17,7 +18,7 @@ const kv={get:async k=>structuredClone(rows.get(k)),set:async(k,v)=>rows.set(k,s
     if(rows.get(key)!==JSON.parse(id))return 0;rows.delete(key);return 1;
   }
   if(op==='EVAL' && script.includes('myway:lokale-stap')){
-    const [,once,key,all,country]=args;if(rows.has(once))return 0;rows.set(once,1);
+    const [,once,key,,,all,country]=args;if(rows.has(once))return 0;rows.set(once,1);
     for(const fld of [all,country])hashes.set(key+fld,(hashes.get(key+fld)||0)+1);return 1;
   }
   if(op==='SET'){if(!rows.has(script))rows.set(script,JSON.parse(args[0]));return 'OK';}
@@ -74,4 +75,37 @@ assert.equal(revised.concept.tekst,wijzig.tekst);assert.equal(revised.herzienSta
 assert.ok(!JSON.stringify(await kv.get('gw:s:'+draft.sid)).includes('twaalf bureaus'));
 const back=await gwStap(kv,{actie:'hervat',sid:draft.sid},req);assert.equal(back.concept.tekst,wijzig.tekst);
 assert.equal((await gwStap(kv,wijzig,req,{universeel:true})).ok,false);
+// Only the shown question enters the transcript. Neither a click nor a preview
+// contributes a visitor answer or campaign use. A typed correction can override the ad.
+const preview = {...ad, creative:'27846542', click:'', proefArm:'advertentie', ingang:'advertentie'};
+assert.equal(kiesAdvertentieIngang(preview,'en',lokaleThemas),null);
+assert.equal(kiesAdvertentieIngang({...ad,utm:'direct'},'en',lokaleThemas),null);
+assert.equal(kiesAdvertentieIngang({...ad,creative:'1'},'en',lokaleThemas),null);
+assert.equal(kiesAdvertentieIngang(ad,'nl',lokaleThemas),null);
+for (const [id,serie] of Object.entries(lokaleThemas)) {
+  for (let i=0;i<8;i++) {
+    const context={...ad,campaign:id,creative:String(serie.eerste+i)};
+    assert.deepEqual(kiesAdvertentieIngang(context,'en',lokaleThemas),kiesAdvertentieIngang(context,'en',lokaleThemas));
+    assert.equal(kiesAdvertentieIngang(context,'en',lokaleThemas,'advertentie').aanbod,i>=4);
+  }
+}
+const groepen = Array.from({length:512},(_,i)=>kiesAdvertentieIngang({...ad,click:'example_click_'+i},'en',lokaleThemas).arm);
+assert.ok(groepen.filter(x=>x==='advertentie').length>200 && groepen.filter(x=>x==='algemeen').length>200);
+const nBetaald = hashes.size;
+const proefBeurt = (ctx, extra) => gwStap(kv,{taal:'en',proef:true,ctx,...extra},req,{universeel:true});
+const keuzeCap = await proefBeurt(preview,{keuze:['Next week']});
+assert.match(keuzeCap.vraag,/What work can you take on/);
+const capS = await kv.get('gw:s:'+keuzeCap.sid);
+assert.equal(capS.kaart.richting,'heeft');
+assert.deepEqual(capS.stappen.slice(0,2).map(x=>[x.wie,x.zei]),[['chat','When can you take on new work?'],['bezoeker','Next week']]);
+const control = await proefBeurt({...preview,ingang:'algemeen',proefArm:'algemeen'},{keuze:['I need a supplier']});
+assert.equal(control.vraag,'What do you need supplied?');
+const omslag = await proefBeurt({...preview,andereStart:true},{keuze:['I need a supplier']});
+assert.equal(omslag.vraag,'What do you need supplied?');
+assert.equal((await kv.get('gw:s:'+omslag.sid)).stappen[0].wie,'bezoeker');
+const vrij = await proefBeurt(preview,{tekst:'Actually we are buying desks for our office.'});
+assert.equal(vrij.concept.tekst,'Actually we are buying desks for our office.');
+assert.equal((await kv.get('gw:s:'+vrij.sid)).stappen.filter(x=>x.wie==='bezoeker').length,1);
+assert.equal(hashes.size,nBetaald);
+console.log('PASS all sixteen ad contexts, stable A/B split, neutral control, user correction and isolated previews.');
 console.log('PASS private original card, email replay, alternative chat time, quantities 12/8/4, owner controls, expiry/revocation, local funnel deduplication and QA isolation.');
