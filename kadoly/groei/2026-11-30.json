@@ -1,0 +1,283 @@
+{
+  "datum": "2026-11-30",
+  "pins": [{"id":"6b083a2d58833ba789e0e2f8","status":"published","published_at":"2026-11-26T18:45:58.163Z","url":"https://www.pinterest.com/pin/271060471319766759/","metrics":{"impressions":8,"saves":1,"clicks":0},"sync_status":"synced"},{"id":"6b083a2d58833ba789e0e2ff","status":"published","published_at":"2026-11-29T18:45:47.896Z","url":"https://www.pinterest.com/pin/271060471319843401/","metrics":{"impressions":0,"saves":0,"clicks":0},"sync_status":"synced"}],
+  "familie": "kadoly-organisch-ontdekking",
+  "gemeten": "2026-11-30T09:43:36Z",
+  "doelversie": "bestaand-2e0896bd899a7eff4edf",
+  "periodeKoop": {
+    "van": "2026-11-23T04:00:00Z",
+    "tot": "2026-11-30T04:00:00Z",
+    "betaald": 2,
+    "bedragen": [
+      75.6,
+      69.95
+    ],
+    "bronnen": [
+      "google-ads",
+      "onbekend"
+    ],
+    "organischBewezen": 0,
+    "werkelijkOrganisch": null,
+    "letOp": "Geen bestellingstotalen bij organische opbrengst optellen. Google-app is geen bewijs van organische bron."
+  },
+  "kanalenSinds16nov": {
+    "facebook": {
+      "kliks": 53,
+      "echt": 21,
+      "actie": 2,
+      "mandje": 3
+    },
+    "pinterest": {
+      "kliks": 3
+    },
+    "youtube": {
+      "kliks": 11
+    },
+    "gids": {
+      "kliks": 1757,
+      "echt": 1,
+      "actie": 1
+    }
+  },
+  "utcWeekTellingen": {
+    "week": {
+      "dagen": 7,
+      "gelezen": 7,
+      "som": {
+        "fb|voorbeeld": 105,
+        "fb|uit": 20,
+        "ig|profiel": 2,
+        "tt|profiel": 2,
+        "yt|gids": 2,
+        "yt|uit": 11,
+        "yt|profiel": 5,
+        "yt|hoek": 5
+      }
+    },
+    "vorig": {
+      "dagen": 7,
+      "gelezen": 7,
+      "som": {
+        "fb|profiel": 1,
+        "fb|voorbeeld": 184,
+        "fb|uit": 36,
+        "pin|uit": 4,
+        "pin|voorbeeld": 4
+      }
+    }
+  },
+  "dagdekking": {
+    "2026-11-30": {
+      "status": "gelezen",
+      "leeg": true,
+      "afgesloten": false
+    },
+    "2026-11-29": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-28": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-27": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-26": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-25": {
+      "status": "gelezen",
+      "leeg": true,
+      "afgesloten": true
+    },
+    "2026-11-24": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-23": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-22": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-21": {
+      "status": "gelezen",
+      "leeg": true,
+      "afgesloten": true
+    },
+    "2026-11-20": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-19": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-18": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-17": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-16": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    }
+  },
+  "google": {
+    "status": "beschrijvend",
+    "voor": 0,
+    "na": 0,
+    "verschil": 0,
+    "procent": null,
+    "eenheid": "klikken",
+    "vertoningen": {
+      "voor": 2,
+      "na": 6,
+      "verschil": 4,
+      "procent": 200
+    },
+    "klikken": {
+      "voor": 0,
+      "na": 0,
+      "verschil": 0,
+      "procent": null
+    },
+    "voorPeriode": [
+      "2026-11-14",
+      "2026-11-20"
+    ],
+    "naPeriode": [
+      "2026-11-21",
+      "2026-11-27"
+    ],
+    "reden": "Niet-overlappende weken. Dit bewijst geen oorzakelijk optimalisatie-effect."
+  },
+  "indexInspectie": {
+    "dag": "2026-11-29",
+    "inSitemap": 100,
+    "bekeken": 100,
+    "geindexeerd": 6
+  },
+  "sitemapLive": {
+    "urls": 96,
+    "gezien": "2026-11-30T09:43:36Z",
+    "verschil": "Inspectie van29nov betrof100 URLs, actuele sitemap96. Geen verse volledige inspectie uitgevoerd."
+  },
+  "ai": {
+    "status": "panelmeting",
+    "model": "perplexity/sonar",
+    "panel": "fc590a7f69780fdf",
+    "dag": "2026-11-30",
+    "geslaagd": 8,
+    "geciteerd": 0,
+    "rate": 0,
+    "reden": "Vast Perplexity-panel, geen marktbrede AI-zichtbaarheid.",
+    "fouten": []
+  },
+  "koopcontrole": {
+    "feed": 26,
+    "binnen7dagen": 2,
+    "buiten7dagen": 24,
+    "afgekapt": false,
+    "interpretatie": "Ruwe herhaalbare events zijn geen unieke funnelcohort of betaalconversie."
+  },
+  "keuze": [
+    {
+      "actie": "Ontbrekende homepage-ontsluiting herstellen",
+      "waarde": "10 al gepubliceerde gidsen rechtstreeks bereikbaar",
+      "zekerheid": "Technisch hoog; extra aankopen onbekend",
+      "kosten": "bestaande code, geen nieuwe dienst, één push beoogd"
+    },
+    {
+      "actie": "Nieuwe gidscontent produceren",
+      "waarde": "Extra publicatie terwijl indexdekking zwak is",
+      "zekerheid": "Laag; bestaande gidsronde werkt al aan hanglampmaat",
+      "kosten": "meer tekst, mogelijk duplicatie"
+    },
+    {
+      "actie": "Via winkel/checkout meer kopers bereiken",
+      "waarde": "Mogelijk dichter bij omzet",
+      "zekerheid": "Specialist bewijst winkelmandcorrectie en onderzoekt Ads-conversie-export",
+      "kosten": "accountgebonden werk buiten deze rol; niet overnemen"
+    }
+  ],
+  "voorafLessen": [
+    {
+      "regel": "Ruwe redirects zijn geen echte bezoekers",
+      "bewijs": "Eigen gidsketen1757ruw tegenover1echt",
+      "scope": "Geen koopperspectief afleiden uit scans of bots"
+    },
+    {
+      "regel": "Nieuwe modules kunnen bestaande navigatie/telling missen",
+      "bewijs": "28nov14slugsroute hersteld; nu10nieuwe homepagelinks ontbreken",
+      "scope": "Module-integratie toetsen; geen groeiles"
+    },
+    {
+      "regel": "Indexering en vindbare links eerst",
+      "bewijs": "ZICHT6/100inspectie29nov; Google Search Central gewone links",
+      "scope": "Hypothese over organische uitkomst, elders niet causaal bewezen"
+    }
+  ],
+  "centraleLessenIndex": "Lege onolessen-uitkomst; bovenstaande bewijzen zijn afzonderlijke bronnen, geen drie door de centrale index bevestigde lessen.",
+  "levering": {
+    "slugs": [
+      "gouden-oorbellen",
+      "gouden-ketting-dames",
+      "zilveren-ketting",
+      "parelketting",
+      "dienblad",
+      "hanglamp-eettafel",
+      "herenhorloge",
+      "tulpenvaas",
+      "aroma-diffuser",
+      "wasmand-3-vakken"
+    ],
+    "homepagelinksVoor": 0,
+    "verwacht": 10,
+    "eersteAcht": "behouden",
+    "controle": "scripts/test-gids-zoekmeting.mjs: echte homepage-SSR, navlinks, titel, volgorde, telling en geen dubbels; geen live events"
+  },
+  "verwachting": {
+    "dag": null,
+    "week": null,
+    "eenheid": "extra bevestigde organische aankopen",
+    "reden": "Ontbrekende koop- en gekwalificeerde brondekking",
+    "meetmoment": "2026-12-07T09:43:00Z",
+    "regel": "Technisch10/10, D7index/bronbezoek/productklik. Geen causale claim uit voor/na."
+  },
+  "volgendeRonde": "Bestaande middagronde: live links hercontroleren, reeds geplande sociallevering en gidsprioriteiten opvolgen; geen dubbele publicatie.",
+  "middelen": {
+    "extraDienstenEUR": 0,
+    "bouwkosten": null,
+    "modelKosten": null,
+    "pushmeldingen": "niet onafhankelijk bevestigd"
+  },
+  "bronnen": [
+    "https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=15",
+    "https://hjdk-api-henq.vercel.app/api/gids?op=groei&f=json",
+    "https://hjdk-api-henq.vercel.app/api/zicht?op=stand&site=kadolygids",
+    "https://gids.kadoly.com/",
+    "https://gids.kadoly.com/sitemap.xml",
+    "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+  ]
+}

@@ -47,6 +47,25 @@ const imports=[];
 const module=new vm.SourceTextModule(code,{context,importModuleDynamically:async name=>{imports.push(name);if(name==='../lib/openaifeed.js'){const m=synth(openaifeed);await m.link(()=>{});await m.evaluate();return m;}throw Error('Geen externe modules in routeproef');}});await module.link(name=>{assert.ok(stubs[name],name);return synth(stubs[name]);});await module.evaluate();
 async function render(query,host='gids.kadoly.com',opt={}){let body='',status=200;const headers={};const res={setHeader:(k,v)=>headers[k]=v,status(n){status=n;return this;},send(x){body=x;return this;},json(x){body=x;return this;},end(){return this;}};await module.namespace.default({url:'/api/gids?'+query,method:'GET',headers:{host,'user-agent':opt.ua||'render-test-bot'}},res);assert.equal(status,opt.status||200,typeof body==='string'?body.slice(0,200):JSON.stringify(body));if(typeof body==='string'&&body.includes('<html')){assert.equal((body.match(/<h1[ >]/g)||[]).length,1);for(const match of body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(match[1]);}return {body,headers};}
 
+// De server-HTML bevat alle zoekgidsen in de bestaande uitklaplijst, ook zonder JavaScript.
+const homeHtml=(await render('')).body;
+const section=homeHtml.match(/<section[^>]*aria-labelledby="gidsen"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert.ok(section, 'bestaande Gidsenlijst aanwezig');
+const homeLinks=ontdekking.gidsOntdekking(section,'https://gids.kadoly.com/').gidsLinks;
+for(const slug of [...zoek.NIEUW_SLUGS,...zoek.BOL_SLUGS]) {
+  const found=homeLinks.filter(x=>x.url==='https://gids.kadoly.com/'+slug);
+  assert.equal(found.length,1,slug+' één gewone homepagelink');
+  assert.equal(found[0].volgbaar,true,slug+' volgbaar');
+  assert.equal(found[0].tekst,(zoek.nieuweGids(slug)||zoek.bolGids(slug)).h1+' →',slug+' beschrijvende titel');
+}
+const legacy=gidsen.GIDS_IDS.filter(id=>gidsen.GIDSEN[id].keuze.some(k=>catalog.some(i=>i.id===k.pid&&i.vr!==false)));
+assert.deepEqual(homeLinks.slice(0,8).map(x=>new URL(x.url).pathname),legacy.slice(0,8).map(id=>'/'+gidsen.GIDSEN[id].slug),'eerste acht gidsen ongewijzigd');
+assert.equal(new Set(homeLinks.map(x=>x.url)).size,homeLinks.length,'geen dubbele gidslinks');
+assert.ok(section.includes('Toon alle '+homeLinks.length+' gidsen'),'teller omvat alle gidslinks');
+assert.ok(section.includes('<details class="si-meer">'),'bestaande rustige uitklapvorm blijft');
+assert.ok(!/<meta[^>]+(?:name="robots"[^>]+content="[^"]*noindex|content="[^"]*noindex[^>]+name="robots")/i.test(homeHtml),'homepage indexeerbaar');
+console.log('ok homepage: tien nieuwe gidslinks, titels, volgorde, telling en uitklapvorm; echte SSR');
+
 // De echte tellerroute, met alleen een lokale fake-KV. Geen live signalen of netwerkverkeer.
 for (const slug of [...zoek.NIEUW_SLUGS, ...zoek.BOL_SLUGS, ...Object.keys(zoek.SCHERP)]) {
   kvCalls.length=0;
