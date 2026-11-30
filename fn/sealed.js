@@ -185,7 +185,7 @@ export default async function handler(req, res) {
   }
   if (op === 'gwpagina') { // dezelfde pagina op de beschermde host, om te bekijken zonder de rewrite van sealedintent.com
     const t = GW_TALEN.includes(q.get('taal')) ? q.get('taal') : 'nl';
-    return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(t, { geo: geoUit(req), open: await openPills(kv, t) }), 'private, no-store', t, 'noindex, nofollow');
+    return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(t, { geo: geoUit(req), zoek:q, open: q.get('voor')==='bedrijf' ? [] : await openPills(kv, t) }), 'private, no-store', t, 'noindex, nofollow');
   }
   if (['intent','partij','receipt','withdraw','renew','plausible'].includes(op)) {
     if(req.method!=='POST')return stuur(res,405,'application/json','{"ok":false}','no-store');
@@ -312,7 +312,7 @@ export default async function handler(req, res) {
   if (info) return stuur(res, 200, 'text/html; charset=utf-8', renderChatPage(taal, null, { ...chatOpts, pagina: info, links: infoLinks(taal, slug) }), 'public, max-age=60, s-maxage=300', taal);
   if (slug === 'start' && taal === 'nl' && q.get('proef') === 'deelvoorstel') return stuur(res, 200, 'text/html; charset=utf-8', gwDeelvoorstelProef(q), 'private, no-store', taal, 'noindex, nofollow');
   if (slug === 'start' && taal === 'nl' && q.get('proef') === 'voorstellen') return stuur(res, 200, 'text/html; charset=utf-8', gwVoorstelProef(q.get('weeg')), 'private, no-store', taal, 'noindex, nofollow');
-  if (slug === 'start' && GW_TALEN.includes(taal)) return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(taal, { geo: geoUit(req), open: await openPills(kv, taal), growthScript: GROWTH_SCRIPT }), 'private, no-store', taal, 'noindex, follow');
+  if (slug === 'start' && GW_TALEN.includes(taal)) return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(taal, { geo: geoUit(req), zoek:q, open: q.get('voor')==='bedrijf' ? [] : await openPills(kv, taal), growthScript: GROWTH_SCRIPT }), 'private, no-store', taal, 'noindex, follow');
   if (slug === 'k' && GW_TALEN.includes(taal)) return stuur(res, 200, 'text/html; charset=utf-8', gwStatusPagina(taal, await gwKaart(kv, q.get('i'), q.get('s'))), 'private, no-store', taal, 'noindex, nofollow');
   if (slug === 'gesprek') return stuur(res, 200, 'text/html; charset=utf-8', renderThreadPage(taal), 'private, no-store', taal, 'noindex, nofollow');
   if (slug === 'manage') return stuur(res, 200, 'text/html; charset=utf-8', renderManagePage(taal), 'private, no-store', taal, 'noindex, nofollow');
