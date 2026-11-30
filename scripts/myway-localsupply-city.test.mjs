@@ -33,6 +33,7 @@ const records=[
  {...base,id:'incomplete',kwaliteit:{bevestigd:true,gereed:false}},
  {...base,id:'expired',expires:'2020-01-01T00:00:00Z'},
  {...base,id:'nomail'},
+ {...base,id:'missingplace',kaart:{richting:'zoekt'},businessCity:'Cambridge, UK'},
  {...base,id:'ambiguous',kaart:{richting:'zoekt',waar:'Cambridge'},businessCity:'Cambridge, UK'},
  {...base,id:'corrected',kaart:{richting:'zoekt',waar:'London, UK'},businessCity:'Cambridge, UK'},
  {...base,id:'offer',kaart:{richting:'biedt',waar:'Cambridge, UK'}}
@@ -41,4 +42,4 @@ const kv={raw:async()=>records.map(r=>r.id),mget:async()=>records,
  get:async k=>k.startsWith('gw:km:')?(k.endsWith('nomail')?null:{mail:'fixture@example.test'}):[]};
 const eligible=await run(kv,localSupplyCity);
 assert.deepEqual(eligible.map(r=>[r.id,r.city]),[['cambridge','Cambridge, UK'],['annarbor','Ann Arbor, Michigan']]);
-console.log('PASS: 16 place cases; real eligibility loop admits 2 valid records and excludes 9 unsafe/incomplete records.');
+console.log('PASS: 16 place cases; real eligibility loop admits 2 valid records and excludes 10 unsafe/incomplete records.');
