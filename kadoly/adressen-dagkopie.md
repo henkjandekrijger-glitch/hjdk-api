@@ -4,6 +4,16 @@ Henkjan, 28 nov 2026: "adressen campagne die start iedere dag opnieuw vers met g
 
 De geplande taak "Kadoly adressen dagkopie" voert dit elke dag om 07:17 Nederlandse tijd uit (voor het dagvenster van 08:00). Verander de werkwijze hier, niet in de geplande taak. Chatnaam op het dashboard: `kadoly-adressen`.
 
+## Kadoly-abonnees vanaf 30 november 2026
+
+Henkjan rolt Samen sparen op dinsdag 1 december uit. De afzonderlijke uitkomst voor deze bestaande ronde is minstens 1.000 actieve, unieke, bevestigde Kadoly-e-mailabonnees op 31 december. Registreer de dagstand van `/api/gids?op=nbstand` en het verschil na afmeldingen. Tel eigen QA, dubbele adressen, push, losse winactie-adressen en spaarkaarten apart. Voor beoordeling per bron vereist een bevestiging een match met de oorspronkelijke campagne. Bewaar alleen totalen in de rapportage.
+
+Deze instructie heeft voorrang op sturen op ruwe adressen in de bodtrap hieronder. Behoud de bestaande limieten, einddatum en zone-uitsluitingen. Verhoog geen bod of budget vanwege een ontbrekende bevestiging. Controleer vóór levering de juiste NL-landing, duidelijke opt-in, actuele belofte en of de flow de inschrijving, bevestiging en bron apart registreert. Bij een fout of onbewezen route geen nieuwe zegelkopie starten. De proef met drie startzegels en de publieke uitrol zijn verschillende toestanden. Voor nieuwe uitrolclaims wachten op bevestiging van Henkjan dat zijn product, voorwaarden en inwisselroute live werken.
+
+Beoordeel ontvangen adressen, unieke nieuwe bevestigingen, afmeldingen en werkelijke kosten afzonderlijk op 24 uur, 72 uur en D7. Alleen gematchte nieuwe bevestigingen zijn de noemer voor kosten per nieuwe abonnee. Als die ontbreken, noteer onbekend en schaal niet op. De bestaande $0,05-doelwaarde geldt per adres. Druk haar niet als gerealiseerde prijs per bevestigde abonnee uit. Houd het bestaande budget voor deze lijnen gescheiden van Pinterest.
+
+Gebruik bij de eerstvolgende bestaande zegelproef de belofte ‘Jouw 3 zegels staan klaar’ uitsluitend als de drie zegels direct na de beschreven stap aantoonbaar worden toegekend. Deze kop had 4 adresregistraties bij 320 bezoeken tegenover 2/227, 0/116 en 0/117 bij de andere koppen. Dat is voorselectie op adressen. Leg vóór levering één kopvariant vast, houd beeld, doelgroep, plaatsingen, tijdvenster, knop en aanbod gelijk. Vergelijk nieuwe bevestigde abonnees per 100 externe landingen en gematchte uitgaven per bevestiging. Bij minder bevestigingen per landing op gelijke leeftijd of ontoereikende blootstelling geen voorkeursstatus. Gebruik winactie en zegels als afzonderlijke cohorten, ook wanneer hetzelfde adres via beide terugkomt.
+
 ## Lijnen
 
 Een lijn is een soort adrescampagne op PropellerAds (NL, iPhone, In-Page). Elke lijn heeft per dag precies één lopende campagne: de kopie van vandaag.
