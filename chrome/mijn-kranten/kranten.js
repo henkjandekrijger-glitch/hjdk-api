@@ -28,27 +28,47 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
   return true;
 });
 function zichtbaarArtikel(){
-  const title=document.querySelector('h1')?.innerText?.trim();
-  if(!title)return '';
-  // A blocking consent or subscription dialog requires interaction at the publisher.
-  const visible=e=>e.checkVisibility?e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}):e.getClientRects().length>0;
-  if([...document.querySelectorAll('dialog[open],[aria-modal=true],[id*=paywall i],[class*=paywall-overlay i]')].some(e=>visible(e)&&e.getBoundingClientRect().height>60))return '';
-  const root=document.querySelector('[itemprop=articleBody]')||document.querySelector('h1')?.closest('article')||document.querySelector('main')||document.querySelector('article');
-  if(!root)return '';
-  const blocks=[...root.querySelectorAll('p')].filter(p=>{
-    if(!visible(p)||p.closest('aside,nav,footer,form,[hidden],[aria-hidden=true],[inert],[role=dialog],[class*=recommend i],[class*=related i]'))return false;
-    const box=p.getBoundingClientRect();
-    if(box.width<70||box.height<8)return false;
-    for(let a=p;a&&a!==document.documentElement;a=a.parentElement){
-      const css=getComputedStyle(a),clip=a.getBoundingClientRect();
-      if(css.visibility==='hidden'||Number(css.opacity)<.1||css.display==='none')return false;
-      if(['hidden','clip'].includes(css.overflowY)&&box.bottom>clip.bottom+2)return false;
+  if (document.readyState !== 'complete') return '';
+  const title = document.querySelector('h1');
+  if (!title?.innerText.trim()) return '';
+  const visible = el => el.checkVisibility
+    ? el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})
+    : el.getClientRects().length > 0;
+  const overlays = document.querySelectorAll('dialog[open],[aria-modal=true],[id*=paywall i],[class*=paywall-overlay i]');
+  if ([...overlays].some(el => visible(el) && el.getBoundingClientRect().height > 60)) return '';
+
+  const article = title.closest('article') || document.querySelector('article');
+  const body = document.querySelector('[itemprop=articleBody]') || article;
+  if (!body) return '';
+  const excluded = 'aside,nav,footer,form,[hidden],[aria-hidden=true],[inert],[role=dialog],[class*=recommend i],[class*=related i]';
+  const readable = el => {
+    if (!visible(el) || el.closest(excluded)) return false;
+    const box = el.getBoundingClientRect();
+    if (!box.width || !box.height) return false;
+    for (let a = el; a && a !== document.documentElement; a = a.parentElement) {
+      const css = getComputedStyle(a), clip = a.getBoundingClientRect();
+      if (css.visibility === 'hidden' || Number(css.opacity) < .1 || css.display === 'none') return false;
+      if (['hidden','clip'].includes(css.overflowY) && box.bottom > clip.bottom + 2) return false;
     }
     return true;
-  }).map(p=>p.innerText.trim()).filter(t=>t.length>35);
-  const body=[...new Set(blocks)].join('\n\n').slice(0,20000);
-  if(body.length<420 || /log in om (verder|dit artikel)|neem een abonnement om (verder|dit artikel)|abonneer om (verder|dit artikel)/i.test(body))return '';
-  return body;
+  };
+  const selector = 'p,h2,h3,h4,li,blockquote';
+  const parts = [...body.querySelectorAll(selector)]
+    .filter(el => !el.querySelector(selector) && readable(el))
+    .map(el => el.innerText.trim()).filter(Boolean);
+  const text = parts.join('\n\n');
+  if (text.length < 45 || new TextEncoder().encode(text).length > 256*1024 ||
+      /log in om (verder|dit artikel)|neem een abonnement om (verder|dit artikel)|abonneer om (verder|dit artikel)|(?:subscribe|sign in|log in) to (?:continue|read)/i.test(text)) return '';
+
+  const photos = (article || body).querySelectorAll('figure img,[itemprop=image] img,img[itemprop=image]');
+  const photo = [...photos].find(img => /^https:\/\//i.test(img.currentSrc || img.src) &&
+    Math.max(img.naturalWidth, img.width) >= 320 && readable(img));
+  const beeld = photo ? {
+    url: photo.currentSrc || photo.src,
+    alt: photo.alt || '',
+    bijschrift: photo.closest('figure')?.querySelector('figcaption')?.innerText.trim() || ''
+  } : null;
+  return {tekst:text, volledig:true, beeld};
 }
 async function openArticleText(raw,readerTab){
   const u=new URL(raw),domain=Object.keys(papers).find(d=>u.hostname===d||u.hostname.endsWith('.'+d));

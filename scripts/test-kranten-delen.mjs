@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { gedeeldArtikel, maakDeelLink, leesDeelLinks, verwijderDeelLink } from '../lib/kranten-delen.js';
+import { feedBeeld, leesBronHtml } from '../lib/kranten-bron.js';
 
 const postHeaders = {
   host: 'hnkjn.me',
@@ -9,6 +10,39 @@ const postHeaders = {
   'content-type': 'application/x-www-form-urlencoded',
   'sec-fetch-site': 'same-origin'
 };
+
+const publisherUrl = 'https://news.example/artikel';
+const editorialImage = 'https://images.news.example/story.jpg';
+const publishedBody = '<p>Eerste alinea van de originele tekst met genoeg woorden.</p><p>De slotzin staat hier.</p>';
+function sourceHtml(availability, hasPart = []) {
+  return '<meta property="og:image" content="' + editorialImage + '">' +
+    '<meta property="og:description" content="Hier staat de openbare inleiding die de uitgever aan het artikel heeft meegegeven.">' +
+    '<script type="application/ld+json">' + JSON.stringify({
+      '@type':'NewsArticle', isAccessibleForFree:availability, hasPart, articleBody:publishedBody,
+      image:{url:editorialImage, creditText:'Fotograaf'}
+    }) + '</script>';
+}
+
+test('the original photograph and complete public article preserve the source and paragraph breaks', () => {
+  const result = leesBronHtml(sourceHtml(true), publisherUrl);
+  assert.equal(result.volledig, true);
+  assert.equal(result.beeld.url, editorialImage);
+  assert.equal(result.beeld.bijschrift, 'Fotograaf');
+  assert.equal(result.tekst, 'Eerste alinea van de originele tekst met genoeg woorden.\n\nDe slotzin staat hier.');
+  const feedImage = feedBeeld('<media:thumbnail url="https://images.news.example/thumb.jpg" width="110"/>' +
+    '<media:content url="' + editorialImage + '" medium="image" width="720"/>', publisherUrl);
+  assert.equal(feedImage.url, editorialImage);
+});
+
+test('a restricted publisher article supplies the preview and photograph only', () => {
+  for (const markup of [sourceHtml(false), sourceHtml(true,[{isAccessibleForFree:false}])]) {
+    const result = leesBronHtml(markup, publisherUrl);
+    assert.equal(result.volledig, false);
+    assert.equal(result.beeld.url, editorialImage);
+    assert.match(result.tekst, /openbare inleiding/);
+    assert.doesNotMatch(result.tekst, /slotzin/);
+  }
+});
 const input = {
   aanvraag: 'a'.repeat(32),
   artikel: {
