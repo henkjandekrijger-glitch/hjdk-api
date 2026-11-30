@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "round": "artikel",
+  "local_date_curacao": "2026-11-29",
+  "observations": [
+    {
+      "observed_at_utc": "2026-11-30T03:45:08.949Z",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "base_ref": "af389eb0c3ec932e57537138008c4827808858f5",
+      "sources": {
+        "daily": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+        "article_inventory": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&op=lcartikelen",
+        "workflow_blob": "46e81575c5b40a3412e0121994e96420f359081b",
+        "register_blob": "b3efa1fd1907d546f0a9a97875e801d9ec544136",
+        "lcfunnel_blob": "9ce5514c543535d5c6849cfc935ed56267155f1a",
+        "primary": [
+          "https://profiles.wustl.edu/en/publications/test-enhanced-learning-taking-memory-tests-improves-long-term-ret/",
+          "https://eprints.whiterose.ac.uk/id/eprint/1580/"
+        ]
+      },
+      "daily": {
+        "droog": true,
+        "waargenomen": "2026-11-30T03:38:20.562Z",
+        "dag": {
+          "meetdag": "2026-11-29",
+          "meetperiode": {
+            "vanaf": "2026-11-29T00:00:00.000Z",
+            "totExclusief": "2026-11-30T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 3,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 2
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 30
+            },
+            "lc": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 5
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 5
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 32,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-29": "gelezen",
+            "bs:klik:2026-11-29": "gelezen",
+            "bs:gosrc:2026-11-29": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-11-28",
+          "meetperiode": {
+            "vanaf": "2026-11-28T00:00:00.000Z",
+            "totExclusief": "2026-11-29T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 8,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 7,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 6
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 2
+                }
+              ],
+              "amazonVerzoeken": 2
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 1
+            }
+          },
+          "amazonVerzoeken": 3,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-28": "gelezen",
+            "bs:klik:2026-11-28": "gelezen",
+            "bs:gosrc:2026-11-28": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "north_star": {
+        "closed_day_openings": 8,
+        "previous": 9,
+        "delta": -1,
+        "target": "160registeredpageopeningson4DecUTC",
+        "gap": 152,
+        "organic_arrivals_registered": 1,
+        "seven_day_baseline": null,
+        "unit": "registered page openings, not unique humans",
+        "progress": "Below target; no on-track or 30xclaim"
+      },
+      "chosen_leak": {
+        "evidence": [
+          "Existing draft said most self-improvement books don't work; cited student recall/intention studies do not establish that.",
+          "Existing draft mandated closing the book for30days, and used a fixed deadline as a general success rule."
+        ],
+        "alternatives": [
+          {
+            "action": "New article on same keyword",
+            "choice": "Rejected: existing unpublished draft; avoid duplicate/thin pages."
+          },
+          {
+            "action": "Publish existing draft",
+            "choice": "Rejected: no exact approval and unsupported generalizations."
+          },
+          {
+            "action": "Revise existing concept and give an original usable card",
+            "choice": "Chosen: fixes verifiable text weakness within existing mandate."
+          }
+        ],
+        "expectation": "A clear book-choice question and one-idea card improve practical usefulness; extra businessoutcome unknown.",
+        "lesson_before": [
+          "Previous habitdraft needed fixeddeadline correction; apply same evidence discipline here.",
+          "JamesClear resource-first route29Nov: templates before optional offers; transferhypothesis, not own traffic evidence.",
+          "Question-opening cross-medium CMfinding3clicksvs0.8expected is small/noncomparable; use as hypothesis only."
+        ],
+        "control": "Three liveLCarticles unchanged; prior draft main content retained for recovery; no randomizedAB.",
+        "hypothesis": "An actionable freecard plus evidence limits makes this book guide more useful to readers deciding whether to buy/use a workbook.",
+        "primary_measure": "Registered organic arrivals and GSCURLclicks after publication; card use/real Amazonactions separate if eventjoin available.",
+        "business_forecast": "Value/range unknown, recorded before writing under plan:2026-11-29:lc-book-use-1129; no fictitious0to1profit.",
+        "next_test": {
+          "technical": "2026-12-02T16:00:00Z",
+          "content": "14to21days from actual approved publication with enough comparable data",
+          "daily": "Read next closedUTCday in existing morning round"
+        }
+      },
+      "article": {
+        "slug": "why-self-improvement-books-dont-work",
+        "status": "concept",
+        "words": 1231,
+        "sections": 8,
+        "questions": 5,
+        "checkArtikel": [],
+        "preview": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=why-self-improvement-books-dont-work&concept=1",
+        "mode_verified": "eerst-zien before save",
+        "preview_http": 200,
+        "noindex": true,
+        "canonical": true,
+        "not_in_live_sitemap": true,
+        "live_articles_unchanged": 3,
+        "total_inventory_unchanged": 8,
+        "demand": {
+          "term": "self improvement books",
+          "market": "US",
+          "volume_monthly": 60500,
+          "source": "Existing27Novconceptmetadata, cached DemandRadar basis",
+          "monthly_series": null,
+          "current_trend": null,
+          "reason": "No confirmed monthly series in available cache; no paid request or claim of current demand spike."
+        },
+        "freecard": "original7promptone-ideaactioncard",
+        "worked_example": "Maya afterdinner reading, explicitly invented not testimonial",
+        "sources_limits": "Prose recall study and intention meta-analysis; neither validates ourcard or predicts book efficacy.",
+        "checkout": "PDFoff/mailfalse; no paidPDF/signup promise",
+        "template_limit": "Existing shared bookcard's legacy price/ratings not freshly verified in this round; require edition/price check before any publication. No new rating/priceclaim authored."
+      },
+      "stockingbooks": {
+        "status": "concept_only",
+        "page": "https://stockingbooks.com/white-elephant-rules",
+        "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-white-elephant-host-1129",
+        "change": "Consistent selected house-rule version, read-aloud text and3personturnchain; not universalstandard",
+        "tool_and_live_page_unchanged": true,
+        "human_print_action": null
+      },
+      "pins": {
+        "synced": 19,
+        "pending": 7,
+        "impressions": 209,
+        "saves": 15,
+        "generic": 5,
+        "post_window": null,
+        "organic_outbound_clicks": null,
+        "pin_site_landings": null,
+        "all_ids_read": 26,
+        "bookpinsUit": true,
+        "pinuitkomst_written": false,
+        "partial_cm_metrics_written": false
+      },
+      "video": {
+        "registered_concepts": 2,
+        "published": 0,
+        "channel_id": null,
+        "approval": "Separate Termsapproval still open; no upload."
+      },
+      "research": {
+        "shared": "2026-11-29-traffic-onderzoek.md",
+        "primary_page_rechecked": "https://jamesclear.com/atomic-habits/resources",
+        "claim_limit": "Observed direct resources and optionalemail offer; no own or external causaltrafficlift.",
+        "no_additional_paid_research": true
+      },
+      "associates": {
+        "store_id_existing": "yoors01-20",
+        "eligibility": null,
+        "active_content_tracking_id": null,
+        "commission": null,
+        "source": "29Novmorning primarysource chronology, no new reinstatement/report evidence",
+        "new_account_or_tag": false
+      },
+      "actual_changes": [
+        "One existing LCconcept rewritten and saved asconcept",
+        "Two CMconcept passports registered without numeric performance",
+        "Full StockingBooks contentproposal stored",
+        "KDPdayplan appended and marked delivered with proof; originalfinancialwork preserved"
+      ],
+      "published_ids": [],
+      "live_site_changes": [],
+      "ad_or_budget_changes": 0,
+      "mail_sent": 0,
+      "extra_telegram": 0,
+      "main_push": false,
+      "build": false,
+      "paid_calls": 0,
+      "limits": [
+        "No guaranteed trafficlift from concepts.",
+        "No real card-use/checkout-attribution measurement yet.",
+        "No mobilebrowser screenshot in this cloudround; HTMLcontent/status inspected."
+      ],
+      "weekly_new_books": "Existing30Novmorninginventory retained; no extra task or falsely live title."
+    }
+  ]
+}

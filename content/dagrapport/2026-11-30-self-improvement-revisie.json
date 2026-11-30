@@ -1,0 +1,231 @@
+{
+  "family": "kdp-self-improvement-books",
+  "observed_at_utc": "2026-11-30T03:45:08.949Z",
+  "original_inventory": {
+    "modus": "eerst-zien",
+    "artikelen": [
+      {
+        "slug": "how-to-stop-procrastinating",
+        "titel": "How to Stop Procrastinating: 7 Steps and a 2-Minute Plan",
+        "datum": "2026-11-23",
+        "status": "live",
+        "zoekterm": "procrastination",
+        "volume": 135000,
+        "gerelateerd": []
+      },
+      {
+        "slug": "how-to-start-over-in-life",
+        "titel": "How to Start Over in Life: A Practical 7-Day Reset Plan",
+        "datum": "2026-11-24",
+        "status": "live",
+        "zoekterm": "how to start over in life",
+        "volume": 590,
+        "gerelateerd": [
+          "how-to-stop-procrastinating"
+        ]
+      },
+      {
+        "slug": "i-wasted-another-year",
+        "titel": "I Wasted Another Year: A Fair Review and One Next Step",
+        "datum": "2026-11-25",
+        "status": "live",
+        "zoekterm": "i wasted my life",
+        "volume": 210,
+        "gerelateerd": [
+          "how-to-start-over-in-life",
+          "how-to-stop-procrastinating"
+        ]
+      },
+      {
+        "slug": "how-to-get-your-life-together",
+        "titel": "How to Get Your Life Together: A Life Admin Checklist",
+        "datum": "2026-11-26",
+        "status": "concept",
+        "zoekterm": "how to get your life together",
+        "volume": 720,
+        "gerelateerd": [
+          "how-to-start-over-in-life",
+          "i-wasted-another-year",
+          "how-to-stop-procrastinating"
+        ]
+      },
+      {
+        "slug": "why-self-improvement-books-dont-work",
+        "titel": "Self Improvement Books: Why They Don't Work and What Does",
+        "datum": "2026-11-27",
+        "status": "concept",
+        "zoekterm": "self improvement books",
+        "volume": 60500,
+        "gerelateerd": [
+          "how-long-does-it-take-to-form-a-habit",
+          "how-to-stop-procrastinating",
+          "how-to-get-your-life-together"
+        ]
+      },
+      {
+        "slug": "goal-setting",
+        "titel": "Goal Setting: How to Set Goals You Actually Reach (5 Steps)",
+        "datum": "2026-11-28",
+        "status": "concept",
+        "zoekterm": "goal setting",
+        "volume": 165000,
+        "gerelateerd": [
+          "how-long-does-it-take-to-form-a-habit",
+          "how-to-stop-procrastinating",
+          "how-to-start-over-in-life"
+        ]
+      },
+      {
+        "slug": "goal-setting-worksheet",
+        "titel": "Goal Setting Worksheet: One Goal, One Weekly Plan",
+        "datum": "2026-11-28",
+        "status": "concept",
+        "zoekterm": "goal setting worksheet",
+        "volume": 2400,
+        "gerelateerd": [
+          "how-to-start-over-in-life",
+          "how-to-stop-procrastinating",
+          "how-to-get-your-life-together"
+        ]
+      },
+      {
+        "slug": "how-long-does-it-take-to-form-a-habit",
+        "titel": "How Long Does It Take to Form a Habit? No Fixed Deadline",
+        "datum": "2026-11-29",
+        "status": "concept",
+        "zoekterm": "habit formation",
+        "volume": 135000,
+        "gerelateerd": [
+          "how-to-stop-procrastinating",
+          "how-to-start-over-in-life",
+          "i-wasted-another-year"
+        ]
+      }
+    ]
+  },
+  "original_main_html": "<main><article><div class=\"kopblok\"><p class=\"eb\">Updated <time datetime=\"2026-11-27\">November 27, 2026</time></p><h1>Why Self Improvement Books Don&#39;t Work (and How to Make One Stick)</h1></div><p class=\"intro\">Most self improvement books don&#39;t work because reading feels like progress but changes nothing on its own. You forget most of what you read, a good idea moves your intentions more than your behavior, and the book never tells you what to do at 7:40 on a Tuesday morning. A book works when you treat it as a source for one small action: pick one idea, turn it into an if-then plan, do it every day for 30 days and track it before you open the next book.</p><section class=\"stack\"><h2>Why reading feels like progress</h2><p>Finishing a good self improvement book gives you a real feeling: clarity, energy, the sense that this time it will be different. The problem is that the feeling comes from understanding, and understanding is not the same as doing. Your brain rewards the insight right away, so you get the reward without the work.</p><p>Memory research shows how misleading that feeling is. In a well known study by Roediger and Karpicke, students who reread a text felt more confident that they would remember it than students who tested themselves. On a test days later, the students who had tested themselves remembered substantially more. Rereading felt better and worked worse. Highlighting and rereading a self help book is the same trap.</p></section><section class=\"stack\"><h2>Reason 1: you forget most of it</h2><p>Hermann Ebbinghaus showed in the 1880s that memory for new material drops quickly at first and then levels off. A 2015 replication by Murre and Dros at the University of Amsterdam found the same forgetting curve. A book with twenty good ideas leaves you, a few weeks later, with a vague memory of two or three.</p><p>That is normal, not a personal failing. It just means a plan that depends on remembering what chapter 7 said will not survive a busy month.</p></section><section class=\"stack\"><h2>Reason 2: a changed mind is not a changed habit</h2><p>A book can genuinely change what you intend to do. The trouble is that intentions are a weak lever. A meta-analysis by Webb and Sheeran pooled 47 experiments that changed people&#39;s intentions and then measured what they actually did. A medium to large change in intention led to only a small to medium change in behavior. In plain terms, behavior moved about half as much as intention.</p><p>So when a book convinces you that you should exercise, save or stop scrolling, most of that conviction never reaches your days. The gap between wanting and doing is where most reading goes to die.</p></section><section class=\"stack\"><h2>Reason 3: books give principles, not a plan for your Tuesday</h2><p>Most self improvement books are written in principles: be consistent, start small, focus on systems. Principles are true and almost impossible to act on, because they do not say when, where or what. Your real life happens in specific moments, like the minute after you make coffee or the moment you sit down on the couch after work.</p><p>Research on if-then plans, called implementation intentions, points to the fix. In a large review, Gollwitzer and Sheeran found that people who decided in advance when, where and how they would act reached their goals more often than people who only set the goal. A sentence like &quot;After I pour my coffee, I will write one line in my notebook&quot; does more than a chapter about discipline.</p></section><section class=\"lc-held\"><div class=\"stack\"><p class=\"eb\">The workbook for this</p><h2>Lasting Change Workbook</h2><p>One habit, 30 days, a two-minute daily check-in and a bad-day card. 4.2 out of 5 from 130 ratings on Amazon.</p><div class=\"lc-kies\"><a class=\"btn amz-cta\" href=\"/api/bs?site=lc&op=go&a=B0F1SM1L5J\" data-amz-plek=\"artikel\" aria-label=\"View the paperback on Amazon, $19.99\" rel=\"noopener\">View on Amazon, $19.99 <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div></div><a class=\"cov\" href=\"/api/bs?site=lc&p=\"><img src=\"https://m.media-amazon.com/images/I/61HnUfIUsHL._SL900_.jpg\" alt=\"Lasting Change Workbook, book cover\" width=\"600\" height=\"900\" loading=\"lazy\" decoding=\"async\"></a></section><section class=\"stack\"><h2>Reason 4: too many ideas and always a next book</h2><p>A typical self help book offers dozens of tips. If you try to apply all of them, you apply none, because each new habit competes for the same limited attention. Then the next book arrives with a fresh set of ideas, and starting it feels more exciting than practicing the old ones. Reading the next book quietly replaces doing the last one. For many people, self improvement reading is a comfortable form of procrastination.</p></section><section class=\"stack\"><h2>How to read a self improvement book so it actually works</h2><p>You do not need fewer books or better books as much as a different way of using them. Treat each book as a menu and order one dish.</p><ul class=\"k\"><li>Read until you hit the first idea you could do this week, then stop and mark it.</li><li>Shrink it to an action that takes two minutes or less, so it still happens on a bad day.</li><li>Write one if-then sentence: After [something you already do], I will [the small action].</li><li>Close the book for 30 days. No new self help book until this habit is running.</li><li>Check in every day with a yes or no and one line about what got in the way.</li><li>Decide in advance what you do on a bad day, for example the smallest possible version, so one miss does not end the streak.</li><li>After 30 days, explain the idea from memory without the book. Retrieval is how it sticks. Then keep it, adjust it or drop it, and only then pick the next idea.</li></ul></section><section class=\"stack\"><h2>What to look for in a self improvement book</h2><p>The best self improvement book is the one you act on, so look for books that make action easy. Good signs are one central idea instead of twenty, exercises you can do the same day, and advice that names specific behaviors rather than traits. Habit books such as Atomic Habits by James Clear and Tiny Habits by BJ Fogg are popular partly because they are built around small, concrete actions.</p><p>If a book leaves you inspired but unable to say what you will do tomorrow at a specific time, it was entertainment. That is fine, as long as you do not count it as change.</p><p>This is the idea behind the Lasting Change Workbook: one habit, 30 days, a two-minute daily check-in and a bad-day card for the days things go wrong. You can do the same with a notebook. What matters is that the book ends and the practice begins.</p></section><section class=\"stack\"><h2>Questions</h2><div class=\"faq\"><div><h3>Do self help books actually work?</h3><p>They can, but rarely through reading alone. The books that help are the ones where you take one idea, turn it into a specific daily action and keep doing it for weeks. Reading changes what you know and what you intend; only practice changes what you do.</p></div><div><h3>Why do I forget what I read in self help books?</h3><p>Because memory for new material fades quickly unless you use it, a pattern first described by Ebbinghaus and confirmed in later replications. Rereading and highlighting feel effective but hold up poorly. Applying the idea and explaining it from memory are what make it last.</p></div><div><h3>How many self improvement books should I read a year?</h3><p>There is no right number. A useful rule is to start a new book only after you have turned one idea from the last book into a habit. For most people that means fewer books and more change.</p></div><div><h3>Is reading self help books a form of procrastination?</h3><p>It can be. Reading about change feels productive and carries no risk of failing, so it is an easy way to postpone the harder part. If you have a stack of books and no new habits, put the books away and start with one two-minute action today.</p></div><div><h3>What is a good self improvement book to start with?</h3><p>Pick a book with one clear idea and practical exercises, ideally about a habit you already want to build. The title matters less than what you do in the 30 days after you read it.</p></div></div></section><section class=\"stack\"><h2>Sources</h2><ul class=\"k\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/16536643/\" rel=\"noopener\">Webb and Sheeran (2006), Does changing behavioral intentions engender behavior change? Psychological Bulletin</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/16507066/\" rel=\"noopener\">Roediger and Karpicke (2006), Test-enhanced learning, Psychological Science</a></li><li><a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/\" rel=\"noopener\">Murre and Dros (2015), Replication and analysis of Ebbinghaus&#39; forgetting curve, PLOS ONE</a></li><li><a href=\"https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes\" rel=\"noopener\">Gollwitzer and Sheeran (2006), Implementation intentions and goal achievement: a meta-analysis</a></li></ul></section><nav class=\"meer\"><p class=\"eb\">Read next</p><a href=\"/api/bs?site=lc&p=how-to-stop-procrastinating\">How to Stop Procrastinating: 7 Steps and a 2-Minute Plan</a><a href=\"/api/bs?site=lc&p=i-wasted-another-year\">I Wasted Another Year: A Fair Review and One Next Step</a><a href=\"/api/bs?site=lc&p=how-to-start-over-in-life\">How to Start Over in Life: A Practical 7-Day Reset Plan</a><a href=\"/api/bs?site=lc&p=how-to-stick-to-new-years-resolutions\">How to stick to your New Year’s resolutions</a><a href=\"/api/bs?site=lc&p=guides\">All guides</a></nav></article></main>",
+  "revised": {
+    "slug": "why-self-improvement-books-dont-work",
+    "titel": "Self-Improvement Books: Choose One and Use One Idea",
+    "h1": "How to Choose and Use a Self-Improvement Book",
+    "desc": "Choose a self-improvement book for a real problem. Use a free one-idea action card, a worked example, and a short review without a fixed habit deadline.",
+    "datum": "2026-11-30",
+    "zoekterm": "self improvement books",
+    "volume": 60500,
+    "gerelateerd": [
+      "how-long-does-it-take-to-form-a-habit",
+      "how-to-stop-procrastinating",
+      "how-to-start-over-in-life"
+    ],
+    "antwoord": "What would you like a self-improvement book to help you do differently? Start with that situation, then look for a sample exercise you can actually use. Choose one idea, turn it into a small action, and review what happened. The free action card below works with a book you already own or a plain notebook. You do not need to buy another book to try it.",
+    "secties": [
+      {
+        "kop": "Choose the problem before the book",
+        "alineas": [
+          "A book can give you language for an experience, a useful explanation, an enjoyable story, or instructions to practice. Those are different jobs. A memoir that helps you feel less alone has not failed because it lacks a habit tracker. A workbook may be a better fit when you want prompts and space to record an action.",
+          "Describe one moment that you want to change. Instead of 'become a better person,' try 'I keep ending the evening without making time to read.' The smaller description gives you something to look for in a sample chapter. It also gives you permission to leave books about unrelated problems on the shelf."
+        ]
+      },
+      {
+        "kop": "Check the sample, not just the promise",
+        "alineas": [
+          "Before buying, read whatever sample or contents page is available. Ask whether the author explains the approach, distinguishes evidence from opinion, and acknowledges limits. An inspiring cover line cannot answer those questions. A review can describe someone else's experience, but it cannot establish what will happen for you."
+        ],
+        "lijst": [
+          "Fit: Does the example resemble a situation I actually face?",
+          "Action: Can I name one thing the exercise asks me to do?",
+          "Effort: Does it fit my current time, energy, and resources?",
+          "Evidence: Can I find the source behind a factual claim?",
+          "Choice: Can I adapt or stop the exercise if it is unhelpful?"
+        ]
+      },
+      {
+        "kop": "Use this free one-idea action card",
+        "alineas": [
+          "Copy these prompts into a notebook, print this page, or write them on a small card. This is our practical planning template, not a validated assessment. Leaving a field blank can reveal what you still need to clarify. Do not treat a completed card as proof that your behavior has changed."
+        ],
+        "lijst": [
+          "My situation: When does the difficulty show up?",
+          "The idea: What did I understand from the book, in my own words?",
+          "My next action: What will I physically do?",
+          "My cue: After which event, or at what time and place, will I start?",
+          "My smaller version: What is manageable on a difficult day?",
+          "My observation: Did I try it, and what helped or got in the way?",
+          "My review date: When will I decide whether to keep, adjust, or stop this experiment?"
+        ]
+      },
+      {
+        "kop": "A worked example: reading after dinner",
+        "alineas": [
+          "Here is an invented example, not a reader testimonial. Maya wants to read after dinner but usually reaches for her phone. She already owns a book she wants to finish. Her plan is: 'After I put my dinner plate in the sink, I will sit in the armchair and read one page.' Before dinner, she leaves the book on the chair.",
+          "Her smaller version is one paragraph. If she misses an evening, she notes what happened rather than making up a success. After several attempts, she notices that the chair is usually covered with laundry. She moves the book to the kitchen table for the next attempt. That observation gives her something concrete to change; a label such as 'I have no discipline' does not.",
+          "The example is a way to make a plan visible. It does not establish that one page is the right amount for everyone or that this cue will work in your home."
+        ]
+      },
+      {
+        "kop": "Review a small trial without inventing a deadline",
+        "alineas": [
+          "You might choose a week as a convenient first review window. It is a scheduling choice, not a claim that a habit forms in seven days. Record attempts separately from results. Reading once, remembering an idea, and finding it easier to begin are different observations.",
+          "At the review, ask what made the action easier or harder. Keep a useful setup, change one obstacle, or stop an exercise that does not fit. You can continue reading while you practice. There is no requirement to close every self-improvement book for 30 days or to finish one habit before learning anything else.",
+          "If the problem concerns your health, finances, safety, or another specialist decision, a general book may not provide the help you need. Evaluate its claims in that context rather than treating a planning exercise as professional advice."
+        ]
+      },
+      {
+        "kop": "What the research supports, and what it does not",
+        "alineas": [
+          "Roediger and Karpicke's 2006 experiments examined students learning prose passages. Recalling the material improved retention on delayed tests relative to additional study. That supports trying to explain an idea from memory. The experiments did not test this action card, self-improvement purchases, or lasting changes in everyday habits.",
+          "Webb and Sheeran's 2006 review combined 47 experiments that changed intentions and measured behavior. Changes in intention were larger than changes in behavior on average. This is a reason to observe what you do separately from what you intend. It is not evidence that most self-improvement books fail or that this particular workbook produces a specific result.",
+          "Our card combines practical editorial choices. Neither paper proves that this combination will work for you. The useful test is whether it helps you identify an action and learn from an actual attempt."
+        ]
+      },
+      {
+        "kop": "Decide whether a workbook would help",
+        "alineas": [
+          "You may prefer a workbook if you want prepared prompts and a place to keep your observations together. You may prefer a library book, an audiobook, or a notebook if that better fits your budget and routine. Check the format and sample before paying; do not buy a journal merely because you feel behind.",
+          "We publish the Lasting Change Workbook, so this page is not an independent ranking of competing books. Its optional paperback route is shown with the book cover. You can use the free card above without buying it. We are not offering a working PDF checkout or signup course here while those services are unavailable."
+        ]
+      },
+      {
+        "kop": "Your next step",
+        "alineas": [
+          "Choose a book you already have access to and find one idea you want to try. Write the action and its starting situation on your card. If you cannot name either yet, read the example again or choose a more relevant section. A specific next attempt is more useful for this exercise than a promise to transform your whole life.",
+          "At your review, keep the observation and adjust the plan. A book can remain a source of ideas, questions, or enjoyment even when you decide that one exercise is not for you."
+        ]
+      }
+    ],
+    "faq": [
+      [
+        "How do I choose a self-improvement book?",
+        "Name the situation you want help with, then inspect an available sample for relevant examples, usable exercises, evidence, and limits. Choose for fit rather than a promise of universal success."
+      ],
+      [
+        "Do self-improvement books work?",
+        "Different books serve different purposes, and outcomes vary. Research on memory or intentions cannot establish that all self-improvement books succeed or fail. Decide what you want from this book and observe that specific outcome."
+      ],
+      [
+        "Do I need a workbook to use the action card?",
+        "No. A notebook or a sheet of paper is enough. The card is free planning guidance; it does not require a purchase, email address, or PDF checkout."
+      ],
+      [
+        "Should I stop reading for 30 days?",
+        "There is no blanket requirement. You can read and practice at the same time. Pick a review date that lets you inspect several real attempts rather than treating a fixed number of days as a guarantee."
+      ],
+      [
+        "What if I miss the action?",
+        "Record what happened and consider a smaller action, a more practical cue, or a different setup. Missing an attempt does not establish that you or the whole book have failed."
+      ]
+    ],
+    "bronnen": [
+      {
+        "naam": "Roediger and Karpicke (2006): Test-enhanced learning. Primary research abstract, Washington University.",
+        "url": "https://profiles.wustl.edu/en/publications/test-enhanced-learning-taking-memory-tests-improves-long-term-ret/"
+      },
+      {
+        "naam": "Webb and Sheeran (2006): Does changing behavioral intentions engender behavior change? Primary research record, White Rose.",
+        "url": "https://eprints.whiterose.ac.uk/id/eprint/1580/"
+      }
+    ]
+  },
+  "status": "concept",
+  "restore": "Original visible main text and metadata preserved; no live article touched."
+}

@@ -1,0 +1,29 @@
+{
+  "family": "kdp-white-elephant-host",
+  "project": "kdp",
+  "destination": "https://stockingbooks.com/white-elephant-rules",
+  "status": "concept_not_live",
+  "title": "White elephant rules: agree on one version before you play",
+  "intro": "Use the rules card below for this version of the game: three steals per gift, no immediate steal-back, and one final swap for player 1. Other groups use different rules. Agree on your version before opening the first gift.",
+  "read_aloud": "We are using the rules on this card. A gift freezes after its third steal. You cannot immediately take back the gift just stolen from you. If your gift is taken, choose another unfrozen open gift or open a wrapped one. Player 1 gets one final swap, then the game ends.",
+  "rules": [
+    "Agree on the budget and whether gag gifts are welcome before the party.",
+    "Everyone brings one wrapped gift. Draw numbers for the playing order.",
+    "Player 1 opens a wrapped gift.",
+    "Each next player opens a wrapped gift or steals an unfrozen open gift.",
+    "If your gift is stolen, choose another unfrozen open gift or open a wrapped one. Continue that turn until someone opens a wrapped gift.",
+    "Do not immediately take back the gift that was just taken from you. Count each steal against the gift, not the player.",
+    "Freeze a gift after its third steal. A frozen gift cannot be taken again in this version.",
+    "After the last wrapped gift is opened, player 1 may swap once with an unfrozen gift. The swap completes the game; it does not start another steal chain."
+  ],
+  "example": [
+    "Alex opens a mug. Blair steals the mug, so Alex opens a book. Blair's turn is complete.",
+    "Casey steals Alex's book. Alex takes Blair's mug, and Blair opens the final wrapped gift. Casey's turn is complete.",
+    "Player 1, Alex, may now make one final swap with an unfrozen gift or keep the mug. Then the game ends."
+  ],
+  "house_rule_note": "Want a different steal limit or no final swap? Change the card before play and read the change aloud. Do not describe this chosen version as the only standard rules.",
+  "hypothesis": "An explicit example chain plus one consistent house-rule version may reduce uncertainty about whose turn continues.",
+  "primary_measure": "Host-task success before rollout; after rollout, real rule-card use and registered organic arrivals separately if measurable.",
+  "control": "Current page and number-picker unchanged; no randomized test or growth claim.",
+  "next_test": "Exactcopy review before implementation. Technical print/action instrumentation by2Dec;14to21days after approvedpublication plus enoughdata."
+}
