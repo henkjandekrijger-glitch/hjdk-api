@@ -63,7 +63,7 @@ function fixture() {
     await gedeeldArtikel(kv, { method, body, headers }, res, token);
     return result;
   }
-  return { kv, visit };
+  return { kv, visit, articles };
 }
 
 test('the share saves the complete authorised text, summary and source on its own page', async () => {
@@ -73,11 +73,15 @@ test('the share saves the complete authorised text, summary and source on its ow
   assert.deepEqual(await maakDeelLink(kv, input), link);
   const page = await visit(link.token);
   assert.equal(page.status, 200);
-  assert.match(page.body, /Eerste alinea\.\n\nAlle woorden uit de tweede alinea\./);
+  assert.match(page.body, /<p class="prose">Eerste alinea\.<\/p>\n<p class="prose">Alle woorden uit de tweede alinea\.<\/p>/);
   assert.match(page.body, /&lt;Nieuws&gt;/);
   assert.match(page.body, /&lt;persoonlijk&gt;/);
   assert.match(page.body, /Hier staat de uitleg in eigen woorden\./);
   assert.match(page.body, /De analyse blijft bij het artikel\./);
+  const textEnd = page.body.indexOf('Alle woorden uit de tweede alinea.');
+  const responses = page.body.indexOf('id="reacties"');
+  const analysis = page.body.indexOf('<details class="article-context">');
+  assert.ok(textEnd < responses && responses < analysis);
   assert.match(page.body, /https:\/\/news\.example\/bericht\?id=10"/);
   assert.doesNotMatch(page.body, /session=|token=private/);
   assert.match(page.headers['X-Robots-Tag'], /noindex/);
@@ -98,14 +102,34 @@ test('the redirect to the private dashboard leaves shared article paths alone', 
   assert.equal(fallback.test('overig/pad'), true);
 });
 
-test('text needs explicit permission and a regular share can omit it', async () => {
-  const { kv, visit } = fixture();
+test('a new link requires original article text and permission to share it', async () => {
+  const { kv } = fixture();
   assert.equal(await maakDeelLink(kv, {...input, magDelen:false}), null);
   assert.equal(await maakDeelLink(kv, {...input, artikel:{...input.artikel, url:'javascript:alert(1)'}}), null);
-  const link = await maakDeelLink(kv, {...input, tekst:undefined, artikel:{...input.artikel, body:'Privétekst'}});
+  assert.equal(await maakDeelLink(kv, {...input, tekst:undefined, artikel:{...input.artikel, body:'Privétekst'}}), null);
+  assert.equal(await maakDeelLink(kv, {...input, tekst:'  '}), null);
+  assert.equal((await leesDeelLinks(kv)).items.length, 0);
+});
+
+test('a long original is rendered through the last paragraph', async () => {
+  const { kv, visit } = fixture();
+  const body = 'Dit is een alinea met voorbeeldinhoud.\n\n'.repeat(2400) + 'De laatste regel <slot>.';
+  const link = await maakDeelLink(kv, {...input, tekst:body});
   const page = await visit(link.token);
+  assert.match(page.body, /De laatste regel &lt;slot&gt;\./);
+  assert.equal(page.body.match(/Dit is een alinea met voorbeeldinhoud\./g)?.length, 2400);
+});
+
+test('previously published summary-only links still open and accept replies', async () => {
+  const { kv, visit, articles } = fixture();
+  const link = await maakDeelLink(kv, input);
+  const saved = [...articles.values()][0];
+  saved.artikel = JSON.stringify({ ...JSON.parse(saved.artikel), full:'' });
+  const page = await visit(link.token);
+  assert.equal(page.status, 200);
   assert.match(page.body, /Samenvatting/);
-  assert.doesNotMatch(page.body, /Privétekst|Eerste alinea/);
+  assert.doesNotMatch(page.body, /Originele artikeltekst|Eerste alinea/);
+  assert.match(page.body, /Plaats reactie/);
 });
 
 test('an anonymous reader can reply below the article and a retry saves a single reply', async () => {
