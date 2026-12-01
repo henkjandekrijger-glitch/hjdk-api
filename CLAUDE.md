@@ -20,6 +20,9 @@ Aanvullend (Henkjan 1 dec 2026, later):
 - Chat op hnkjn.me staat altijd in OnO-stand (`actie bericht` in `lib/executive.js`): elk bericht wordt een taak "OnO-OPDRACHT VAN HENKJAN": formuleer als OnO met voorspelling, registreer in het project, rank op hefboom, voer uit binnen mandaat en meld wat het oplevert met link. Zonder gekozen project gaat het over hnkjn.me zelf (project dashboard): pas dan deze repo aan, test, push en geef de live link.
 - Geen merknaam, geen OnO-knop, geen Meer-menu en geen Morgen-knop op hnkjn.me (Henkjan 1 dec 2026).
 - Geen wildgroei (Henkjan 1 dec 2026): een nieuwe pagina of route op hnkjn.me alleen met Henkjans ja. Hoort het bij een project, dan wordt het een OnO in dat project, geen eigen pagina. Lijst: `data/hnkjn-routes.json`; de rooktest faalt op een hnkjn.me-route die daar niet staat.
+- Geen voorspelling = niet doen (Henkjan 1 dec 2026: "Als je niet kan voorspellen hoef je niet s te doen"): `onoWerkstand` zet een OnO zonder getalsvoorspelling in lijst `weg` (ook geleverd zonder voorspelling), behalve een stap die een blokkade wegneemt (regel 3). Over de geplande datum bestaat niet: zo'n OnO is "Nu aan de beurt" en gaat vooraan. Elke kaart heeft een regel Waarom ("Omdat ... · outcome ...") en zegt altijd wanneer de uitkomst zichtbaar is.
+- Chat op hnkjn.me start meteen uitvoering: na versturen opent een nieuw Claude-tabblad met de taak (`start` in het antwoord van `actie bericht`). Vragen hebben pills van gelijke grootte, de vaakst gekozen eerst; zelf typen kan in het chatveld.
+- Todayin (Henkjan 1 dec 2026): curacao, wam en youandai zijn op hnkjn.me één project Todayin (`TODAYIN` in `lib/executive.js`); elke OnO houdt zijn eigen project en doel, outcomes niet optellen.
 
 ## Vast OnO-protocol en gedeeld leren (Henkjan, 29 nov 2026)
 

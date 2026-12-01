@@ -94,7 +94,7 @@ test('een uitvoerder kan uitsluitend herkenbare brongebonden coaching toevoegen,
 });
 import {maakVandaag} from '../lib/regie-vandaag.js';
 test('hoofdscherm Vandaag: alleen jij (max 3), achter, geld, projecten op omzet, facilitair dicht (Henkjan 1 dec 2026)',()=>{
- const rij=(id,naam,rol,w,doel,datum,titel)=>({id,naam,rol,doel:{waarde:doel,eenheid:'verkopen',datum},nu:{waarde:w,kwaliteit:'gemeten'},output:{inzet:[{titel,status:'gepland',wachtOp:[]}]}});
+ const rij=(id,naam,rol,w,doel,datum,titel)=>({id,naam,rol,doel:{waarde:doel,eenheid:'verkopen',datum},nu:{waarde:w,kwaliteit:'gemeten'},output:{inzet:[{titel,status:'gepland',wachtOp:[],verwachting:{waarde:1}}]}});
  const s={gemaakt:'2026-12-01T13:00:00Z',werk:{wacht:3,bezig:1},projecten:[],geld:[{munt:'USD',totaal:{kosten:10,opbrengst:50,saldo:40},dagen:[{kosten:1,opbrengst:5}],projecten:[{id:'b',naam:'B',opbrengst:50,kosten:5}]}],
   vragen:[1,2,3,4].map(i=>({key:'k'+i,kind:'taak',naam:'P'+i,vraag:'Vraag '+i,keuzes:['Ja','Nee']})),
   sturing:{rijen:[rij('a','A','project',0,2,'2026-12-02','Bel klant'),rij('b','B','project',1,10,'2026-12-31','Meer boeken'),rij('f','F','facilitair',0,1,'2026-12-31','Kosten')]}};

@@ -42,7 +42,7 @@ test('het gedeelde OnO-bord onderscheidt een geplande start, een levering en een
  const {maakOnOBord,onoRaming}=await import('../lib/ono-bord.js');
  const s=state(),r=s.sturing.rijen[0];s.sturing.dag='2026-11-30';s.gemaakt='2026-11-30T15:00:00Z';
  Object.assign(r,{id:'nexyplatform',doel:{waarde:5,eenheid:'activaties',datum:'2026-12-06',versie:'v1'}});
- const x={project:r.id,ref:'plan:2026-11-29:route',versie:'1',titel:'Kernroute verbeteren',wat:'Route toetsen',status:'gepland',eigenaar:'Uitvoerder A',gepland:'2026-11-30T22:00:00Z',planMeetmoment:'2026-11-29T16:30:00Z'};
+ const x={project:r.id,ref:'plan:2026-11-29:route',versie:'1',titel:'Kernroute verbeteren',wat:'Route toetsen',status:'gepland',eigenaar:'Uitvoerder A',gepland:'2026-11-30T22:00:00Z',planMeetmoment:'2026-11-29T16:30:00Z',eersteVerwachting:{waarde:1,eenheid:'activaties'}};
  r.output={inzet:[x]};
  const bord=()=>maakOnOBord(s,{project:r.id});
  assert.match(bord(),/In het plan · starttijd open/);assert.match(bord(),/Start nog niet bevestigd/);assert.match(bord(),/Uitslag ontbreekt voor de controle van 29 nov.? · 12:30/);
