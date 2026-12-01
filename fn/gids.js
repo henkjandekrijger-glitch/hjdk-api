@@ -444,7 +444,7 @@ async function zoekGidsPagina(s, voorbeeld, leeshoekControle = false) {
   const bronnen = (nieuw || bolg) ? ZG.zoekBronnenHtml(g1.bronnen, esc) : ((g1.bronnen || []).length ? `<section><h2>Bronnen en beperkingen</h2>${bronnenHtml(g1.bronnen, g1.bronnenControle)}</section>` : '');
   const { shopGidsHtml } = await import('../lib/gids-shop.js');
   return shopGidsHtml(leeshoekControle ? { ...g1, slug: LEESHOEK_CONTROLE } : g1, { esc, euro, leverDatum, nlDatum, items, alle,
-    bovenaan: s === TAFELLAMP_GIDS && !voorbeeld && !leeshoekControle ? leeshoekProefLink() : '', alleKop: def ? def.kop + ' bij Kadoly' : '', alleZoek: s.replace(/-/g, ' '), bronnenHtml: bronnen, chatHtml: voorbeeld ? kadolyChat(g1, { wie: 'Kadoly' }) : '', datum: datumNl(ZG.ZOEK_DAG), voorbeeld: voorbeeld ? (nieuw ? 'Nieuwe gids.' : bolg ? 'Nieuwe gids, tijdelijk met producten van bol.com.' : 'Bestaande gids in het nieuwe design, met de AI-vraag als eerste vraag.') : '' });
+    bovenaan: s === TAFELLAMP_GIDS && !voorbeeld && !leeshoekControle ? leeshoekProefLink() : '', alleKop: def ? def.kop + ' bij Kadoly' : '', alleZoek: s.replace(/-/g, ' '), bronnenHtml: bronnen, chatHtml: kadolyChat(g1, { wie: 'Kadoly' }), datum: datumNl(ZG.ZOEK_DAG), voorbeeld: voorbeeld ? (nieuw ? 'Nieuwe gids.' : bolg ? 'Nieuwe gids, tijdelijk met producten van bol.com.' : 'Bestaande gids in het nieuwe design, met de AI-vraag als eerste vraag.') : '' });
 }
 async function gidsPagina(g, geforceerd) {
   const cat = await catalogus();
