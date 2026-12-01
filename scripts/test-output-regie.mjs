@@ -137,3 +137,13 @@ test('verwijder met één klik: OnO verdwijnt uit de lijsten, gekoppelde taken s
  const na=koppelOutputRegie(data(),await leesOutputRegie(kv,[{id:'p'}]),NOW).sturing.rijen[0].output.inzet.find(i=>i.ref===x.ref);
  const {onoWerkstand}=await import('../lib/ono-volgorde.js');assert.equal(onoWerkstand(na,NOW).lijst,'weg');
 });
+test('opruimen haalt OnO\'s omkeerbaar uit het overzicht zonder taken te sluiten of iets te stoppen',async()=>{
+ const kv=memory();await seed(kv);
+ await kv.raw(['HSET','mm:dash:taken','abc123',JSON.stringify({id:'abc123',project:'p',status:'wacht',tekst:'Meet plan:2026-11-29:werk-2'})]);
+ const r=await outputRegieActie(kv,'p',{actie:'opruimen',refs:['plan:2026-11-29:werk-2','plan:2026-11-29:werk-3'],reden:'Geleverd zonder voorspelling, Henkjan 1 dec'},'regie',NOW);
+ assert.equal(r.ok,true);assert.equal(r.opgeruimd,2);
+ assert.equal(JSON.parse(kv.h.get('mm:dash:taken').get('abc123')).status,'wacht');
+ const na=koppelOutputRegie(data(),await leesOutputRegie(kv,[{id:'p'}]),NOW).sturing.rijen[0].output.inzet.find(i=>i.ref==='plan:2026-11-29:werk-2');
+ const {onoWerkstand}=await import('../lib/ono-volgorde.js');assert.equal(onoWerkstand(na,NOW).lijst,'weg');
+ assert.equal((await outputRegieActie(kv,'p',{actie:'opruimen',refs:[],reden:'x'},'regie',NOW)).ok,false);
+});
