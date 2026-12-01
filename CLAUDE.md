@@ -17,6 +17,8 @@ Aanvullend (Henkjan 1 dec 2026, later):
 - Een OnO zonder getalsvoorspelling heet "Eerst voorspellen": de uitvoerder legt eerst de voorspelling vast (outputregie actie voorspel) en voert pas daarna uit.
 - Een vraag aan Henkjan zegt altijd: wat hij precies doet (stappen), welke outcome het oplevert, en één complete link naar de plek waar hij het doet. Kan geen cloud-account het (browser, inlog): de link opent een klaargezette Claude-chat die het in zijn Chrome doet.
 - Chat op hnkjn.me begint elke keer leeg: alleen projectkeuze en chatveld. Mail (POST-lus) is opgegaan in Mailmind.
+- Chat op hnkjn.me staat altijd in OnO-stand (`actie bericht` in `lib/executive.js`): elk bericht wordt een taak "OnO-OPDRACHT VAN HENKJAN": formuleer als OnO met voorspelling, registreer in het project, rank op hefboom, voer uit binnen mandaat en meld wat het oplevert met link. Zonder gekozen project gaat het over hnkjn.me zelf (project dashboard): pas dan deze repo aan, test, push en geef de live link.
+- Geen merknaam, geen OnO-knop, geen Meer-menu en geen Morgen-knop op hnkjn.me (Henkjan 1 dec 2026).
 
 ## Vast OnO-protocol en gedeeld leren (Henkjan, 29 nov 2026)
 
