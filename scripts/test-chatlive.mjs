@@ -1,0 +1,31 @@
+// Test chatten op hnkjn.me (Henkjan 1 dec 2026): live stappen, tussendoor bijsturen (aanwijzing naar lopende taak), instructieregister, voorraad.
+// Draai: node scripts/test-chatlive.mjs
+import * as T from '../lib/taken.js';
+import { coachActie } from '../lib/executive.js';
+import * as I from '../lib/instructies.js';
+const H = new Map(), S = new Map(), O = new Map();
+const kv = { get: async k => O.get(k) ?? null, set: async (k, v) => { O.set(k, v); }, raw: async a => { const [c, k, f, v] = a; const h = H.get(k) || H.set(k, new Map()).get(k);
+  if (c === 'HSET') { h.set(f, v); return 1; } if (c === 'HSETNX') { if (h.has(f)) return 0; h.set(f, v); return 1; } if (c === 'HGET') return h.get(f) ?? null; if (c === 'HDEL') return h.delete(f) ? 1 : 0; if (c === 'HGETALL') return [...h.entries()].flat();
+  if (c === 'SET') { if (a.includes('NX') && S.has(k)) return null; S.set(k, f); return 'OK'; } if (c === 'GET') return S.get(k) ?? null; if (c === 'DEL') return S.delete(k) ? 1 : 0; if (c === 'EXPIRE') return 1; throw new Error('kv ' + c); } };
+const ok = (c, n) => { if (!c) { console.log('FOUT', n); process.exitCode = 1; } else console.log('ok', n); };
+const nu = Date.now();
+const r = await coachActie(kv, { actie: 'bericht', tekst: 'Maak de MyLevel kassa sneller', project: 'mylevel' }, 'Henkjan', nu, { henkjan: true });
+ok(r.ok && r.taak, 'bericht wordt taak');
+const p = await T.zetTaken(kv, { pak: { account: 'claude-1', id: r.taak, max: 1 } }, 'claude-1', nu + 1000);
+ok(p.ok, 'pak');
+const a = await coachActie(kv, { actie: 'bericht', tekst: 'Let op: alleen mobiel', project: 'mylevel', bij: r.taak }, 'Henkjan', nu + 2000, { henkjan: true });
+ok(a.ok && a.aanwijzing && a.taak === r.taak, 'tussendoor bericht wordt aanwijzing, geen nieuwe taak');
+const s1 = await T.leesTaken(kv, nu + 3000);
+ok(s1.taken.filter(x => x.project === 'mylevel').length === 1, 'geen tweede taak');
+const st = await T.zetTaken(kv, { taakzet: { id: r.taak, stap: 'past code aan' } }, 'claude-1', nu + 4000);
+ok(st.ok && st.aanwijzingen && st.aanwijzingen[0].tekst === 'Let op: alleen mobiel', 'uitvoerder krijgt aanwijzing bij zijn stap');
+const st2 = await T.zetTaken(kv, { taakzet: { id: r.taak, stap: 'test' } }, 'claude-1', nu + 5000);
+ok(!st2.aanwijzingen, 'aanwijzing maar één keer');
+const x = (await T.leesTaken(kv, nu + 6000)).taken.find(y => y.id === r.taak);
+ok(x.stappen.length === 2 && x.hart, 'stappen bewaard en tellen als hartslag');
+const coach = O.get('mm:dash:coach') || [...O.values()].find(v => v && v.berichten);
+ok(coach && coach.berichten.some(m => m.aanwijzing && m.taak === r.taak), 'aanwijzing in het gesprek');
+const ins = await I.zetInstructie(kv, { tekst: 'test instructie hier', project: 'dashboard' }, 'test', nu);
+ok(ins.ok, 'instructie bewaard');
+const v = await T.zetTaken(kv, { voorraad: { account: 'claude-1', gebruikt: 95, venster: 'week' } }, 'test', nu);
+ok(v.ok && v.voorraad.zuinig, 'voorraad boven 90% = zuinig');

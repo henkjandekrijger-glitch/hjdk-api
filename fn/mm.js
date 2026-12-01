@@ -624,7 +624,7 @@ export default async function handler(req, res) {
           const u = b && typeof b === 'object' && T.isTaken(b) ? await T.zetTaken(kv, b, 'Henkjan', undefined, { henkjan: true }) : { ok: false, fout: 'onbekende actie' };
           let intakeStand=null;
           const invoer=b?.coach?.actie==='bericht'?b.coach:b?.taak;
-          if(u.ok&&u.taak&&invoer?.tekst){
+          if(u.ok&&u.taak&&invoer?.tekst&&!u.aanwijzing){
             const {planBijBericht}=await import('../lib/opdrachtplan.js');
             intakeStand=await D.dashData(kv);
             const plan=await planBijBericht(kv,u.taak,String(invoer.tekst),String(invoer.project||''),intakeStand);
@@ -653,6 +653,12 @@ export default async function handler(req, res) {
         const u=await R.leesOutputKaarten(kv,leesJson(q('kaarten')||'null'));
         return res.status(u.ok?200:400).json(u);
       }
+      if(['sw','pushbericht','pushsleutel','manifest','beeld'].includes(q('vorm'))){const P=await import('../lib/dashpush.js');
+        if(q('vorm')==='pushsleutel')return res.status(200).json({ok:true,sleutel:await P.pushSleutel()}); // telefoonmelding en screenshots in de chat (Henkjan 1 dec 2026)
+        if(q('vorm')==='sw'){res.setHeader('content-type','application/javascript; charset=utf-8');res.setHeader('service-worker-allowed','/');res.setHeader('cache-control','no-cache');return res.status(200).send(P.SW);}
+        if(q('vorm')==='manifest'){res.setHeader('content-type','application/manifest+json');return res.status(200).send(JSON.stringify(P.MANIFEST));}
+        if(q('vorm')==='pushbericht'){res.setHeader('cache-control','no-store');return res.status(200).json(await P.laatste(kv)||{});}
+        const id=String(q('id')||'');if(!/^[a-z0-9]{8,24}$/.test(id))return res.status(400).end();const img=await kv.raw(['GET','mm:dash:beeld:'+id]);if(!img)return res.status(404).end();res.setHeader('content-type','image/jpeg');res.setHeader('cache-control','private, max-age=86400');return res.status(200).send(Buffer.from(String(img).split(',')[1],'base64'));}
       if(q('vorm')==='instructies'){const I=await import('../lib/instructies.js');const u=await I.instructiesStand(kv,Date.now(),String(q('week')||''));if(q('json')==='1')return res.status(200).json(u);res.setHeader('content-type','text/plain; charset=utf-8');return res.status(200).send(I.instructiesTekst(u));} // Henkjan 1 dec 2026: instructieregister en weekanalyse
       if(q('vorm')==='leerdata'){const M=await import('../lib/doelo-geheugen.js');const day=String(q('dag')||new Date(Date.now()-4*3600000).toISOString().slice(0,10));const u=await M.leesLeerfeiten(kv,String(q('project')||''),day,q('max'));return res.status(u.ok?200:400).json(u);}
       if (q('zet')) { let b = null; try { b = JSON.parse(q('zet')); } catch (e) {} const u = b && typeof b === 'object' ? (T.isTaken(b) && !b.project ? await T.zetTaken(kv, b, q('wie') || '') : await D.zetDash(kv, b, q('wie') || '')) : { ok: false, fout: 'zet=<JSON> met project en de velden die veranderen' }; return res.status(u.ok ? 200 : 400).json(u); }
