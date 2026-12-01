@@ -45,7 +45,7 @@ ok(T.jaStand(s, L.besluit).telt === true, 'bewijs van zijn ja telt');
 ok(s.taken.some(y => y.project === 'adsfair' && y.status === 'wacht' && y.tekst.includes(A.OMZET_DPL)), 'eerste Ja: taak om adsfair.xyz om te zetten');
 const p = A.pagina(L, {}); ok(/Week 48 · 23 to 29 November 2026/.test(p) && p.includes('<p class="p">This week AdsFair launched') && /id="live"/.test(p) && p.includes('curacao.day') && p.includes('Google Play →') && !/[–—]/.test(p) && !/todayin/i.test(p), 'pagina: week, overzicht, geen streepjes of oude namen');
 ok(/"@type":"FAQPage"/.test(p) && /canonical/.test(p) && /track\.js/.test(p), 'pagina: json-ld, canonical, meting');
-ok(/## Live products/.test(A.llms(L)) && A.updatesPagina({ [L.week]: L }, L.live).includes('Weekly updates'), 'llms en archief');
+ok(/## Lab/.test(A.llms(L)) && A.updatesPagina({ [L.week]: L }, L.live).includes('Weekly updates'), 'llms en archief');
 
 // 6. nee laat het concept vallen
 u = await A.zetConcept(kv, Object.assign({}, C, { week: '2026-W49' }), 'test', nu + 5000);
