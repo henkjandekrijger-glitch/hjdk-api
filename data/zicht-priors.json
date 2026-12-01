@@ -1173,5 +1173,35 @@
   "meten": "proef oude-gidsurl-naar-index-taal-1124: vertoningen en kliks van curacao.day/nl/bedrijven/tire-shop/western-tires en vergunningenloket-bentana-di-informashon in /api/gsc?op=curvind vanaf 1 dec tegen 17 tot 23 nov.",
   "status": "actief"
  },
- {"id": "ai-gat-eerste-keus", "les": "Bouw op een AI-gat (een koop- of doevraag waar AI-assistenten geen product, prijs of eigen bron noemen) één pagina per eigen vraag met één eerste keus bovenaan, de vraag letterlijk als eerste FAQ (FAQPage) en de pagina's van hetzelfde onderwerp onderling gelinkt. Meet elke week met dezelfde gatscan of de site als bron genoemd wordt.", "kanaal": "llm", "bewijs": "24 nov 2026, home staging NL: Demand Radar aiShelf liet GPT, Gemini, Perplexity en Claude alleen winkels noemen (IKEA, JYSK, Kwantum, Leen Bakker, Xenos, fonQ, Loods 5, Westwing); gatscan kadoly-homestaging (Perplexity, 10 vragen): 8 van 10 zonder NL-bron, 0 met product, 1 met prijs. Vijf pagina's op gids.kadoly.com als proef kadolygids-homestaging-1124; uitkomst nog te meten.", "bron": "hjdk-api /api/zicht?op=gapscan&naam=kadoly-homestaging, demand_radar /api/check?q=home staging&m=NL", "sterkte": 2, "effect": 2, "moeite": 2, "meten": "Wekelijks dezelfde gatscan: wordt gids.kadoly.com als bron genoemd, plus Search Console-vertoningen op de vijf pagina's tegen de controlegroep.", "status": "actief"}
+ {"id": "ai-gat-eerste-keus", "les": "Bouw op een AI-gat (een koop- of doevraag waar AI-assistenten geen product, prijs of eigen bron noemen) één pagina per eigen vraag met één eerste keus bovenaan, de vraag letterlijk als eerste FAQ (FAQPage) en de pagina's van hetzelfde onderwerp onderling gelinkt. Meet elke week met dezelfde gatscan of de site als bron genoemd wordt.", "kanaal": "llm", "bewijs": "24 nov 2026, home staging NL: Demand Radar aiShelf liet GPT, Gemini, Perplexity en Claude alleen winkels noemen (IKEA, JYSK, Kwantum, Leen Bakker, Xenos, fonQ, Loods 5, Westwing); gatscan kadoly-homestaging (Perplexity, 10 vragen): 8 van 10 zonder NL-bron, 0 met product, 1 met prijs. Vijf pagina's op gids.kadoly.com als proef kadolygids-homestaging-1124; uitkomst nog te meten.", "bron": "hjdk-api /api/zicht?op=gapscan&naam=kadoly-homestaging, demand_radar /api/check?q=home staging&m=NL", "sterkte": 2, "effect": 2, "moeite": 2, "meten": "Wekelijks dezelfde gatscan: wordt gids.kadoly.com als bron genoemd, plus Search Console-vertoningen op de vijf pagina's tegen de controlegroep.", "status": "actief"},
+ {
+  "id": "bronverdieping-en-indexeerbare-tandheelkunde",
+  "les": "Maak een medische keuzehulp pas indexeerbaar als de relevante behandeling, onderdelen, merken en open posten met actuele primaire aanbieder- of registerbronnen zijn uitgewerkt; houd dunne inventaris buiten de index.",
+  "kanaal": "beide",
+  "bewijs": "Surgery-inhoudscontrole 16 november 2026: facings, aligners, kronen en implantaten kregen bron-, prijsomvang- en behandelcontext; de indexeringsproef loopt nog en bewijst nog geen organisch of conversie-effect.",
+  "bron": "https://keuzehulp.best/chirurgie/overdracht?vorm=json",
+  "sterkte": 1,
+  "moeite": 3,
+  "risico": "Geen medische aanbeveling of veiligheidsbewijs. Publiceer alleen waargenomen merken en gespecificeerde prijzen; indexering en verkeer blijven afzonderlijk te meten."
+ },
+ {
+  "id": "nl-implantaatverzekering-vraag",
+  "les": "Beantwoord een landspecifieke verzekerings- of vergoedingsvraag op de bestaande behandelpagina met een actuele officiële bron, precieze uitzondering en expliciete onbekenden; maak er geen losse doorwaypagina van.",
+  "kanaal": "beide",
+  "bewijs": "De Nederlandse implantaat-offertegids beantwoordt sinds 28 november 2026 de basisverzekeringsvraag met de afgebakende uitzondering voor een volledige uitneembare implantaatgedragen gebitsprothese. Zoek- en conversie-effect zijn nog niet vastgesteld.",
+  "bron": "https://www.zorginstituutnederland.nl/verzekerde-zorg/m/mondzorg",
+  "sterkte": 1,
+  "moeite": 1,
+  "risico": "Vergoeding verschilt per indicatie, polisjaar en persoonlijke situatie. Nooit formuleren als individuele dekking of toezegging; bron en controledatum tonen."
+ },
+ {
+  "id": "nl-implantaat-directe-ontdekking",
+  "les": "Link een bestaande pagina die Google nog niet kent rechtstreeks vanaf een inhoudelijk passende hub en neem haar op in de juiste sitemap; meet crawl, indexering en zoekbezoek apart voordat je effect claimt.",
+  "kanaal": "google",
+  "bewijs": "Na de directe ontdekking van de Nederlandse implantaat-offertegids registreerde Surgery op 30 november 2026 twee Googlebot-verzoeken. Het pad is niet toegeschreven, alle zes prioriteits-URL's bleven op 1 december onbekend bij Google en GSC had 0 vertoningen en 0 kliks; causaliteit en indexeffect zijn dus onbewezen.",
+  "bron": "https://keuzehulp.best/chirurgie/stand",
+  "sterkte": 1,
+  "moeite": 1,
+  "risico": "Een crawlerrequest is geen indexering, vertoning of menselijk bezoek. Laat de lopende indexeringsproef doorlopen en voeg geen variant toe op basis van dit signaal."
+ }
 ]
