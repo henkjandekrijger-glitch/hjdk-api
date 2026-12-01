@@ -632,7 +632,7 @@ const llmRegel = (i, metNieuw) => '- ' + i.t + (i.b ? ' (' + i.b + ')' : '') + '
 
 async function home(kans) {
   // Ook zoekgidsen uit de aparte modules horen in dezelfde gewone navigatie, net als in de sitemap.
-  const gidsen = [...LEVENDE().map(id => GIDSEN[id]), ...ZOEK_NIEUW.filter(slug => !GIDSEN[slug]).map(slug => ZGS.nieuweGids(slug) || ZGS.bolGids(slug))].filter(Boolean);
+  const gidsen = [...LEVENDE().filter(id => !GIDSEN[id].radar).map(id => GIDSEN[id]), ...ZOEK_NIEUW.filter(slug => !GIDSEN[slug]).map(slug => ZGS.nieuweGids(slug) || ZGS.bolGids(slug)), ...LEVENDE().filter(id => GIDSEN[id].radar && (GIDSEN[id].keuze || []).length >= 4).map(id => GIDSEN[id])].filter(Boolean); // radargidsen achteraan (1 dec 2026)
   const R = await rubrieken(); const alle = R.reduce((t, r) => t + r.n, 0); const med = mediaan(R.flatMap(r => r.lts)); const NF = await nieuwFeiten();
   const faq = [['Wat is Kadoly?', `Kadoly is een Nederlandse webshop van ADSFAIR B.V. uit Gouda met ${alle} producten van makers, in ${R.filter(r => r.c !== 'overig').map(r => r.naam.toLowerCase()).join(', ')}.`],
     ['Wie verstuurt mijn bestelling?', 'Het merk of de maker stuurt het pakket rechtstreeks naar jou, met track en trace. Je koopt en betaalt bij Kadoly.'],
