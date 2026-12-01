@@ -814,7 +814,7 @@ export default async function handler(req, res) {
   if (Date.now() - MAILK_AT > 300000) { MAILK_AT = Date.now(); MAILK = await NB.mailKlaar(); try { NBI = await NB.blokInfo(); } catch (e) {} }
   if (Date.now() - META_AT > 300000) { META_AT = Date.now(); try { META = String((await kv.get('gk:gscmeta')) || ''); } catch (e) {} }
   try {
-    if (/^(nieuws|nbbevestig|nbaf|nbvoorkeur|nbpush|nbbericht|nbklik|nbsw|nbronde|nbnieuws|nbstand|nbdomein|nbdomeinweg|nbwin|nbregels|nbwinnaars)$/.test(op)) return await nieuwsOp(op, req, res, q, host, ua);
+    if (/^(nieuws|nbbevestig|nbaf|nbvoorkeur|nbpush|nbbericht|nbklik|nbsw|nbronde|nbnieuws|nbstand|nblos|nbdomein|nbdomeinweg|nbwin|nbregels|nbwinnaars)$/.test(op)) return await nieuwsOp(op, req, res, q, host, ua);
     if (/^cy[a-z]*$/.test(op)) return await (await import('../lib/curady.js')).cyOp(op, { req, res, q, host }); // Curady (curady.com), high-ticket tak, 18 nov 2026
     if (op === 'gc') return await GC.gcOp({ req, res, q, host, ua, kaal, schil, leesBody, isBot });
     if (op === 'kdbron') return await (await import('../lib/kadolylook.js')).kdBron({ res, q, host });
