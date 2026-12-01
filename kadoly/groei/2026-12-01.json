@@ -1,0 +1,582 @@
+{
+  "datum": "2026-12-01",
+  "familie": "kadoly-landingsbelofte",
+  "ref": "plan:2026-12-01:ono-volg-landing",
+  "gemeten": "2026-12-01T09:42:48Z",
+  "doelversie": "bestaand-2e0896bd899a7eff4edf",
+  "verwachting": {
+    "dag": null,
+    "week": null,
+    "eenheid": "extra bevestigde organische aankopen",
+    "technisch": "Één bereikbare advertentieroute vergelijken met echte landingsinhoud, één concrete afwijking vastleggen zonder klantsignaal."
+  },
+  "kanalenCumulatief": {
+    "facebook": {
+      "kliks": 54,
+      "echt": 22,
+      "actie": 2,
+      "mandje": 3
+    },
+    "pinterest": {
+      "kliks": 3
+    },
+    "youtube": {
+      "kliks": 11
+    },
+    "gids": {
+      "kliks": 2550,
+      "echt": 2,
+      "actie": 1
+    }
+  },
+  "deltaSindsGisterMiddag": {
+    "facebookEcht": 1,
+    "gidsEcht": 1,
+    "extraMandjesBewezen": 0,
+    "extraKopenBewezen": 0,
+    "letOp": "Geen unieke dagcohort of causaliteit. Organische werkelijke uitkomst blijft onbekend."
+  },
+  "dagdekking": {
+    "2026-12-01": {
+      "status": "gelezen",
+      "leeg": true,
+      "afgesloten": false
+    },
+    "2026-11-30": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-29": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-28": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-27": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-26": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-25": {
+      "status": "gelezen",
+      "leeg": true,
+      "afgesloten": true
+    },
+    "2026-11-24": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-23": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-22": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-21": {
+      "status": "gelezen",
+      "leeg": true,
+      "afgesloten": true
+    },
+    "2026-11-20": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-19": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-18": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    },
+    "2026-11-17": {
+      "status": "gelezen",
+      "leeg": false,
+      "afgesloten": true
+    }
+  },
+  "weekGoogle": {
+    "status": "beschrijvend",
+    "voor": 0,
+    "na": 0,
+    "verschil": 0,
+    "procent": null,
+    "eenheid": "klikken",
+    "vertoningen": {
+      "voor": 3,
+      "na": 5,
+      "verschil": 2,
+      "procent": 66.7
+    },
+    "klikken": {
+      "voor": 0,
+      "na": 0,
+      "verschil": 0,
+      "procent": null
+    },
+    "voorPeriode": [
+      "2026-11-15",
+      "2026-11-21"
+    ],
+    "naPeriode": [
+      "2026-11-22",
+      "2026-11-28"
+    ],
+    "reden": "Niet-overlappende weken. Dit bewijst geen oorzakelijk optimalisatie-effect."
+  },
+  "pins": [
+    {
+      "id": "6b083a2d58833ba789e0e2f8",
+      "status": "published",
+      "published_at": "2026-11-26T18:45:58.163Z",
+      "metrics": {
+        "impressions": 8,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 1,
+        "clicks": 0,
+        "views": 0,
+        "engagement_rate": 12.5
+      },
+      "leeftijdUren": 110.9
+    },
+    {
+      "id": "6b083a2d58833ba789e0e2ff",
+      "status": "published",
+      "published_at": "2026-11-29T18:45:47.896Z",
+      "metrics": {
+        "impressions": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 0,
+        "engagement_rate": 0
+      },
+      "leeftijdUren": 39
+    }
+  ],
+  "koop": {
+    "venster": "24nov04:00 tot1dec04:00UTC; feeddagen8controle",
+    "betaald": 2,
+    "googleAdsEUR": 75.6,
+    "onbekendEUR": 69.95,
+    "organischBewezen": 0,
+    "werkelijkOrganisch": null
+  },
+  "ads": [
+    {
+      "id": "6b0582f2aabeb6f333871e64",
+      "platform": "pinterest",
+      "platformAdId": "687325089764",
+      "platformCampaignId": "626760393502",
+      "accountId": "6afb8a5d86e8bb18f844fc95",
+      "creative": {
+        "body": "Ketting met muntbedels van Glam & Glory. Mooi voor je vriendin, zus of moeder.",
+        "pinId": "271060471319702884",
+        "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-79299585&p=oc_4254790079299585&arm=d&lang=nl",
+        "headline": "Kadootje voor haar: muntbedels",
+        "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4254790079299585&t=ig&s=band&tk=Kadootje%20voor%20haar%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+        "creativeType": "REGULAR"
+      },
+      "status": "active",
+      "lastSyncedAt": "2026-12-01T09:36:17.361Z",
+      "metrics": {
+        "spend": 5.97,
+        "outboundClicks": 15
+      },
+      "venster": "24nov tot1dec inclusief open dag; geen organische cijfers"
+    },
+    {
+      "id": "6b0582edaabeb6f333871e5f",
+      "platform": "pinterest",
+      "platformAdId": "687325089763",
+      "platformCampaignId": "626760393499",
+      "accountId": "6afb8a5d86e8bb18f844fc95",
+      "creative": {
+        "body": "Chunky gouden ketting van Glam & Glory. Mooi voor je vriendin, zus of moeder.",
+        "pinId": "271060471319702881",
+        "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-16565249&p=oc_4254790016565249&arm=d&lang=nl",
+        "headline": "Kadootje voor haar: chunky ketting",
+        "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4254790016565249&t=ig&s=band&tk=Kadootje%20voor%20haar%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+        "creativeType": "REGULAR"
+      },
+      "status": "active",
+      "lastSyncedAt": "2026-12-01T09:36:16.258Z",
+      "metrics": {
+        "spend": 5.44,
+        "outboundClicks": 16
+      },
+      "venster": "24nov tot1dec inclusief open dag; geen organische cijfers"
+    },
+    {
+      "id": "6b0582e9aabeb6f333871e5a",
+      "platform": "pinterest",
+      "platformAdId": "687325089760",
+      "platformCampaignId": "626760393498",
+      "accountId": "6afb8a5d86e8bb18f844fc95",
+      "creative": {
+        "body": "Hart in hart armband van Lisberg. Mooi voor je vriendin, zus of moeder.",
+        "pinId": "271060471319702878",
+        "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-69322241&p=oc_4251973869322241&arm=d&lang=nl",
+        "headline": "Voor je beste vriendin: hart in hart",
+        "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4251973869322241&t=ig&s=band&tk=Voor%20je%20beste%20vriendin%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+        "creativeType": "REGULAR"
+      },
+      "status": "active",
+      "lastSyncedAt": "2026-12-01T09:36:15.109Z",
+      "metrics": {
+        "spend": 4.78,
+        "outboundClicks": 14
+      },
+      "venster": "24nov tot1dec inclusief open dag; geen organische cijfers"
+    },
+    {
+      "id": "6b0582e4aabeb6f333871e55",
+      "platform": "pinterest",
+      "platformAdId": "687325089753",
+      "platformCampaignId": "626760393497",
+      "accountId": "6afb8a5d86e8bb18f844fc95",
+      "creative": {
+        "body": "Kat ketting met roze steen van Lisberg. Voor wie gek is op katten.",
+        "pinId": "271060471319702877",
+        "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-75228929&p=oc_4251973775228929&arm=d&lang=nl",
+        "headline": "Voor een kattenmens: kat ketting",
+        "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4251973775228929&t=ig&s=band&tk=Kadootje%20voor%20een%20kattenmens%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+        "creativeType": "REGULAR"
+      },
+      "status": "active",
+      "lastSyncedAt": "2026-12-01T09:36:25.816Z",
+      "metrics": {
+        "spend": 4.93,
+        "outboundClicks": 13
+      },
+      "venster": "24nov tot1dec inclusief open dag; geen organische cijfers"
+    },
+    {
+      "id": "6b0582dfaabeb6f333871e4f",
+      "platform": "pinterest",
+      "platformAdId": "687325089743",
+      "platformCampaignId": "626760393496",
+      "accountId": "6afb8a5d86e8bb18f844fc95",
+      "creative": {
+        "body": "Zilveren ring met zirkonia van Glam & Glory. Mooi voor je vriendin, zus of moeder.",
+        "pinId": "271060471319702874",
+        "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-04621313&p=oc_4254790004621313&arm=d&lang=nl",
+        "headline": "Kadootje voor haar: zilveren ring",
+        "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4254790004621313&t=ig&s=band&tk=Kadootje%20voor%20haar%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+        "creativeType": "REGULAR"
+      },
+      "status": "active",
+      "lastSyncedAt": "2026-12-01T09:36:18.776Z",
+      "metrics": {
+        "spend": 5.29,
+        "outboundClicks": 25
+      },
+      "venster": "24nov tot1dec inclusief open dag; geen organische cijfers"
+    },
+    {
+      "id": "6b0582daaabeb6f333871e4a",
+      "platform": "pinterest",
+      "platformAdId": "687325089719",
+      "platformCampaignId": "626760393494",
+      "accountId": "6afb8a5d86e8bb18f844fc95",
+      "creative": {
+        "body": "Gouden oorbellen met zoetwaterparels van Glam & Glory. Mooi voor je vriendin, zus of moeder.",
+        "pinId": "271060471319702871",
+        "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-57590785&p=oc_4254790057590785&arm=d&lang=nl",
+        "headline": "Kadootje voor haar: parel oorbellen",
+        "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4254790057590785&t=ig&s=band&tk=Kadootje%20voor%20haar%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+        "creativeType": "REGULAR"
+      },
+      "status": "active",
+      "lastSyncedAt": "2026-12-01T09:36:22.265Z",
+      "metrics": {
+        "spend": 4.93,
+        "outboundClicks": 14
+      },
+      "venster": "24nov tot1dec inclusief open dag; geen organische cijfers"
+    },
+    {
+      "id": "6b0582d5aabeb6f333871e41",
+      "platform": "pinterest",
+      "platformAdId": "687325089669",
+      "platformCampaignId": "626760393493",
+      "accountId": "6afb8a5d86e8bb18f844fc95",
+      "creative": {
+        "body": "Smiley ketting in goud van Glam & Glory. Mooi voor je vriendin, zus of moeder.",
+        "pinId": "271060471319702867",
+        "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-10142721&p=oc_4254790010142721&arm=d&lang=nl",
+        "headline": "Kadootje voor haar: smiley ketting",
+        "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4254790010142721&t=ig&s=band&tk=Kadootje%20voor%20haar%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+        "creativeType": "REGULAR"
+      },
+      "status": "active",
+      "lastSyncedAt": "2026-12-01T09:36:19.647Z",
+      "metrics": {
+        "spend": 5.09,
+        "outboundClicks": 15
+      },
+      "venster": "24nov tot1dec inclusief open dag; geen organische cijfers"
+    },
+    {
+      "id": "6b0582cfaabeb6f333871e3b",
+      "platform": "pinterest",
+      "platformAdId": "687325089664",
+      "platformCampaignId": "626760393492",
+      "accountId": "6afb8a5d86e8bb18f844fc95",
+      "creative": {
+        "body": "Zilveren ketting met gouden munt van Glam & Glory. Mooi voor je vriendin, zus of moeder.",
+        "pinId": "271060471319702863",
+        "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-05506049&p=oc_4254790005506049&arm=d&lang=nl",
+        "headline": "Kadootje voor haar: munt ketting",
+        "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4254790005506049&t=ig&s=band&tk=Kadootje%20voor%20haar%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+        "creativeType": "REGULAR"
+      },
+      "status": "active",
+      "lastSyncedAt": "2026-12-01T09:36:17.155Z",
+      "metrics": {
+        "spend": 5.91,
+        "outboundClicks": 13
+      },
+      "venster": "24nov tot1dec inclusief open dag; geen organische cijfers"
+    },
+    {
+      "id": "6b0582caaabeb6f333871e2f",
+      "platform": "pinterest",
+      "platformAdId": "687325089658",
+      "platformCampaignId": "626760393491",
+      "accountId": "6afb8a5d86e8bb18f844fc95",
+      "creative": {
+        "body": "Parel hoops in 18k goud vermeil van Glam & Glory. Mooi voor je vriendin, zus of moeder.",
+        "pinId": "271060471319702860",
+        "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-12796929&p=oc_4254790012796929&arm=d&lang=nl",
+        "headline": "Kadootje voor haar: parel hoops",
+        "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4254790012796929&t=ig&s=band&tk=Kadootje%20voor%20haar%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+        "creativeType": "REGULAR"
+      },
+      "status": "active",
+      "lastSyncedAt": "2026-12-01T09:36:16.815Z",
+      "metrics": {
+        "spend": 4.13,
+        "outboundClicks": 9
+      },
+      "venster": "24nov tot1dec inclusief open dag; geen organische cijfers"
+    },
+    {
+      "id": "6b0582a7aabeb6f333871e1c",
+      "platform": "pinterest",
+      "platformAdId": "687325089613",
+      "platformCampaignId": "626760393486",
+      "accountId": "6afb8a5d86e8bb18f844fc95",
+      "creative": {
+        "body": "Gouden hoops met zirkonia van Glam & Glory. Mooi voor je vriendin, zus of moeder.",
+        "pinId": "271060471319702838",
+        "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-00459777&p=oc_4254790000459777&arm=d&lang=nl",
+        "headline": "Kadootje voor haar: gouden hoops",
+        "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4254790000459777&t=ig&s=band&tk=Kadootje%20voor%20haar%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+        "creativeType": "REGULAR"
+      },
+      "status": "active",
+      "lastSyncedAt": "2026-12-01T09:36:15.972Z",
+      "metrics": {
+        "spend": 0,
+        "outboundClicks": 0
+      },
+      "venster": "24nov tot1dec inclusief open dag; geen organische cijfers"
+    }
+  ],
+  "productFeiten": [
+    {
+      "pid": "oc_4254790079299585",
+      "url": "https://kadoly.com/product/ilda-necklace?lang=nl",
+      "naam": "Y-vormige Ketting met Muntbedels",
+      "omschrijving": "De Ilda Ketting heeft een gracieuze Y-vorm versierd met delicate muntpendanten die zachtjes bewegen. Handgemaakt van roestvrij staal, is het beschikbaar in hoogwaardige vergulding of zilver.",
+      "materiaalBewijs": "Specificaties Materiaal Roestvrij staal met vergulding of zilver Ketting Lengte 42,5 cm + 5 cm verlenging Y-link Lengte 12 cm Munt Grootte Diameter: 4 mm, Dikte: 1 mm Hulp bij kiezen ",
+      "ontbreekt": false
+    },
+    {
+      "pid": "oc_4254790016565249",
+      "url": "https://kadoly.com/product/mariah-necklace?lang=nl",
+      "naam": "Chunky Goudkleurige Statement Ketting 50cm",
+      "omschrijving": "De Mariah ketting biedt een gedurfde uitstraling met zijn chunky ontwerp. Gemaakt van hoogwaardige materialen, perfect om een statement te maken.",
+      "materiaalBewijs": "Specificaties Materiaal Roestvrij staal, goudkleurige plating, rhodium Lengte 50 cm Hulp bij kiezen Productdetails Meer uit de shop Bekijk de shop → Reviews Goed om te weten Levering ",
+      "ontbreekt": false
+    },
+    {
+      "pid": "oc_4251973869322241",
+      "url": "https://kadoly.com/product/your-heart-in-my-heart-bracelet?lang=nl",
+      "naam": null,
+      "omschrijving": null,
+      "materiaalBewijs": null,
+      "ontbreekt": true
+    },
+    {
+      "pid": "oc_4251973775228929",
+      "url": "https://kadoly.com/product/cat-necklace-44-cm-rosa-chalcedon?lang=nl",
+      "naam": "Kat Ketting met Roze Chalcedon, 44cm",
+      "omschrijving": "Onze elegante Kat ketting in verguld sterling zilver (925) met een geslepen roze chalcedon.",
+      "materiaalBewijs": null,
+      "ontbreekt": false
+    },
+    {
+      "pid": "oc_4254790004621313",
+      "url": "https://kadoly.com/product/estelle-ring?lang=nl",
+      "naam": "Sterling Zilveren Sterring met Zirkonia, Elegante Ontwerp",
+      "omschrijving": "De Estelle ring heeft een delicaat hangende sterpendant. Gemaakt met een eenvoudige band en versierd met zirconia stenen, belichaamt het elegantie en een vleugje charme.",
+      "materiaalBewijs": "Specificaties Materiaal 925 Sterling Zilver met goudkleurige Plating Hulp bij kiezen Productdetails Meer uit de shop Bekijk de shop → Reviews Goed om te weten Levering Met track & tra",
+      "ontbreekt": false
+    },
+    {
+      "pid": "oc_4254790057590785",
+      "url": "https://kadoly.com/product/aurelia-long-stud?lang=nl",
+      "naam": "Aurelia Goudkleurige Threader Oorbellen met Zoetwaterparels",
+      "omschrijving": "Deze oorbellen combineren ambachtelijk vakmanschap met tijdloze schoonheid. Gemaakt van hoogwaardige materialen, bevatten ze glanzende zoetwaterparels die een vleugje verfijning toevoegen.",
+      "materiaalBewijs": "Specificaties Materiaal 925 Sterling Zilver, goudkleurige Plating Lengte 7 cm Hulp bij kiezen Productdetails Meer uit de shop Bekijk de shop → Reviews Goed om te weten Levering Met tr",
+      "ontbreekt": false
+    },
+    {
+      "pid": "oc_4254790010142721",
+      "url": "https://kadoly.com/product/smiley-paperclip-necklace?lang=nl",
+      "naam": "Smiley Paperclip Ketting goudkleurig RVS",
+      "omschrijving": "De Smile Necklace mengt elegantie met een speelse toets. Het unieke ontwerp herinnert je eraan om het leven met een glimlach te omarmen.",
+      "materiaalBewijs": "Specificaties Materiaal Roestvrij staal, vergulding Lengte 50 cm + 5 cm Hanger Diameter 1,3 cm Schakel Lengte 1,2 cm Hulp bij kiezen Productdetails Meer uit de shop Bekijk de shop → R",
+      "ontbreekt": false
+    },
+    {
+      "pid": "oc_4254790005506049",
+      "url": "https://kadoly.com/product/long-tiny-coin-necklace?lang=nl",
+      "naam": "Langwerpige Munt Halsketting van Sterling Zilver met Vergulding",
+      "omschrijving": "Deze handgemaakte ketting heeft kleine munten voor een subtiele touch. Gemaakt van kwaliteitsmaterialen, voegt het een verfijnde elegantie toe aan elke outfit.",
+      "materiaalBewijs": "Specificaties Materiaal 925 Sterling Zilver met plating Kettinglengte 60 cm + 10 cm verlenging Munt diameter 0.4 cm Hulp bij kiezen Productdetails Meer uit de shop Bekijk de shop → Re",
+      "ontbreekt": false
+    },
+    {
+      "pid": "oc_4254790012796929",
+      "url": "https://kadoly.com/product/polly-pearl-hoop?lang=nl",
+      "naam": "Polly Parel Hoops Oorbellen verguld zilver",
+      "omschrijving": "De Creole Polly Pearl heeft een charmant ontwerp met drie fijne parels. Handgemaakt van 925 sterling zilver met een hoogwaardige goudkleurige plating.",
+      "materiaalBewijs": "Specificaties Materiaal 925 Sterling Zilver met goudkleurige Plating Parelgrootte 2.5 mm Dikte van de ring 0.2 cm Totale grootte 1.2 cm Hulp bij kiezen Productdetails Meer uit de shop",
+      "ontbreekt": false
+    },
+    {
+      "pid": "oc_4254790000459777",
+      "url": "https://kadoly.com/product/jasmin-hoop?lang=nl",
+      "naam": "Jasmin Hoops Oorbellen met Zirkonia, verguld Zilver",
+      "omschrijving": "De Creole Jasmin heeft een delicate schikking van bloemen versierd met sprankelende zirconia stenen. Handgemaakt van gerecyclede materialen, belichaamt het een vrouwelijke en elegante esthetiek.",
+      "materiaalBewijs": "Specificaties Materiaal Gerecycled 925 sterling zilver Afmetingen Ø 1.2 cm Goudkleurige Plating Hulp bij kiezen Productdetails Meer uit de shop Bekijk de shop → Reviews Goed om te wet",
+      "ontbreekt": false
+    }
+  ],
+  "rechtstreekseLandingen": {
+    "munt": [
+      "301 /product/oc_4254790079299585?lang=nl",
+      "200 /product/ilda-necklace?lang=nl"
+    ],
+    "hart": [
+      "301 /product/oc_4251973869322241?lang=nl",
+      "404 /product/your-heart-in-my-heart-bracelet?lang=nl"
+    ]
+  },
+  "bewezenAfwijking": {
+    "adId": "687325089760",
+    "campaignId": "626760393498",
+    "pid": "oc_4251973869322241",
+    "status": "active",
+    "link": "https://kadoly.com/product/your-heart-in-my-heart-bracelet?lang=nl",
+    "http": 404,
+    "conclusie": "Één actuele kapotte productbestemming bevestigd. Niet bewezen sinds wanneer of hoeveel advertentieklikken hierop landden.",
+    "herstel": "Geen verzonnen vervangproduct. Bestaande Pinterest/Clickmind-eigenaar laat dezelfde advertentieroute herstellen of neemt een geautoriseerd leveringsbesluit. Deze ronde wijzigt geen campagne."
+  },
+  "materiaalAfwijkingen": [
+    {
+      "pid": "oc_4254790016565249",
+      "huidig": "Chunky gouden ketting",
+      "feit": "roestvrij staal, goudkleurige plating",
+      "concept": "Chunky goudkleurige ketting van roestvrij staal van Glam & Glory."
+    },
+    {
+      "pid": "oc_4254790057590785",
+      "huidig": "Gouden oorbellen met zoetwaterparels",
+      "feit": "925 sterling zilver met goudkleurige plating",
+      "concept": "Verguld zilveren oorbellen met zoetwaterparels van Glam & Glory."
+    },
+    {
+      "pid": "oc_4254790010142721",
+      "huidig": "Smiley ketting in goud",
+      "feit": "verguld roestvrij staal",
+      "concept": "Smiley ketting van verguld roestvrij staal van Glam & Glory."
+    },
+    {
+      "pid": "oc_4254790005506049",
+      "huidig": "Zilveren ketting met gouden munt",
+      "feit": "925 sterling zilver met goudkleurige plating",
+      "concept": "Ketting van verguld sterling zilver met kleine muntbedels van Glam & Glory."
+    },
+    {
+      "pid": "oc_4254790012796929",
+      "huidig": "18k goud vermeil",
+      "feit": "925 zilver met goudkleurige plating;18k/laagdikte niet vastgesteld",
+      "concept": "Polly parel hoops van verguld zilver van Glam & Glory."
+    },
+    {
+      "pid": "oc_4254790000459777",
+      "huidig": "Gouden hoops met zirkonia",
+      "feit": "gerecycled925zilveren basis, goudkleurige plating",
+      "concept": "Verguld zilveren hoops met zirkonia van Glam & Glory."
+    }
+  ],
+  "afweging": [
+    "Nieuwe content: bestaande gidsenplan/publicatierondes actief; niet verdubbelen.",
+    "Eigen vandaag vrijgegeven landing-OnO: bestaande connector geeft eindelijk10creatives met exacte SKU. Leescontrole zonder advertentieklik, direct404en materiaalverschil te toetsen.",
+    "Campagnes stoppen of budgetten wijzigen: buiten deze organische ronde. Geen betaalde ingreep."
+  ],
+  "voorafLessen": [
+    {
+      "bronproject": "mylevel",
+      "les": "Behoud onbekend bij ontbrekende bronmachtiging; tel QA, drafts, boekcodes, eigenaarstests en volledig teruggedraaide orders nooit als verkoop. Exact bronvenster eerst aantonen. Nurzug heeft geen providerbewijs; geen stop claimen.",
+      "overdracht": "Hypothese voor dit project; nog geen bewezen overdracht."
+    },
+    {
+      "bronproject": "sealed",
+      "les": "Behoud bestaande eigen plaatsing en stadslinks; geen tweede oproep plaatsen om een onbekende organische uitkomst als geleverd te laten lijken.",
+      "overdracht": "Hypothese voor dit project; nog geen bewezen overdracht."
+    }
+  ],
+  "gebruikt": "Bronvenster en onbekend behouden, geen extra publicatie als vervanging voor onbekende uitkomst. Overdracht blijft hypothese.",
+  "volgendeToets": "Bestaande middag1dec13:43Curaçao: dezelfde advertentie en SKU opnieuw, herstelclaim alleen op platform/linkbewijs. D7gids7dec05:43Curaçao.",
+  "kosten": {
+    "extraDienstenEUR": 0,
+    "bouw": null,
+    "model": null
+  },
+  "beperkingen": [
+    "Geen browserklik of mandje/koop gesimuleerd; beschermde serverfetch met mobiele user-agent is geen werkelijke mobiele UX-toets.",
+    "Ruwe tekst bevat verborgen templates, dus geen voorraad- of werkende-koopknopclaim daaruit.",
+    "Prijs49,95incl10,80verzending voor één steekproef; geen prijsclaim in deze creative om te vergelijken.",
+    "Geen volledige Google/Meta/TikTok-adaccountdekking; alleen10Pinterestcreatives teruggegeven.",
+    "Pushmelding niet onafhankelijk bevestigd."
+  ]
+}

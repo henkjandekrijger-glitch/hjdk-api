@@ -1,5 +1,24 @@
 # Overdracht Kadoly social: Facebook, Instagram, Pinterest
 
+## Controle landingsbelofte 1 december 2026
+De bestaande vrijgegeven landing-OnO heeft nu platformbewijs: Zernio geeft tien actuele Pinterest-advertenties, gesynchroniseerd rond 09:36 UTC. Advertentie `687325089760`, campagne `626760393498`, Hart in hart armband, staat ACTIVE en verwijst via product-ID `oc_4251973869322241` naar `/product/your-heart-in-my-heart-bracelet?lang=nl`. Twee afzonderlijke beschermde leescontroles bevestigen dat de bestemming 404 geeft. Geen advertentieklik, mandje of aankoop nagebootst. Niet bekend sinds wanneer deze pagina stuk is; historische uitgaven zijn dus geen bewezen verlies op deze 404.
+
+Voor de bestaande Pinterest/Clickmind-uitvoerder: herstel dezelfde SKU-route als dit product nog leverbaar is, of voer het al geautoriseerde campagnebesluit via Clickmind uit. Geen willekeurig vervangproduct, geen automatische herstart. Deze organische ronde wijzigde geen campagne, budget of betaalde creative. Nieuwe controle in de bestaande middagronde op 1 december; alleen hersteld melden met actuele platform- en bestemmingsstatus.
+
+Zes materiaalteksten vragen precisering op echte winkelfeiten. Klikbaar concept staat in deze bestaande overdracht; niets hiervan is als advertentietekst gepubliceerd:
+
+| SKU | Tekst nu | Feiten | Voorstel voor dezelfde advertentie |
+|---|---|---|---|
+| oc_4254790016565249 | Chunky gouden ketting | roestvrij staal, goudkleurige plating | Chunky goudkleurige ketting van roestvrij staal van Glam & Glory. |
+| oc_4254790057590785 | Gouden oorbellen met zoetwaterparels | 925 sterling zilver met goudkleurige plating | Verguld zilveren oorbellen met zoetwaterparels van Glam & Glory. |
+| oc_4254790010142721 | Smiley ketting in goud | verguld roestvrij staal | Smiley ketting van verguld roestvrij staal van Glam & Glory. |
+| oc_4254790005506049 | Zilveren ketting met gouden munt | 925 sterling zilver met goudkleurige plating | Ketting van verguld sterling zilver met kleine muntbedels van Glam & Glory. |
+| oc_4254790012796929 | 18k goud vermeil | 925 zilver met goudkleurige plating;18k/laagdikte niet vastgesteld | Polly parel hoops van verguld zilver van Glam & Glory. |
+| oc_4254790000459777 | Gouden hoops met zirkonia | gerecycled925zilveren basis, goudkleurige plating | Verguld zilveren hoops met zirkonia van Glam & Glory. |
+
+De claim 18k/vermeil is niet bevestigd door de gelezen productfeiten; niet als bewezen onwaar aangemerkt. Voorraadtemplates bevatten zowel wel als niet op voorraad: zonder echte zichtbaarheid of catalogusbewijs geen voorraadconclusie. Van de muntbedelketting is de ID-route naar de eigen productslug 200 en de checkout-formactie voor dezelfde SKU aanwezig; prijs €49,95 inclusief €10,80 verzending, geen klik- of checkoutpraktijktoets. Overige platformaccounts zijn niet als volledig gecontroleerd gemeld. Snapshot: `kadoly/groei/2026-12-01.json`.
+
+
 ## Groei-nacontrole 30 november middag
 Beide goedgekeurde gids-pins onafhankelijk als gepubliceerd teruggelezen. Social-log noemde ze nog gepland: nu status, echte publicatietijd, openbare pin-URL en gemeten tellers bijgewerkt; oorspronkelijke planvelden blijven behouden. Tv26nov18:45:58UTC:8vertoningen,1save,0gemelde kliks; plant29nov18:45:47UTC:0gemelde vertoningen/kliks, nog geen24uur oud. Geen nieuwe plaatsing, geen vergelijking van verschillende leeftijden als winnaar. Bedoelde gidsbestemmingen met Pinterest-UTM geven200; get_post geeft de echte outboundlink niet terug, dus die blijft onbevestigd. Gegevens: kadoly/groei/2026-11-30-middag.json. Reguliere ochtend1dec, D7tv3dec14:45Curaçao en plant6dec14:45Curaçao. OnO-kanaalcontrole blijft deels open voor accountgebonden betaalde dekking; bestaande specialistische uitvoerders behouden.
 
