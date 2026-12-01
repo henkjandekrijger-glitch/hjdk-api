@@ -1,0 +1,2454 @@
+{
+  "schema_version": 1,
+  "round": "article",
+  "local_date_curacao": "2026-11-30",
+  "utc_date": "2026-12-01",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-01T03:56:33.895Z",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "expectation_ref": "plan:2026-11-30:organic-artikel-1130",
+      "original_forecast_id": "935bd0ccf91e7c3fae0a",
+      "original_measurement_time": "2026-12-01T03:41:00Z",
+      "closed_utc_traffic": {
+        "source": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+        "definition": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "droog": true,
+        "waargenomen": "2026-12-01T03:43:21.445Z",
+        "dag": {
+          "meetdag": "2026-11-30",
+          "meetperiode": {
+            "vanaf": "2026-11-30T00:00:00.000Z",
+            "totExclusief": "2026-12-01T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 9,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 9
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 9
+                }
+              ],
+              "amazonVerzoeken": 49
+            },
+            "lc": {
+              "paginaOpeningen": 2,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 2
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 2
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 51,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-30": "gelezen",
+            "bs:klik:2026-11-30": "gelezen",
+            "bs:gosrc:2026-11-30": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-11-29",
+          "meetperiode": {
+            "vanaf": "2026-11-29T00:00:00.000Z",
+            "totExclusief": "2026-11-30T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 3,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 2
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 30
+            },
+            "lc": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 5
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 5
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 32,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-29": "gelezen",
+            "bs:klik:2026-11-29": "gelezen",
+            "bs:gosrc:2026-11-29": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "traffic_judgment": "30NovUTC SB9vs3, LC2vs5, combined11vs8. All11direct; recorded organic0vs1. No unique-person or human traffic claim. RawAmazon51vs32 is not conversion or sale. No valid seven-day baseline established.",
+      "reach_and_citations": [
+        {
+          "site": "bookstuffers",
+          "source": "https://hjdk-api-henq.vercel.app/api/zicht?op=stand&site=bookstuffers",
+          "returned": {
+            "ok": true,
+            "dag": "2026-12-01",
+            "sites": {
+              "bookstuffers": {
+                "host": "stockingbooks.com",
+                "laatste": {
+                  "dag": "2026-11-30",
+                  "site": "bookstuffers",
+                  "host": "stockingbooks.com",
+                  "gsc": {
+                    "imp": 87,
+                    "clicks": 1
+                  },
+                  "index": {
+                    "dag": "2026-11-29",
+                    "inSitemap": 17,
+                    "bekeken": 17,
+                    "geindexeerd": 14
+                  },
+                  "aiBots": null,
+                  "zoekvragen": {
+                    "dagen": 5,
+                    "regels": 69
+                  },
+                  "bezoek": null,
+                  "llmPanel": "75c2eb86120adde0",
+                  "llm": [
+                    {
+                      "vraag": "Which books are in the Apocrypha?",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "en.wikipedia.org",
+                        "britannica.com"
+                      ]
+                    },
+                    {
+                      "vraag": "Where can I print free Christmas word search puzzles?",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "jigsawmake.com",
+                        "wordsearchwizard.com",
+                        "superstarworksheets.com"
+                      ]
+                    },
+                    {
+                      "vraag": "Christmas jokes for kids",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "today.com",
+                        "natgeokids.com"
+                      ]
+                    },
+                    {
+                      "vraag": "Christmas trivia questions and answers",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "secret.gift",
+                        "flexiquiz.com",
+                        "goodhousekeeping.com"
+                      ]
+                    },
+                    {
+                      "vraag": "Free printable Christmas coloring pages",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "crayola.com",
+                        "colorin.ai"
+                      ]
+                    },
+                    {
+                      "vraag": "What are good white elephant gifts under $10?",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "whiteelephantgiftexchange.com",
+                        "allrecipes.com",
+                        "101planners.com"
+                      ]
+                    },
+                    {
+                      "vraag": "What are good stocking stuffers for women?",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "byrdie.com",
+                        "prevention.com",
+                        "mysubscriptionaddiction.com"
+                      ]
+                    },
+                    {
+                      "vraag": "What are good stocking stuffers for men who have everything?",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "goodhousekeeping.com",
+                        "drykisweat.com",
+                        "mastersofgifts.com"
+                      ]
+                    }
+                  ],
+                  "llmRate": 0,
+                  "llmCitatie": {
+                    "model": "perplexity/sonar",
+                    "panel": "75c2eb86120adde0",
+                    "geslaagd": 8,
+                    "perVraag": [
+                      {
+                        "id": "438b876797028be8",
+                        "geciteerd": false
+                      },
+                      {
+                        "id": "8c5fef7573e1ec5b",
+                        "geciteerd": false
+                      },
+                      {
+                        "id": "522ba70955d17463",
+                        "geciteerd": false
+                      },
+                      {
+                        "id": "e8278d8971f9aa5c",
+                        "geciteerd": false
+                      },
+                      {
+                        "id": "7787c049b90bc59b",
+                        "geciteerd": false
+                      },
+                      {
+                        "id": "4b65e326d7b05f2f",
+                        "geciteerd": false
+                      },
+                      {
+                        "id": "da5375d13d862e0f",
+                        "geciteerd": false
+                      },
+                      {
+                        "id": "6c3e04e422c1e852",
+                        "geciteerd": false
+                      }
+                    ],
+                    "geciteerd": 0,
+                    "rate": 0
+                  },
+                  "winnaars": [
+                    [
+                      "goodhousekeeping.com",
+                      2
+                    ],
+                    [
+                      "en.wikipedia.org",
+                      1
+                    ],
+                    [
+                      "britannica.com",
+                      1
+                    ],
+                    [
+                      "jigsawmake.com",
+                      1
+                    ],
+                    [
+                      "wordsearchwizard.com",
+                      1
+                    ],
+                    [
+                      "superstarworksheets.com",
+                      1
+                    ],
+                    [
+                      "today.com",
+                      1
+                    ],
+                    [
+                      "natgeokids.com",
+                      1
+                    ],
+                    [
+                      "secret.gift",
+                      1
+                    ],
+                    [
+                      "flexiquiz.com",
+                      1
+                    ]
+                  ]
+                },
+                "historie": [
+                  {
+                    "dag": "2026-11-30",
+                    "imp": 87,
+                    "clicks": 1,
+                    "geindexeerd": 14,
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "75c2eb86120adde0",
+                      "geslaagd": 8,
+                      "perVraag": [
+                        {
+                          "id": "438b876797028be8",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "8c5fef7573e1ec5b",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "522ba70955d17463",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "e8278d8971f9aa5c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "7787c049b90bc59b",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "4b65e326d7b05f2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "da5375d13d862e0f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "6c3e04e422c1e852",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-29",
+                    "imp": 57,
+                    "clicks": 0,
+                    "geindexeerd": 14,
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "5fa6900131b93bed",
+                      "geslaagd": 8,
+                      "perVraag": [
+                        {
+                          "id": "e8278d8971f9aa5c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "7787c049b90bc59b",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "4b65e326d7b05f2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "da5375d13d862e0f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "6c3e04e422c1e852",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "4dbaac792645a4d2",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "47af35b4989ef458",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "79df91543fbc51d7",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-28",
+                    "imp": 30,
+                    "clicks": 0,
+                    "geindexeerd": 14,
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "ac37e9921bfa15cb",
+                      "geslaagd": 8,
+                      "perVraag": [
+                        {
+                          "id": "da5375d13d862e0f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "6c3e04e422c1e852",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "4dbaac792645a4d2",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "47af35b4989ef458",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "79df91543fbc51d7",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "438b876797028be8",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "8c5fef7573e1ec5b",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "522ba70955d17463",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-27",
+                    "imp": 0,
+                    "clicks": 0,
+                    "geindexeerd": 14,
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "278798777fd72c7b",
+                      "geslaagd": 8,
+                      "perVraag": [
+                        {
+                          "id": "47af35b4989ef458",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "79df91543fbc51d7",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "438b876797028be8",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "8c5fef7573e1ec5b",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "522ba70955d17463",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "e8278d8971f9aa5c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "7787c049b90bc59b",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "4b65e326d7b05f2f",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-26",
+                    "imp": 0,
+                    "clicks": 0,
+                    "geindexeerd": 13,
+                    "llmRate": null,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "f926a6cdbe5fbe0a",
+                      "geslaagd": 0,
+                      "perVraag": [],
+                      "geciteerd": 0,
+                      "rate": null
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-25",
+                    "imp": 0,
+                    "clicks": 0,
+                    "geindexeerd": 11,
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "512c93670cae508b",
+                      "geslaagd": 8,
+                      "perVraag": [
+                        {
+                          "id": "7787c049b90bc59b",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "4b65e326d7b05f2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "da5375d13d862e0f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "6c3e04e422c1e852",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "4dbaac792645a4d2",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "47af35b4989ef458",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "79df91543fbc51d7",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "438b876797028be8",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-24",
+                    "imp": 0,
+                    "clicks": 0,
+                    "geindexeerd": 1,
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "25202fffca5956b8",
+                      "geslaagd": 8,
+                      "perVraag": [
+                        {
+                          "id": "6c3e04e422c1e852",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "4dbaac792645a4d2",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "47af35b4989ef458",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "79df91543fbc51d7",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "438b876797028be8",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "8c5fef7573e1ec5b",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "522ba70955d17463",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "e8278d8971f9aa5c",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-23",
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "181bd30fa896a9bd",
+                      "geslaagd": 8,
+                      "perVraag": [
+                        {
+                          "id": "79df91543fbc51d7",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "438b876797028be8",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "8c5fef7573e1ec5b",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "522ba70955d17463",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "e8278d8971f9aa5c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "7787c049b90bc59b",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "4b65e326d7b05f2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "da5375d13d862e0f",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  }
+                ],
+                "proeven": {
+                  "lopend": 0,
+                  "klaar": [],
+                  "perStatus": {},
+                  "verlengd": 0,
+                  "eerstKlaar": null,
+                  "nietBeoordeeld": [],
+                  "langLopend": []
+                }
+              }
+            }
+          },
+          "restriction": "Cache date is not a proven Google period. Missing provider period/source timestamp remains unknown; LLM probes are not visits."
+        },
+        {
+          "site": "lastingchange",
+          "source": "https://hjdk-api-henq.vercel.app/api/zicht?op=stand&site=lastingchange",
+          "returned": {
+            "ok": true,
+            "dag": "2026-12-01",
+            "sites": {
+              "lastingchange": {
+                "host": "lastingchange.works",
+                "laatste": {
+                  "dag": "2026-11-30",
+                  "site": "lastingchange",
+                  "host": "lastingchange.works",
+                  "aiBots": null,
+                  "zoekvragen": null,
+                  "bezoek": null,
+                  "llmPanel": "94af3b369c8c22c9",
+                  "llm": [
+                    {
+                      "vraag": "How do I stick to my New Year’s resolutions?",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "verywellmind.com",
+                        "apnews.com"
+                      ]
+                    },
+                    {
+                      "vraag": "What is a good habit workbook for the new year?",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "penguinrandomhouse.com"
+                      ]
+                    },
+                    {
+                      "vraag": "How long does it take to form a habit?",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "ucl.ac.uk"
+                      ]
+                    },
+                    {
+                      "vraag": "I did nothing this year, how do I start over in 2027?",
+                      "model": "perplexity/sonar",
+                      "genoemd": false,
+                      "geciteerd": false,
+                      "bronnen": [
+                        "youarecapableofmore.com",
+                        "sameteamstudio.com"
+                      ]
+                    }
+                  ],
+                  "llmRate": 0,
+                  "llmCitatie": {
+                    "model": "perplexity/sonar",
+                    "panel": "94af3b369c8c22c9",
+                    "geslaagd": 4,
+                    "perVraag": [
+                      {
+                        "id": "2f5222f42e0b992e",
+                        "geciteerd": false
+                      },
+                      {
+                        "id": "3afce6eee7e68e2f",
+                        "geciteerd": false
+                      },
+                      {
+                        "id": "fab12185a259b35c",
+                        "geciteerd": false
+                      },
+                      {
+                        "id": "a2ab905318b52680",
+                        "geciteerd": false
+                      }
+                    ],
+                    "geciteerd": 0,
+                    "rate": 0
+                  },
+                  "winnaars": [
+                    [
+                      "verywellmind.com",
+                      1
+                    ],
+                    [
+                      "apnews.com",
+                      1
+                    ],
+                    [
+                      "penguinrandomhouse.com",
+                      1
+                    ],
+                    [
+                      "ucl.ac.uk",
+                      1
+                    ],
+                    [
+                      "youarecapableofmore.com",
+                      1
+                    ],
+                    [
+                      "sameteamstudio.com",
+                      1
+                    ]
+                  ]
+                },
+                "historie": [
+                  {
+                    "dag": "2026-11-30",
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "94af3b369c8c22c9",
+                      "geslaagd": 4,
+                      "perVraag": [
+                        {
+                          "id": "2f5222f42e0b992e",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "3afce6eee7e68e2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "fab12185a259b35c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "a2ab905318b52680",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-29",
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "94af3b369c8c22c9",
+                      "geslaagd": 4,
+                      "perVraag": [
+                        {
+                          "id": "2f5222f42e0b992e",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "3afce6eee7e68e2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "fab12185a259b35c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "a2ab905318b52680",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-28",
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "94af3b369c8c22c9",
+                      "geslaagd": 4,
+                      "perVraag": [
+                        {
+                          "id": "2f5222f42e0b992e",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "3afce6eee7e68e2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "fab12185a259b35c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "a2ab905318b52680",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-27",
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "94af3b369c8c22c9",
+                      "geslaagd": 4,
+                      "perVraag": [
+                        {
+                          "id": "2f5222f42e0b992e",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "3afce6eee7e68e2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "fab12185a259b35c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "a2ab905318b52680",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-26",
+                    "llmRate": null,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "94af3b369c8c22c9",
+                      "geslaagd": 0,
+                      "perVraag": [],
+                      "geciteerd": 0,
+                      "rate": null
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-25",
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "94af3b369c8c22c9",
+                      "geslaagd": 4,
+                      "perVraag": [
+                        {
+                          "id": "2f5222f42e0b992e",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "3afce6eee7e68e2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "fab12185a259b35c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "a2ab905318b52680",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-24",
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "94af3b369c8c22c9",
+                      "geslaagd": 4,
+                      "perVraag": [
+                        {
+                          "id": "2f5222f42e0b992e",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "3afce6eee7e68e2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "fab12185a259b35c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "a2ab905318b52680",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-23",
+                    "llmRate": 0,
+                    "llmCitatie": {
+                      "model": "perplexity/sonar",
+                      "panel": "94af3b369c8c22c9",
+                      "geslaagd": 4,
+                      "perVraag": [
+                        {
+                          "id": "2f5222f42e0b992e",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "3afce6eee7e68e2f",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "fab12185a259b35c",
+                          "geciteerd": false
+                        },
+                        {
+                          "id": "a2ab905318b52680",
+                          "geciteerd": false
+                        }
+                      ],
+                      "geciteerd": 0,
+                      "rate": 0
+                    },
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-22",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-21",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-20",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-19",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-18",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-17",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-16",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-15",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-14",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-13",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null,
+                    "eigenImp": null,
+                    "eigenClicks": null
+                  },
+                  {
+                    "dag": "2026-11-12",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null
+                  },
+                  {
+                    "dag": "2026-11-11",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null
+                  },
+                  {
+                    "dag": "2026-11-10",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null
+                  },
+                  {
+                    "dag": "2026-11-09",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null
+                  },
+                  {
+                    "dag": "2026-11-08",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null,
+                    "googlebot7d": null
+                  },
+                  {
+                    "dag": "2026-11-07",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null
+                  },
+                  {
+                    "dag": "2026-11-06",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null
+                  },
+                  {
+                    "dag": "2026-11-05",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null
+                  },
+                  {
+                    "dag": "2026-11-04",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null
+                  },
+                  {
+                    "dag": "2026-11-03",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null
+                  },
+                  {
+                    "dag": "2026-11-02",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null
+                  },
+                  {
+                    "dag": "2026-11-01",
+                    "llmCitatie": null,
+                    "aiBots": null,
+                    "bezoekZoek7d": null,
+                    "bezoekZoekBevestigd7d": null,
+                    "bezoekAI7d": null
+                  }
+                ],
+                "proeven": {
+                  "lopend": 0,
+                  "klaar": [],
+                  "perStatus": {},
+                  "verlengd": 0,
+                  "eerstKlaar": null,
+                  "nietBeoordeeld": [],
+                  "langLopend": []
+                }
+              }
+            }
+          },
+          "restriction": "Cache date is not a proven Google period. Missing provider period/source timestamp remains unknown; LLM probes are not visits."
+        }
+      ],
+      "search_queries": [
+        {
+          "site": "bookstuffers",
+          "source": "https://hjdk-api-henq.vercel.app/api/zicht?op=zoekvragen&site=bookstuffers",
+          "returned": {
+            "ok": true,
+            "ververst": null,
+            "site": "bookstuffers",
+            "dagen": 28,
+            "basis": "Search Console-regels per zoekvraag (geanonimiseerde zoekvragen ontbreken; site-totaal staat in op=stand)",
+            "perDag": [
+              {
+                "dag": "2026-11-25",
+                "zoekvragen": 11,
+                "imp": 11,
+                "kliks": 0
+              },
+              {
+                "dag": "2026-11-26",
+                "zoekvragen": 9,
+                "imp": 9,
+                "kliks": 0
+              },
+              {
+                "dag": "2026-11-27",
+                "zoekvragen": 16,
+                "imp": 19,
+                "kliks": 0
+              },
+              {
+                "dag": "2026-11-28",
+                "zoekvragen": 18,
+                "imp": 23,
+                "kliks": 0
+              },
+              {
+                "dag": "2026-11-29",
+                "zoekvragen": 15,
+                "imp": 18,
+                "kliks": 0
+              }
+            ],
+            "zoekvragen": [
+              {
+                "q": "white elephant rules",
+                "imp": 6,
+                "kliks": 0,
+                "pos": 87,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "secret santa generator text",
+                "imp": 5,
+                "kliks": 0,
+                "pos": 75.8,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "christmas word searches",
+                "imp": 4,
+                "kliks": 0,
+                "pos": 68.3,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "the apocrypha of the bible the history of the ancient apocryphal texts left out of the old testament and new testament",
+                "imp": 3,
+                "kliks": 0,
+                "pos": 69.3,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "the day i swapped my dad for two goldfish",
+                "imp": 3,
+                "kliks": 0,
+                "pos": 57.7,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/"
+                ]
+              },
+              {
+                "q": "white elephant gift exchange rules",
+                "imp": 3,
+                "kliks": 0,
+                "pos": 88.7,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "christmas word search",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 72,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "clutterbooks",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 82.5,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/all-books"
+                ]
+              },
+              {
+                "q": "books of the apocrypha",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 83.5,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "what books are in the apocrypha",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 90.5,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "christmas eve word search",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 64,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "how do you play the game white elephant",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 75.5,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "secret santa generator",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 41,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "apocrypha books of the bible",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 89,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "jokes for the gunmen",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 49,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/stocking-stuffers-for-men"
+                ]
+              },
+              {
+                "q": "secret santa generator with exclusions",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 89,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "secret santa text message generator",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 68,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "the personality quiz book just for you an activity book of questions for tweens to journal and play the perfect road trip essential stocking stuffer and more",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 73,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/stocking-stuffers"
+                ]
+              },
+              {
+                "q": "what are the rules for white elephant",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 89,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "what are white elephant rules",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 90,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "white elephant explained",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 84,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "white elephant explanation",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 78,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "white elephant game rules",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 90,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "why is santa so good at karate",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 67,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/christmas-trivia"
+                ]
+              },
+              {
+                "q": "christmas word search book",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 10,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "christmas word search printable",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 61,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "draw names for secret santa",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 47,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "random secret santa generator",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 45,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "rules of a white elephant gift exchange",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 93,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "secret santa maker",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 42,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "secret santa name draw",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 44,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "the books of the apocrypha",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 84,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "what is white elephant gift game",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 87,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "how do you play white elephant game",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 75,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "large print christmas word search",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 75,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "printable holiday word searches",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 87,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "rudolph trivia questions",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 79,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/christmas-trivia"
+                ]
+              },
+              {
+                "q": "secret santa name generator",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 39,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "secret santa names generator",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 41,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "what are the 14 books of the apocrypha",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 97,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "when was the apocrypha removed",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 55,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "white elphant rules",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 82,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "apocrypha bible",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 79,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "draw a secret santa",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 40,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "how to play white elephant",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 69,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "large christmas word search",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 9,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "what are apocryphal books",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 98,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "white elephant rule",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 86,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "apocrypha books",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 79,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "apocryphal writings",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 93,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "online secret santa picker",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 87,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "play white elephant",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 83,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "random name generator for secret santa",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 38,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "stocking books",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 11,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/all-books"
+                ]
+              },
+              {
+                "q": "white elephant game",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 95,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              }
+            ],
+            "aantal": 55
+          },
+          "limitation": "Anonymized queries omitted; no forced refresh or paid call."
+        },
+        {
+          "site": "lastingchange",
+          "source": "https://hjdk-api-henq.vercel.app/api/zicht?op=zoekvragen&site=lastingchange",
+          "returned": {
+            "ok": true,
+            "ververst": null,
+            "site": "lastingchange",
+            "dagen": 28,
+            "basis": "Search Console-regels per zoekvraag (geanonimiseerde zoekvragen ontbreken; site-totaal staat in op=stand)",
+            "perDag": [],
+            "zoekvragen": [],
+            "aantal": 0
+          },
+          "limitation": "Anonymized queries omitted; no forced refresh or paid call."
+        }
+      ],
+      "pin_summary": {
+        "pins": 26,
+        "synced": 19,
+        "pending": 7,
+        "impressions": 225,
+        "saves": 15,
+        "generic_clicks": 5,
+        "organic_outbound_clicks": null,
+        "per_pin_landings": null,
+        "window": null,
+        "delta": null,
+        "definition": "Synced post snapshots only, not a closed daily traffic result; missing/pending values excluded; generic clicks not organic outbound."
+      },
+      "pin_snapshot_register": "content/dagrapport/PIN-LEERREGISTER.json",
+      "commercial_status": {
+        "pdf_checkout": false,
+        "pdf_sales": null,
+        "mail": false,
+        "us_associates_tracking_id_historical": "yoors01-20",
+        "eligibility": null,
+        "earned_commission_december": null,
+        "reason": "Old closure vs later automated report does not verify reinstatement. No new registration/tag. KDP royalties, Amazon revenue, commission, redirects and visits remain separate.",
+        "sources": [
+          "Existing30Novsharedstate and previous mail verification; not a new account observation",
+          "https://hjdk-api-henq.vercel.app/api/bs?site=lc&op=verkoop",
+          "https://hjdk-api-henq.vercel.app/api/bs?site=lc&op=gezond"
+        ]
+      },
+      "largest_leak": {
+        "evidence": "No recorded organic source arrivals30Nov; provider outbound and per-pin landing join unknown. Existing goal-setting draft contains unsupported universal timing claims.",
+        "chosen_article_action": "Improve the existing concept with bounded primary claims and a complete worked example, instead of creating another page. Measurement repair remains owned by existing morning round.",
+        "alternatives_considered": [
+          "New overlapping goal-setting page: rejected because existing draft covers demand.",
+          "New book content: one supporting real-excerpt catalog proposal; no bulk.",
+          "Measurement join work: preserve existing morning owner and2Decdeadline, no duplicate task."
+        ]
+      },
+      "creations": [
+        {
+          "kind": "LC article concept revision",
+          "slug": "goal-setting",
+          "status": "concept",
+          "preview": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=goal-setting&concept=1",
+          "applied_previous_lesson": "29Nov article lesson: bound primary research, replace guarantees with a concrete usable example. Native site/actie CM briefing read before creation; fresh re-read captured.",
+          "improvement": "Fictional worked example separates outcome, action, evidence and review rule; six-line planning card. Unsupported week3/30day/66day claims removed.",
+          "hypothesis": "Useful specific planning instructions may attract relevant search arrivals and help readers take a meaningful planning action; no guaranteed traffic or conversion.",
+          "primary_traffic_metric": "Registered organic arrivals on this article URL after approved publication, only where source/page join is valid; otherwise null.",
+          "action_metric": "Completed planning-card use is not instrumented and stays unknown; page openings are not completed plans.",
+          "control": "Existing3liveLCarticles remain unchanged; observational context only, no causal A/B comparison.",
+          "review": "14 to21days from actual approved publication, with sufficient comparable data. Date unknown until publication.",
+          "search_demand": {
+            "query": "goal setting",
+            "volume": 165000,
+            "source": "Existing concept metadata28Nov cached DemandRadar",
+            "monthly_series": null,
+            "current_trend": null,
+            "restriction": "No fresh paid query; no trend label fabricated."
+          }
+        },
+        {
+          "kind": "SB catalog text proposal",
+          "status": "concept",
+          "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-office-gift-1130",
+          "book_asin": "B0HSM844T2",
+          "family": "boek:b0hsm844t2",
+          "applied_previous_lesson": "Reuse30Novprimary makerscase: show a real sample before asking for a purchase; external workflow observation is a hypothesis, not a proven conversion result.",
+          "improvement": "German-language label plus3realinside excerpts for an existing catalog entry, no thinnewpage.",
+          "hypothesis": "Showing the actual tone and language helps suitable readers make an informed book choice.",
+          "destination": "https://stockingbooks.com/all-books",
+          "proposed_book_destination": "https://www.amazon.de/dp/B0HSM844T2",
+          "primary_metric": "Confirmed voluntary book-choice click from the catalog entry; not raw redirects.",
+          "control": "Existingcatalogunchanged until exactapproval and routevalidation; no new arbitrary US affiliate tag.",
+          "review": "Measure technical route first2Dec; content14to21days after actualpublication with enough comparable exposure.",
+          "limitations": [
+            "No freshavailability/price/stock/deliveryconfirmation",
+            "Cover is existing original source, not a generated image; no new siteUX activated",
+            "DEofficegiftselection is not a measured keyword-demandwinner"
+          ]
+        }
+      ],
+      "article_revision": {
+        "previous_main_html": "<article><div class=\"kopblok\"><p class=\"eb\">Updated <time datetime=\"2026-11-28\">November 28, 2026</time></p><h1>Goal Setting: How to Set Goals You Actually Reach</h1></div><p class=\"intro\">Goal setting works when you pick one specific, challenging goal, turn it into one small daily action, decide exactly when and where you will do it, and check your progress every week. Decades of research by Edwin Locke and Gary Latham found that specific, difficult goals lead to better results than simply trying to do your best. Most goals do not fail on the day you set them. They fail in week three, so your plan has to cover those weeks too.</p><section class=\"stack\"><h2>Why most goals fail after a few weeks</h2><p>Setting a goal feels like progress. You write it down, you feel the lift, and for a few days the goal pulls you along. Then normal life comes back: a busy week, a cold, a bad night of sleep. The goal is still on paper, but nothing in your day has changed.</p><p>That is the core problem. A goal describes an outcome. It does not tell you what to do at 7 pm on a Tuesday when you are tired. People who reach their goals usually have not found more willpower. They have turned the goal into something small they do on most days, and they keep an eye on whether it is happening.</p><p>These are the most common reasons a goal stalls:</p><ul class=\"k\"><li>Too many goals at once, so none of them gets enough attention.</li><li>A vague goal like get healthy or be more productive, with no clear finish line.</li><li>No daily action attached, only the result you want.</li><li>No feedback, so you cannot tell whether you are on track until it is too late.</li><li>No plan for bad days, so one missed day turns into a missed month.</li></ul></section><section class=\"stack\"><h2>Goal setting in 5 steps</h2><p>You can do this in about 20 minutes with a pen and paper. Do it once, properly, instead of rewriting your goals every few weeks.</p><ul class=\"k\"><li>Step 1. Pick one goal, not five. If you have a long list, choose the one that would make the rest easier. You can add a second goal once the first one runs on its own.</li><li>Step 2. Make it specific and a little hard. Write a goal you can check, such as run a 5K by June instead of get fit. Locke and Latham found that specific, difficult goals led to higher performance than do your best goals, especially when people were committed to the goal and got feedback on their progress.</li><li>Step 3. Turn it into one daily action. Ask yourself: what is the smallest thing I could do on most days that moves this goal forward? That action is your habit. The goal is where you are going, the habit is how you get there.</li><li>Step 4. Write an if-then plan. Decide when and where: if it is 7 am and I have poured my coffee, then I write 200 words. Psychologists call this an implementation intention, and a meta-analysis by Peter Gollwitzer and Paschal Sheeran found that these simple plans help people act on their goals.</li><li>Step 5. Track it and review it every week. Mark each day you do the action, and once a week look at the record and adjust. A review of 138 studies with 19,951 participants found that the more often people monitored their progress, the more likely they were to succeed, and that writing progress down or sharing it made the effect stronger.</li></ul></section><section class=\"stack\"><h2>Goals and habits: why you need both</h2><p>A goal without a habit is a wish with a date on it. A habit without a goal can drift, because you keep doing something without knowing why. Put them together and the goal gives direction while the habit does the daily work.</p><p>Habits also take longer to settle than most people expect. In a study by Phillippa Lally and colleagues at University College London, it took on average 66 days for a new daily behavior to feel automatic, with a range from 18 days to a predicted 254 days. The same study found that missing a single day had little effect on the long run. A missed day is not failure. Quitting after it is.</p><p>That is why a 30-day start works well. Thirty days is long enough to see the habit take shape and short enough to commit to. After that, you keep going toward the two-month mark, and each week takes a little less effort than the one before.</p></section><section class=\"lc-held\"><div class=\"stack\"><p class=\"eb\">The workbook for this</p><h2>Lasting Change Workbook</h2><p>One habit, 30 days, a two-minute daily check-in and a bad-day card. 4.2 out of 5 from 130 ratings on Amazon.</p><div class=\"lc-kies\"><a class=\"btn amz-cta\" href=\"/api/bs?site=lc&op=go&a=B0F1SM1L5J\" data-amz-plek=\"artikel\" aria-label=\"View the paperback on Amazon, $19.99\" rel=\"noopener\">View on Amazon, $19.99 <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div></div><a class=\"cov\" href=\"/api/bs?site=lc&p=\"><img src=\"https://m.media-amazon.com/images/I/61HnUfIUsHL._SL900_.jpg\" alt=\"Lasting Change Workbook, book cover\" width=\"600\" height=\"900\" loading=\"lazy\" decoding=\"async\"></a></section><section class=\"stack\"><h2>Examples: from vague goal to daily habit</h2><p>Here is what the same process looks like for goals people set every year. Each one ends in an action small enough to do even on a bad day, which is the version that keeps the chain going.</p><ul class=\"k\"><li>Get fit becomes: walk for 20 minutes after lunch, five days a week. Bad-day version: walk around the block once.</li><li>Write a book becomes: write 200 words after your morning coffee. Bad-day version: write one sentence.</li><li>Read more becomes: read 10 pages before bed. Bad-day version: read one page.</li><li>Save money becomes: check your spending for two minutes every evening. Bad-day version: open your banking app and look at one number.</li><li>Learn Spanish becomes: one 10-minute lesson on your lunch break. Bad-day version: review five words.</li><li>Get organized becomes: clear your desk for five minutes before you stop work. Bad-day version: put away three things.</li></ul></section><section class=\"stack\"><h2>How to set goals for next year</h2><p>The end of the year is a natural moment to set goals, and there is nothing wrong with using it. The risk is writing ten resolutions on January 1 and dropping all of them before spring.</p><p>Try this instead. First, spend ten minutes on an honest look back at this year: what worked, what did not, and what got in the way. Keep it factual, not harsh. Second, choose the one change that would make next year feel different. Third, run it through the five steps above and write down your if-then plan and your bad-day version.</p><p>You also do not have to wait for January. If you start in December, even at a tiny size, your habit is already a few weeks old when everyone else is starting from zero. On January 1 you are not beginning, you are continuing.</p><p>The Lasting Change Workbook is built around exactly this: one habit, 30 days, a two-minute daily check-in and a bad-day card for the days that go wrong.</p></section><section class=\"stack\"><h2>Goal setting mistakes to avoid</h2><p>Most of these mistakes come down to the same thing: the goal is not connected to something you do and something you check.</p><ul class=\"k\"><li>Setting the bar so high that the first step feels impossible. Hard is good, out of reach is not.</li><li>Writing only the outcome. Run a marathon is a result, not a plan.</li><li>Choosing a goal that depends on other people, like getting promoted, without a part you control, like asking your manager for feedback every month.</li><li>Never looking at your progress. Without feedback you cannot adjust.</li><li>Treating one missed day as the end. Miss once, start again the next day.</li><li>Changing the goal every week. Give one goal at least a month before you judge it.</li></ul></section><section class=\"stack\"><h2>Questions</h2><div class=\"faq\"><div><h3>What is goal setting?</h3><p>Goal setting is the process of choosing a clear result you want to reach and deciding how you will get there. In practice, good goal setting includes a specific goal, a deadline, a daily or weekly action, and a way to track progress so you can adjust along the way.</p></div><div><h3>What are SMART goals?</h3><p>SMART stands for Specific, Measurable, Achievable, Relevant and Time-bound. It is a useful checklist for writing a clear goal. It says less about the daily action that gets you there, so pair a SMART goal with one small habit and an if-then plan.</p></div><div><h3>How many goals should you set at once?</h3><p>Start with one. A single goal gets your full attention and is much easier to turn into a daily habit. Once that habit runs with little effort, usually after a month or two, you can add a second goal.</p></div><div><h3>What is the difference between a goal and a habit?</h3><p>A goal is the result you want, such as running a 5K. A habit is the repeated action that gets you there, such as running three mornings a week. The goal gives direction and the habit does the work.</p></div><div><h3>How often should you review your goals?</h3><p>Check the daily action every day with a quick mark on a tracker, and review the goal itself once a week. Research on progress monitoring found that people who check their progress more often are more likely to reach their goals.</p></div><div><h3>What should I do if I miss a day?</h3><p>Start again the next day. In habit research, a single missed day had little effect on how automatic the habit became. The real risk is the story that one miss means you have failed. Plan a smaller bad-day version so you can still do something.</p></div></div></section><section class=\"stack\"><h2>Sources</h2><ul class=\"k\"><li><a href=\"https://goal-lab.psych.umn.edu/orgpsych/2020/readings/5.%20Motivation/Locke%20&amp;%20Latham%20(2002).pdf\" rel=\"noopener\">Locke and Latham (2002), Building a Practically Useful Theory of Goal Setting and Task Motivation, American Psychologist</a></li><li><a href=\"https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes\" rel=\"noopener\">Gollwitzer and Sheeran (2006), Implementation intentions and goal achievement: a meta-analysis of effects and processes</a></li><li><a href=\"https://www.apa.org/news/press/releases/2015/10/progress-goals\" rel=\"noopener\">American Psychological Association: monitoring goal progress, Harkin and colleagues (138 studies)</a></li><li><a href=\"https://www.bps.org.uk/research-digest/how-form-habit\" rel=\"noopener\">BPS Research Digest: how long it takes to form a habit, Lally and colleagues (2010)</a></li></ul></section><nav class=\"meer\"><p class=\"eb\">Read next</p><a href=\"/api/bs?site=lc&p=how-to-stop-procrastinating\">How to Stop Procrastinating: 7 Steps and a 2-Minute Plan</a><a href=\"/api/bs?site=lc&p=how-to-start-over-in-life\">How to Start Over in Life: A Practical 7-Day Reset Plan</a><a href=\"/api/bs?site=lc&p=i-wasted-another-year\">I Wasted Another Year: A Fair Review and One Next Step</a><a href=\"/api/bs?site=lc&p=how-to-stick-to-new-years-resolutions\">How to stick to your New Year’s resolutions</a><a href=\"/api/bs?site=lc&p=guides\">All guides</a></nav></article>",
+        "original_observation_preserved": true,
+        "new_article": {
+          "slug": "goal-setting",
+          "titel": "Goal Setting: Choose a Result, Plan an Action, Review Evidence",
+          "desc": "Set one useful goal, separate results from actions, and use a worked example to plan your next step and review what actually changed.",
+          "h1": "Goal Setting: Turn One Goal Into a Testable Plan",
+          "antwoord": "Goal setting means choosing a result you want and deciding how you will recognize progress. A workable plan also names an action, the resources it needs, and a review date. Start with one goal that matters now. Treat the first plan as something to test, not a promise that a small action will produce the result you want.",
+          "zoekterm": "goal setting",
+          "volume": 165000,
+          "datum": "2026-12-01",
+          "gerelateerd": [
+            "how-to-start-over-in-life",
+            "how-to-stop-procrastinating",
+            "i-wasted-another-year"
+          ],
+          "secties": [
+            {
+              "kop": "1. Name the result before choosing the routine",
+              "alineas": [
+                "Write what you want to be different, why it matters, and when you intend to check it. Make the result clear enough that you could explain it to someone else without adding a speech. Read more is a direction. Finish a particular book by a chosen date is a result you can check.",
+                "Then ask whether the goal fits your situation. What time, information, equipment, support, or permission will it require? Choosing a harder target cannot create missing resources. If you do not yet know how to do the task, an early goal might be to learn or test an approach before committing to a performance target.",
+                "You may have several obligations. Choosing one priority for this exercise does not mean neglecting deadlines or care responsibilities. Keep those visible, and choose a scope you can reasonably work on."
+              ]
+            },
+            {
+              "kop": "2. Separate the outcome from the action",
+              "alineas": [
+                "The outcome is the change you want. The action is something you intend to do. Track both when you can. A completed writing session is evidence that you wrote; it does not prove that the manuscript is clear, finished, or useful to a reader.",
+                "This distinction is especially important when results depend on other people. You can prepare a clear proposal and send it to an appropriate person. You cannot guarantee their agreement. Record the work you control and leave the response as a separate outcome.",
+                "Not every useful action needs to happen daily. Some goals need an appointment, a one-time decision, practice sessions, or a request for help. Choose the schedule because it fits the work, rather than forcing every goal into a daily streak."
+              ]
+            },
+            {
+              "kop": "3. Worked example: finish a draft chapter",
+              "alineas": [
+                "Imagine Lena, a fictional writer using this example to plan a chapter. This is an illustration, not a reader testimonial. Her starting point is a rough outline and about 300 words. She wants a complete rough chapter to share with one trusted reader in two weeks.",
+                "Her first action is to draft the missing opening scene on Tuesday evening. She will use the outline already in her document. On Wednesday she will check whether the scene gives the chapter a usable start. Her review is about the draft, not how inspired she felt."
+              ],
+              "lijst": [
+                "Desired result: a complete rough chapter ready for one reader in two weeks.",
+                "Starting point: outline plus about 300 words; several sections still missing.",
+                "Next action: draft the opening scene on Tuesday after dinner at the desk.",
+                "Evidence of action: a saved scene in the chapter document.",
+                "Evidence of progress: the scene fills a named gap in the outline.",
+                "Review rule: if the scene is blocked by missing information, identify that information before scheduling more drafting."
+              ]
+            },
+            {
+              "kop": "4. Decide when and how to begin",
+              "alineas": [
+                "An if-then plan connects a recognizable situation to a specific action. For Lena: If I have finished Tuesday dinner and cleared the table, then I will open the outline and draft the opening scene. Use a cue that is likely to occur in your actual day.",
+                "Gollwitzer and Sheeran's meta-analysis examined implementation intentions across multiple studies. It supports if-then planning as a way to help translate intentions into action. It does not show that every plan succeeds or validate Lena's particular writing schedule.",
+                "Make a fallback that still serves the task. If the planned session becomes unavailable, Lena can identify the first paragraph she will work on and arrange another suitable session. A smaller preparation step may help, but it should not be recorded as a completed chapter."
+              ]
+            },
+            {
+              "kop": "5. Review the evidence and change one thing",
+              "alineas": [
+                "At the review, compare the starting point with what is now available. Did the action happen? Did it help produce the intended result? What remains uncertain? You can answer these questions without pretending that one session establishes a reliable pattern.",
+                "Choose one adjustment that addresses what you observed. If the outline was unclear, revise the outline. If the session was repeatedly interrupted, try a different opportunity. If the goal no longer matters, reconsider it rather than maintaining a routine simply to protect a streak.",
+                "There is no rule that you must wait 30 days before noticing a serious problem or that each week must feel easier. Use a review interval that fits the task and its consequences. Record why you changed the plan so that the next review has something concrete to compare."
+              ]
+            },
+            {
+              "kop": "6. Copy this short planning card",
+              "alineas": [
+                "Fill these lines with your own situation. This card is our editorial tool. It has not been tested as a complete intervention, and using it does not require buying anything. You can keep it in a document or notebook you already use."
+              ],
+              "lijst": [
+                "Result I want, and why it matters: _____.",
+                "Current starting point and source of that information: _____.",
+                "Next action I can take, with needed materials or help: _____.",
+                "When and where I will begin: _____.",
+                "What I will record separately for action and result: _____.",
+                "Review date and the observation that would make me change the plan: _____."
+              ]
+            },
+            {
+              "kop": "7. What the research supports and what it does not",
+              "alineas": [
+                "Locke and Latham's review describes how specific, challenging goals can improve performance under relevant conditions. Commitment, ability, feedback, and task complexity matter. Their discussion includes learning goals for unfamiliar or complex tasks. Harder is not automatically better in every situation.",
+                "Read these findings within their scope. A study of task performance does not set a universal deadline for automaticity or validate a particular workbook. Check whether the task, support, and feedback in a research finding resemble the situation you are planning for.",
+                "The worked example and planning card translate these ideas into a way to inspect your own plan. Their usefulness remains something to assess in your situation. If you need treatment, professional advice, or specialized instruction, a general planning article cannot supply it."
+              ]
+            },
+            {
+              "kop": "8. Choose a tool only if it helps the work",
+              "alineas": [
+                "The Lasting Change Workbook paperback is an optional place to record a repeated practice. Check the current Amazon listing, edition, and availability before deciding whether it suits you. You can complete this exercise with the page or notebook you already have.",
+                "Copy the planning card above into a document or notebook. For questions about what to keep or change in your life, read the seven-day reset guide. This article focuses on choosing a result, planning an action, and reviewing evidence; it does not promise a transformation on a deadline."
+              ]
+            }
+          ],
+          "faq": [
+            [
+              "What is the difference between a goal and a task?",
+              "A goal describes a result you want. A task is an action that may contribute to it. Keep the two separate so that completing tasks does not automatically count as achieving the goal."
+            ],
+            [
+              "Should every goal become a daily habit?",
+              "No. Some goals need a single action or a sequence of different tasks. A repeated practice can help when repetition fits the work, but daily frequency is not a requirement for every goal."
+            ],
+            [
+              "How hard should I make my goal?",
+              "Consider your skills, resources, feedback, and the task itself. A challenging target can be useful, while an unfamiliar task may first need a learning goal. Do not treat difficulty alone as a measure of a good plan."
+            ],
+            [
+              "When should I change the plan?",
+              "Choose a review date and say what evidence would justify a change. Repeated missing resources, an action that does not advance the result, or a changed priority are reasons to reconsider. A missed session alone does not explain the whole outcome."
+            ]
+          ],
+          "bronnen": [
+            {
+              "naam": "Locke and Latham (2002), Building a Practically Useful Theory of Goal Setting and Task Motivation. Original review.",
+              "url": "https://med.stanford.edu/content/dam/sm/s-spire/documents/PD.locke-and-latham-retrospective_Paper.pdf"
+            },
+            {
+              "naam": "Gollwitzer and Sheeran (2006), Implementation Intentions and Goal Achievement. Original meta-analysis.",
+              "url": "https://www.decisionskills.com/uploads/5/1/6/0/5160560/2006_gollwitzersheeran_implementation_intentions.pdf"
+            }
+          ]
+        },
+        "returned_save": {
+          "ok": true,
+          "status": "concept",
+          "preview": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=goal-setting&concept=1"
+        }
+      },
+      "sb_proposal": {
+        "id": "kdp-office-gift-1130",
+        "project": "content",
+        "medium": "site",
+        "titel": "Stocking Books: Duits bureauboek met echte inkijk",
+        "uitleg": "CONCEPT voor de bestaande /all-books, geen nieuwe pagina. Ieder nieuw boek krijgt eigen content; dit boek mist nog een passende vermelding. Les: toon eerst echte inhoud en taal, daarna een vrijwillige boekkeuze. Geen bewezen conversiewinst. De Engelse Kadoly-stop blijft gelden. Boekidentiteit uit eigen publicatiebron; voorraad, prijs en levertijd niet opnieuw bevestigd.",
+        "kosten": "Geen betaalde call, advertentie of nieuwe sitepublicatie.",
+        "meten": "Primair: vrijwillige, bevestigde boekkeuzekliks vanuit dit catalogusblok. Bronopeningen apart. Oude catalogus als controle; geen per-pin-toerekening. Inhoud 14 tot 21 dagen na goedgekeurde publicatie toetsen met voldoende data.",
+        "stop": "Niet live zonder akkoord op deze inhoud, echte omslag en gecontroleerde DE-bestemming. Bij taalverwarring of defecte route terug naar de oude catalogus.",
+        "wie": "kdp-content",
+        "items": [
+          {
+            "campagneNaam": "Exacte catalogustekst",
+            "titel": "A German office gift for the colleague who has heard it all",
+            "tekst": "Ich tu nur so, als ob: Das Überlebensbuch fürs Büro, by David Warrior. German-language paperback. For the colleague who nods through meetings and recognizes every office cliché. Try a line from the book before you decide whether the humor fits.",
+            "cta": "See the German paperback on Amazon.de",
+            "waarom": "Taal en inhoud vóór koopactie. Geen prijs, voorraad, beoordeling of bezorgbelofte.",
+            "nieuw": true
+          },
+          {
+            "campagneNaam": "Echte inkijk uit het boek",
+            "titel": "Büro-Übersetzer",
+            "tekst": "“Lass uns das offline besprechen.” → “Lass uns das nie besprechen.”\n“Das nehmen wir mal mit.” → “Das vergessen wir sofort.”\n“Wir müssen Synergien nutzen.” → “Ihr macht ab jetzt auch meine Arbeit.”",
+            "waarom": "Eigen manuscript kdp/bouw/buero_de/inhoud.py; humor, geen feitelijke werkplekdiagnose.",
+            "nieuw": true
+          },
+          {
+            "campagneNaam": "Wat zit erin?",
+            "titel": "More than a book of office quotes",
+            "tekst": "Browse the office-language translator, excuse generator, meeting bingo cards, puzzles and fill-in pages. The sample above is in German because the book is in German. Choose it for someone who enjoys reading German office humor.",
+            "waarom": "Onderscheid ten opzichte van een generieke cadeautitel; bron is het eigen binnenwerk.",
+            "nieuw": true
+          },
+          {
+            "campagneNaam": "Boek en bestemming",
+            "titel": "Gecontroleerde identiteit, route nog niet geactiveerd",
+            "tekst": "ASIN B0HSM844T2. Beoogde catalogus: https://stockingbooks.com/all-books. Boekbron: https://www.amazon.de/dp/B0HSM844T2. Geen bestaande /go-route voor dit boek bevestigd. De uiteindelijke knop krijgt uitsluitend de juiste DE-editie na controle; geen US-tag verzonnen.",
+            "waarom": "Dit voorstel is geen werkende cataloguswijziging. Prijs/levering/beschikbaarheid onbekend.",
+            "nieuw": true
+          },
+          {
+            "campagneNaam": "Echte omslag",
+            "titel": "Ich tu nur so, als ob",
+            "tekst": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/main/kdp/bouw/buero_de/voorkant.jpg",
+            "waarom": "Bestaande eigen boekomslag, geen gegenereerde vervanging.",
+            "nieuw": true
+          },
+          {
+            "campagneNaam": "Hypothese en controle",
+            "titel": "Helpt een echte inkijk om een passend boek te kiezen?",
+            "tekst": "Hypothese: de taalwaarschuwing plus drie echte regels helpt de juiste lezer een geïnformeerde boekkeuze te maken. Primaire maat: vrijwillige boekkeuzeklik, geen ruwe redirects. Controle: bestaande catalogus blijft staan. Meetwerking 2 december; inhoud pas 14 tot 21 dagen na goedgekeurde publicatie.",
+            "waarom": "Herbruik van de primaire makerscasus van 30 november: voorbeeld vóór keuze. Geen externe resultaatclaim.",
+            "nieuw": true
+          }
+        ]
+      },
+      "clickmind": {
+        "medium": "site",
+        "goal": "actie",
+        "historical_pieces_read": true,
+        "passports": [
+          {
+            "id": "bookdraft:goal-setting-revisie-1130",
+            "medium": "site",
+            "project": "content",
+            "doel": "actie",
+            "soort": "paginakop",
+            "familie": "bookpage:goal-setting",
+            "status": "concept",
+            "titel": "Goal Setting: Turn One Goal Into a Testable Plan",
+            "tekst": "Goal setting means choosing a result you want and deciding how you will recognize progress. A workable plan also names an action, the resources it needs, and a review date. Start with one goal that matters now. Treat the first plan as something to test, not a promise that a small action will produce the result you want.",
+            "cta": "Copy your six-line goal plan",
+            "haak": "worked-example",
+            "pagina": "https://lastingchange.works/goal-setting",
+            "plek": "protected article concept",
+            "publiek": "english readers planning one goal",
+            "naam": "30 Nov goal-setting revision; evidence instead of guaranteed deadlines",
+            "wie": "kdp-content"
+          },
+          {
+            "id": "bookdraft:office-gift-1130",
+            "medium": "site",
+            "project": "content",
+            "doel": "actie",
+            "soort": "paginakop",
+            "familie": "boek:b0hsm844t2",
+            "status": "concept",
+            "titel": "A German office gift for the colleague who has heard it all",
+            "tekst": "Ich tu nur so, als ob: Das Überlebensbuch fürs Büro, by David Warrior. German-language paperback. For the colleague who nods through meetings and recognizes every office cliché. Try a line from the book before you decide whether the humor fits.",
+            "cta": "See the German paperback on Amazon.de",
+            "beeld": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/main/kdp/bouw/buero_de/voorkant.jpg",
+            "haak": "real-excerpt",
+            "pagina": "https://stockingbooks.com/all-books",
+            "plek": "catalog proposal only",
+            "publiek": "gift buyers for german readers",
+            "naam": "German office book real excerpt proposal",
+            "wie": "kdp-content"
+          }
+        ],
+        "numeric_metrics_written": false,
+        "trend_alternative": null,
+        "trend_reason": "No verified current site trend or comparable exposure; primary sample workflow reused as researchhypothesis, not labelled as trend or winner."
+      },
+      "research": {
+        "reused_daily_case": "content/dagrapport/2026-11-30-traffic-onderzoek.md",
+        "source": "https://www.explodingkittens.com/pages/how-to-play-exploding-kittens",
+        "observation": "Maker supplies usable instructions/sample material before purchase choice.",
+        "claim": "No channel or conversion numbers exposed, so no claimed measured traffic effect.",
+        "counterevidence": "Another product/category and no attributable performance evidence; transfer must be tested here.",
+        "application": "Worked goal example and realGermanbookexcerpt before optional purchase.",
+        "article_primary_sources": [
+          {
+            "naam": "Locke and Latham (2002), Building a Practically Useful Theory of Goal Setting and Task Motivation. Original review.",
+            "url": "https://med.stanford.edu/content/dam/sm/s-spire/documents/PD.locke-and-latham-retrospective_Paper.pdf"
+          },
+          {
+            "naam": "Gollwitzer and Sheeran (2006), Implementation Intentions and Goal Achievement. Original meta-analysis.",
+            "url": "https://www.decisionskills.com/uploads/5/1/6/0/5160560/2006_gollwitzersheeran_implementation_intentions.pdf"
+          }
+        ],
+        "primary_claims_scope": "Locke/Latham2002 conditions, ability, feedback and complexity; Gollwitzer/Sheeran2006 if-then action planning. Neither validates this particular card/workbook or fixed timelines."
+      },
+      "checks": {
+        "article_saved_status": "concept",
+        "mode": "eerst-zien",
+        "same_existing_slug": true,
+        "live_article_count": 3,
+        "concept_count": 5,
+        "live_articles_preserved": [
+          "how-to-stop-procrastinating",
+          "how-to-start-over-in-life",
+          "i-wasted-another-year"
+        ],
+        "noindex": true,
+        "canonical": "https://lastingchange.works/goal-setting",
+        "sitemap": {
+          "status": 200,
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://lastingchange.works/</loc><lastmod>2026-11-22</lastmod></url>\n<url><loc>https://lastingchange.works/how-to-stick-to-new-years-resolutions</loc><lastmod>2026-11-22</lastmod></url>\n<url><loc>https://lastingchange.works/refund</loc><lastmod>2026-11-22</lastmod></url>\n<url><loc>https://lastingchange.works/guides</loc><lastmod>2026-11-22</lastmod></url>\n<url><loc>https://lastingchange.works/why-it-didnt-work</loc><lastmod>2026-11-22</lastmod></url>\n<url><loc>https://lastingchange.works/i-wasted-another-year</loc><lastmod>2026-11-25</lastmod></url>\n<url><loc>https://lastingchange.works/how-to-start-over-in-life</loc><lastmod>2026-11-24</lastmod></url>\n<url><loc>https://lastingchange.works/how-to-stop-procrastinating</loc><lastmod>2026-11-23</lastmod></url>\n</urlset>\n"
+        },
+        "old_week_three_claim_removed": true,
+        "new_worked_example_and_card": true,
+        "faq_count": 4,
+        "section_count": 8,
+        "no_em_or_en_dashes": true,
+        "proposal_status": "wacht",
+        "proposal_http": 200,
+        "no_new_publication": true
+      },
+      "lessons": [
+        {
+          "evidence": "Oldconceptweek3/30dayclaims lacked appropriateprimarysupport; newprotectedpreview shows boundedclaims plus workedexample.",
+          "lesson": "Improve an existing concept before making more overlapping pages. Content completion is not traffic.",
+          "next_application": "Next existing article audit checks availability of linked assets and separates action from result."
+        },
+        {
+          "evidence": "Provider19synced/7pending and5genericclicks; no explicit OUTBOUND_CLICK or matchedwindow.",
+          "lesson": "No per-pin winner or organic landing attribution is possible from this snapshot.",
+          "next_application": "Keep exactproviderIDs and controls;2Dec existingmeasurementcheck."
+        }
+      ],
+      "next_test": {
+        "at_utc": "2026-12-02T16:00:00Z",
+        "local_curacao": "2 december12:00",
+        "owner": "Existing kdp-content morninground",
+        "acceptance": "Source/page and voluntaryAmazonclick join verified excluding known controls/scanners, or concrete missingcoverage recorded. No new endpoint/keysearch.",
+        "content_after_publication_days": [
+          14,
+          21
+        ],
+        "video_after_publication_hours": [
+          48,
+          168
+        ]
+      },
+      "existing_video": {
+        "new_video_created_this_article_round": false,
+        "provider_channel_id": null,
+        "published_videos": null,
+        "latest_known_concepts": 3,
+        "terms_decision": "Existing separate question retained, not repeated in scheduled run.",
+        "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-lc-opening-1130",
+        "media": "https://chatgpt.com/library?file_id=libfile_fde3_f-5c4ce099f1b481919caaf8795b3b4c1e_c1a66c7dc6848191a282c0152b9010e3&account_id=personal"
+      },
+      "central_results": {
+        "plan": {
+          "ok": true,
+          "bericht": "Dagplan opgeslagen. Geplande output is geen geleverde output; doel, budget en toestemming blijven staan.",
+          "versie": "9fdf136c19628bf5e0ca",
+          "leeropslag": {
+            "ok": true,
+            "id": "233c42402fa60bf98611ec5d"
+          }
+        },
+        "original_forecast_evaluation": {
+          "ok": true,
+          "versie": "3369b93514000568c2d1",
+          "voorspelling": "935bd0ccf91e7c3fae0a",
+          "leeropslag": {
+            "ok": true,
+            "id": "fd30990f5e8afe692ca45d6d"
+          },
+          "gedeeldeLes": {
+            "ok": true,
+            "id": "fd30990f5e8afe692ca45d6d",
+            "bronproject": "kdp",
+            "opslag": "Verwijzing naar bestaande nameting; geen bewezen overdracht."
+          },
+          "bericht": "Nameting en les opgeslagen; eerdere verwachtingen blijven staan."
+        },
+        "business_increment": null,
+        "reason": "Concepts not published, no attributable incremental sale/cost evidence; originalforecastretained. Plancompletionisnotbusinessoutcome."
+      },
+      "restrictions_respected": [
+        "No mainpush/build",
+        "No live article/pin/video publication",
+        "No ads/budget/payment/mail/outreach/Telegram",
+        "No paid API call or new task",
+        "Old26pins, passports, measurementdays and controlgroups preserved"
+      ]
+    }
+  ]
+}

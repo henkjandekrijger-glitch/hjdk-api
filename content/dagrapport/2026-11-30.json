@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "meetdag": "2026-11-30",
+  "meetperiode": {
+    "vanaf": "2026-11-30T00:00:00.000Z",
+    "totExclusief": "2026-12-01T00:00:00.000Z"
+  },
+  "waarnemingstijd": "2026-12-01T03:43:21.445Z",
+  "exacte_bron": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+  "meetdefinitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+  "observations": [
+    {
+      "round": "article",
+      "observed_at_utc": "2026-12-01T03:56:33.895Z",
+      "cijfers": {
+        "meetdag": "2026-11-30",
+        "meetperiode": {
+          "vanaf": "2026-11-30T00:00:00.000Z",
+          "totExclusief": "2026-12-01T00:00:00.000Z"
+        },
+        "site": {
+          "bs": {
+            "paginaOpeningen": 9,
+            "organischeOpeningen": 0,
+            "perBron": {
+              "direct": 9
+            },
+            "paginas": [
+              {
+                "pad": "/",
+                "openingen": 9
+              }
+            ],
+            "amazonVerzoeken": 49
+          },
+          "lc": {
+            "paginaOpeningen": 2,
+            "organischeOpeningen": 0,
+            "perBron": {
+              "direct": 2
+            },
+            "paginas": [
+              {
+                "pad": "/",
+                "openingen": 2
+              }
+            ],
+            "amazonVerzoeken": 2
+          }
+        },
+        "amazonVerzoeken": 51,
+        "pdfVerkoop": null,
+        "leesstatus": {
+          "bs:tel:2026-11-30": "gelezen",
+          "bs:klik:2026-11-30": "gelezen",
+          "bs:gosrc:2026-11-30": "gelezen",
+          "verkoop": "ontbreekt"
+        }
+      },
+      "vorige": {
+        "meetdag": "2026-11-29",
+        "meetperiode": {
+          "vanaf": "2026-11-29T00:00:00.000Z",
+          "totExclusief": "2026-11-30T00:00:00.000Z"
+        },
+        "site": {
+          "bs": {
+            "paginaOpeningen": 3,
+            "organischeOpeningen": 1,
+            "perBron": {
+              "direct": 2,
+              "google": 1
+            },
+            "paginas": [
+              {
+                "pad": "/",
+                "openingen": 2
+              },
+              {
+                "pad": "/stocking-stuffers",
+                "openingen": 1
+              }
+            ],
+            "amazonVerzoeken": 30
+          },
+          "lc": {
+            "paginaOpeningen": 5,
+            "organischeOpeningen": 0,
+            "perBron": {
+              "direct": 5
+            },
+            "paginas": [
+              {
+                "pad": "/",
+                "openingen": 5
+              }
+            ],
+            "amazonVerzoeken": 2
+          }
+        },
+        "amazonVerzoeken": 32,
+        "pdfVerkoop": null,
+        "leesstatus": {
+          "bs:tel:2026-11-29": "gelezen",
+          "bs:klik:2026-11-29": "gelezen",
+          "bs:gosrc:2026-11-29": "gelezen",
+          "verkoop": "ontbreekt"
+        }
+      },
+      "beperkingen": [
+        "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+        "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+        "Alleen bekende publieke paginapaden worden getoond.",
+        "All11registeredopenings direct, not necessarily humans.",
+        "No valid7daybaseline or weeklyaverage established.",
+        "Googlecachedate is separate fromtrafficday; realproviderperiodnotreturned."
+      ],
+      "lessen": [
+        {
+          "evidence": "Oldconceptweek3/30dayclaims lacked appropriateprimarysupport; newprotectedpreview shows boundedclaims plus workedexample.",
+          "lesson": "Improve an existing concept before making more overlapping pages. Content completion is not traffic.",
+          "next_application": "Next existing article audit checks availability of linked assets and separates action from result."
+        },
+        {
+          "evidence": "Provider19synced/7pending and5genericclicks; no explicit OUTBOUND_CLICK or matchedwindow.",
+          "lesson": "No per-pin winner or organic landing attribution is possible from this snapshot.",
+          "next_application": "Keep exactproviderIDs and controls;2Dec existingmeasurementcheck."
+        }
+      ],
+      "uitgevoerde_verbeteringen": [
+        {
+          "status": "concept",
+          "slug": "goal-setting",
+          "preview": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=goal-setting&concept=1"
+        },
+        {
+          "status": "concept",
+          "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-office-gift-1130"
+        }
+      ],
+      "controles": {
+        "article_saved_status": "concept",
+        "mode": "eerst-zien",
+        "same_existing_slug": true,
+        "live_article_count": 3,
+        "concept_count": 5,
+        "live_articles_preserved": [
+          "how-to-stop-procrastinating",
+          "how-to-start-over-in-life",
+          "i-wasted-another-year"
+        ],
+        "noindex": true,
+        "canonical": "https://lastingchange.works/goal-setting",
+        "sitemap": {
+          "status": 200,
+          "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<url><loc>https://lastingchange.works/</loc><lastmod>2026-11-22</lastmod></url>\n<url><loc>https://lastingchange.works/how-to-stick-to-new-years-resolutions</loc><lastmod>2026-11-22</lastmod></url>\n<url><loc>https://lastingchange.works/refund</loc><lastmod>2026-11-22</lastmod></url>\n<url><loc>https://lastingchange.works/guides</loc><lastmod>2026-11-22</lastmod></url>\n<url><loc>https://lastingchange.works/why-it-didnt-work</loc><lastmod>2026-11-22</lastmod></url>\n<url><loc>https://lastingchange.works/i-wasted-another-year</loc><lastmod>2026-11-25</lastmod></url>\n<url><loc>https://lastingchange.works/how-to-start-over-in-life</loc><lastmod>2026-11-24</lastmod></url>\n<url><loc>https://lastingchange.works/how-to-stop-procrastinating</loc><lastmod>2026-11-23</lastmod></url>\n</urlset>\n"
+        },
+        "old_week_three_claim_removed": true,
+        "new_worked_example_and_card": true,
+        "faq_count": 4,
+        "section_count": 8,
+        "no_em_or_en_dashes": true,
+        "proposal_status": "wacht",
+        "proposal_http": 200,
+        "no_new_publication": true
+      },
+      "volgende_toets": {
+        "at_utc": "2026-12-02T16:00:00Z",
+        "local_curacao": "2 december12:00",
+        "owner": "Existing kdp-content morninground",
+        "acceptance": "Source/page and voluntaryAmazonclick join verified excluding known controls/scanners, or concrete missingcoverage recorded. No new endpoint/keysearch.",
+        "content_after_publication_days": [
+          14,
+          21
+        ],
+        "video_after_publication_hours": [
+          48,
+          168
+        ]
+      },
+      "details": "content/dagrapport/2026-12-01-artikel.json"
+    }
+  ]
+}
