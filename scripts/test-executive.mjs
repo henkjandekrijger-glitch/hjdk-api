@@ -105,3 +105,9 @@ test('hoofdscherm Vandaag: alleen jij (max 3), achter, geld, projecten op omzet,
  assert.ok(h.includes('<details class="vd-blok"><summary><strong>Facilitair · 1'));assert.ok(h.includes('Nu: Bel klant'));
  assert.ok(!/#[0-9a-f]{3,6}\b/i.test(h));
 });
+test('elk element dat het script direct aanspreekt staat ook op de pagina (keuzelijst brak 1 dec 2026 door weggehaalde knoppen)',async()=>{
+ const {EXECUTIVE_SCRIPT}=await import('../lib/executive-client.js');const {executiveHtml}=await import('../lib/executive-ui.js');
+ const h=executiveHtml({gemaakt:'2026-12-01T13:00:00Z',projecten:[{id:'p',naam:'P'}],sturing:{rijen:[]}});
+ const direct=[...EXECUTIVE_SCRIPT.matchAll(/getElementById\('([a-z-]+)'\)\.(?!\?)/g)].map(m=>m[1]);
+ for(const id of new Set(direct))assert.ok(h.includes('id="'+id+'"'),'ontbreekt op de pagina: #'+id);
+});
