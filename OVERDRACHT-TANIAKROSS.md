@@ -1,6 +1,6 @@
 # Overdracht taniakross.media (Tania Kross): site, lijst, podcastmail, betaald en organisch
 
-Eerste versie: vrijdag 20 november 2026 door chat-taniakross. Laatst bijgewerkt: zaterdag 28 november 2026, 12:45 UTC, door tk-chat2. Begin bij deel 0.
+Eerste versie: vrijdag 20 november 2026 door chat-taniakross. Laatst bijgewerkt: dinsdag 1 december 2026, 12:25 UTC, door tk-dagronde. Begin bij deel 0.
 Live te lezen: https://hjdk-api-henq.vercel.app/api/wtb?op=tkoverdracht (met web_fetch_vercel_url). Bovenaan staat dan het werklog van alle regels met wie=chat-taniakross of wie=tk-...
 
 ## 0. START HIER (27 nov 2026, 14:05 UTC, door tk-chat2)
@@ -16,6 +16,8 @@ De gedeelde dagtaak en de slotcontrole van **Taak B** hieronder gaan altijd voor
 1. Campagne (PropellerAds, lijn TK ADRES). Doel: hoogstens $0,05 per adres. Lees de briefing (`/api/mm/briefing?medium=propeller&project=tk&doel=aanmelding`) en gisteren per advertentie (creative_stats) en per zone (zone_stats). Maak één kopie met `kopie_met_verse_creatives` (bod_van_bron true, behouden_ids [-1] = niets mee) met **8 nieuwe advertenties**: 4 tweelingen native en trend, gebouwd op de haak en woorden die gisteren adressen gaven; elke dag een andere nog niet geprobeerde haak erbij. Knoptekst hoogstens 15 tekens. Beeld met `beeld_van` (een losse foto-URL wordt geweigerd zonder icoon van precies 192x192). Zet het bod op $0,05 (`update_campaign` rate; nooit hoger zonder Henkjans woord), haal met `zones_erbij_uitsluiten` elke zone van de witte lijst die $0,02 of meer kostte zonder adres, start, en stop de voorganger als de kopie op status 6 staat (opvolger_lager_bewust alleen als de kopie bewust lager biedt). Zet het doel van de kopie in Clickmind: `/api/mm?op=instelling&j={"doelPerAdres":{"<nieuwe id>":0.05}}` (het hele object; vorige ids mogen blijven staan). Dan blokkeert Clickmind elk uur zelf elke zone die vandaag $0,05 kostte zonder adres, of $0,02 met een dure klik (Henkjan 28 nov: "Waarom niet EERDER ?!!!!"). Meld elke advertentie in het paspoort (`/api/mm?op=stuk&j=` met id ad:propeller:<creative>, variant en paar) en het campagnedoel (`op=stuk&campagne=propeller:<id>&doel=aanmelding`). Twee uur na de start: krijgt de kopie vertoningen op de zones die gisteren adressen gaven? Zo niet, of meer dan $0,15 per adres na $0,30: bron weer aan, kopie uit, melden.
 2. Mail (Mailmind tk-mailchimp). Antwoorden gaan vanzelf (antwoordmotor, lib/tkmc.js). Lees `/api/post?op=mailmind&s=tk-mailchimp&inzicht=1`: wat zeggen de replies over de lezers? Neem de sterkste les mee in de advertenties van vandaag en, als hij nieuw is, in een uitdager voor de mail (`op=tkmc&uitdager=`, eerst als voorbeeld aan Henkjan).
 3. Eén regel in het werklog (wie=tk-dagronde): kosten per adres gisteren, wat eruit ging, welke haak won, wat de replies leerden. Geen nullen.
+
+Stand 1 dec 12:25 UTC (tk-dagronde, claude-1): dagkopie **12213618** ingediend (8 nieuw als 4 tweelingen: Valika Smeulders, Francis Sling 52 min, Izaline als eerste, nieuwe haak belofte "afmelden kan altijd"; knop Luister gratis; bod $0,05 van bron; $10/dag; witte lijst 71). 9 zones eraf (8 kostten $0,02+ zonder adres, 1 bot), ook uit 12202790; 11808959 (Clickmind-wit) erbij. 12202790 loopt door tot 12213618 levert op bewezen zones (10715240, 9357307). 28-30 nov: 12 adressen op 982 kliks, $1,35 ($0,11 per adres). Lijst 111 leden.
 
 Stand 28 nov 12:45 UTC: kopie 12202790 loopt op $0,05 met 8 nieuwe advertenties en 93 zones (bron 12193513 gestopt). 26-28 nov: 5 adressen voor $1,06 ($0,21 per adres); de zones met een adres kostten samen $0,13 ($0,025 per adres), 11 zones zonder adres namen 64% van het geld (eraf). Antwoordmotor tk-mailchimp staat aan (na de uitrol van 28 nov). Ondertekening van de mail sinds 28 nov 13:31 UTC (Henkjan: "Ja onder email prima . Verdre over mn werk hoeft niet zet maar gewoon dat ik haar man ben en dit nu voor haar oppak even . Ze kunnen gewoon ook terugmailen met wijzigingen ."): "Ik ben de man van Tania en pak dit nu even voor haar op. Liever op een ander adres, of iets anders wijzigen? Mail het gewoon terug ..." Voorbeeld: `/api/post?op=tkmc&voorbeeld=1` op de beschermde host.
 
@@ -253,6 +255,7 @@ Bijgewerkt 24 nov 2026 11:30 UTC: de pauze tot maandag 20:00 is voorbij. Campagn
   - Bod $0,20, hetzelfde als 12183102 sinds 26 nov ~12:30 UTC.
   - 12183102 gaat uit zodra 12193513 levert (check om 18:26 UTC).
   - **Vaste regel vanaf nu: elke dagronde zet een nieuwe, verbeterde kopie live** (stap 4 hierboven) en zet de vorige uit zodra de nieuwe levert.
+- **Stand 1 dec 12:25 UTC (dagronde):** dagkopie **12213618** (bron 12202790, bod $0,05, 71 zones, 8 nieuwe advertenties). Nieuwste campagne-id: 12213618.
 - Advertentiebeelden op maat: https://hjdk-api-henq.vercel.app/api/advbeeld?u=<beeld>&t=icon|pa|mg.
 - Volledige werking van tk-podcast en tk-mail staat ook in lib/werking.js (regel taniakross.media podcast).
 
@@ -388,6 +391,8 @@ Meting: gatscan `tk-branche-1127` (ZICHT, Perplexity, 36 echte vragen over koren
 <!-- vind -->
 
 ## Logboek (nieuwste boven)
+
+- 1 dec 12:25 UTC tk-dagronde (claude-1): dagkopie 12213618 ingediend, 71 zones, 8 nieuwe advertenties; 9 dure/bot zones uit beide lijnen; 30 nov 2 adressen voor $0,17. Leden 111. Voorganger 12202790 gaat uit zodra 12213618 levert.
 
 - 27 nov 16:20 UTC tk-chat: op Henkjans "Zet alles online" live gezet (dpl_Ah4UygDo5HD4m6kUsyGXSAWhdJau, bestandslijst van dpl_BoveGUD3 plus api/_vind.js, api/dagvoorzitter.js, api/seo.js, vercel.json): /koren en /middagmagazine als vindpagina's (niet in menu of homepage, wel sitemap en llms.txt) en /dagvoorzitter met de letterlijke AI-vragen. Alles gecontroleerd: 200, JSON-LD in orde, geen gedachtestreepjes, homepage ongewijzigd. Proef tk-vindpaginas-1127 tot 25 dec. Zie sectie 13.
 
