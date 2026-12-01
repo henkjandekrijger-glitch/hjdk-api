@@ -168,6 +168,8 @@ rp = await T.zetTaken(kv, { pak: { account: 'claude-1', id: rid, max: 1 } }, '',
 await T.zetTaken(kv, { taakzet: { id: rid, hart: true } }, '', rt + dg - 10);
 ok((await T.vulRooster(kv, rt + dg)).uitgesteld[0] === rid, 'rooster: lopende ronde van gisteren niet overlappen');
 ok((await T.vulRooster(kv, rt + dg + 2 * uur)).gemaakt.length === 1, 'rooster: na stilgevallen oude ronde de huidige dag klaarzetten');
+{ const m1 = Date.parse('2027-01-01T13:30:00Z'), g1 = (await T.vulRooster(kv, m1)).gemaakt, g2 = (await T.vulRooster(kv, m1 + dg)).gemaakt, st = T.roosterStand(await T.leesTaken(kv, m1 + 20 * dg), m1 + 20 * dg).find(x => x.naam === 'eigen-naam-meting');
+  ok(g1.includes('eigen-naam-meting-20270101') && !g2.some(x => x.startsWith('eigen-naam-meting-')) && st.dag === '2027-01-01', 'rooster: maandronde alleen op de eerste van de maand'); }
 H.clear(); S.clear();
 rp = await T.zetTaken(kv, { pak: { account: 'chatgpt', max: 1 } }, '', rt);
 ok(rp.taken.length === 1 && rp.taken[0].rooster === 'tk-dagronde' && rp.taken[0].model === '' && /account chatgpt/.test(T.takenTekst(await T.leesTaken(kv, rt), 'chatgpt', d0)), 'rooster: ChatGPT claimt als zichzelf, zonder een extra accounttaak');
