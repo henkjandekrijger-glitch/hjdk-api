@@ -46,7 +46,7 @@ await ok('gids-arm toont passende gidsen, chat een voorbeeldvraag', async () => 
 await ok('tellers per factor en leren (facLeer)', async () => {
   const m = await M.leesModal(kv, 'kadolygids', true); const st = await M.modalStand(kv, m, 1); assert.ok(st.factoren.grootte.reduce((s, x) => s + x.n, 0) > 50, JSON.stringify(st.factoren.grootte));
   const r = await M.modalLeer(kv, { droog: false }); const n = await M.leesModal(kv, 'kadolygids', true); assert.ok(n.facLeer && n.facLeer.grootte, JSON.stringify(r).slice(0, 200)); });
-let tok = '';
+let tok = ''; await kv.set('mm:motor:kadoly', { metBevestiging: true }); // de oude dubbele opt-in blijft per project te kiezen
 await ok('aanmelden spaarkaart via de modal: bevestigmail met de belofte en de toestemming bewaard', async () => {
   const pid = 'e'.repeat(16); let r = null; for (let i = 0; i < 40 && !(r && r.arm && r.arm.id === 'm-spaar'); i++) { await kv.raw(['DEL', 'mm:mqc:kadolygids:' + pid]); r = await M.modalBeslis(kv, { site: 'kadolygids', pid, origin: 'https://gids.kadoly.com', pa: '/', v: 1, uur: 10 }); }
   assert.equal(r.arm.id, 'm-spaar'); await kv.raw(['HSET', 'mm:cid:' + r.mid, 't', Date.now() - 9000]);
@@ -137,5 +137,12 @@ await ok('welkomstmail van een eigen lijst telt terug (mailopen, mailklik) zonde
   assert.ok((await M.modalMailEv(kv, { k, e: 'mailklik' })).ok);
   const h = Object.fromEntries((await M.modalMailEv(kv, { k: '1'.repeat(24), e: 'mailklik' }), [])); const dag = new Date().toISOString().slice(0, 10), t = await kv.raw(['HGETALL', 'mm:md:' + dag]); assert.ok(JSON.stringify(t).includes('|mailklik'), 'teller staat in de dag');
   assert.equal((await M.modalEv(kv, { mid: c.mid, e: 'mailopen' })).ok, false, 'het openbare modalev kent ze niet (alleen modalmailev)'); });
+await kv.set('mlm:mx:voorbeeld.nl', 1); await kv.raw(['DEL', 'mm:motor:kadoly']); // standaard (1 dec 2026): zonder bevestiging, met belofte en reply-uitnodiging
+await ok('zonder bevestiging: meteen actief, toestemming bewaard, welkomstmail met belofte en antwoordvraag; wegwerp en testadres geweigerd', async () => {
+  const n0 = mails.length, r = await MT.aanmelden('kadoly', { email: 'Direct@voorbeeld.nl', belofte: 'advies', waar: 'test', ms: 3000, toestemming: 'Ja, stuur me persoonlijk cadeauadvies' }, '9.9.9.9');
+  assert.ok(r.ok && r.bevestigd && /bijzonders/.test(r.belofte) && /Antwoord/.test(r.belofte), JSON.stringify(r));
+  const w = mails.slice(n0); assert.equal(w.length, 1); assert.ok(!/Bevestig/.test(w[0].subject) && /Antwoord gewoon op deze mail/.test(w[0].html) && w[0].headers['List-Unsubscribe'], 'welkom, reply-vraag en afmeldlink');
+  const id = (await import('node:crypto')).createHash('sha256').update('kd:direct@voorbeeld.nl').digest('hex').slice(0, 32); const s = await kv.get('gk:nb:e:' + id); assert.ok(s.actief && /cadeauadvies/.test(s.toestemming) && s.toestemmingAt);
+  const n1 = mails.length; for (const e of ['x@mailinator.com', 'test@voorbeeld.nl']) { const z = await MT.aanmelden('kadoly', { email: e, belofte: 'advies', ms: 3000 }, '9.9.9.8'); assert.ok(z.ok && !z.bevestigd); } assert.equal(mails.length, n1, 'geen mail naar bots'); });
 globalThis.fetch = echteFetch; try { await kv.raw(['FLUSHDB']); } catch (e) {} if (srv) srv.kill();
 console.log(fout ? fout + ' FOUT(EN)' : 'ALLES GOED'); process.exit(fout ? 1 : 0);
