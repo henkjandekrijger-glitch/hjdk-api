@@ -16,7 +16,10 @@ import { LEESHOEK, LEESHOEK_CONTROLE, TAFELLAMP_GIDS, leeshoekAanbod, leeshoekPa
 import { GIDSEN, GIDS_IDS, vulPids } from '../lib/gidsen-kadoly.js';
 import { RITUEEL, ritueelTekst } from '../lib/gids-ritueel.js';
 import * as ZGS from '../lib/gidsen-zoek.js'; // zoekgidsen in kadoly.com-design (lib/gids-shop.js), live sinds 28 nov 2026 op Henkjans ja
-const ZOEK_LIVE = new Set([...Object.keys(RITUEEL), ...ZGS.NIEUW_SLUGS, ...ZGS.BOL_SLUGS, ...Object.keys(ZGS.SCHERP)]); const ZOEK_NIEUW = [...ZGS.NIEUW_SLUGS, ...ZGS.BOL_SLUGS];
+// 1 dec 2026 (Henkjan: "Nee gids is niet goed . Ik heb niew format met meteen direct kopen erbij . Vind dat formaat en maak de rest oook zo ."):
+// elke productgids (behalve home staging) rendert in het kadoly.com-format van lib/gids-shop.js: eerste keus als koopblok met Nu kopen naar de kassa.
+const SHOP_FORMAT = new Set(GIDS_IDS.filter(s => GIDSEN[s] && !GIDSEN[s].homestaging && (GIDSEN[s].keuze || []).length));
+const ZOEK_LIVE = new Set([...Object.keys(RITUEEL), ...ZGS.NIEUW_SLUGS, ...ZGS.BOL_SLUGS, ...Object.keys(ZGS.SCHERP), ...SHOP_FORMAT]); const ZOEK_NIEUW = [...ZGS.NIEUW_SLUGS, ...ZGS.BOL_SLUGS];
 import { TV_PAD, TV_TITEL, TV_MEUBELS, tvPagina, tvLd, tvLlms, tvKern } from '../lib/tvrekenhulp.js';
 import { alleVan } from '../lib/gidsen-alle.js'; // alles van een soort onder de keuze (10 nov 2026)
 import { berichten, HAIKU } from '../lib/ai.js';
@@ -429,10 +432,10 @@ async function zoekGidsPagina(s, voorbeeld, leeshoekControle = false) {
     const { shopGidsHtml } = await import('../lib/gids-shop.js');
     return shopGidsHtml(g, { esc,euro,leverDatum,nlDatum,items,bronnenHtml,media,datum:datumNl(g.bijgewerkt) });
   }
-  const nieuw = ZG.nieuweGids(s), bolg = ZG.bolGids(s), g0 = nieuw || bolg || (ZG.SCHERP[s] && GIDSEN[s]); if (!g0) return null;
+  const nieuw = ZG.nieuweGids(s), bolg = ZG.bolGids(s), g0 = nieuw || bolg || ((ZG.SCHERP[s] || SHOP_FORMAT.has(s)) && LG.toepas(GIDSEN[s], { aan: await llmGatAan(), cat, thuis, euro, toegestaan: aanbevelingToegestaan })); if (!g0) return null;
   const bol = {}; if (bolg) { const { searchCached } = await import('../lib/bol.js'); for (const t of [...new Set(bolg.bol.map(b => b.q))]) { try { const r = await searchCached(t, { country: 'NL', size: 12, sort: 'RELEVANCE' }); for (const p of (r.products || [])) bol[p.id] = p; } catch (e) {} } }
   const g1 = Object.assign({}, ZG.zoekToepas(g0, { vul: LG.vul, cat, thuis, euro, toegestaan: aanbevelingToegestaan, bol }) || g0, { inHetKort: ZG.IN_HET_KORT[s] });
-  const kItem = k => { const i = cat[k.pid]; if (!i || i.vr === false || !aanbevelingToegestaan(i)) return null; return { soort: 'k', id: k.pid, naam: k.naam || i.t, label: k.label, waarom: k.waarom, beperking: k.beperking, specs: ZG.SPECS[k.pid] || [], prijs: thuis(i), img: i.img || '', merk: i.b || '', lt: N(i.lt) }; };
+  const kItem = k => { const i = cat[k.pid]; if (!i || i.vr === false || !aanbevelingToegestaan(i)) return null; if (g0.maxPrijs && thuis(i) > g0.maxPrijs) return null; return { soort: 'k', id: k.pid, naam: k.naam || i.t, label: k.label, waarom: k.waarom, beperking: k.beperking, specs: ZG.SPECS[k.pid] || [], prijs: thuis(i), img: i.img || '', merk: i.b || '', lt: N(i.lt) }; };
   const bItem = b => { const p = bol[b.id]; if (!p || !(p.price > 0)) return null; return { soort: 'b', id: b.id, naam: b.naam, label: b.label, waarom: b.waarom, beperking: b.beperking, specs: [], prijs: p.price, img: p.image || '', rating: p.rating, delivery: p.delivery, url: p.url }; };
   const kI = (g1.keuze || []).map(kItem).filter(Boolean), bI = (g1.bol || []).map(bItem).filter(Boolean), items = g1.bolEerst ? bI.concat(kI) : kI.concat(bI);
   if (!items.length) return null;
