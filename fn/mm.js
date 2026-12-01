@@ -653,6 +653,7 @@ export default async function handler(req, res) {
         const u=await R.leesOutputKaarten(kv,leesJson(q('kaarten')||'null'));
         return res.status(u.ok?200:400).json(u);
       }
+      if(q('vorm')==='instructies'){const I=await import('../lib/instructies.js');const u=await I.instructiesStand(kv,Date.now(),String(q('week')||''));if(q('json')==='1')return res.status(200).json(u);res.setHeader('content-type','text/plain; charset=utf-8');return res.status(200).send(I.instructiesTekst(u));} // Henkjan 1 dec 2026: instructieregister en weekanalyse
       if(q('vorm')==='leerdata'){const M=await import('../lib/doelo-geheugen.js');const day=String(q('dag')||new Date(Date.now()-4*3600000).toISOString().slice(0,10));const u=await M.leesLeerfeiten(kv,String(q('project')||''),day,q('max'));return res.status(u.ok?200:400).json(u);}
       if (q('zet')) { let b = null; try { b = JSON.parse(q('zet')); } catch (e) {} const u = b && typeof b === 'object' ? (T.isTaken(b) && !b.project ? await T.zetTaken(kv, b, q('wie') || '') : await D.zetDash(kv, b, q('wie') || '')) : { ok: false, fout: 'zet=<JSON> met project en de velden die veranderen' }; return res.status(u.ok ? 200 : 400).json(u); }
       let melding = null; // archiveren en terugzetten met één tik op de pagina (Henkjan 25 nov)
