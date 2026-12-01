@@ -58,6 +58,9 @@ async function catalogus() {
   CAT = m; CAT_AT = Date.now(); return m;
 }
 let CAT_BRON = null;
+let FOTO = null, FOTO_AT = 0; // foto's per gidsproduct (lib/gids-fotos.js), 10 min onthouden
+async function fotoMap() { if (FOTO && Date.now() - FOTO_AT < 600000) return FOTO; try { FOTO = (await kv.get('gk:fotos')) || {}; } catch (e) { FOTO = FOTO || {}; } FOTO_AT = Date.now(); return FOTO; }
+const gidsPids = () => [...new Set(GIDS_IDS.flatMap(id => (GIDSEN[id].keuze || []).map(k => k.pid)).filter(Boolean))];
 let LG_AAN = false, LG_AT = 0; // kv-vlag gk:llmgat:aan, 60 s onthouden; zonder kv of bij een fout: uit
 async function llmGatAan() { if (Date.now() - LG_AT < 60000) return LG_AAN; try { const v = await kv.get(LG.VLAG); LG_AAN = v === true || v === 1 || v === '1'; } catch (e) { LG_AAN = false; } LG_AT = Date.now(); return LG_AAN; }
 let LEVEND = null;
@@ -442,6 +445,7 @@ async function zoekGidsPagina(s, voorbeeld, leeshoekControle = false) {
   const { ALLE } = await import('../lib/gidsen-alle.js'); const def = ALLE[s] || ALLE[{ 'tulpenvaas': 'vaas-kiezen', 'wasmand-3-vakken': 'manden', 'aroma-diffuser': 'kaarsen-cadeau' }[s]];
   let alle = []; if (def) { const re = new RegExp(def.re, 'i'), uit = def.uit ? new RegExp(def.uit, 'i') : null, inG = new Set(kI.map(x => x.id)); alle = Object.values(cat).filter(i => i && i.id && i.t && i.vr !== false && thuis(i) > 0 && i.img && !inG.has(i.id) && aanbevelingToegestaan(i) && re.test(i.t) && !(uit && uit.test(i.t))).sort((a, b) => N(b.mg) - N(a.mg)).map(i => ({ pid: i.id, naam: i.t, prijs: thuis(i), img: i.img })); }
   const bronnen = (nieuw || bolg) ? ZG.zoekBronnenHtml(g1.bronnen, esc) : ((g1.bronnen || []).length ? `<section><h2>Bronnen en beperkingen</h2>${bronnenHtml(g1.bronnen, g1.bronnenControle)}</section>` : '');
+  const FM = await fotoMap(); const { galerij } = await import('../lib/gids-fotos.js'); for (const x of items) if (x.soort === 'k' && FM[x.id]) x.gal = galerij(FM[x.id].f);
   const { shopGidsHtml } = await import('../lib/gids-shop.js');
   return shopGidsHtml(leeshoekControle ? { ...g1, slug: LEESHOEK_CONTROLE } : g1, { esc, euro, leverDatum, nlDatum, items, alle,
     bovenaan: s === TAFELLAMP_GIDS && !voorbeeld && !leeshoekControle ? leeshoekProefLink() : '', alleKop: def ? def.kop + ' bij Kadoly' : '', alleZoek: s.replace(/-/g, ' '), bronnenHtml: bronnen, chatHtml: kadolyChat(g1, { wie: 'Kadoly', geenGeheugen: true }), datum: datumNl(ZG.ZOEK_DAG), voorbeeld: voorbeeld ? (nieuw ? 'Nieuwe gids.' : bolg ? 'Nieuwe gids, tijdelijk met producten van bol.com.' : 'Bestaande gids in het nieuwe design, met de AI-vraag als eerste vraag.') : '' });
@@ -901,8 +905,13 @@ export default async function handler(req, res) {
       return res.status(200).json(r);
     }
     if (op === 'onderzoekstand') { const m = await kv.get('gk:groei:laatste').catch(() => null); const ai = await actueleAiStand(kv); res.setHeader('cache-control', 'no-store'); return res.status(200).json({ ok: true, ...dekking(Object.values(await catalogus())), meetbaarheid: { dag: m?.dag || null, google: m?.google?.status || 'nog-niet-gemeten', googleDagen: m?.google?.dagen?.length || 0, googleBlokkade: m?.google?.reden || null, ai: ai?.status || 'ontbreekt', aiGeslaagd: ai?.geslaagd || 0, aiDag: ai?.dag || null, aiMomentopname: m?.ai?.status || null, aiBlokkade: ai?.fouten?.[0] || null } }); }
+    if (op === 'fotosync') { // 1 dec 2026: foto's van de gidsproducten ophalen en indelen (product of sfeer); alleen op de beschermde host
+      if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
+      const { fotoSync } = await import('../lib/gids-fotos.js'); const r = await fotoSync(kv, gidsPids(), Math.min(20, Number(q.get('n')) || 12)); FOTO_AT = 0;
+      res.setHeader('cache-control', 'no-store'); return res.status(200).json(Object.assign({ ok: true }, r)); }
     if (op === 'indexnow') { // dagelijks: groeimeting zonder betaalde AI-aanroepen, daarna gewijzigde URLs aanmelden
       if (q.get('alleenGids') !== '1') try { await (await import('../lib/samensparen.js')).ssRonde(); } catch (e) { console.error('samensparen-ronde', String(e.message).slice(0, 120)); } // 22 nov: geldigheid van zegels (6 maanden, dan 3 weken korting)
+      try { const { fotoSync } = await import('../lib/gids-fotos.js'); await fotoSync(kv, gidsPids(), 20); } catch (e) { console.error('gids-fotos', String(e.message).slice(0, 120)); }
       const items = Object.values(await catalogus());
       await groeiRonde(kv, items, req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN).catch(e => console.error('gids-groeimeting', String(e.message).slice(0,120)));
       const RR = await rubrieken(); const NF = await nieuwFeiten();
