@@ -19,6 +19,13 @@ Accounts (Zernio-profiel Kadoly, profile_id `6afaf9820c09220040d746f4`):
 
 Vraag niets; kies bij twijfel de veiligste optie (liever een post minder dan een foute post). Zuinig met tokens. Kadoly is een webshop voor alles, niet alleen cadeaus: presenteer hem nooit als cadeauwinkel.
 
+## Gidsen als hub voor alle distributie (1 dec 2026, OnO gids-distributie)
+
+Henkjan 1 dec 2026: "Gebruik gidsen ook voor de distributie de vids en pint etc . Een holistische aanpak ." Vanaf 2 dec:
+- Van de pins per dag is een derde een gidspin (bij 12 per dag: 4), niet bovenop het plafond. Kies elke keer de gids uit https://gids.kadoly.com/sitemap.xml die het langst geen pin kreeg (zie `social-log.json`), alleen gidsen in het shopformaat met een koopknop. Link: https://gids.kadoly.com/<slug>?utm_source=pinterest&utm_medium=pin&utm_campaign=gids&utm_content=<slug>. Beeld: de sfeerfoto van het eerste product als die er is (kv gk:fotos via /api/gids?op=fotosync op de beschermde host, soort 's'), anders `/api/shop/beeld/<pid>/g.jpg?s=gids`.
+- Elke dag 1 video (TikTok, YouTube Shorts, Instagram) over één gids: de vraag van de gids als haak, de eerste keus met prijs en "in huis <dag>", dan twee alternatieven. Registreer vooraf in Videomind met doelsoort koop, utm_content = video-id, link naar de gids. Zelfde rotatie als de pins, eerst de gidsen met de meeste vertoningen in Google (gidstel per gids, /api/gids?op=stand).
+- Elke gidspin en gidsvideo wordt een stuk met paspoort (medium, project kadoly, pagina = gids, doel koop). Meet per gids: bezoek uit pinterest/tiktok/youtube (v-<bron> in gidstel), koop-kliks en verkopen uit de gids (herkomst gids). Na 7 dagen: gidsen met kliks maar geen koop krijgen een andere eerste foto (zie de fotoproef), gidsen zonder kliks een andere haak.
+
 ## Feestdagen: op tijd bezorgd (1 dec 2026, OnO ansxaz en zz0maw)
 
 Henkjan 1 dec 2026: "Voer verder all ONOs uit ." Tot en met 4 december: elke dag 1 van de Pinterest-pins (binnen het bestaande plafond, geen extra pin) is een gidspin naar https://gids.kadoly.com/redactie/laatste-besteldag-sinterklaas-2026-pakjesavond (bord Cadeau-ideeën, titel met "laatste besteldag Sinterklaas" voorop, utm_campaign=feestdagen-sinterklaas). Van 5 tot en met 22 december op dezelfde manier naar https://gids.kadoly.com/redactie/laatste-besteldag-kerst-2026-op-tijd-onder-de-boom (titel met "laatste besteldag kerst" voorop, utm_campaign=feestdagen-kerst). Productpins in die periode alleen met producten waarvan de verwachte bezorgdatum vóór 4 december (Sinterklaas) of 23 december (Kerst) ligt. Beeld: go.kadoly.com/api/shop/beeld/<pid>/g.jpg?s=gids van een product uit de productkaarten van het artikel. Meten zoals altijd via utm_campaign; geen datumbelofte in de pintekst.
