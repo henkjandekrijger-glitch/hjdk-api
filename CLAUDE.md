@@ -11,6 +11,13 @@
 5. Pas af na meting: voorspelling tegen werkelijkheid plus les.
 6. Soort (eerste ja telt): blokkade, lek, opschalen, nieuw. Bouw voort op eerdere OnO's op dezelfde route; tekortschietende meting wordt een lek-OnO; route twee keer ruim onder voorspelling krijgt geen nieuwe OnO zonder Henkjans ja.
 
+Aanvullend (Henkjan 1 dec 2026, later):
+- Elke OnO staat overal als dezelfde kaart: titel met fase en knop Verwijder, daaronder Voorspelling, Output (balk), Evaluatie (balk tot de uitkomst zichtbaar is). Code: compact-kaart in `lib/doelo-view.js`.
+- Verwijder is één klik (`wens:"verwijder"` in `stuurOutput`, `lib/output-regie.js`): de OnO verdwijnt uit alle lijsten, gekoppelde open taken gaan dicht, en de uitvoerder stopt ALLES wat eraan hangt (campagne, mailstroom, ronde, vervolgwerk) en meldt per onderdeel wat gestopt is.
+- Een OnO zonder getalsvoorspelling heet "Eerst voorspellen": de uitvoerder legt eerst de voorspelling vast (outputregie actie voorspel) en voert pas daarna uit.
+- Een vraag aan Henkjan zegt altijd: wat hij precies doet (stappen), welke outcome het oplevert, en één complete link naar de plek waar hij het doet. Kan geen cloud-account het (browser, inlog): de link opent een klaargezette Claude-chat die het in zijn Chrome doet.
+- Chat op hnkjn.me begint elke keer leeg: alleen projectkeuze en chatveld. Mail (POST-lus) is opgegaan in Mailmind.
+
 ## Vast OnO-protocol en gedeeld leren (Henkjan, 29 nov 2026)
 
 Lees `lib/ono-protocol.js` (live: `/api/mm/dashboard?vorm=onoprotocol`). Iedere actie toont Output, verwachte extra Outcome voor Dag/Week of de concrete ontbrekende meting, Lekken, Toets met als/dan en Geleerd. Maximaal drie relevante getoetste lessen uit alle projecten vooraf; na afloop verwacht/werkelijk/verschil/reden/les/volgende proef bewaren. Overdracht elders eerst toetsen, nul/schade/onbekend behouden. Meet betere voorspellingen en meer resultaat per tijd/geld; garandeer niet dat iedere volgende uitkomst hoger is. Gebruik bestaande registers/ronden en mandaten. Voorbeeldbedragen of een protocol zijn geen campagne-start of extra rechten. Oorspronkelijke doelen en voorspellingen blijven staan.
