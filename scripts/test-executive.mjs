@@ -92,3 +92,16 @@ test('een uitvoerder kan uitsluitend herkenbare brongebonden coaching toevoegen,
  assert.equal((await zetTaken(kv,{coachrapport:rapport},'data-agent',nu+1000)).bestaand,true);
  const p=await leesCoach(kv);assert.equal(p.focus,'kdp');assert.ok(p.parkeer.bewaard);assert.equal(p.events.length,0);assert.equal(p.berichten.length,1);assert.equal(p.berichten[0].rol,'coach');assert.equal(p.berichten[0].wie,'data-agent');assert.equal((await leesTaken(kv,nu)).taken.length,0);
 });
+import {maakVandaag} from '../lib/regie-vandaag.js';
+test('hoofdscherm Vandaag: alleen jij (max 3), achter, geld, projecten op omzet, facilitair dicht (Henkjan 1 dec 2026)',()=>{
+ const rij=(id,naam,rol,w,doel,datum,titel)=>({id,naam,rol,doel:{waarde:doel,eenheid:'verkopen',datum},nu:{waarde:w,kwaliteit:'gemeten'},output:{inzet:[{titel,status:'gepland',wachtOp:[]}]}});
+ const s={gemaakt:'2026-12-01T13:00:00Z',werk:{wacht:3,bezig:1},projecten:[],geld:[{munt:'USD',totaal:{kosten:10,opbrengst:50,saldo:40},dagen:[{kosten:1,opbrengst:5}],projecten:[{id:'b',naam:'B',opbrengst:50,kosten:5}]}],
+  vragen:[1,2,3,4].map(i=>({key:'k'+i,kind:'taak',naam:'P'+i,vraag:'Vraag '+i,keuzes:['Ja','Nee']})),
+  sturing:{rijen:[rij('a','A','project',0,2,'2026-12-02','Bel klant'),rij('b','B','project',1,10,'2026-12-31','Meer boeken'),rij('f','F','facilitair',0,1,'2026-12-31','Kosten')]}};
+ const h=maakVandaag(s);
+ assert.equal((h.match(/data-vandaag-antwoord="Ja"/g)||[]).length,3);assert.ok(h.includes('Nog 1 andere vragen'));
+ assert.ok(h.indexOf('Loopt achter')<h.indexOf('Geld'));assert.ok(h.includes('nog 1 dag')||h.includes('morgen'));
+ const proj=h.slice(h.indexOf('Projecten ·'));assert.ok(proj.indexOf('>B<')<proj.indexOf('>A<'),'omzet eerst');
+ assert.ok(h.includes('<details class="vd-blok"><summary><strong>Facilitair · 1'));assert.ok(h.includes('Nu: Bel klant'));
+ assert.ok(!/#[0-9a-f]{3,6}\b/i.test(h));
+});
