@@ -55,13 +55,13 @@ const children=n=>n.children.flatMap(x=>[x,...children(x)]);
 const find=(f,text)=>children(f.nodes.conversation).find(x=>x.textContent===text);
 function withRow(r){return{sturing:{rijen:[r]},projecten:[{id:r.id,naam:r.naam}],klaar:[]}}
 test('een cijferactie opent concrete projectinformatie en stuurt de juiste meetopdracht',async()=>{
- const f=browser(withRow(row()),undefined,'?project=kdp');assert.ok(f.nodes.conversation.innerHTML.includes('10.000'));assert.ok(f.nodes.conversation.innerHTML.includes('<strong>onbekend</strong>'));assert.ok(f.nodes.conversation.innerHTML.includes('Kosten ontbreken'));
+ const f=browser(withRow(row()),undefined,'?project=kdp&regieview=vandaag');assert.ok(f.nodes.conversation.innerHTML.includes('10.000'));assert.ok(f.nodes.conversation.innerHTML.includes('<strong>onbekend</strong>'));assert.ok(f.nodes.conversation.innerHTML.includes('Kosten ontbreken'));
  await f.nodes.conversation.handlers.click({target:{closest:q=>q==='[data-doelo-action]'?{dataset:{doeloAction:'meting'}}:null}});const b=JSON.parse(JSON.parse(f.requests[0].o.body).doe);
  assert.equal(b.coach.project,'kdp');assert.equal(b.coach.actie,'bericht');assert.match(b.coach.tekst,/bestaand-v1/);assert.match(b.coach.tekst,/Herstel de outcome-meting/);
 });
 test('vaststellen met bezwaren vereist ook in de interface een expliciete eigen keuze',async()=>{
  const r=row();r.voorstel={waarde:10000,eenheid:r.doel.eenheid,datum:r.doel.datum,tekst:r.doel.tekst,versie:'c'.repeat(20),reviews:['strategie','uitvoering','data'].map((rol,i)=>({rol,agent:'agent-'+i,wie:'agent-'+i,onafhankelijk:true,oordeel:i===0?'aanpassen':'akkoord',toelichting:'Echte broncontrole met bezwaar'}))};
- r.actie={soort:'review',label:'Bekijk het doelvoorstel'};const f=browser(withRow(r),{ok:false,fout:'Ververs voor een actuele keuze'},'?project=kdp');await f.nodes.conversation.handlers.click({target:{closest:q=>q==='[data-doelo-action]'?{dataset:{doeloAction:'meting'}}:null}});
+ r.actie={soort:'review',label:'Bekijk het doelvoorstel'};const f=browser(withRow(r),{ok:false,fout:'Ververs voor een actuele keuze'},'?project=kdp&regieview=vandaag');await f.nodes.conversation.handlers.click({target:{closest:q=>q==='[data-doelo-action]'?{dataset:{doeloAction:'meting'}}:null}});
  let b=find(f,'Stel deze outcome vast');assert.equal(b.disabled,true);const checkbox=children(f.nodes.conversation).find(x=>x.type==='checkbox');assert.ok(checkbox);
  checkbox.checked=true;checkbox.onchange();assert.equal(b.disabled,false);await b.onclick();
  const out=JSON.parse(JSON.parse(f.requests[0].o.body).doe).outcome;assert.equal(out.risicoAanvaard,true);assert.equal(out.versie,r.voorstel.versie);assert.equal(out.project,'kdp');
