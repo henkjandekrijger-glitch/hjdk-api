@@ -124,3 +124,16 @@ test('bijsturen na een meting maakt bij herhaling één gekoppelde vervolgopdrac
  assert.equal(meting.vervolg.taak,taken[0]);
  assert.equal(JSON.parse(taken[1]).onoVervolg.ref,opdracht.ref);
 });
+test('verwijder met één klik: OnO verdwijnt uit de lijsten, gekoppelde taken sluiten, uitvoerder stopt de rest (Henkjan 1 dec 2026)',async()=>{
+ const kv=memory();await seed(kv);
+ await kv.raw(['HSET','mm:dash:taken','abc123',JSON.stringify({id:'abc123',project:'p',status:'wacht',tekst:'Meet plan:2026-11-29:werk-1 na levering'})]);
+ await kv.raw(['HSET','mm:dash:taken','los999',JSON.stringify({id:'los999',project:'p',status:'wacht',tekst:'Iets anders'})]);
+ const x=koppelOutputRegie(data(),{},NOW).sturing.rijen[0].output.inzet.find(i=>i.ref==='plan:2026-11-29:werk-1');
+ const a=await coachActie(kv,{actie:'output',project:'p',ref:x.ref,versie:x.versie,wens:'verwijder'},'Henkjan',NOW,{henkjan:true});
+ assert.equal(a.ok,true);assert.match(a.bericht,/Verwijderd/);
+ assert.equal(JSON.parse(kv.h.get('mm:dash:taken').get('abc123')).status,'weg');
+ assert.equal(JSON.parse(kv.h.get('mm:dash:taken').get('los999')).status,'wacht');
+ const stop=[...kv.h.get('mm:dash:taken').values()].map(v=>JSON.parse(v)).find(t=>t.regie==='outputsturing');assert.match(stop.tekst,/stop ALLES/);
+ const na=koppelOutputRegie(data(),await leesOutputRegie(kv,[{id:'p'}]),NOW).sturing.rijen[0].output.inzet.find(i=>i.ref===x.ref);
+ const {onoWerkstand}=await import('../lib/ono-volgorde.js');assert.equal(onoWerkstand(na,NOW).lijst,'weg');
+});

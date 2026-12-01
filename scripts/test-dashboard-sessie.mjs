@@ -77,8 +77,9 @@ test('de directe projectafspraaklink opent de juiste selectie zonder schermtaakp
 
 
 test('automatisch opgestelde opdrachten worden kort getoond met volledige tekst achter Details',()=>{
- const tekst='Outcome-regie kdp. '+ 'Technische opdracht en bronversie. '.repeat(25),f=browser({berichten:[{rol:'jij',project:'kdp',tekst}],projecten:[{id:'kdp',naam:'KDP-boeken'}]});
+ const tekst='Outcome-regie kdp. '+ 'Technische opdracht en bronversie. '.repeat(25),f=browser({berichten:[{rol:'jij',project:'kdp',tekst,t:new Date().toISOString()},{rol:'coach',project:'kdp',tekst:'Oud bericht van gisteren',t:'2026-11-30T12:00:00Z'}],projecten:[{id:'kdp',naam:'KDP-boeken'}]});
  f.nav.onclick();const message=f.nodes.conversation.children.find(x=>x.className==='me');
  assert.equal(message.children[0].textContent,'Opdracht voor KDP-boeken');
  const detail=message.children.find(x=>x.tag==='details');assert.equal(detail.children[0].textContent,'Details');assert.equal(detail.children[1].textContent,tekst);
+ assert.ok(!JSON.stringify(f.nodes.conversation.children.map(x=>x.textContent)).includes('Oud bericht'),'chat start leeg: oude berichten niet tonen');
 });
