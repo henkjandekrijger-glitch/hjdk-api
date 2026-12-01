@@ -87,6 +87,31 @@ const st = await gwStand(kv);
 ok(st.trechter7d.start === 4 && st.trechter7d.uitzet === 1 && st.kaarten.length === 2, 'stand: trechter en kaarten');
 ok(await gwTrek(kv, i, s) && (await gwKaart(kv, i, s)).status === 'ingetrokken', 'intrekken');
 
+// afvallervraag (lib/sealed-blindevlek.js): Clickmind-proef gwintake, blootstelling alleen op het beslismoment
+{ const ev = []; const nep = arm => ({ proefBeslis: async (_kv, { site }) => ({ ok: true, aan: true, site, pid: 'abcdefabcdef', d: '2026-12-01', r: 1, v: { blindevlek: arm } }), proefEv: async (_kv, x) => { ev.push(x.e + (x.v ? ':' + x.v.blindevlek : '')); return { ok: true }; } });
+  const start = { taal: 'nl', keuze: ['Klanten of opdrachten'], tekst: 'Ik ben fulfilmentpartner voor webshops in Zuid-Holland. Ik zoek klanten voor 1.500 orders per maand. Dezelfde dag verzenden is mogelijk. Wij verwerken kleding.' };
+  let x = await gwStap(kv, start, req, { ai: ai2, proefApi: nep('b') });
+  ok(!x.klaar && x.vraag === 'Is er iets waardoor een partij meteen afvalt?' && x.pills.length === 5 && x.waarom, 'arm b: afvallervraag vóór het concept');
+  ok(ev.join() === 'zie:b', 'arm b: blootstelling één keer geteld');
+  let aiHint = null; const ai3 = async (o) => { aiHint = JSON.stringify(o); return ai2(); };
+  x = await gwStap(kv, { sid: x.sid, taal: 'nl', tekst: 'Alleen partijen met een BRC-certificaat' }, req, { ai: ai3, proefApi: nep('b') });
+  ok(x.klaar && /BRC-certificaat/.test(x.kaart.mits), 'arm b: vrij getypte afvaller staat op de kaart');
+  ok(/afvallen/.test(aiHint || ''), 'arm b: AI krijgt de afvallerhint');
+  ok(ev.join() === 'zie:b,concept', 'arm b: concept geteld');
+  ok((await gwStap(kv, { sid: x.sid, actie: 'controle' }, req, { proefApi: nep('b') })).ok && ev.at(-1) === 'bevestigd', 'arm b: bevestiging geteld');
+  const k = await gwStap(kv, { sid: x.sid, taal: 'nl', actie: 'kies', keuze: 'uitzetten' }, req, { proefApi: nep('b') });
+  ok(k.ok && ev.at(-1) === 'uitgezet', 'arm b: uitzetten geteld');
+  ev.length = 0;
+  x = await gwStap(kv, start, req, { ai: ai2, proefApi: nep('b') });
+  x = await gwStap(kv, { sid: x.sid, taal: 'nl', keuze: ['Nee, dit is alles'] }, req, { ai: async () => ({ txt: JSON.stringify({ vraag: 'Nog iets?', veld: 'eisen', pills: ['Ja', 'Nee'], klaar: false }) }), proefApi: nep('b') });
+  ok(x.klaar && !x.vraag, 'arm b: "Nee, dit is alles" gaat direct naar het concept');
+  ev.length = 0;
+  x = await gwStap(kv, start, req, { ai: ai2, proefApi: nep('a') });
+  ok(x.klaar && ev.join() === 'zie:a,concept', 'arm a: meteen concept, blootstelling en concept geteld');
+  ev.length = 0;
+  x = await gwStap(kv, { ...start, proef: true, ctx: { intakeArm: 'b' } }, req, { ai: ai2, proefApi: nep('a') });
+  ok(!x.klaar && x.vraag && !ev.length, 'proefgesprek: ?blindevlek=b kiest arm b en telt niets'); }
+
 // pagina's: script moet geldig zijn
 const dir = mkdtempSync(join(tmpdir(), 'gw-'));
 for (const taal of ['nl', 'en', 'de']) {
