@@ -1,0 +1,1468 @@
+{
+  "schema_version": 1,
+  "round": "ochtend",
+  "local_date_curacao": "2026-12-01",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-01T13:42:24.044Z",
+      "round": "morning",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "source": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+      "source_observed_at": "2026-12-01T13:36:25.689Z",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-01T13:36:25.689Z",
+        "dag": {
+          "meetdag": "2026-11-30",
+          "meetperiode": {
+            "vanaf": "2026-11-30T00:00:00.000Z",
+            "totExclusief": "2026-12-01T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 9,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 9
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 9
+                }
+              ],
+              "amazonVerzoeken": 49
+            },
+            "lc": {
+              "paginaOpeningen": 2,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 2
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 2
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 51,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-30": "gelezen",
+            "bs:klik:2026-11-30": "gelezen",
+            "bs:gosrc:2026-11-30": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-11-29",
+          "meetperiode": {
+            "vanaf": "2026-11-29T00:00:00.000Z",
+            "totExclusief": "2026-11-30T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 3,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 2
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 30
+            },
+            "lc": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 5
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 5
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 32,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-29": "gelezen",
+            "bs:klik:2026-11-29": "gelezen",
+            "bs:gosrc:2026-11-29": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "judgment": {
+        "closed_day": "2026-11-30",
+        "combined_registered_openings": 11,
+        "previous": 8,
+        "change": 3,
+        "organic_registered": 0,
+        "previous_organic_registered": 1,
+        "definition": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "all_current_openings_source": "direct",
+        "unique_people": null,
+        "weekly_average": null,
+        "seven_day_baseline": null,
+        "north_star_30x": null,
+        "target_4dec": 160,
+        "gap_current_day": 149,
+        "target_6dec": 10,
+        "target_6dec_metric": "confirmed Amazon outgoing clicks perweek, not raw redirects",
+        "amazon_raw_requests": 51,
+        "previous_amazon_raw_requests": 32
+      },
+      "google": [
+        {
+          "site": "bookstuffers",
+          "source": "https://hjdk-api-henq.vercel.app/api/zicht?op=stand&site=bookstuffers",
+          "returned_latest": {
+            "dag": "2026-12-01",
+            "site": "bookstuffers",
+            "host": "stockingbooks.com",
+            "gsc": {
+              "imp": 123,
+              "clicks": 2
+            },
+            "index": {
+              "dag": "2026-12-01",
+              "inSitemap": 17,
+              "bekeken": 17,
+              "geindexeerd": 14
+            },
+            "aiBots": null,
+            "zoekvragen": {
+              "dagen": 6,
+              "regels": 77
+            },
+            "bezoek": null,
+            "llmPanel": "281e315b38aebd02",
+            "llm": [
+              {
+                "vraag": "Is there a free Secret Santa generator that does not need emails?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "paperandseal.com"
+                ]
+              },
+              {
+                "vraag": "What are the rules of white elephant?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "today.com",
+                  "cbsnews.com"
+                ]
+              },
+              {
+                "vraag": "What is the Book of Enoch?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "britannica.com",
+                  "library.biblicalarchaeology.org"
+                ]
+              },
+              {
+                "vraag": "Which books are in the Apocrypha?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "en.wikipedia.org",
+                  "bibleodyssey.org",
+                  "cambridge.org"
+                ]
+              },
+              {
+                "vraag": "Where can I print free Christmas word search puzzles?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "christmaswordsearch.org",
+                  "onelittleproject.com"
+                ]
+              },
+              {
+                "vraag": "Christmas jokes for kids",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "today.com"
+                ]
+              },
+              {
+                "vraag": "Christmas trivia questions and answers",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "secret.gift",
+                  "goodhousekeeping.com",
+                  "elle.com",
+                  "countryliving.com"
+                ]
+              },
+              {
+                "vraag": "Free printable Christmas coloring pages",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "crayola.com",
+                  "giant.org",
+                  "letsgocoloring.com"
+                ]
+              }
+            ],
+            "llmRate": 0,
+            "llmCitatie": {
+              "model": "perplexity/sonar",
+              "panel": "281e315b38aebd02",
+              "geslaagd": 8,
+              "perVraag": [
+                {
+                  "id": "4dbaac792645a4d2",
+                  "geciteerd": false
+                },
+                {
+                  "id": "47af35b4989ef458",
+                  "geciteerd": false
+                },
+                {
+                  "id": "79df91543fbc51d7",
+                  "geciteerd": false
+                },
+                {
+                  "id": "438b876797028be8",
+                  "geciteerd": false
+                },
+                {
+                  "id": "8c5fef7573e1ec5b",
+                  "geciteerd": false
+                },
+                {
+                  "id": "522ba70955d17463",
+                  "geciteerd": false
+                },
+                {
+                  "id": "e8278d8971f9aa5c",
+                  "geciteerd": false
+                },
+                {
+                  "id": "7787c049b90bc59b",
+                  "geciteerd": false
+                }
+              ],
+              "geciteerd": 0,
+              "rate": 0
+            },
+            "winnaars": [
+              [
+                "today.com",
+                2
+              ],
+              [
+                "paperandseal.com",
+                1
+              ],
+              [
+                "cbsnews.com",
+                1
+              ],
+              [
+                "britannica.com",
+                1
+              ],
+              [
+                "library.biblicalarchaeology.org",
+                1
+              ],
+              [
+                "en.wikipedia.org",
+                1
+              ],
+              [
+                "bibleodyssey.org",
+                1
+              ],
+              [
+                "cambridge.org",
+                1
+              ],
+              [
+                "christmaswordsearch.org",
+                1
+              ],
+              [
+                "onelittleproject.com",
+                1
+              ]
+            ]
+          },
+          "query_source": "https://hjdk-api-henq.vercel.app/api/zicht?op=zoekvragen&site=bookstuffers",
+          "queries": {
+            "ok": true,
+            "ververst": null,
+            "site": "bookstuffers",
+            "dagen": 28,
+            "basis": "Search Console-regels per zoekvraag (geanonimiseerde zoekvragen ontbreken; site-totaal staat in op=stand)",
+            "perDag": [
+              {
+                "dag": "2026-11-25",
+                "zoekvragen": 11,
+                "imp": 11,
+                "kliks": 0
+              },
+              {
+                "dag": "2026-11-26",
+                "zoekvragen": 9,
+                "imp": 9,
+                "kliks": 0
+              },
+              {
+                "dag": "2026-11-27",
+                "zoekvragen": 16,
+                "imp": 19,
+                "kliks": 0
+              },
+              {
+                "dag": "2026-11-28",
+                "zoekvragen": 18,
+                "imp": 23,
+                "kliks": 0
+              },
+              {
+                "dag": "2026-11-29",
+                "zoekvragen": 17,
+                "imp": 21,
+                "kliks": 0
+              },
+              {
+                "dag": "2026-11-30",
+                "zoekvragen": 6,
+                "imp": 8,
+                "kliks": 0
+              }
+            ],
+            "zoekvragen": [
+              {
+                "q": "secret santa generator text",
+                "imp": 7,
+                "kliks": 0,
+                "pos": 74.6,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-30",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "white elephant rules",
+                "imp": 6,
+                "kliks": 0,
+                "pos": 87,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "christmas word searches",
+                "imp": 5,
+                "kliks": 0,
+                "pos": 69.2,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "christmas word search",
+                "imp": 3,
+                "kliks": 0,
+                "pos": 74.3,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-30",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "what books are in the apocrypha",
+                "imp": 3,
+                "kliks": 0,
+                "pos": 91.7,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-30",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "the apocrypha of the bible the history of the ancient apocryphal texts left out of the old testament and new testament",
+                "imp": 3,
+                "kliks": 0,
+                "pos": 69.3,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "the day i swapped my dad for two goldfish",
+                "imp": 3,
+                "kliks": 0,
+                "pos": 57.7,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/"
+                ]
+              },
+              {
+                "q": "white elephant gift exchange rules",
+                "imp": 3,
+                "kliks": 0,
+                "pos": 88.7,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "best white elephant rules",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 81.5,
+                "eerst": "2026-11-30",
+                "laatst": "2026-11-30",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "clutterbooks",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 82.5,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/all-books"
+                ]
+              },
+              {
+                "q": "books of the apocrypha",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 83.5,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "christmas eve word search",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 64,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "how do you play the game white elephant",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 75.5,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "secret santa generator",
+                "imp": 2,
+                "kliks": 0,
+                "pos": 41,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "old testament appendix of 14 books",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 52,
+                "eerst": "2026-11-30",
+                "laatst": "2026-11-30",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "stuff books",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 49,
+                "eerst": "2026-11-30",
+                "laatst": "2026-11-30",
+                "paginas": [
+                  "/stocking-stuffers"
+                ]
+              },
+              {
+                "q": "apocrypha books of the bible",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 89,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "boogspace",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 55,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "jokes for the gunmen",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 49,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/stocking-stuffers-for-men"
+                ]
+              },
+              {
+                "q": "secret santa generator with exclusions",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 89,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "secret santa text message generator",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 68,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "the personality quiz book just for you an activity book of questions for tweens to journal and play the perfect road trip essential stocking stuffer and more",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 73,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/stocking-stuffers"
+                ]
+              },
+              {
+                "q": "what are the rules for white elephant",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 89,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "what are white elephant rules",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 90,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "white elephant explained",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 84,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "white elephant explanation",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 78,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "white elephant game rules",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 90,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "white elephant gifts exchange rules",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 64,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "why is santa so good at karate",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 67,
+                "eerst": "2026-11-29",
+                "laatst": "2026-11-29",
+                "paginas": [
+                  "/christmas-trivia"
+                ]
+              },
+              {
+                "q": "christmas word search book",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 10,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "christmas word search printable",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 61,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "draw names for secret santa",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 47,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "random secret santa generator",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 45,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "rules of a white elephant gift exchange",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 93,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "secret santa maker",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 42,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "secret santa name draw",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 44,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "the books of the apocrypha",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 84,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "what is white elephant gift game",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 87,
+                "eerst": "2026-11-28",
+                "laatst": "2026-11-28",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "how do you play white elephant game",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 75,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "large print christmas word search",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 75,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "printable holiday word searches",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 87,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "rudolph trivia questions",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 79,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/christmas-trivia"
+                ]
+              },
+              {
+                "q": "secret santa name generator",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 39,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "secret santa names generator",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 41,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "what are the 14 books of the apocrypha",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 97,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "when was the apocrypha removed",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 55,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "white elphant rules",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 82,
+                "eerst": "2026-11-27",
+                "laatst": "2026-11-27",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "apocrypha bible",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 79,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "draw a secret santa",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 40,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "how to play white elephant",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 69,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "large christmas word search",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 9,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/free-printable-christmas-word-search"
+                ]
+              },
+              {
+                "q": "what are apocryphal books",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 98,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "white elephant rule",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 86,
+                "eerst": "2026-11-26",
+                "laatst": "2026-11-26",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "apocrypha books",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 79,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "apocryphal writings",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 93,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/apocrypha"
+                ]
+              },
+              {
+                "q": "online secret santa picker",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 87,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "play white elephant",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 83,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              },
+              {
+                "q": "random name generator for secret santa",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 38,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/secret-santa-generator"
+                ]
+              },
+              {
+                "q": "stocking books",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 11,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/all-books"
+                ]
+              },
+              {
+                "q": "white elephant game",
+                "imp": 1,
+                "kliks": 0,
+                "pos": 95,
+                "eerst": "2026-11-25",
+                "laatst": "2026-11-25",
+                "paginas": [
+                  "/white-elephant-rules"
+                ]
+              }
+            ],
+            "aantal": 60
+          },
+          "limitations": "Site cache123impressions/2clicks does not expose provider period. Do not equate cache date with UTC traffic day. Query subset from dataState all may be preliminary; anonymized queries missing. LC empty rows mean unknown measurement. LLMpanel0/8SB0/4LC is prompt panel coverage, not traffic; changing panel is not matched trend."
+        },
+        {
+          "site": "lastingchange",
+          "source": "https://hjdk-api-henq.vercel.app/api/zicht?op=stand&site=lastingchange",
+          "returned_latest": {
+            "dag": "2026-12-01",
+            "site": "lastingchange",
+            "host": "lastingchange.works",
+            "aiBots": null,
+            "zoekvragen": null,
+            "bezoek": null,
+            "llmPanel": "94af3b369c8c22c9",
+            "llm": [
+              {
+                "vraag": "How do I stick to my New Year’s resolutions?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "verywellhealth.com",
+                  "apnews.com"
+                ]
+              },
+              {
+                "vraag": "What is a good habit workbook for the new year?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "penguinrandomhouseretail.com",
+                  "barnesandnoble.com"
+                ]
+              },
+              {
+                "vraag": "How long does it take to form a habit?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "scientificamerican.com",
+                  "surrey.ac.uk"
+                ]
+              },
+              {
+                "vraag": "I did nothing this year, how do I start over in 2027?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "108psy.com",
+                  "sameteamstudio.com"
+                ]
+              }
+            ],
+            "llmRate": 0,
+            "llmCitatie": {
+              "model": "perplexity/sonar",
+              "panel": "94af3b369c8c22c9",
+              "geslaagd": 4,
+              "perVraag": [
+                {
+                  "id": "2f5222f42e0b992e",
+                  "geciteerd": false
+                },
+                {
+                  "id": "3afce6eee7e68e2f",
+                  "geciteerd": false
+                },
+                {
+                  "id": "fab12185a259b35c",
+                  "geciteerd": false
+                },
+                {
+                  "id": "a2ab905318b52680",
+                  "geciteerd": false
+                }
+              ],
+              "geciteerd": 0,
+              "rate": 0
+            },
+            "winnaars": [
+              [
+                "verywellhealth.com",
+                1
+              ],
+              [
+                "apnews.com",
+                1
+              ],
+              [
+                "penguinrandomhouseretail.com",
+                1
+              ],
+              [
+                "barnesandnoble.com",
+                1
+              ],
+              [
+                "scientificamerican.com",
+                1
+              ],
+              [
+                "surrey.ac.uk",
+                1
+              ],
+              [
+                "108psy.com",
+                1
+              ],
+              [
+                "sameteamstudio.com",
+                1
+              ]
+            ]
+          },
+          "query_source": "https://hjdk-api-henq.vercel.app/api/zicht?op=zoekvragen&site=lastingchange",
+          "queries": {
+            "ok": true,
+            "ververst": null,
+            "site": "lastingchange",
+            "dagen": 28,
+            "basis": "Search Console-regels per zoekvraag (geanonimiseerde zoekvragen ontbreken; site-totaal staat in op=stand)",
+            "perDag": [],
+            "zoekvragen": [],
+            "aantal": 0
+          },
+          "limitations": "Site cache123impressions/2clicks does not expose provider period. Do not equate cache date with UTC traffic day. Query subset from dataState all may be preliminary; anonymized queries missing. LC empty rows mean unknown measurement. LLMpanel0/8SB0/4LC is prompt panel coverage, not traffic; changing panel is not matched trend."
+        }
+      ],
+      "pinterest": {
+        "synced": 22,
+        "pending": 4,
+        "impressions": 230,
+        "saves": 15,
+        "clicks": 5,
+        "organic_outbound_clicks": null,
+        "per_pin_landings": null,
+        "period": null,
+        "delta": null,
+        "definition": "22synced post snapshots,4pending excluded.230impressions/15saves/5genericclicks are not daily website traffic.",
+        "previous": "19synced/7pending,225impressions/15saves/5generic at03:44UTC",
+        "reason": "Coverage changed, window unspecified, no verified organicOUTBOUND_CLICK.",
+        "all_26_updated": true,
+        "register": "content/dagrapport/PIN-LEERREGISTER.json",
+        "timeline_probe": {
+          "result": "{\"postId\":\"6b03305e0c584efce0d64de2\",\"timeline\":[{\"date\":\"2026-11-29\",\"platform\":\"pinterest\",\"platformPostId\":\"271060471319653361\",\"impressions\":16,\"reach\":0,\"likes\":0,\"comments\":0,\"shares\":0,\"saves\":1,\"clicks\":0,\"views\":0,\"follows\":0,\"completionRate\":0,\"profileViews\":0,\"websiteClicks\":0,\"impressionSources\":{},\"audienceTypes\":{},\"audienceCountries\":{},\"retentionCurve\":{},\"replays\":0},{\"date\":\"2026-11-30\",\"platform\":\"pinterest\",\"platformPostId\":\"271060471319653361\",\"impressions\":16,\"reach\":0,\"likes\":0,\"comments\":0,\"shares\":0,\"saves\":1,\"clicks\":0,\"views\":0,\"follows\":0,\"completionRate\":0,\"profileViews\":0,\"websiteClicks\":0,\"impressionSources\":{},\"audienceTypes\":{},\"audienceCountries\":{},\"retentionCurve\":{},\"replays\":0}]}"
+        },
+        "old_posts_and_controls_preserved": true
+      },
+      "health": {
+        "source": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&op=gezond",
+        "returned": {
+          "ok": true,
+          "pdfKnop": false,
+          "pdfBestand": true,
+          "mail": false,
+          "uitleg": "PDF-knop uit: PADDLE_API_KEY ontbreekt in Vercel (hjdk-api); alles verwijst naar Amazon",
+          "fouten": []
+        },
+        "sales_source": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&op=verkoop",
+        "pdf_sales": null,
+        "returned_sales": {
+          "pdfKnop": false,
+          "perDag": {}
+        }
+      },
+      "articles": {
+        "source": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&op=lcartikelen",
+        "returned": {
+          "modus": "eerst-zien",
+          "artikelen": [
+            {
+              "slug": "how-to-stop-procrastinating",
+              "titel": "How to Stop Procrastinating: 7 Steps and a 2-Minute Plan",
+              "datum": "2026-11-23",
+              "status": "live",
+              "zoekterm": "procrastination",
+              "volume": 135000,
+              "gerelateerd": []
+            },
+            {
+              "slug": "how-to-start-over-in-life",
+              "titel": "How to Start Over in Life: A Practical 7-Day Reset Plan",
+              "datum": "2026-11-24",
+              "status": "live",
+              "zoekterm": "how to start over in life",
+              "volume": 590,
+              "gerelateerd": [
+                "how-to-stop-procrastinating"
+              ]
+            },
+            {
+              "slug": "i-wasted-another-year",
+              "titel": "I Wasted Another Year: A Fair Review and One Next Step",
+              "datum": "2026-11-25",
+              "status": "live",
+              "zoekterm": "i wasted my life",
+              "volume": 210,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "how-to-stop-procrastinating"
+              ]
+            },
+            {
+              "slug": "how-to-get-your-life-together",
+              "titel": "How to Get Your Life Together: A Life Admin Checklist",
+              "datum": "2026-11-26",
+              "status": "concept",
+              "zoekterm": "how to get your life together",
+              "volume": 720,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "i-wasted-another-year",
+                "how-to-stop-procrastinating"
+              ]
+            },
+            {
+              "slug": "goal-setting-worksheet",
+              "titel": "Goal Setting Worksheet: One Goal, One Weekly Plan",
+              "datum": "2026-11-28",
+              "status": "concept",
+              "zoekterm": "goal setting worksheet",
+              "volume": 2400,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "how-to-stop-procrastinating",
+                "how-to-get-your-life-together"
+              ]
+            },
+            {
+              "slug": "how-long-does-it-take-to-form-a-habit",
+              "titel": "How Long Does It Take to Form a Habit? No Fixed Deadline",
+              "datum": "2026-11-29",
+              "status": "concept",
+              "zoekterm": "habit formation",
+              "volume": 135000,
+              "gerelateerd": [
+                "how-to-stop-procrastinating",
+                "how-to-start-over-in-life",
+                "i-wasted-another-year"
+              ]
+            },
+            {
+              "slug": "why-self-improvement-books-dont-work",
+              "titel": "Self-Improvement Books: Choose One and Use One Idea",
+              "datum": "2026-11-30",
+              "status": "concept",
+              "zoekterm": "self improvement books",
+              "volume": 60500,
+              "gerelateerd": [
+                "how-long-does-it-take-to-form-a-habit",
+                "how-to-stop-procrastinating",
+                "how-to-start-over-in-life"
+              ]
+            },
+            {
+              "slug": "goal-setting",
+              "titel": "Goal Setting: Choose a Result, Plan an Action, Review Evidence",
+              "datum": "2026-12-01",
+              "status": "concept",
+              "zoekterm": "goal setting",
+              "volume": 165000,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "how-to-stop-procrastinating",
+                "i-wasted-another-year"
+              ]
+            }
+          ]
+        },
+        "new_article_this_morning": false,
+        "new_publication": false
+      },
+      "commercial": {
+        "historical_us_store": "yoors01-20",
+        "eligibility": null,
+        "earned_december_commission": null,
+        "basis": "Existing verified source dossier19Octclosure versus25Novautomatednotice; no explicit reinstatement evidence. No new account/tag/keysearch.",
+        "kdp_royalty_30nov": 173.89,
+        "kdp_orders_30nov": 52,
+        "kdp_source": "https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=bij&project=kdp",
+        "organic_attribution": null,
+        "restriction": "KDP royalty and Amazon adresults are separate; no attribution of these orders to organic or Associates. Not used to overwrite KDP profit."
+      },
+      "video": {
+        "source": "https://hjdk-api-henq.vercel.app/api/videomind?project=kdp&vorm=json",
+        "concepts": [
+          {
+            "id": "kdp-lc-first-week-20261128",
+            "placed": false,
+            "at": null,
+            "url": null,
+            "m48": null,
+            "m7": null
+          },
+          {
+            "id": "kdp-lc-one-promise-20261129",
+            "placed": false,
+            "at": null,
+            "url": null,
+            "m48": null,
+            "m7": null
+          },
+          {
+            "id": "kdp-lc-one-promise-opening-20261130",
+            "placed": false,
+            "at": null,
+            "url": null,
+            "m48": null,
+            "m7": null
+          }
+        ],
+        "youtube_accounts_source": "Zernio list_social_accounts(platform=youtube)",
+        "lastingchange_channel_found": false,
+        "channel_id": null,
+        "terms": "Existing separate pending decision preserved. No new question or substitutechannel.",
+        "performance": null,
+        "next_measure": "48h/7days after confirmed actualpublication, no per-Short landing inference."
+      },
+      "expectation": {
+        "ref": "plan:2026-11-30:organic-bronmeting-1130",
+        "original_forecast": "9f0721b786cefa7c670c",
+        "new_scenario_forecast": "e0a6ecdb7fd33d620d76",
+        "technical_success": "2 complete controlled source/page/Amazon joins by2Dec16UTC, or explicit remaining blockage",
+        "business_increment": null,
+        "measurement_deadline": "2026-12-02T16:00:00Z"
+      },
+      "largest_leak": {
+        "evidence": "Separate simple counters do not preserve per-content landing ID or click-ID-to-Amazon join. Source is carried, but no valid ratio from11arrivals/51redirects. Existing CMdiststand has one unpublished profileconcept and no confirmed placed cohort.",
+        "controls": [
+          {
+            "site": "bs",
+            "beacon": "https://hjdk-api-henq.vercel.app/api/bs?op=tel&site=bs&s=pinterest&p=%2Ftest-control",
+            "amazon_href_after_click": "https://stockingbooks.com/go/B0F1SM1L5J?s=pinterest",
+            "source_carried": true,
+            "utm_content_in_beacon": false,
+            "mmc_in_amazon_href": false,
+            "network_requests": 0
+          },
+          {
+            "site": "lc",
+            "beacon": "https://hjdk-api-henq.vercel.app/api/bs?op=tel&site=lc&s=pinterest&p=%2Ftest-control",
+            "amazon_href_after_click": "https://lastingchange.works/go/B0F1SM1L5J?s=pinterest",
+            "source_carried": true,
+            "utm_content_in_beacon": false,
+            "mmc_in_amazon_href": false,
+            "network_requests": 0
+          }
+        ],
+        "network_requests": 0,
+        "scope": "This verifies bsmeet's simple measurement limitation, not failure of all Clickmind event ingestion.",
+        "source_blobs": [
+          {
+            "path": "lib/bsmeet.js",
+            "sha": "5266a91b44985a44c58ecab01c5305588dd554be"
+          },
+          {
+            "path": "fn/bs.js",
+            "sha": "d359818c46167f162b943d88d6ef49be3fb3d275"
+          },
+          {
+            "path": "lib/distlus.js",
+            "sha": "5657e596182f598e047971247b80e47406eb2f01"
+          },
+          {
+            "path": "lib/postlus.js",
+            "sha": "b42684ef86d7efc52f7a60caa691241c407f2dfc"
+          },
+          {
+            "path": "vercel.json",
+            "sha": "7ef3a490d89b1321b7dafa7e4dc5682d2ebedd59"
+          }
+        ],
+        "next_action": "Check existing Clickmind page/event join; apply only the missing linkage after exact proposal authorization; do not activate new UX or fabricate historic rows."
+      },
+      "improvement": {
+        "status": "concept",
+        "title": "Meet één boekroute van bron tot vrijwillige Amazonklik",
+        "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-meetketen-1201",
+        "preview_check": {
+          "ok": true,
+          "noindex": true,
+          "length": 6633
+        },
+        "live": false,
+        "cm_id": "bookdraft:meetketen-1201",
+        "cm_medium": "site",
+        "cm_goal": "actie",
+        "numeric_metrics_written": false
+      },
+      "lessons": [
+        {
+          "evidence": "Two offline cases carry s=pinterest but omit utm_content in beacon and mmc inAmazonhref.",
+          "lesson": "The simple counter cannot prove individual landing or conversion. Inspect existing CMjoin before enlarging traffic or coding a second tracker.",
+          "next_test": "2Dec12:00Curaçao"
+        },
+        {
+          "evidence": "Provider coverage22synced vs19 inprevioussnapshot.",
+          "lesson": "New aggregate impressions do not establish growth when coverage/window differ.",
+          "next_test": "Nextdailyreading of exact26IDs, explicitOUTBOUND_CLICK and matchedwindow required."
+        }
+      ],
+      "research": {
+        "shared_daily_case": "content/dagrapport/2026-12-01-traffic-onderzoek.md",
+        "source": "https://paperandseal.com/secret-santa-generator",
+        "observed_at": "2026-12-01T13:42:24.044Z",
+        "observation": "Free tool before related commercial invitation offer, clear personal-link and storage instructions.",
+        "claim": "No exposed channel/conversion numbers; no causal traffic assertion.",
+        "application": "Preserve free task first and explicit send/save instructions; reuse existing corresponding proposal, no duplicate creative."
+      },
+      "resource_use": {
+        "paid_calls": 0,
+        "code_deploys": 0,
+        "live_publications": 0,
+        "extra_tasks": 0,
+        "telegram_sent": 0,
+        "wall_time_and_tokens": null
+      },
+      "next_test": {
+        "at_utc": "2026-12-02T16:00:00Z",
+        "local": "2dec12:00Curaçao",
+        "owner": "Existing kdp-content morninground",
+        "acceptance": "2 controlled route chains, correctly excluded test/scannertraffic, or precise missing coverage. Content14to21days fromactualapprovedpublication, withsufficientdata."
+      }
+    }
+  ]
+}
