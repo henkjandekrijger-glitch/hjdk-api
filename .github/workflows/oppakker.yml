@@ -1,0 +1,44 @@
+# Oppakker op GitHub (Henkjan 1 dec 2026: "Meteen dus vind een manier om meteen in te schieten", koos "GitHub Action op je eigen Claude").
+# Elk bericht op hnkjn.me stuurt een repository_dispatch (lib/executive.js, env GITHUB_DISPATCH_TOKEN); deze workflow start binnen
+# ongeveer 30 seconden Claude Code op Henkjans eigen Claude-abonnement (secret CLAUDE_CODE_OAUTH_TOKEN, geen API-kosten) en volgt de
+# gewone takenwerkwijze. De beschermde host wordt bereikt met de bestaande Vercel-bypass (secret VERCEL_BYPASS, nooit in logs of tekst).
+name: Oppakker hnkjn.me
+on:
+  repository_dispatch:
+    types: [opdracht]
+  workflow_dispatch:
+concurrency:
+  group: oppakker-${{ github.event.client_payload.taak || 'handmatig' }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  pak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Git-identiteit
+        run: |
+          git config user.name "hnkjn-oppakker"
+          git config user.email "oppakker@users.noreply.github.com"
+      - uses: anthropics/claude-code-action@v1
+        env:
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: "--allowedTools Bash,Read,Edit,Write,Glob,Grep --max-turns 120"
+          prompt: |
+            Je bent de oppakker van Henkjans dashboard hnkjn.me, account claude-1, gestart door GitHub zodra Henkjan een bericht stuurde (taak ${{ github.event.client_payload.taak }}, project ${{ github.event.client_payload.project }}).
+            Elke aanroep van de beschermde host doe je met curl en de header "x-vercel-protection-bypass: $VERCEL_BYPASS" (lees de variabele uit de omgeving; zet de waarde nooit in tekst, bestanden, commits of meldingen).
+            Stap 1: curl -s -H "x-vercel-protection-bypass: $VERCEL_BYPASS" "https://hjdk-api-henq.vercel.app/api/mm/dashboard?zet=<URL-gecodeerde JSON>" met JSON {"pak":{"account":"claude-1","max":10}}.
+            Stap 2: is de lijst taken leeg, stop dan meteen.
+            Stap 3: lees de werkwijze https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=taken&account=claude-1 (zelfde header) en volg die precies, harde grenzen inbegrepen: lessen eerst, live stappen melden, hartslag, klaar met resultaat en link. Geeft een stap gestopt:true terug, stop direct.
+            Je zit in een checkout van henkjandekrijger-glitch/hjdk-api: werk aan hnkjn.me doe je hier, test (node scripts/rooktest.mjs en de passende test), commit met expliciete bestandsnamen en push naar main (git pull --rebase eerst).
+            Taken die een ingelogde browser of een ander account nodig hebben: geef ze terug zoals de werkwijze zegt, zodat een andere oppakker ze doet.
