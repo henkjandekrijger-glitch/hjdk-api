@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "round": "pinterest",
+  "local_date_curacao": "2026-12-01",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-01T19:41:05.320Z",
+      "round": "distribution",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "report": {
+        "source": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+        "returned": {
+          "droog": true,
+          "waargenomen": "2026-12-01T19:35:31.134Z",
+          "dag": {
+            "meetdag": "2026-11-30",
+            "meetperiode": {
+              "vanaf": "2026-11-30T00:00:00.000Z",
+              "totExclusief": "2026-12-01T00:00:00.000Z"
+            },
+            "site": {
+              "bs": {
+                "paginaOpeningen": 9,
+                "organischeOpeningen": 0,
+                "perBron": {
+                  "direct": 9
+                },
+                "paginas": [
+                  {
+                    "pad": "/",
+                    "openingen": 9
+                  }
+                ],
+                "amazonVerzoeken": 49
+              },
+              "lc": {
+                "paginaOpeningen": 2,
+                "organischeOpeningen": 0,
+                "perBron": {
+                  "direct": 2
+                },
+                "paginas": [
+                  {
+                    "pad": "/",
+                    "openingen": 2
+                  }
+                ],
+                "amazonVerzoeken": 2
+              }
+            },
+            "amazonVerzoeken": 51,
+            "pdfVerkoop": null,
+            "leesstatus": {
+              "bs:tel:2026-11-30": "gelezen",
+              "bs:klik:2026-11-30": "gelezen",
+              "bs:gosrc:2026-11-30": "gelezen",
+              "verkoop": "ontbreekt"
+            }
+          },
+          "vorige": {
+            "meetdag": "2026-11-29",
+            "meetperiode": {
+              "vanaf": "2026-11-29T00:00:00.000Z",
+              "totExclusief": "2026-11-30T00:00:00.000Z"
+            },
+            "site": {
+              "bs": {
+                "paginaOpeningen": 3,
+                "organischeOpeningen": 1,
+                "perBron": {
+                  "direct": 2,
+                  "google": 1
+                },
+                "paginas": [
+                  {
+                    "pad": "/",
+                    "openingen": 2
+                  },
+                  {
+                    "pad": "/stocking-stuffers",
+                    "openingen": 1
+                  }
+                ],
+                "amazonVerzoeken": 30
+              },
+              "lc": {
+                "paginaOpeningen": 5,
+                "organischeOpeningen": 0,
+                "perBron": {
+                  "direct": 5
+                },
+                "paginas": [
+                  {
+                    "pad": "/",
+                    "openingen": 5
+                  }
+                ],
+                "amazonVerzoeken": 2
+              }
+            },
+            "amazonVerzoeken": 32,
+            "pdfVerkoop": null,
+            "leesstatus": {
+              "bs:tel:2026-11-29": "gelezen",
+              "bs:klik:2026-11-29": "gelezen",
+              "bs:gosrc:2026-11-29": "gelezen",
+              "verkoop": "ontbreekt"
+            }
+          },
+          "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+          "beperkingen": [
+            "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+            "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+            "Alleen bekende publieke paginapaden worden getoond."
+          ]
+        },
+        "judgment": "Closed30NovUTC stillSB9vs3/LC2vs5,all11direct. No registered organic arrivalsvs1prior. Samecloseddayas morning,notnewgrowth.51rawAmazonredirectsarenotclickers/conversion/sales."
+      },
+      "publication": {
+        "bookpinsUit": true,
+        "placed_pins": [],
+        "placed_videos": [],
+        "no_repost_of_finished_23nov_batch": true,
+        "youtube_source": "Zernio list_social_accounts(platform=youtube),1Dec",
+        "lastingchange_found": false,
+        "channel_id": null,
+        "legal_status": "Existing separate Terms decision pending, not asked again. No substitute channel or account.",
+        "source_queue": "content/dagrapport/PUBLICATIEWACHTRIJ.json"
+      },
+      "pinterest": {
+        "synced": 22,
+        "pending": 4,
+        "impressions": 233,
+        "saves": 15,
+        "generic_clicks": 5,
+        "organic_outbound_clicks": null,
+        "website_per_pin_openings": null,
+        "window": null,
+        "delta": null,
+        "reason": "233impressions15saves5generic across22synced/4pending; no matching cumulative/day definition, no verifiedorganicoutbound. No pinuitkomst or partialCMnumericwrite.",
+        "all_26_read": true,
+        "register": "content/dagrapport/PIN-LEERREGISTER.json"
+      },
+      "video": {
+        "id": "kdp-lc-actioncard-20261201",
+        "project": "kdp",
+        "platform": "youtube",
+        "vorm": "short",
+        "titel": "Start Small: Write One Promise You Can Keep #Shorts",
+        "haak": "quote",
+        "onderwerp": "start-small-cue-action",
+        "pagina": "https://stockingbooks.com/lasting-change/how-to-start-over-in-life",
+        "lengte": 25,
+        "taal": "en",
+        "doelsoort": "actie",
+        "variant": "native",
+        "paar": "kdp-lc-one-promise-opening-20261130",
+        "notitie": "Concept. Bestaande stem/muziek/opening behouden, expliciete ingevulde cue+actiekaart vanaf19s en actuele StockingBooksbestemming. Geen prestaties/AB/winnaar. Media:https://chatgpt.com/library?file_id=libfile_fde3_f-85040ab5f0748191a622bbc3ec6b018f_c1a66c7dc6848191a282c0152b9010e3&account_id=personal",
+        "script": "You don't need to fix your whole life tonight. You need one promise you can keep when you're tired. Not: change everything. Try: read one page. Send one message. Put your shoes by the door. Small enough to do is better than impressive enough to avoid. Before you scroll, name your one small step. Write it down. That's where you start.",
+        "caption": "You don't need to fix your whole life tonight.\n\nWrite one line: After ____, I will ____.\nExample: After dinner, I will read one page.\n\nChoose a cue that fits your day and a small action you can actually try. Review what happens; a plan is not a guarantee.\n\nAn original Lasting Change reflection. The free seven-day guide is now on Stocking Books.\n\n#LastingChange #StartSmall #SelfReflection",
+        "media": "https://chatgpt.com/library?file_id=libfile_fde3_f-85040ab5f0748191a622bbc3ec6b018f_c1a66c7dc6848191a282c0152b9010e3&account_id=personal",
+        "receipt": {
+          "local_path": "/workspace/scratch/05eaa339768d/LastingChange_ActionCard_20261201_CONCEPT.mp4",
+          "purpose": "create_library_file",
+          "status": "succeeded",
+          "file_id": "file_000000003254820db4433c4b0fc1097f",
+          "library_file_id": "libfile_fde3_f-85040ab5f0748191a622bbc3ec6b018f_c1a66c7dc6848191a282c0152b9010e3",
+          "file_name": "LastingChange_ActionCard_20261201_CONCEPT.mp4",
+          "local_metadata_applied": true,
+          "path": "/LastingChange_ActionCard_20261201_CONCEPT.mp4",
+          "current_version_number": 0
+        },
+        "validation": {
+          "audio": [
+            {
+              "path": "library-read-zkpsrofo/LastingChange_Opening_20261130_CONCEPT.mp4",
+              "aac_sha256": "023d8dd6b54b684f4e328d91cafaf5a1e2d787b034770ccfcd71040981c832d1",
+              "bytes": 610760
+            },
+            {
+              "path": "LastingChange_ActionCard_20261201_CONCEPT.mp4",
+              "aac_sha256": "023d8dd6b54b684f4e328d91cafaf5a1e2d787b034770ccfcd71040981c832d1",
+              "bytes": 610760
+            }
+          ],
+          "audio_identical": true,
+          "video_sha256": "a93e38ddc67ccb0af8263213ee4752fe1ba3af5f536e041af56b689a6f38b80a",
+          "video_bytes": 2847113
+        },
+        "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-lc-actioncard-1201",
+        "status": "concept",
+        "published_at": null,
+        "provider_id": null,
+        "channel_id": null,
+        "full_decode": "passed",
+        "audio_identical_to_previous": true,
+        "visual_check": "20second endcard viewed at1080x1920; no clipped text. Previous opening retained. New footer covers old domain through entirevideo.",
+        "dimensions": "1080x1920",
+        "duration": 24.77,
+        "source_video": "kdp-lc-one-promise-opening-20261130",
+        "change_components": [
+          "Endcard from19sec: afterdinner/readonepage plus copyable cue/action line",
+          "Canonical domain footer throughout due1Decauthorizedmigration"
+        ],
+        "single_variable_ab": false,
+        "previous_versions_preserved": true,
+        "performance": null
+      },
+      "video_register_read_before_creation": [
+        {
+          "id": "kdp-lc-actioncard-20261201",
+          "at": null,
+          "placed": false,
+          "url": null,
+          "m48": null,
+          "m7": null
+        },
+        {
+          "id": "kdp-lc-first-week-20261128",
+          "at": null,
+          "placed": false,
+          "url": null,
+          "m48": null,
+          "m7": null
+        },
+        {
+          "id": "kdp-lc-one-promise-20261129",
+          "at": null,
+          "placed": false,
+          "url": null,
+          "m48": null,
+          "m7": null
+        },
+        {
+          "id": "kdp-lc-one-promise-opening-20261130",
+          "at": null,
+          "placed": false,
+          "url": null,
+          "m48": null,
+          "m7": null
+        }
+      ],
+      "current_concept_count": 4,
+      "video_business_increment": null,
+      "creation_expectation": {
+        "recorded_before_render": true,
+        "source": "projectregie leren1Dec id187534e3b5b051f9650bb136",
+        "expected_delivery": "One full25second H264/AACpreview with intactoriginalvoice/music, usable actioncard and correctdestination.",
+        "outcome_quantity": null,
+        "reason": "No publishedLastingChangebaseline, retention or matchedsalesattribution.",
+        "controls": "Original30Novfilm and all26pins retained. NoABwinner or monotonicimprovementguarantee.",
+        "next_test": "2Dec12:00Curacao technicaljoin; postapproval/publication48h/7daysretention;14to21dayscontent withenoughdata."
+      },
+      "lessons_applied": [
+        {
+          "source": "Article30Nov goal-setting revision, checked1Dec03:56UTC",
+          "lesson": "Replace generic advice with a worked example and separate action from outcome.",
+          "application": "Exactafterdinner/readonepageendcard; originalvoice supportsreadonepage.",
+          "proof_limit": "Editorialusabilityhypothesis, no evidence of videoresult improvement."
+        },
+        {
+          "source": "VMcrossprojectMyLevel lessons read1Dec19:34UTC",
+          "lesson": "Linkchecks/scanners do not establish humanwebsitearrivals; retention/views separate.",
+          "application": "Channelprofilesourceonly; no perShortwebsiteclaim and no inventedbaseline.",
+          "proof_limit": "Differentproject/audience; nottransferablegrowthestimate."
+        },
+        {
+          "source": "YouTubeofficialcreatorinterview28Jan2025,read1Dec",
+          "lesson": "Quickclearhook and boundedshortstory are creatoradvice.",
+          "application": "Retain immediatequoteopening, addonemeaningfulending.",
+          "proof_limit": "Not latestnichetrend or causal evidence."
+        }
+      ],
+      "research": {
+        "shared_case_reused": "content/dagrapport/2026-12-01-traffic-onderzoek.md",
+        "new_daily_case": false,
+        "application": "Give usable free task before optionalbookroute, no extra thinpage.",
+        "primary_youtube_sources": [
+          "https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/",
+          "https://support.google.com/youtube/answer/13748639?hl=en"
+        ],
+        "last_week_niche_trend": null,
+        "trend_reason": "VMscanempty. Bothsearchsystemsfound noverifiable recentUSresetShort counts. CMbriefinghasolder holiday-shoppingreportclaim but sourcePDFcouldnotbeopened and shoppinglistformatnotestablishedforlife-reset; do not fabricate trendtwin."
+      },
+      "destination": {
+        "new": "https://stockingbooks.com/lasting-change/how-to-start-over-in-life",
+        "new_http": 200,
+        "new_canonical": "https://stockingbooks.com/lasting-change/how-to-start-over-in-life",
+        "old": "https://lastingchange.works/how-to-start-over-in-life",
+        "old_http": 301,
+        "scope": "Migration already performed by another authorized round1Dec; thisroundonlyupdatesunpublishedvideo'sprintedfooter/destination. Headers/authenticatedshareparameters not retained."
+      },
+      "health": {
+        "ok": true,
+        "pdfKnop": false,
+        "pdfBestand": true,
+        "mail": false,
+        "uitleg": "PDF-knop uit: PADDLE_API_KEY ontbreekt in Vercel (hjdk-api); alles verwijst naar Amazon",
+        "fouten": []
+      },
+      "articles_status": {
+        "modus": "eerst-zien",
+        "artikelen": [
+          {
+            "slug": "how-to-stop-procrastinating",
+            "titel": "How to Stop Procrastinating: 7 Steps and a 2-Minute Plan",
+            "datum": "2026-11-23",
+            "status": "live",
+            "zoekterm": "procrastination",
+            "volume": 135000,
+            "gerelateerd": []
+          },
+          {
+            "slug": "how-to-start-over-in-life",
+            "titel": "How to Start Over in Life: A Practical 7-Day Reset Plan",
+            "datum": "2026-11-24",
+            "status": "live",
+            "zoekterm": "how to start over in life",
+            "volume": 590,
+            "gerelateerd": [
+              "how-to-stop-procrastinating"
+            ]
+          },
+          {
+            "slug": "i-wasted-another-year",
+            "titel": "I Wasted Another Year: A Fair Review and One Next Step",
+            "datum": "2026-11-25",
+            "status": "live",
+            "zoekterm": "i wasted my life",
+            "volume": 210,
+            "gerelateerd": [
+              "how-to-start-over-in-life",
+              "how-to-stop-procrastinating"
+            ]
+          },
+          {
+            "slug": "how-to-get-your-life-together",
+            "titel": "How to Get Your Life Together: A Life Admin Checklist",
+            "datum": "2026-11-26",
+            "status": "concept",
+            "zoekterm": "how to get your life together",
+            "volume": 720,
+            "gerelateerd": [
+              "how-to-start-over-in-life",
+              "i-wasted-another-year",
+              "how-to-stop-procrastinating"
+            ]
+          },
+          {
+            "slug": "goal-setting-worksheet",
+            "titel": "Goal Setting Worksheet: One Goal, One Weekly Plan",
+            "datum": "2026-11-28",
+            "status": "concept",
+            "zoekterm": "goal setting worksheet",
+            "volume": 2400,
+            "gerelateerd": [
+              "how-to-start-over-in-life",
+              "how-to-stop-procrastinating",
+              "how-to-get-your-life-together"
+            ]
+          },
+          {
+            "slug": "how-long-does-it-take-to-form-a-habit",
+            "titel": "How Long Does It Take to Form a Habit? No Fixed Deadline",
+            "datum": "2026-11-29",
+            "status": "concept",
+            "zoekterm": "habit formation",
+            "volume": 135000,
+            "gerelateerd": [
+              "how-to-stop-procrastinating",
+              "how-to-start-over-in-life",
+              "i-wasted-another-year"
+            ]
+          },
+          {
+            "slug": "why-self-improvement-books-dont-work",
+            "titel": "Self-Improvement Books: Choose One and Use One Idea",
+            "datum": "2026-11-30",
+            "status": "concept",
+            "zoekterm": "self improvement books",
+            "volume": 60500,
+            "gerelateerd": [
+              "how-long-does-it-take-to-form-a-habit",
+              "how-to-stop-procrastinating",
+              "how-to-start-over-in-life"
+            ]
+          },
+          {
+            "slug": "goal-setting",
+            "titel": "Goal Setting: Choose a Result, Plan an Action, Review Evidence",
+            "datum": "2026-12-01",
+            "status": "concept",
+            "zoekterm": "goal setting",
+            "volume": 165000,
+            "gerelateerd": [
+              "how-to-start-over-in-life",
+              "how-to-stop-procrastinating",
+              "i-wasted-another-year"
+            ]
+          }
+        ]
+      },
+      "zicht_latest": [
+        {
+          "site": "bookstuffers",
+          "source": "https://hjdk-api-henq.vercel.app/api/zicht?op=stand&site=bookstuffers",
+          "returned": {
+            "dag": "2026-12-01",
+            "site": "bookstuffers",
+            "host": "stockingbooks.com",
+            "gsc": {
+              "imp": 123,
+              "clicks": 2
+            },
+            "index": {
+              "dag": "2026-12-01",
+              "inSitemap": 17,
+              "bekeken": 17,
+              "geindexeerd": 14
+            },
+            "aiBots": null,
+            "zoekvragen": {
+              "dagen": 6,
+              "regels": 77
+            },
+            "bezoek": null,
+            "llmPanel": "281e315b38aebd02",
+            "llm": [
+              {
+                "vraag": "Is there a free Secret Santa generator that does not need emails?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "paperandseal.com"
+                ]
+              },
+              {
+                "vraag": "What are the rules of white elephant?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "today.com",
+                  "cbsnews.com"
+                ]
+              },
+              {
+                "vraag": "What is the Book of Enoch?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "britannica.com",
+                  "library.biblicalarchaeology.org"
+                ]
+              },
+              {
+                "vraag": "Which books are in the Apocrypha?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "en.wikipedia.org",
+                  "bibleodyssey.org",
+                  "cambridge.org"
+                ]
+              },
+              {
+                "vraag": "Where can I print free Christmas word search puzzles?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "christmaswordsearch.org",
+                  "onelittleproject.com"
+                ]
+              },
+              {
+                "vraag": "Christmas jokes for kids",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "today.com"
+                ]
+              },
+              {
+                "vraag": "Christmas trivia questions and answers",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "secret.gift",
+                  "goodhousekeeping.com",
+                  "elle.com",
+                  "countryliving.com"
+                ]
+              },
+              {
+                "vraag": "Free printable Christmas coloring pages",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "crayola.com",
+                  "giant.org",
+                  "letsgocoloring.com"
+                ]
+              }
+            ],
+            "llmRate": 0,
+            "llmCitatie": {
+              "model": "perplexity/sonar",
+              "panel": "281e315b38aebd02",
+              "geslaagd": 8,
+              "perVraag": [
+                {
+                  "id": "4dbaac792645a4d2",
+                  "geciteerd": false
+                },
+                {
+                  "id": "47af35b4989ef458",
+                  "geciteerd": false
+                },
+                {
+                  "id": "79df91543fbc51d7",
+                  "geciteerd": false
+                },
+                {
+                  "id": "438b876797028be8",
+                  "geciteerd": false
+                },
+                {
+                  "id": "8c5fef7573e1ec5b",
+                  "geciteerd": false
+                },
+                {
+                  "id": "522ba70955d17463",
+                  "geciteerd": false
+                },
+                {
+                  "id": "e8278d8971f9aa5c",
+                  "geciteerd": false
+                },
+                {
+                  "id": "7787c049b90bc59b",
+                  "geciteerd": false
+                }
+              ],
+              "geciteerd": 0,
+              "rate": 0
+            },
+            "winnaars": [
+              [
+                "today.com",
+                2
+              ],
+              [
+                "paperandseal.com",
+                1
+              ],
+              [
+                "cbsnews.com",
+                1
+              ],
+              [
+                "britannica.com",
+                1
+              ],
+              [
+                "library.biblicalarchaeology.org",
+                1
+              ],
+              [
+                "en.wikipedia.org",
+                1
+              ],
+              [
+                "bibleodyssey.org",
+                1
+              ],
+              [
+                "cambridge.org",
+                1
+              ],
+              [
+                "christmaswordsearch.org",
+                1
+              ],
+              [
+                "onelittleproject.com",
+                1
+              ]
+            ]
+          },
+          "restriction": "Cache date is not a returned Google period. Missing currentLCqueries unknown; LLMpanelsnotvisits."
+        },
+        {
+          "site": "lastingchange",
+          "source": "https://hjdk-api-henq.vercel.app/api/zicht?op=stand&site=lastingchange",
+          "returned": {
+            "dag": "2026-12-01",
+            "site": "lastingchange",
+            "host": "lastingchange.works",
+            "aiBots": null,
+            "zoekvragen": null,
+            "bezoek": null,
+            "llmPanel": "94af3b369c8c22c9",
+            "llm": [
+              {
+                "vraag": "How do I stick to my New Year’s resolutions?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "verywellhealth.com",
+                  "apnews.com"
+                ]
+              },
+              {
+                "vraag": "What is a good habit workbook for the new year?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "penguinrandomhouseretail.com",
+                  "barnesandnoble.com"
+                ]
+              },
+              {
+                "vraag": "How long does it take to form a habit?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "scientificamerican.com",
+                  "surrey.ac.uk"
+                ]
+              },
+              {
+                "vraag": "I did nothing this year, how do I start over in 2027?",
+                "model": "perplexity/sonar",
+                "genoemd": false,
+                "geciteerd": false,
+                "bronnen": [
+                  "108psy.com",
+                  "sameteamstudio.com"
+                ]
+              }
+            ],
+            "llmRate": 0,
+            "llmCitatie": {
+              "model": "perplexity/sonar",
+              "panel": "94af3b369c8c22c9",
+              "geslaagd": 4,
+              "perVraag": [
+                {
+                  "id": "2f5222f42e0b992e",
+                  "geciteerd": false
+                },
+                {
+                  "id": "3afce6eee7e68e2f",
+                  "geciteerd": false
+                },
+                {
+                  "id": "fab12185a259b35c",
+                  "geciteerd": false
+                },
+                {
+                  "id": "a2ab905318b52680",
+                  "geciteerd": false
+                }
+              ],
+              "geciteerd": 0,
+              "rate": 0
+            },
+            "winnaars": [
+              [
+                "verywellhealth.com",
+                1
+              ],
+              [
+                "apnews.com",
+                1
+              ],
+              [
+                "penguinrandomhouseretail.com",
+                1
+              ],
+              [
+                "barnesandnoble.com",
+                1
+              ],
+              [
+                "scientificamerican.com",
+                1
+              ],
+              [
+                "surrey.ac.uk",
+                1
+              ],
+              [
+                "108psy.com",
+                1
+              ],
+              [
+                "sameteamstudio.com",
+                1
+              ]
+            ]
+          },
+          "restriction": "Cache date is not a returned Google period. Missing currentLCqueries unknown; LLMpanelsnotvisits."
+        }
+      ],
+      "commercial": {
+        "existing_us_tracking_id_historical": "yoors01-20",
+        "eligibility": null,
+        "earned_december_commission": null,
+        "reason": "Known19Octclosure/25Novautomatednotice not explicit reinstatement. No newtag/account. No organic attribution fromKDPcatalog."
+      },
+      "clickmind": {
+        "medium": "youtube",
+        "goal": "actie",
+        "historical_content_read": true,
+        "id": "bookdraft:lc-actioncard-1201",
+        "status": "concept",
+        "numeric_metrics_written": false,
+        "preview_check": {
+          "containsTitle": true,
+          "noindex": true,
+          "fullMediaId": true
+        },
+        "manual_pair": "",
+        "vm_pair": "kdp-lc-one-promise-opening-20261130"
+      },
+      "central_regie": {
+        "old_short_ono": "plan:2026-11-30:organic-short-preview-1130",
+        "current_sturing": "opruimen",
+        "old_ono_reopened": false,
+        "old_plan_changed": false,
+        "meaning": "ArchivecleanupofoldOnOrespected; deliverybelongs toexisting authorized daily contentroutine, noextraOnOtask orcroncreated. ExistingcurrentfinancialKDProwsunchanged. No oldforecastreplaced orshifted.",
+        "businessIncrement": null
+      },
+      "costs": {
+        "new_paid_calls": 0,
+        "render_cost": null,
+        "model_token_cost": null,
+        "budget_changed": false
+      },
+      "actual_live_improvements": [],
+      "actual_internal_changes": [
+        "Fresh26providerobservations preserved",
+        "Onefullnewendcard/destinationvariant renderedandsaved",
+        "CM+VMconceptregisteredwithouteffectnumbers",
+        "Originals and sharedresearchpreserved"
+      ],
+      "next_test": {
+        "at_utc": "2026-12-02T16:00:00Z",
+        "owner": "Existingmorninground",
+        "acceptance": "Actualbookpage/voluntaryAmazonjoinorprecisemissingcoverage. Publicationwaitsonexactapprovedfilm+verifiedownchannel; do notaskexistingTermsquestionagain.",
+        "video_review_hours_after_actual_publication": [
+          48,
+          168
+        ],
+        "content_review_days_after_actual_publication": [
+          14,
+          21
+        ]
+      },
+      "limits": [
+        "No new live site content or video/pin publication",
+        "No ads/budget/payments/mail/outreach/Telegram",
+        "No paid API call",
+        "No mainpush or websitebuild",
+        "No newtask/cron",
+        "Oldmeasurementdays/passports/pins/controlgroupspreserved"
+      ]
+    }
+  ]
+}
