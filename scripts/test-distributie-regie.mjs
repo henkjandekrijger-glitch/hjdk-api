@@ -97,7 +97,7 @@ test('kanalenkaart: status uit meting en inventaris, telling, lessen niet toegep
   assert.deepEqual(k.lesNiet[0].projecten, ['We Are Many']); assert.match(P('wam').les[0], /bang/);
   const zelf = new Function('return ' + K.kanalenKaartHtml.toString())();
   const vol = zelf(k), een = zelf(k, ['wam']), todayin = zelf(k, ['curacao', 'wam', 'youandai']);
-  assert.match(vol, /Distributie · laatste 7 dagen/); assert.match(vol, /Jij nu ·/); assert.match(vol, /Betaald ·/); assert.match(vol, /Alle kanalen als tabel/);
+  assert.match(vol, /<h2>Kanalen · \d+ actief · \d+ aandacht nodig · \d+ niet actief<\/h2>/); assert.match(vol, /<td><strong>Aandacht nodig<\/strong><\/td>/); assert.match(vol, /Details per project/); assert.equal((vol.match(/<tr><td><strong>/g) || []).length - K.KANALEN.length, K.KANALEN.length, 'elk kanaal één regel in het overzicht plus één in de detailtabel');
   assert.match(een, /<details class="dist-proj"><summary><strong>Distributie<\/strong>/); assert.match(een, /Lessen nog niet toegepast/);
   assert.equal((todayin.match(/class="dist-proj"/g) || []).length, 3);
   assert.ok(!/undefined|NaN|#[0-9a-f]{3,6}(?![0-9a-f])|grey|gray/i.test(vol.replace(/&#39;/g, '')), 'geen grijs, geen undefined');
@@ -128,8 +128,8 @@ test('hnkjn.me: projectpagina toont eigen distributie, project Distributie de he
   const rij = (id, naam) => ({ id, naam, doel: { waarde: 100, eenheid: 'x', datum: '2026-12-31', versie: 'v1' }, nu: { waarde: null, label: 'Bron ontbreekt' }, verwacht: { waarde: null, onderbouwd: false }, output: { inzet: [] }, regie: { dagoutput: [] } });
   const s = { gemaakt: new Date(NU).toISOString(), kanalenKaart: k, sturing: { dag: '2026-12-01', rijen: [rij('wam', 'We Are Many'), rij('distributie', 'Distributie')] } };
   const w = maakOnOBord(s, { project: 'wam' }), d = maakOnOBord(s, { project: 'distributie' });
-  assert.match(w, /class="ono-dist"/); assert.ok(!/laatste 7 dagen/.test(w));
-  assert.match(d, /laatste 7 dagen/); assert.ok(!/class="ono-dist"/.test(d));
+  assert.match(w, /class="ono-dist"/); assert.ok(!/<h2>Kanalen · /.test(w));
+  assert.match(d, /<h2>Kanalen · \d+ actief/); assert.ok(!/class="ono-dist"/.test(d));
   assert.match(EXECUTIVE_SCRIPT, /var kanalenKaartHtml=function kanalenKaartHtml/);
   new Function(EXECUTIVE_SCRIPT.replace(/\(function executiveMain[\s\S]*$/, '')); // syntaxis van de meegestuurde functies
   assert.equal(maakOnOBord({ ...s, kanalenKaart: null }, { project: 'wam' }).includes('ono-dist'), false, 'zonder kaart geen lege sectie');
