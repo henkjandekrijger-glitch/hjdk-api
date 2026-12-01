@@ -67,7 +67,7 @@ import { echteTag, verwerkBeacon, verwerkKlik, amazonBouw, armVoor, nieuwId, ser
 import { leesWissel, bewaarWissel, alleWissels, kiesArm, soortPersoon, bestemming, wisselKlik, cidKoppel, uitkomst, amazonUitkomst, wisselStand } from '../lib/wissel.js';
 import { leerRonde, instelling } from '../lib/leer.js';
 import { dossier, naarCsv, dagDossiers } from '../lib/terug.js';
-import { modalBeslis, modalEv, modalMailEv, modalMail, modalGedrag, leesModal, bewaarModal, alleModals, modalStand, catalogus, bewaarCatalogus, zetModalAlias, VORMEN, modalUitkomst, modalPush, zetPushSw } from '../lib/modal.js';
+import { modalBeslis, modalGedeeld, modalEv, modalMailEv, modalMail, modalGedrag, leesModal, bewaarModal, alleModals, modalStand, catalogus, bewaarCatalogus, zetModalAlias, VORMEN, modalUitkomst, modalPush, zetPushSw } from '../lib/modal.js';
 import { overdracht } from '../lib/overdracht.js';
 import { RT_JS, RT_GO_JS, rtBeslis, leesRt, zetRt, rtStand } from '../lib/retarget.js';
 import { whPixelHtml } from '../lib/whop.js';
@@ -736,6 +736,7 @@ export default async function handler(req, res) {
     if (op === 'modalbeheer') {
       res.setHeader('cache-control', 'no-store');
       if (!beschermd(req)) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });
+      if (q('gedeeld') === '1') { const r = await modalGedeeld(kv, Math.min(60, Number(q('dagen')) || 14)); if (q('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(r.tekst); } return res.status(200).json(r); } // 1 dec 2026: één lerende modal over alle projecten (Mailmind-OnO)
       if (q('catalogus')) { if (q('j')) { const r = await bewaarCatalogus(kv, JSON.parse(q('j'))); return res.status(r.ok ? 200 : 400).json(r); } return res.status(200).json({ catalogus: await catalogus(kv) }); }
       if (q('j') || req.method === 'POST') { const j = req.method === 'POST' ? leesJson(req.body) : leesJson(q('j')); const r = await bewaarModal(kv, j); return res.status(r.ok ? 200 : 400).json(q('stil') ? { ok: r.ok, fout: r.fout, versie: r.modal && r.modal.versie, armen: r.modal && (r.modal.armen || []).map(x => x.id + ':' + x.wie) } : r); } // stil=1: kort antwoord
       if (q('alias')) { const r = await zetModalAlias(kv, q('alias'), q('naar') || ''); return res.status(r.ok ? 200 : 400).json(r); } // ?alias=yoors&naar=kadoly (leeg naar = weg)
