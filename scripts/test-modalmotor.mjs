@@ -144,5 +144,18 @@ await ok('zonder bevestiging: meteen actief, toestemming bewaard, welkomstmail m
   const w = mails.slice(n0); assert.equal(w.length, 1); assert.ok(!/Bevestig/.test(w[0].subject) && /Antwoord gewoon op deze mail/.test(w[0].html) && w[0].headers['List-Unsubscribe'], 'welkom, reply-vraag en afmeldlink');
   const id = (await import('node:crypto')).createHash('sha256').update('kd:direct@voorbeeld.nl').digest('hex').slice(0, 32); const s = await kv.get('gk:nb:e:' + id); assert.ok(s.actief && /cadeauadvies/.test(s.toestemming) && s.toestemmingAt);
   const n1 = mails.length; for (const e of ['x@mailinator.com', 'test@voorbeeld.nl']) { const z = await MT.aanmelden('kadoly', { email: e, belofte: 'advies', ms: 3000 }, '9.9.9.8'); assert.ok(z.ok && !z.bevestigd); } assert.equal(mails.length, n1, 'geen mail naar bots'); });
+await ok('botsignaal en geen MX: niet op de lijst, geweigerd geteld; bron per aanmelding en meting per bron (aanmeldingen, bezorgd, klik, bounce, afgemeld)', async () => {
+  await kv.set('mlm:mx:geenmx.nl', 0); const n0 = mails.length;
+  const z1 = await MT.aanmelden('kadoly', { email: 'iemand@voorbeeld.nl', belofte: 'winactie', waar: 'win-pa-z123', site: 'go', ms: 3000, bot: 'zone' }, '9.9.9.7');
+  const z2 = await MT.aanmelden('kadoly', { email: 'iemand@geenmx.nl', belofte: 'spaarkaart', waar: 'zegel-pa', site: 'go', ms: 3000 }, '9.9.9.7');
+  assert.equal(z1.geweigerd, 'bot-zone'); assert.equal(z2.geweigerd, 'geenMX'); assert.equal(mails.length, n0, 'geen mail naar bots of adressen zonder MX');
+  const r = await MT.aanmelden('kadoly', { email: 'lezer@voorbeeld.nl', belofte: 'weekbrief', waar: 'zegel-pa-z9', site: 'go', ms: 3000, toestemming: 'getoonde tekst' }, '9.9.9.6');
+  assert.ok(r.bevestigd); const id = (await import('node:crypto')).createHash('sha256').update('kd:lezer@voorbeeld.nl').digest('hex').slice(0, 32); const s = await kv.get('gk:nb:e:' + id);
+  assert.equal(s.bron, 'zegel-pa'); assert.equal(s.toestemming, 'getoonde tekst'); assert.ok(s.toestemmingAt && s.zonderBevestiging);
+  assert.equal(MT.bronVan({ waar: 'modal-kadolygids-m-week' }), 'modal-kadolygids'); assert.equal(MT.bronVan({ waar: 'verlanglijst-pa' }), 'verlanglijst'); assert.equal(MT.bronVan({ waar: 'blok', site: 'gids' }), 'gids-gids');
+  await MT.afmelden('kadoly', s.af);
+  const m = await MT.bronMeting('kadoly', { haal: async rid => ({ last_event: 'clicked' }) }); const b = m.bronnen.find(x => x.bron === 'zegel-pa');
+  assert.ok(b && b.aanmeldingen === 1 && b.welkom === 1 && b.bezorgd === 1 && b.klik === 1 && b.afgemeld === 1, JSON.stringify(m.bronnen));
+  assert.equal(m.geweigerd['bot-zone'], 1); assert.equal(m.geweigerd.geenMX, 1); assert.ok(/zegel-pa: 1 aanmeldingen/.test(MT.bronTekst(m))); });
 globalThis.fetch = echteFetch; try { await kv.raw(['FLUSHDB']); } catch (e) {} if (srv) srv.kill();
 console.log(fout ? fout + ' FOUT(EN)' : 'ALLES GOED'); process.exit(fout ? 1 : 0);

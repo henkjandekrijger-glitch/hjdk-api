@@ -716,7 +716,10 @@ export default async function handler(req, res) {
       if (req.method !== 'POST') return res.status(405).end(); const MT = await import('../lib/modalmotor.js');
       const r = await MT.mailIn(leesJson(req.body) || {}).catch(e => ({ ok: false, fout: String(e && e.message || e).slice(0, 120) })); return res.status(200).json(r); }
     if (op === 'motorstand') { // controle: werkt het? (vertoningen, aanmeldingen, bevestigd, antwoorden, lekken met drempel). Openbaar alleen oordeel en totalen.
-      res.setHeader('cache-control', 'no-store'); const MT = await import('../lib/modalmotor.js'); const st = await MT.stand(q('p') || 'kadoly');
+      res.setHeader('cache-control', 'no-store'); const MT = await import('../lib/modalmotor.js');
+      if (q('bron') && beschermd(req)) { // 1 dec 2026: meting per bron (aanmeldingen, bezorgd, geopend, klik, afgemeld, bounce, geweigerd) na het schrappen van de bevestigingsstap
+        const m = await MT.bronMeting(q('p') || 'kadoly', { dagen: Math.min(30, Math.max(1, Number(q('dagen')) || 7)) }); if (q('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(MT.bronTekst(m)); } return res.status(200).json(m); }
+      const st = await MT.stand(q('p') || 'kadoly');
       if (beschermd(req)) { if (q('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(motorTekst(st)); } return res.status(200).json(st); }
       return res.status(st.ok ? 200 : 404).json({ ok: st.ok, project: st.project, oordeel: st.oordeel, lekken: (st.lekken || []).length, sites: (st.sites || []).map(x => ({ site: x.site, aan: x.aan, getoond: x.getoond, aanmeldingen: x.aanmeldingen, bevestigd: x.bevestigd })), volgendeOordeel: st.volgendeOordeel }); }
     if (op === 'motor') { // pagina's voor projecten zonder eigen site-route: ?p=<project>&stap=bevestig|voorkeur|af&t=<token>
