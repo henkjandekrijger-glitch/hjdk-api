@@ -926,12 +926,12 @@ export default async function handler(req, res) {
       res.setHeader('cache-control', 'no-store'); return res.status(200).json({ ok: true, gidsen: RADAR.map(r => ({ slug: r.slug, zoekvolume: r.v, keuzes: n[r.slug], live: n[r.slug] >= 4, eerste: ((GIDSEN[r.slug].keuze || [])[0] || {}).naam || null, labels: (GIDSEN[r.slug].keuze || []).map(k => k.label + ': ' + k.naam.slice(0, 50)) })) }); }
     if (op === 'fotosync') { // 1 dec 2026: foto's van de gidsproducten ophalen en indelen (product of sfeer); alleen op de beschermde host
       if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
-      const { fotoSync } = await import('../lib/gids-fotos.js'); const r = await fotoSync(kv, gidsPids(), Math.min(20, Number(q.get('n')) || 12)); FOTO_AT = 0;
+      await catalogus(); const { fotoSync } = await import('../lib/gids-fotos.js'); const r = await fotoSync(kv, gidsPids(), Math.min(20, Number(q.get('n')) || 12)); FOTO_AT = 0;
       res.setHeader('cache-control', 'no-store'); return res.status(200).json(Object.assign({ ok: true }, r)); }
     if (op === 'indexnow') { // dagelijks: groeimeting zonder betaalde AI-aanroepen, daarna gewijzigde URLs aanmelden
       if (q.get('alleenGids') !== '1') try { await (await import('../lib/samensparen.js')).ssRonde(); } catch (e) { console.error('samensparen-ronde', String(e.message).slice(0, 120)); } // 22 nov: geldigheid van zegels (6 maanden, dan 3 weken korting)
-      try { const { fotoSync } = await import('../lib/gids-fotos.js'); await fotoSync(kv, gidsPids(), 20); } catch (e) { console.error('gids-fotos', String(e.message).slice(0, 120)); }
       const items = Object.values(await catalogus());
+      try { const { fotoSync } = await import('../lib/gids-fotos.js'); await fotoSync(kv, gidsPids(), 20); } catch (e) { console.error('gids-fotos', String(e.message).slice(0, 120)); }
       await groeiRonde(kv, items, req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN).catch(e => console.error('gids-groeimeting', String(e.message).slice(0,120)));
       const RR = await rubrieken(); const NF = await nieuwFeiten();
       let oud = null; try { oud = await kv.get('gk:indexnow'); } catch (e) {}
