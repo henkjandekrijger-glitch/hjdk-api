@@ -1,0 +1,570 @@
+{
+  "datum": "2026-12-01",
+  "ronde": "middag",
+  "familie": "kadoly-landingsbelofte",
+  "ref": "plan:2026-12-01:ono-volg-landing",
+  "gemeten": "2026-12-01T17:51:25Z",
+  "verwachting": {
+    "publiekeDoelbijdrageDag": null,
+    "publiekeDoelbijdrageWeek": null,
+    "extraDirecteAankopenDoorDezeWerkwijze": 0,
+    "reden": "Dit is een preventieve controle zonder extra verspreiding of directe wijziging van de kapotte winkelpagina. Directe koopgroei wordt niet verwacht; toekomstige vermeden uitval is nog niet kwantificeerbaar.",
+    "toets": "Zelfde creative/SKU/status opnieuw; 2/2 beslisvoorbeelden:404nietpubliceren,200bestemmingdoornaaroverigechecks."
+  },
+  "advertentie": {
+    "id": "687325089760",
+    "status": "paused",
+    "platformStatus": "PAUSED",
+    "configuredStatus": "PAUSED",
+    "statusReadAt": "2026-12-01T17:50:06.244Z",
+    "creative": {
+      "body": "Hart in hart armband van Lisberg. Mooi voor je vriendin, zus of moeder.",
+      "pinId": "271060471319702878",
+      "linkUrl": "https://go.kadoly.com/shop?utm_source=pinterest&utm_medium=ad&utm_campaign=nl-69322241&p=oc_4251973869322241&arm=d&lang=nl",
+      "headline": "Voor je beste vriendin: hart in hart",
+      "imageUrl": "https://keuzehulp.best/api/shop/img?p=oc_4251973869322241&t=ig&s=band&tk=Voor%20je%20beste%20vriendin%3F&vt=14%20dagen%20bedenktijd%20%C2%B7%20betalen%20met%20iDEAL",
+      "creativeType": "REGULAR"
+    },
+    "pauze": "Door bestaande Pinterest-specialist uitgevoerd; deze ronde alleen onafhankelijk teruggelezen.",
+    "beperking": "AdsetACTIVE is niet hervatte advertentie; niet alle campagnes als uit melden."
+  },
+  "landingen": {
+    "hart": {
+      "pid": "oc_4251973869322241",
+      "hops": [
+        "301 /product/oc_4251973869322241?lang=nl",
+        "404 /product/your-heart-in-my-heart-bracelet?lang=nl"
+      ],
+      "status": 404,
+      "besluit": "overslaan, geen herstelclaim"
+    },
+    "munt": {
+      "pid": "oc_4254790079299585",
+      "hops": [
+        "301 /product/oc_4254790079299585?lang=nl",
+        "200 /product/ilda-necklace?lang=nl"
+      ],
+      "status": 200,
+      "besluit": "bestemming200, voorraad/materiaal/mobieleUXblijvenapartechecks"
+    }
+  },
+  "org": {
+    "ok": true,
+    "uitleg": "kliks per dag (org:d), keten per kanaal en per post via Clickmind (kliks, echt mens, actie, mandje, koop; sinds 16 nov 23:00 UTC)",
+    "dagen": {
+      "2026-12-01": {
+        "yt|gids": 2
+      },
+      "2026-11-30": {
+        "fb|voorbeeld": 2,
+        "fb|uit": 1
+      },
+      "2026-11-29": {
+        "yt|uit": 3
+      },
+      "2026-11-28": {
+        "yt|profiel": 5,
+        "yt|hoek": 5,
+        "yt|uit": 4,
+        "fb|voorbeeld": 11,
+        "fb|uit": 3
+      },
+      "2026-11-27": {
+        "tt|profiel": 1,
+        "yt|uit": 4,
+        "fb|voorbeeld": 26,
+        "fb|uit": 2
+      },
+      "2026-11-26": {
+        "tt|profiel": 1,
+        "yt|gids": 2,
+        "ig|profiel": 1
+      }
+    },
+    "kanalen": {
+      "facebook": {
+        "kliks": 54,
+        "echt": 22,
+        "actie": 2,
+        "mandje": 3
+      },
+      "pinterest": {
+        "kliks": 3
+      },
+      "youtube": {
+        "kliks": 11
+      },
+      "gids": {
+        "kliks": 2621,
+        "echt": 14,
+        "actie": 2,
+        "mandje": 2
+      }
+    },
+    "posts": {
+      "1117-sieraad": {
+        "kliks": 4,
+        "echt": 1
+      },
+      "1117-mandje": {
+        "kliks": 3
+      },
+      "1118-mandje": {
+        "kliks": 3
+      },
+      "v-tafelhaard_kleur": {
+        "kliks": 1,
+        "echt": 1
+      },
+      "1118-nieuw": {
+        "kliks": 2,
+        "echt": 2
+      },
+      "v-kersthoek_set": {
+        "kliks": 6
+      },
+      "pin20261116scheerolie01": {
+        "kliks": 1
+      },
+      "pin20261116scheerset01": {
+        "kliks": 1
+      },
+      "pin20261116scheerkwast01": {
+        "kliks": 1
+      },
+      "1120-wonen": {
+        "kliks": 3,
+        "echt": 1
+      },
+      "v-kerstballen_kleur": {
+        "kliks": 1
+      },
+      "1120-sieraad": {
+        "kliks": 3,
+        "echt": 2,
+        "actie": 1,
+        "mandje": 1
+      },
+      "v-boho_set": {
+        "kliks": 1,
+        "echt": 1
+      },
+      "g-claude-test": {
+        "kliks": 1
+      },
+      "g-dressoir": {
+        "kliks": 7,
+        "echt": 1,
+        "actie": 1
+      },
+      "v-kerstfinds": {
+        "kliks": 1,
+        "echt": 1,
+        "actie": 1,
+        "mandje": 1
+      },
+      "v-n261119a": {
+        "kliks": 5,
+        "echt": 1
+      },
+      "g-kz-cadeau-juf-meester": {
+        "kliks": 3
+      },
+      "g-kz-cadeau-oma-80-jaar": {
+        "kliks": 1
+      },
+      "g-kz-cadeau-voor-zwangere-vrouw": {
+        "kliks": 4
+      },
+      "v-n261118c": {
+        "kliks": 2,
+        "echt": 1
+      },
+      "g-sierpot-orchidee": {
+        "kliks": 128
+      },
+      "g-oplaadbare-tafellamp": {
+        "kliks": 101
+      },
+      "g-lantaarn-voor-binnen": {
+        "kliks": 95
+      },
+      "g-kerststal": {
+        "kliks": 13
+      },
+      "g-vaas-kiezen": {
+        "kliks": 107
+      },
+      "g-muursticker-kinderkamer": {
+        "kliks": 26
+      },
+      "g-kerstdecoratie": {
+        "kliks": 36
+      },
+      "g-kz-handdoeken": {
+        "kliks": 2
+      },
+      "g-kz-oplaadbare-tafellamp-snoerloos-kiezen": {
+        "kliks": 4
+      },
+      "g-kz-lantaarn-binnen-kaars-kiezen": {
+        "kliks": 2
+      },
+      "g-kz-plaid": {
+        "kliks": 2
+      },
+      "g-schoencadeautjes-sinterklaas": {
+        "kliks": 13
+      },
+      "g-kz-cadeau-schoonmoeder": {
+        "kliks": 2
+      },
+      "g-kz-bank": {
+        "kliks": 1
+      },
+      "v-n261118a": {
+        "kliks": 4,
+        "echt": 2
+      },
+      "g-kz-leeslamp": {
+        "kliks": 3
+      },
+      "g-kz-bureaulamp": {
+        "kliks": 1
+      },
+      "g-kz-sinterklaas-cadeau-man-100-euro": {
+        "kliks": 2
+      },
+      "g-kz-windspinner-tuin-kiezen": {
+        "kliks": 3
+      },
+      "g-kz-zit-sta-bureau": {
+        "kliks": 3
+      },
+      "g-kerstkrans": {
+        "kliks": 6
+      },
+      "g-kz-vaas-kiezen": {
+        "kliks": 5
+      },
+      "g-kz-eettafel-uitschuifbaar": {
+        "kliks": 2
+      },
+      "g-onderzoek-kaarsen-gebruik": {
+        "kliks": 12
+      },
+      "g-kz-kerstcadeau-oma": {
+        "kliks": 2
+      },
+      "g-kz-nachtlamp-kind-slaaptrainer": {
+        "kliks": 2
+      },
+      "v-n261124c": {
+        "kliks": 5,
+        "echt": 1
+      },
+      "g-kz-kinderkamer-opbergkast-speelgoed": {
+        "kliks": 2
+      },
+      "v-n261124b": {
+        "kliks": 4,
+        "echt": 4,
+        "mandje": 1
+      },
+      "g-kz-kerstcadeau-buren": {
+        "kliks": 1
+      },
+      "g-kaarsen-cadeau": {
+        "kliks": 14
+      },
+      "g-kz-bureaustoel": {
+        "kliks": 2
+      },
+      "g-kz-kunstkerstboom": {
+        "kliks": 2
+      },
+      "g-kz-3d-houten-puzzel-bouwpakket-volwassenen": {
+        "kliks": 2
+      },
+      "g-kz-kerststal-kiezen": {
+        "kliks": 3
+      },
+      "g-kz-cadeau-voor-iemand-die-alles-heeft": {
+        "kliks": 2
+      },
+      "g-kz-cadeau-voor-tuinliefhebbers": {
+        "kliks": 2
+      },
+      "g-home": {
+        "kliks": 7
+      },
+      "g-catalogus": {
+        "kliks": 668
+      },
+      "g-kz-tuinverlichting-zonne-energie": {
+        "kliks": 1
+      },
+      "g-onderzoek-vaas-verse-bloemen": {
+        "kliks": 103
+      },
+      "g-kz-sierpot-orchidee-maat-kiezen": {
+        "kliks": 2
+      },
+      "g-kz-schoencadeautjes": {
+        "kliks": 1
+      },
+      "g-kz-kerstballen-set-kiezen": {
+        "kliks": 3
+      },
+      "g-onderzoek-tafellamp-lumen": {
+        "kliks": 11
+      },
+      "g-flatlay-achtergrond": {
+        "kliks": 10
+      },
+      "g-kz-kerstkrans-kiezen": {
+        "kliks": 3
+      },
+      "g-orchidee-cadeau": {
+        "kliks": 3
+      },
+      "g-bloempot-binnen": {
+        "kliks": 8
+      },
+      "g-kz-kerstboomstandaard-kiezen": {
+        "kliks": 1
+      },
+      "g-kz-cadeau-voor-iemand-die-net-verhuisd-is": {
+        "kliks": 2
+      },
+      "g-kz-vloerkleed": {
+        "kliks": 2
+      },
+      "g-kz-kamerplanten-thuis-kiezen": {
+        "kliks": 3
+      },
+      "g-onderzoek-bloempot-afvoergat": {
+        "kliks": 3
+      },
+      "g-kz-warmwaterkruik": {
+        "kliks": 1
+      },
+      "g-kz-kerstverlichting": {
+        "kliks": 2
+      },
+      "g-kerstballen-set": {
+        "kliks": 18
+      },
+      "g-r-sport": {
+        "kliks": 7
+      },
+      "v-n261127a": {
+        "kliks": 4,
+        "echt": 2
+      },
+      "g-manden": {
+        "kliks": 12
+      },
+      "g-r-overig": {
+        "kliks": 11
+      },
+      "g-r-sieraden": {
+        "kliks": 25
+      },
+      "g-r-kids": {
+        "kliks": 19
+      },
+      "g-r-wonen": {
+        "kliks": 29
+      },
+      "g-nieuw": {
+        "kliks": 201
+      },
+      "g-onderzoek-kamerplanten-luchtzuivering": {
+        "kliks": 56
+      },
+      "g-r-mode": {
+        "kliks": 30
+      },
+      "g-r-beauty": {
+        "kliks": 18
+      },
+      "g-r-dieren": {
+        "kliks": 5
+      },
+      "v-n261127b": {
+        "kliks": 3,
+        "echt": 1
+      },
+      "g-r-keuken": {
+        "kliks": 14
+      },
+      "g-r-cadeaus": {
+        "kliks": 8
+      },
+      "g-eettafel": {
+        "kliks": 14
+      },
+      "g-red-black-friday-korting-echt-van-voor-prijs-checken": {
+        "kliks": 4
+      },
+      "g-r-tech": {
+        "kliks": 1
+      },
+      "v-n261128a": {
+        "kliks": 7,
+        "echt": 1
+      },
+      "g-bijzettafel": {
+        "kliks": 76
+      },
+      "g-r-hobby": {
+        "kliks": 2
+      },
+      "g-wollen-deken": {
+        "kliks": 9
+      },
+      "g-onderzoek-servies-gebruik": {
+        "kliks": 1
+      },
+      "g-cadeau-voor-moeder": {
+        "kliks": 2
+      },
+      "v-aw-rook-1": {
+        "kliks": 3
+      },
+      "g-red-betrouwbare-webshop-herkennen-webwinkelkeur-google-revie": {
+        "kliks": 1
+      },
+      "g-kerstcadeau": {
+        "kliks": 1
+      },
+      "g-red-laatste-besteldag-sinterklaas-2026-pakjesavond": {
+        "kliks": 4
+      },
+      "g-kz-hanglamp-eettafel": {
+        "kliks": 2
+      },
+      "g-kz-eettafel": {
+        "kliks": 2
+      },
+      "g-gids": {
+        "kliks": 589,
+        "echt": 11
+      },
+      "g-whisky-set-cadeau": {
+        "kliks": 2
+      },
+      "g-serviesset": {
+        "kliks": 1
+      },
+      "g-book-nook": {
+        "kliks": 1
+      },
+      "g-red-laatste-besteldag-kerst-2026-op-tijd-onder-de-boom": {
+        "kliks": 3,
+        "echt": 2,
+        "actie": 1,
+        "mandje": 2
+      }
+    },
+    "dagdekking": {
+      "2026-12-01": {
+        "status": "gelezen",
+        "leeg": false,
+        "afgesloten": false
+      },
+      "2026-11-30": {
+        "status": "gelezen",
+        "leeg": false,
+        "afgesloten": true
+      },
+      "2026-11-29": {
+        "status": "gelezen",
+        "leeg": false,
+        "afgesloten": true
+      },
+      "2026-11-28": {
+        "status": "gelezen",
+        "leeg": false,
+        "afgesloten": true
+      },
+      "2026-11-27": {
+        "status": "gelezen",
+        "leeg": false,
+        "afgesloten": true
+      },
+      "2026-11-26": {
+        "status": "gelezen",
+        "leeg": false,
+        "afgesloten": true
+      },
+      "2026-11-25": {
+        "status": "gelezen",
+        "leeg": true,
+        "afgesloten": true
+      }
+    },
+    "kanaalDekking": {
+      "facebook": "gelezen",
+      "instagram": "geen events",
+      "pinterest": "gelezen",
+      "tiktok": "geen events",
+      "threads": "geen events",
+      "x": "geen events",
+      "linkedin": "geen events",
+      "youtube": "gelezen",
+      "telegram": "geen events",
+      "whatsapp": "geen events",
+      "google-business": "geen events",
+      "nieuwsbrief": "geen events",
+      "bluesky": "geen events",
+      "reddit": "geen events",
+      "gids": "gelezen"
+    },
+    "postDekking": {
+      "status": "gelezen",
+      "afgekapt": false,
+      "onbekend": []
+    },
+    "meetbasis": {
+      "dagen": "Dagelijkse linkevents, begrensd door dagen. Vandaag is open.",
+      "kanalenEnPosts": "Cumulatieve Clickmind-events sinds 16 november 23:00 UTC, onafhankelijk van dagen. Geen unieke bezoekers of gezamenlijke cohorten."
+    },
+    "tijdzone": "UTC"
+  },
+  "koop": {
+    "betaald": 2,
+    "bedragen": [
+      75.6,
+      69.95
+    ],
+    "bronnen": [
+      "google-ads",
+      "onbekend"
+    ],
+    "organischBewezen": 0,
+    "werkelijkOrganisch": null
+  },
+  "nuanceGroei": "Gids-echt2naar14 en mandje0naar2 zijn ruwe cumulatieve signalen. Elf echte events op generieke g-gids zonder specieke gidsbron. Twee mandjes onder g-red-laatste-besteldag-kerst-2026-op-tijd-onder-de-boom. Geen onafhankelijke kwalificatie/ontdubbeling van QA en bron; geen bewezen omzet of causale groei.",
+  "keuze": [
+    "Zelfde advertentiebestemming controleren en bestaande socialpublicatiestap versterken: voorkomt herhaling, geen extra publiek of budget.",
+    "Nieuwe gidsen/pins produceren: bestaande eigenaren actief,50longtailvoorstel wacht nog; niet verdubbelen.",
+    "Resterende betaalde campagnes pauzeren: specialistisch eigenaarschap en Clickmind-mandaat, niet overnemen."
+  ],
+  "voorafLessen": "Centrale onolessen-index leeg. Eigen ochtendbewijs:approved/ACTIVEbetekentnietbestemming200; ruweHTMLbevatverborgenvoorraadtemplates. Doorbetaaldelekkagegevonden, preventieregelorganischisoverdrachtsproef.",
+  "geleerd": "Eindbestemming en platformlevering zijn verschillende controlepunten. Een gepauzeerde ad herstelt het product niet.",
+  "volgendeToets": "2dec in dezelfde bestaande organische ronde: gekozen SKU vóór plaatsing met beschermde op=pagina controleren; 6dec businesslandingtoets,3decD7tv/6decD7plant/7decD7home behouden.",
+  "middelen": {
+    "extraDienstenEUR": 0,
+    "bouwKosten": null,
+    "modelKosten": null,
+    "pushmeldingen": "niet onafhankelijk bevestigd"
+  },
+  "bronnen": [
+    "https://hjdk-api-henq.vercel.app/api/shop?op=groeioverdracht&vorm=tekst",
+    "https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=7",
+    "https://hjdk-api-henq.vercel.app/api/shop?op=koperprofiel&dagen=8",
+    "https://hjdk-api-henq.vercel.app/api/shop?op=socoverdracht&vorm=tekst"
+  ]
+}

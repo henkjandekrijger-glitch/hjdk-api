@@ -1,9 +1,13 @@
 // Test van de ingang lib/sealed-gw.js zonder Redis en zonder echte AI: node scripts/test-sealed-gw.mjs
-import { gwStap, gwStand, gwPagina, gwStatusPagina, gwKaart, gwTrek, openPills, leesJson } from '../lib/sealed-gw.js';
+import { gwStap as gwStapEcht, gwStand, gwPagina, gwStatusPagina, gwKaart, gwTrek, openPills, leesJson } from '../lib/sealed-gw.js';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
+// Legacy-flow fixtures use control arm a; dedicated tests below still inject both arms.
+const legacyProefApi = { proefBeslis: async () => ({ ok: true, aan: true, pid: 'abcdefabcdef', d: '2026-12-01', r: 1, v: { blindevlek: 'a' } }), proefEv: async () => ({ ok: true }) };
+const gwStap = (kv, b, req, opt = {}) => gwStapEcht(kv, b, req, { proefApi: legacyProefApi, ...opt });
 
 const mem = new Map(), H = new Map(), L = new Map();
 const kv = {
