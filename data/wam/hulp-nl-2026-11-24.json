@@ -4,7 +4,7 @@
     "seoTitel": "Postcode Loterij opzeggen: online en gratis | WAM",
     "titel": "Zo zet je de juiste loten stop",
     "anker": "opzeggen",
-    "bijgewerkt": "2026-11-29",
+    "bijgewerkt": "2026-12-01",
     "kort": "Zeg rechtstreeks op in Mijn Postcode Loterij. Controleer per lotnummer wat je beëindigt.",
     "antwoord": "Online opzeggen gaat via Mijn Postcode Loterij. De officiële opzegpagina linkt direct naar het overzicht van je loten. Zelf online opzeggen kost niets. Heb je meerdere loten, leg dan vast welke lotnummers je wilt stoppen en controleer de bevestiging per lot.",
     "actie": {
@@ -50,7 +50,12 @@
       {
         "naam": "Postcode Loterij: overzicht van reglementsversies",
         "url": "https://www.postcodeloterij.nl/over-ons/regels-en-toezicht/deelnemersreglement",
-        "uitleg": "Aangekondigde ingangsdatum van versie 92 is 1 december 2026."
+        "uitleg": "De loterij noemt 1 december 2026 als ingangsdatum van versie 92. De nieuwe PDF was bij controle niet bereikbaar."
+      },
+      {
+        "naam": "ACM ConsuWijzer: abonnement opzeggen",
+        "url": "https://consument.acm.nl/aankoop-dienst-annuleren/abonnement-opzeggen",
+        "uitleg": "Vraag om schriftelijke bevestiging en kies een opzegroute waarvan je bewijs kunt bewaren."
       }
     ],
     "vragen": [
@@ -65,11 +70,15 @@
       {
         "vraag": "Ik heb opgezegd, maar zie nog een afschrijving. Wat controleer ik?",
         "antwoord": "Vraag of het incassoproces voor de trekking al liep toen de opzegging werd verwerkt. Onder versie 91 kan die trekking dan nog meetellen. Vergelijk de trekking én het lotnummer op je afschrift met de schriftelijke bevestiging. Gaat het om een ander lot of een latere trekking dan afgesproken, vraag dan welk lot actief bleef en waarop de afschrijving is gebaseerd."
+      },
+      {
+        "vraag": "Ik heb de Postcode Loterij opgezegd maar geen bevestiging gekregen. Wat vraag ik na?",
+        "antwoord": "Bewaar je eigen opzegbewijs, bijvoorbeeld een schermafbeelding van je verzoek of het verzendbewijs van je brief. Kijk in Mijn Postcode Loterij welke loten er nog staan. Vraag de Ledenservice schriftelijk wanneer je verzoek is ontvangen en verwerkt, welke lotnummers stoppen, per welke datum en aan welke trekking je per lot nog meedoet. Noem bij een latere afschrijving ook het lotnummer en de trekking op je afschrift. Deel die gegevens alleen via de officiële klantenservice."
       }
     ],
     "extra": {
       "kop": "Na opzegging toch afgeschreven?",
-      "tekst": "Volgens artikel 7 van versie 91 kan een eerstvolgende trekking nog meetellen als de incasso al was gestart of uitgevoerd toen de opzegging werd verwerkt. Bij een nieuwe aanmelding die vóór het starten van de eerste incasso wordt geannuleerd, geldt volgens dat reglement juist dat je aan die eerste trekking niet meedoet. De loterij kondigt versie 92 aan vanaf 1 december 2026. Controleer welke versie voor jouw afschrijving geldt."
+      "tekst": "Volgens artikel 7 van versie 91 kan een eerstvolgende trekking nog meetellen als de incasso al was gestart of uitgevoerd toen de opzegging werd verwerkt. Annuleerde je een nieuwe aanmelding vóór de start van de eerste incasso, dan deed je volgens die versie niet mee aan die eerste trekking. De loterij vermeldt 1 december 2026 als ingangsdatum van versie 92. Het nieuwe PDF-bestand was bij onze controle op 1 december niet bereikbaar. Vraag bij een betwiste afschrijving welke reglementsversie en trekking de loterij toepast."
     }
   },
   "ns": {
