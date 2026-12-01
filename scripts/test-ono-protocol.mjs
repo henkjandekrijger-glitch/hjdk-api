@@ -30,3 +30,14 @@ test('the existing dayplan preserves decision and learning question without chan
  const p=schoonDagplan({dag:'2026-11-29',doelversie:'v1',bron:'https://example.org',werk:[{id:'werk-1',soort:'meting',wat:'Controleer de bestaande meetbron',eigenaar:'huidige uitvoerder',bijsturen:'Bij ontbrekende data eerst de bron herstellen.',leervraag:'Welke fout blokkeert de aankoopmeting?',nieuwBudget:100}]},Date.parse('2026-11-30T00:00:00Z'));
  assert.equal(p.werk[0].bijsturen,'Bij ontbrekende data eerst de bron herstellen.');assert.equal(p.werk[0].leervraag,'Welke fout blokkeert de aankoopmeting?');assert.equal(p.werk[0].nieuwBudget,undefined);
 });
+test('the six rules of 1 dec 2026 are in the protocol, the AI start text and at the top of the dashboard page',async()=>{
+ const {ONO_REGELS,ONO_REGELS_MARKER}=await import('../lib/ono-protocol.js');
+ assert.ok(ONO_PROTOCOL.includes(ONO_REGELS));
+ for(const f of ['blokkade','lek','opschalen','nieuw','Pas af na meting','hefboom'])assert.ok(ONO_REGELS.includes(f),f);
+ assert.ok(onoProtocolHtml().includes('De zes regels'));
+ const {startTekst}=await import('../lib/dashboard.js');
+ assert.ok(startTekst({projecten:[]}).includes(ONO_REGELS_MARKER));
+ const src=(await import('node:fs')).readFileSync(new URL('../lib/executive-ui.js',import.meta.url),'utf8');
+ assert.ok(src.includes("<head>'+AI_KOP+'"));
+ assert.ok(!ONO_REGELS.replace(/--/g,'- -').includes('--'));
+});

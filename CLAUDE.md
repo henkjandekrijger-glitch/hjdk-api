@@ -1,5 +1,16 @@
 # Werkafspraak voor elke chat in deze repo
 
+## De zes OnO-regels (Henkjan, 1 dec 2026; gaat voor oudere OnO-teksten)
+
+"ONO is een output die we als actie inzetten om outcome te organiseren" en "zorg dat iedere chat ze meteen herkent als ik ze naar hnkjn.me stuur". Bron `ONO_REGELS` in `lib/ono-protocol.js`; staat bovenaan het protocol, de AI-ingang (`vorm=start`), als commentaar bovenaan de dashboardpagina en op hnkjn.me/ono.
+
+1. Altijd een voorspelling: welke outcome, hoeveel, wanneer gemeten.
+2. Altijd aan een dag-, week-, maand- of jaaroutcome; dag telt op naar week, enzovoort.
+3. Blokkade wegnemen telt: waarde = wat erachter wacht.
+4. Rangorde op hefboom: verwachte outcome gedeeld door inspanning (tijd, geld, Henkjans aandacht als duurste).
+5. Pas af na meting: voorspelling tegen werkelijkheid plus les.
+6. Soort (eerste ja telt): blokkade, lek, opschalen, nieuw. Bouw voort op eerdere OnO's op dezelfde route; tekortschietende meting wordt een lek-OnO; route twee keer ruim onder voorspelling krijgt geen nieuwe OnO zonder Henkjans ja.
+
 ## Vast OnO-protocol en gedeeld leren (Henkjan, 29 nov 2026)
 
 Lees `lib/ono-protocol.js` (live: `/api/mm/dashboard?vorm=onoprotocol`). Iedere actie toont Output, verwachte extra Outcome voor Dag/Week of de concrete ontbrekende meting, Lekken, Toets met als/dan en Geleerd. Maximaal drie relevante getoetste lessen uit alle projecten vooraf; na afloop verwacht/werkelijk/verschil/reden/les/volgende proef bewaren. Overdracht elders eerst toetsen, nul/schade/onbekend behouden. Meet betere voorspellingen en meer resultaat per tijd/geld; garandeer niet dat iedere volgende uitkomst hoger is. Gebruik bestaande registers/ronden en mandaten. Voorbeeldbedragen of een protocol zijn geen campagne-start of extra rechten. Oorspronkelijke doelen en voorspellingen blijven staan.
