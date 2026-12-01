@@ -669,6 +669,7 @@ export default async function handler(req, res) {
         if(q('bewaar')==='1'){bewaard=await O.bewaarDagPrognose(kv,d);d.sturing=O.maakSturing(d,await O.leesOutcomeRegie(kv),d.vol);const P=await import('../lib/projectregie.js');P.koppelProjectRegie(d,await P.leesProjectRegie(kv));const R=await import('../lib/output-regie.js');R.koppelOutputRegie(d,d.outputRegie||{});if(d.outputRegie===null)d.sturing.outputregie.onbereikbaar=true;}
         const id=String(q('project')||'');const C=await import('../lib/continuiteit.js');return res.status(bewaard?.ok===false?503:200).json({...d.sturing,rijen:id?d.sturing.rijen.filter(r=>r.id===id):d.sturing.rijen,continuiteit:C.continuiteitData(d),...(bewaard?{bewaard}:{})});
       }
+      if (q('vorm') === 'ronde') { const R = await import('../lib/rondes.js'); res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(R.rondeTekst(R.ronde(String(q('naam') || '')))); }
       if (q('vorm') === 'rooster') return res.status(200).json({ ok: true, rooster: T.roosterStand(d.taken || { taken: [] }) });
       if (q('vorm') === 'json') return res.status(200).json(d);
       if (q('vorm') === 'coach') { const E = await import('../lib/executive.js');const s=await DS.leesDashboardSessie(kv,req);return res.status(200).json({ ...E.executiveData(d), sessie:!!s }); }
