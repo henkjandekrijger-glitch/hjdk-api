@@ -22,3 +22,11 @@ ok(!(await campUitkomst(kv2,'x','1','aanmelding'))&&!(await campUitkomst(kv2,'pa
 ok(adresMeetgat(4,0)&&adresMeetgat(6,2)&&!adresMeetgat(2,0)&&!adresMeetgat(6,3)&&!adresMeetgat(0,0),'adresMeetgat');
 const sk=doelKeten([c('[In-Page] SHOP-LUS PAKKET Bureau set winactie','shop',500,480,null,0,4)]).lijnen[0];ok(sk.uit===4&&sk.per100===0.8&&/^van mens naar uitkomst: 4 uitkomsten$/.test(sk.stap),'shop adres telt '+sk.stap);
 console.log(process.exitCode?'doelketen FOUT':'doelketen ok');
+// 1 dec 2026: MyWay meet zelf (gw:goalo:hour); zonder landingsmeter is aankomst onbekend, geen 0%
+{ const mw=doelKeten([{naam:'MyWay Direct | UK | Conversations',project:'sealed',kliks:551,bezoek:0,mens:null,actie:29,aanmelding:0,koop:0,kosten:1.26,aankomstOnbekend:true}]).lijnen[0];
+  ok(mw.meetgat&&/^meetgat: aankomst niet per campagne gemeten, 29 chatstappen/.test(mw.stap),'myway '+mw.stap);
+  const { mywayDag, projectVan } = await import('../lib/eigenwacht.js');
+  ok(projectVan('MyWay Direct | UK | Conversations | LOW | 2 Dec')==='sealed'&&projectVan('Local business | Cambridge + Ann Arbor | MyWay')==='sealed'&&projectVan('TK ADRES NL')==='overig','projectVan myway');
+  const kvm={raw:async a=>a[1]==='gw:goalo:hour:2026-12-01T19'?['uk:started','21','ad:uk:12215375:27859734:started','20','ad:uk:12215375:27859734:used','8','cm:12205961:27846537:zichtbaar','6','local:zichtbaar','6']:[]};
+  const m=await mywayDag(kvm,'2026-12-01'); ok(m['12215375'].start===20&&m['12215375'].vervolg===8&&!m['12215375'].zichtbaarGemeten&&m['12205961'].zichtbaar===6&&m['12205961'].zichtbaarGemeten,'mywayDag '+JSON.stringify(m)); }
+console.log(process.exitCode?'myway FOUT':'myway ok');
