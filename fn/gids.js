@@ -72,6 +72,18 @@ const leverDatum = lt => { const d = new Date(new Date().toLocaleDateString('en-
 const nlDatum = d => d.toLocaleDateString('nl-NL', { timeZone: 'Europe/Amsterdam', weekday: 'long', day: 'numeric', month: 'long' });
 
 // teller per gids per dag in één hash (klein: de database is krap)
+// fotoproef (lib/gids-fotos.js): f-a/f-b = bekeken, -k = naar de kassa. Beslissen zodra er 100 bekeken per arm zijn en P(b beter) > 90% of < 10%.
+async function fotoKans() {
+  const s = { a: [0, 0, 0], b: [0, 0, 0] };
+  for (let d = 0; d < 14; d++) { let h = null; try { h = await kv.raw(['HGETALL', 'gk:d:' + new Date(Date.now() - d * 864e5).toISOString().slice(0, 10)]); } catch (e) {} if (!h) continue; const L = Array.isArray(h) ? h : Object.entries(h).flat();
+    for (let i = 0; i < L.length; i += 2) { const m = String(L[i]).match(/\|f-([ab])(-[ks])?$/); if (!m) continue; s[m[1]][m[2] === '-k' ? 1 : m[2] === '-s' ? 2 : 0] += Number(L[i + 1]) || 0; } }
+  const g = (k, th) => { let x = 0; for (let i = 0; i < k; i++) x -= Math.log(Math.random()); return x * th; }; // gamma met geheel getal k
+  const beta = (a, b) => { const x = g(a, 1), y = g(b, 1); return x / (x + y); };
+  let win = 0; const n = 2000; for (let i = 0; i < n; i++) if (beta(s.b[1] + 1, Math.max(1, s.b[0] - s.b[1]) + 1) > beta(s.a[1] + 1, Math.max(1, s.a[0] - s.a[1]) + 1)) win++;
+  const p = win / n, genoeg = s.a[0] >= 100 && s.b[0] >= 100;
+  return { a: { bekeken: s.a[0], kassa: s.a[1], geveegd: s.a[2] }, b: { bekeken: s.b[0], kassa: s.b[1], geveegd: s.b[2] }, kansBBeter: Math.round(p * 100) / 100,
+    uitslag: genoeg && p > 0.9 ? 'b wint (sfeerfoto voorop)' : genoeg && p < 0.1 ? 'a wint (productfoto voorop)' : 'nog open', aandeelB: Math.min(0.9, Math.max(0.1, p)) };
+}
 async function tel(slug, soort) { try { const k = 'gk:d:' + DAG(); await kv.raw(['HINCRBY', k, slug + '|' + soort, '1']); await kv.raw(['EXPIRE', k, String(60 * 86400)]); } catch (e) {} }
 
 function ldJson(g, items, A) {
@@ -906,6 +918,8 @@ export default async function handler(req, res) {
       return res.status(200).json(r);
     }
     if (op === 'onderzoekstand') { const m = await kv.get('gk:groei:laatste').catch(() => null); const ai = await actueleAiStand(kv); res.setHeader('cache-control', 'no-store'); return res.status(200).json({ ok: true, ...dekking(Object.values(await catalogus())), meetbaarheid: { dag: m?.dag || null, google: m?.google?.status || 'nog-niet-gemeten', googleDagen: m?.google?.dagen?.length || 0, googleBlokkade: m?.google?.reden || null, ai: ai?.status || 'ontbreekt', aiGeslaagd: ai?.geslaagd || 0, aiDag: ai?.dag || null, aiMomentopname: m?.ai?.status || null, aiBlokkade: ai?.fouten?.[0] || null } }); }
+    if (op === 'fotokans') { // 1 dec 2026 (Henkjan: "Veele eerder duidelijkheid"): stand van de fotoproef over alle gidsen, 14 dagen, plus het aandeel nieuwe bezoekers voor b (Thompson)
+      const r = await fotoKans(); res.setHeader('cache-control', 'public, s-maxage=600, max-age=300'); return res.status(200).json(Object.assign({ ok: true }, r)); }
     if (op === 'radarplan') { // 1 dec 2026: stand van de Demand Radar-gidsen (aantal keuzes per gids, eerste keus); alleen op de beschermde host
       if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
       const cat = await catalogus(); const { RADAR, vulRadar } = await import('../lib/gidsen-radar.js'); const n = vulRadar(GIDSEN, cat, { thuis, leverDatum, nlDatum, mag: aanbevelingToegestaan });
