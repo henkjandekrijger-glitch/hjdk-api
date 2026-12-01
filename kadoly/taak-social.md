@@ -19,6 +19,10 @@ Accounts (Zernio-profiel Kadoly, profile_id `6afaf9820c09220040d746f4`):
 
 Vraag niets; kies bij twijfel de veiligste optie (liever een post minder dan een foute post). Zuinig met tokens. Kadoly is een webshop voor alles, niet alleen cadeaus: presenteer hem nooit als cadeauwinkel.
 
+## Feestdagen: op tijd bezorgd (1 dec 2026, OnO ansxaz en zz0maw)
+
+Henkjan 1 dec 2026: "Voer verder all ONOs uit ." Tot en met 4 december: elke dag 1 van de Pinterest-pins (binnen het bestaande plafond, geen extra pin) is een gidspin naar https://gids.kadoly.com/redactie/laatste-besteldag-sinterklaas-2026-pakjesavond (bord Cadeau-ideeën, titel met "laatste besteldag Sinterklaas" voorop, utm_campaign=feestdagen-sinterklaas). Van 5 tot en met 22 december op dezelfde manier naar https://gids.kadoly.com/redactie/laatste-besteldag-kerst-2026-op-tijd-onder-de-boom (titel met "laatste besteldag kerst" voorop, utm_campaign=feestdagen-kerst). Productpins in die periode alleen met producten waarvan de verwachte bezorgdatum vóór 4 december (Sinterklaas) of 23 december (Kerst) ligt. Beeld: go.kadoly.com/api/shop/beeld/<pid>/g.jpg?s=gids van een product uit de productkaarten van het artikel. Meten zoals altijd via utm_campaign; geen datumbelofte in de pintekst.
+
 ## Klachten als haak: 3 per week
 
 **UIT tot Henkjans ja op taak hdg2ux; de oppakker zet dit aan.** Zolang dit er staat, doet de socialronde niets met dit blok.
