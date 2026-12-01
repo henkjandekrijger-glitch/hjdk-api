@@ -60,7 +60,7 @@ test('open nameting toont de nieuwe toets, een nieuwe versie houdt de vorige bev
  const kv=memory();await seed(kv);const a=await predict(kv),e=evaluation(a.voorspelling);
  Object.assign(e.resultaat,{waarde:null,dekking:'onbekend',toerekening:'onbekend',volgendeToets:'2026-11-30T13:00:00Z'});
  assert.ok((await outputRegieActie(kv,'p',e,'agent',LATER)).ok);
- const get=async()=>koppelOutputRegie(data(),await leesOutputRegie(kv,[{id:'p'}]),LATER).sturing.rijen[0].output.inzet[0];
+ const get=async()=>koppelOutputRegie(data(),await leesOutputRegie(kv,[{id:'p'}]),LATER).sturing.rijen[0].output.inzet.find(x=>x.ref==='plan:2026-11-29:werk-1');
  let card=await get();assert.match(maakDoeloHtml(data(),{kaart:card}),/Volgende toets<\/strong> 30 nov\.? · 09:00/);
  const f={...forecast(),waarde:null,laag:null,hoog:null,meetmoment:'2026-11-30T14:00:00Z'};
  assert.ok((await predict(kv,{waarom:'Nieuwe bron met later meetmoment'},f)).ok);
