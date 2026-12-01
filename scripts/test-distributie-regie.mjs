@@ -47,13 +47,19 @@ test('distributieData: uitvoerder, poort, adverteren en OnO per project', () => 
   assert.equal(P('kadoly').ads.mag, false); assert.match(P('kadoly').ads.reden, /betalen werkt/);
   assert.match(P('kadoly').uitvoerder, /eigen ronde leverde 7 dagen geen onbetaald stuk/);
   assert.equal(P('tk').outcome, null);
+  const y = distributieData({ d: {}, agg: aggregeer([stuk({ project: 'curacao', medium: 'propeller', betaald: true, cijfers: { kliks: 50, aanmelding: 3 } }), stuk({ project: 'keuzehulpen', medium: 'propeller', betaald: true, doel: 'actie', cijfers: { kliks: 50, actie: 40 } })], NU), stand: { poort: [{ project: 'overig', pagina: 'whichtobuy.best/go', kliks: 74900 }] }, nu: NU });
+  const Q = id => y.projecten.find(p => p.id === id);
+  assert.equal(Q('chirurgie').poort, 'open', 'blanket-link op hetzelfde domein sluit de chirurgiehulp niet');
+  assert.equal(Q('curacao').ads.mag, true); assert.deepEqual(Q('curacao').ads.lopend, ['propeller']); assert.match(Q('curacao').ads.reden, /zonder lopende campagne/);
+  assert.equal(Q('keuzehulpen').ads.mag, false, 'een actie is geen bewezen aanmelding of verkoop');
   const t = distributieTekst(x);
   assert.match(t, /DRAAIBOEK DISTRIBUTIE-RONDE/); assert.match(t, /\[wam\] We Are Many/); assert.match(t, /Outcome: nog af te spreken/); assert.match(t, /Voorspelling maken/);
   assert.ok(!/undefined|NaN/.test(t));
 });
 
 test('draaiboek houdt de grenzen: mandaat B, poort, voorstel voor nieuwe teksten, geen mail, geen nieuwe pagina, Kadoly uit', () => {
-  for (const r of [/\$10 per dag per campagne/, /\$100 per dag per saldo/, /\$20 per dag en 10 dagen/, /op=stuk&poort=/, /nieuwe advertentieteksten eerst als voorstel/i, /Geen mail naar mensen/, /Geen nieuwe hnkjn\.me-pagina/, /Nooit Kadoly-ads/, /stuk-priors\.json/, /wie=distributie-ronde/]) assert.match(DRAAIBOEK, r);
+  for (const r of [/\$10 per dag per campagne/, /\$100 per dag per saldo/, /\$20 per dag en 10 dagen/, /op=stuk&poort=/, /nieuwe advertentieteksten eerst als voorstel/i, /Geen mail naar mensen/, /Geen nieuwe hnkjn\.me-pagina/, /Nooit Kadoly-ads/, /stuk-priors\.json/, /wie=distributie-ronde/, /Elke dag/]) assert.match(DRAAIBOEK, r);
+  assert.ok(!/Maandag/.test(DRAAIBOEK), 'lessen gaan elke dag, niet alleen op maandag');
   assert.ok(DIST_PROJECTEN.every(p => /^https:\/\//.test(p.landing) && p.kanalen.length && ['koop', 'aanmelding', 'store', 'actie', 'klik'].includes(p.doel)));
   assert.ok(!DIST_PROJECTEN.some(p => ['clickmind', 'mailmind', 'video', 'campagnes', 'dashboard', 'kosten'].includes(p.id)), 'geen facilitaire projecten');
 });
