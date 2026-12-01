@@ -18,7 +18,7 @@ import { RITUEEL, ritueelTekst } from '../lib/gids-ritueel.js';
 import * as ZGS from '../lib/gidsen-zoek.js'; // zoekgidsen in kadoly.com-design (lib/gids-shop.js), live sinds 28 nov 2026 op Henkjans ja
 // 1 dec 2026 (Henkjan: "Nee gids is niet goed . Ik heb niew format met meteen direct kopen erbij . Vind dat formaat en maak de rest oook zo ."):
 // elke productgids (behalve home staging) rendert in het kadoly.com-format van lib/gids-shop.js: eerste keus als koopblok met Nu kopen naar de kassa.
-const SHOP_FORMAT = new Set(GIDS_IDS.filter(s => GIDSEN[s] && !GIDSEN[s].homestaging && (GIDSEN[s].keuze || []).length));
+const SHOP_FORMAT = new Set(GIDS_IDS.filter(s => GIDSEN[s] && !GIDSEN[s].homestaging && ((GIDSEN[s].keuze || []).length || GIDSEN[s].radar)));
 const ZOEK_LIVE = new Set([...Object.keys(RITUEEL), ...ZGS.NIEUW_SLUGS, ...ZGS.BOL_SLUGS, ...Object.keys(ZGS.SCHERP), ...SHOP_FORMAT]); const ZOEK_NIEUW = [...ZGS.NIEUW_SLUGS, ...ZGS.BOL_SLUGS];
 import { TV_PAD, TV_TITEL, TV_MEUBELS, tvPagina, tvLd, tvLlms, tvKern } from '../lib/tvrekenhulp.js';
 import { alleVan } from '../lib/gidsen-alle.js'; // alles van een soort onder de keuze (10 nov 2026)
@@ -54,6 +54,7 @@ async function catalogus() {
   const m = {}; const ruw = (c && c.items) || []; const dubbel = new Set(); for (const i of ruw) { if (m[i.id]) dubbel.add(i.id); m[i.id] = normaliseerGidsProduct(i); } CAT_BRON = { records:ruw.length, uniekeIds:Object.keys(m).length, dubbeleIds:[...dubbel], gecorrigeerdeRubrieken:Object.values(m).filter(i=>i.bronRubriek).length };
   try { vulPids(m); } catch (e) {} // keuzes met zoek (nieuwe Droppery-producten zonder vaste id) krijgen hun shop-id op titel (18 nov)
   // 18 nov: een gids zonder één leverbaar product (bijv. de 3D-puzzels en windspinners die uit de shop zijn) verdwijnt uit lijsten, sitemap en llms en geeft 410; bij een lege of kapotte catalogus blijven alle gidsen staan
+  try { (await import('../lib/gidsen-radar.js')).vulRadar(GIDSEN, m, { thuis, leverDatum, nlDatum, mag: aanbevelingToegestaan }); } catch (e) { console.error('radar-gidsen', String(e.message).slice(0, 120)); } // 1 dec 2026: keuzes van de Demand Radar-gidsen
   LEVEND = Object.keys(m).length >= 50 ? new Set(GIDS_IDS.filter(id => (GIDSEN[id].keuze || []).some(k => m[k.pid] && m[k.pid].vr !== false))) : null;
   CAT = m; CAT_AT = Date.now(); return m;
 }
@@ -442,7 +443,7 @@ async function zoekGidsPagina(s, voorbeeld, leeshoekControle = false) {
   const bItem = b => { const p = bol[b.id]; if (!p || !(p.price > 0)) return null; return { soort: 'b', id: b.id, naam: b.naam, label: b.label, waarom: b.waarom, beperking: b.beperking, specs: [], prijs: p.price, img: p.image || '', rating: p.rating, delivery: p.delivery, url: p.url }; };
   const kI = (g1.keuze || []).map(kItem).filter(Boolean), bI = (g1.bol || []).map(bItem).filter(Boolean), items = g1.bolEerst ? bI.concat(kI) : kI.concat(bI);
   if (!items.length) return null;
-  const { ALLE } = await import('../lib/gidsen-alle.js'); const def = ALLE[s] || ALLE[{ 'tulpenvaas': 'vaas-kiezen', 'wasmand-3-vakken': 'manden', 'aroma-diffuser': 'kaarsen-cadeau' }[s]];
+  const { ALLE } = await import('../lib/gidsen-alle.js'); let RA = {}; if (GIDSEN[s] && GIDSEN[s].radar) try { RA = (await import('../lib/gidsen-radar.js')).RADAR_ALLE; } catch (e) {} const def = RA[s] || ALLE[s] || ALLE[{ 'tulpenvaas': 'vaas-kiezen', 'wasmand-3-vakken': 'manden', 'aroma-diffuser': 'kaarsen-cadeau' }[s]];
   let alle = []; if (def) { const re = new RegExp(def.re, 'i'), uit = def.uit ? new RegExp(def.uit, 'i') : null, inG = new Set(kI.map(x => x.id)); alle = Object.values(cat).filter(i => i && i.id && i.t && i.vr !== false && thuis(i) > 0 && i.img && !inG.has(i.id) && aanbevelingToegestaan(i) && re.test(i.t) && !(uit && uit.test(i.t))).sort((a, b) => N(b.mg) - N(a.mg)).map(i => ({ pid: i.id, naam: i.t, prijs: thuis(i), img: i.img, merk: i.b || '' })); }
   const bronnen = (nieuw || bolg) ? ZG.zoekBronnenHtml(g1.bronnen, esc) : ((g1.bronnen || []).length ? `<section><h2>Bronnen en beperkingen</h2>${bronnenHtml(g1.bronnen, g1.bronnenControle)}</section>` : '');
   try { const FM = await fotoMap(); if (items.some(x => x.soort === 'k' && FM[x.id])) { const { galerij } = await import('../lib/gids-fotos.js'); for (const x of items) if (x.soort === 'k' && FM[x.id]) x.gal = galerij(FM[x.id].f); } } catch (e) {}
@@ -905,6 +906,10 @@ export default async function handler(req, res) {
       return res.status(200).json(r);
     }
     if (op === 'onderzoekstand') { const m = await kv.get('gk:groei:laatste').catch(() => null); const ai = await actueleAiStand(kv); res.setHeader('cache-control', 'no-store'); return res.status(200).json({ ok: true, ...dekking(Object.values(await catalogus())), meetbaarheid: { dag: m?.dag || null, google: m?.google?.status || 'nog-niet-gemeten', googleDagen: m?.google?.dagen?.length || 0, googleBlokkade: m?.google?.reden || null, ai: ai?.status || 'ontbreekt', aiGeslaagd: ai?.geslaagd || 0, aiDag: ai?.dag || null, aiMomentopname: m?.ai?.status || null, aiBlokkade: ai?.fouten?.[0] || null } }); }
+    if (op === 'radarplan') { // 1 dec 2026: stand van de Demand Radar-gidsen (aantal keuzes per gids, eerste keus); alleen op de beschermde host
+      if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
+      const cat = await catalogus(); const { RADAR, vulRadar } = await import('../lib/gidsen-radar.js'); const n = vulRadar(GIDSEN, cat, { thuis, leverDatum, nlDatum, mag: aanbevelingToegestaan });
+      res.setHeader('cache-control', 'no-store'); return res.status(200).json({ ok: true, gidsen: RADAR.map(r => ({ slug: r.slug, zoekvolume: r.v, keuzes: n[r.slug], live: n[r.slug] >= 4, eerste: ((GIDSEN[r.slug].keuze || [])[0] || {}).naam || null, labels: (GIDSEN[r.slug].keuze || []).map(k => k.label + ': ' + k.naam.slice(0, 50)) })) }); }
     if (op === 'fotosync') { // 1 dec 2026: foto's van de gidsproducten ophalen en indelen (product of sfeer); alleen op de beschermde host
       if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
       const { fotoSync } = await import('../lib/gids-fotos.js'); const r = await fotoSync(kv, gidsPids(), Math.min(20, Number(q.get('n')) || 12)); FOTO_AT = 0;
