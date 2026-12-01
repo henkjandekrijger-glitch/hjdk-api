@@ -446,7 +446,7 @@ async function zoekGidsPagina(s, voorbeeld, leeshoekControle = false) {
 async function gidsPagina(g, geforceerd) {
   const cat = await catalogus();
   g = LG.toepas(g, { aan: geforceerd || await llmGatAan(), cat, thuis, euro, toegestaan: aanbevelingToegestaan });
-  const items = g.keuze.map(k => { const i = cat[k.pid]; if (!i || i.vr === false || !aanbevelingToegestaan(i)) return null; return Object.assign({}, k, { naam: k.naam || i.t, prijs: N(i.p), verzending: i.fs ? 0 : N(i.vk), lt: N(i.lt) || 0, img: i.img || '', merk: i.b || '' }); }).filter(Boolean);
+  const items = g.keuze.map(k => { const i = cat[k.pid]; if (!i || i.vr === false || !aanbevelingToegestaan(i)) return null; if (g.maxPrijs && thuis(i) > g.maxPrijs) return null; return Object.assign({}, k, { naam: k.naam || i.t, prijs: N(i.p), verzending: i.fs ? 0 : N(i.vk), lt: N(i.lt) || 0, img: i.img || '', merk: i.b || '' }); }).filter(Boolean);
   const perPid = {}; items.forEach(x => { perPid[x.pid] = x; });
   // volgorde leert van de lezers: na 60 weergaven telt de klikkans per product (met voorkennis voor de redactievolgorde), daarvoor de redactievolgorde
   const L = await geleerd(g.slug); const vw = N(L._v);
@@ -729,6 +729,15 @@ async function nieuwsOp(op, req, res, q, host, ua) {
     const test = beschermdHost(host) ? String(q.get('test') || '').trim().toLowerCase() : '';
     return res.status(200).json(await NB.ronde({ droog: q.get('droog') === '1', test: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(test) ? test : '', mailNu: beschermdHost(host) && q.get('mailnu') === '1' })); }
   if (op === 'nbnieuws') { if (!beschermdHost(host)) return res.status(404).send('Niet gevonden'); return res.status(200).json(await NB.nieuwsZet(q)); }
+  if (op === 'nblos') { // 1 dec 2026: losse mail aan de Kadoly-lijst, alleen op de beschermde host en alleen voor een voorstel met Henkjans ja (lib/trend.js, /voorstel?id=)
+    if (!beschermdHost(host)) return res.status(404).send('Niet gevonden');
+    const TR = await import('../lib/trend.js'); const v = await TR.leesVoorstel(q.get('id')); if (!v || v.project !== 'kadoly' || v.medium !== 'mail') return res.status(404).json({ ok: false, fout: 'onbekend mailvoorstel' });
+    const droog = q.get('droog') === '1'; if (!droog && v.status !== 'ja') return res.status(409).json({ ok: false, fout: 'voorstel heeft geen ja (status ' + v.status + ')' });
+    const it = v.items[0]; const url = String(q.get('url') || ''); if (!/^https:\/\/gids\.kadoly\.com\//.test(url)) return res.status(400).json({ ok: false, fout: 'url op gids.kadoly.com' });
+    const r = await NB.losseMail({ id: v.id, onderwerp: it.titel, tekst: it.tekst, knopTekst: it.cta || 'Bekijk', knopUrl: url, droog });
+    if (!droog && r.verstuurd) await TR.besluitVoorstel(v.id, 'geplaatst', { wie: 'kadoly-vraagchat', notitie: r.verstuurd + ' mails' });
+    return res.status(200).json({ ok: !r.fouten.length, ...r });
+  }
   if (op === 'nbstand') return res.status(200).json(await NB.stand(beschermdHost(host)));
   if (op === 'nbdomeinweg') { if (!beschermdHost(host) || q.get('zeker') !== '1') return res.status(404).send('Niet gevonden'); return res.status(200).json(await NB.domeinWeg(q.get('naam'), { ookGeverifieerd: q.get('geverifieerd') === '1' })); } // 6 nov: plek maken bij Resend, alleen op Henkjans woord
   if (op === 'nbdomein') { if (!beschermdHost(host)) return res.status(404).send('Niet gevonden'); const d = await NB.domein(q.get('maak') === '1'); MAILK_AT = 0; return res.status(200).json(d); }
@@ -832,6 +841,13 @@ export default async function handler(req, res) {
       res.setHeader('cache-control', 'no-store');
       if (q.get('f') === 'json') return res.status(200).json(stand);
       return res.status(200).send(kop('Organische groei | Kadoly gids', 'Beheer van metingen en inhoud.', '/', '<meta name="robots" content="noindex,nofollow">') + groeiHtml(stand) + '</main></body></html>');
+    }
+    if (op === 'indexlijst') { // 1 dec 2026 (Henkjan: "3 . ja ." op het voorstel van taak wjvssw): welke productpagina's van kadoly.com in Google blijven en welke noindex krijgen.
+      // Regel: noindex en uit de sitemap als het product geen koopcheck heeft (bronLink) en in geen enkele gids staat. Openbaar (alleen product-id's), gelezen door TAAK NI van de winkel.
+      const cat = await catalogus(); const items = Object.values(cat).filter(i => i && i.id && i.t), inGids = new Set(); for (const g of Object.values(GIDSEN)) for (const k of (g.keuze || [])) inGids.add(k.pid);
+      const houd = [], noindex = []; for (const i of items) (bronLink(i) || inGids.has(i.id) ? houd : noindex).push(i.id);
+      res.setHeader('cache-control', 'public, s-maxage=3600'); res.setHeader('x-robots-tag', 'noindex');
+      return res.status(200).json({ ok: true, gemaakt: new Date().toISOString(), regel: 'noindex en uit de sitemap: geen koopcheck en in geen gids', houd: houd.sort(), noindex: noindex.sort(), aantal: { houd: houd.length, noindex: noindex.length } });
     }
     if (op === 'gidsidee') { // 27 nov 2026 (taak wjvssw, Henkjan: "minder pagina's, betere gidsen"): het voorstel met 20 cadeaugidsen en de noindex-regel, alleen op de beschermde host, noindex, niet in de sitemap, niets live
       if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');

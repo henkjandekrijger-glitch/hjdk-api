@@ -2073,7 +2073,7 @@ export default async function handler(req, res) {
         }
       }
       const M = await import('../lib/merchant.js'); const { token } = await import('../lib/gsc.js'); const tk = await token(String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || ''), 'https://www.googleapis.com/auth/content');
-      if (vormG === 'voorstel' || vormG === 'diag') { // taak dxy7ri (27 nov): oorzaak en voorstel voor Henkjan (prijs, merk), alleen lezen; 3 uur bewaard, &vers=1 opnieuw
+      if (vormG === 'voorstel' || vormG === 'diag' || vormG === 'toepas') { // taak dxy7ri (27 nov): oorzaak en voorstel voor Henkjan (prijs, merk), alleen lezen; 3 uur bewaard, &vers=1 opnieuw
         const GV = await import('../lib/gratisvoorstel.js'); const CK = 'kd:gratis:voorstel'; let d = null; if (url.searchParams.get('vers') !== '1') { try { d = await kv.get(CK); } catch (e) {} if (d && Date.now() - d.t > 3 * 3600e3) d = null; }
         if (!d) { const fouten = []; const vang = (naam, p, leeg) => p.then(x => { if (x && x.fout) fouten.push(naam + ': ' + String(x.fout).slice(0, 80)); return x; }).catch(e => { fouten.push(naam + ': ' + String(e.message || e).slice(0, 80)); return leeg; });
           const [pr28, dag28, prijs, xml, cat] = await Promise.all([vang('prestaties', M.prestaties(tk, '5876502305', 28), { producten: {} }), vang('per dag', M.prestatiesPerDag(tk, '5876502305', 28), { perDag: {} }), vang('marktprijs', M.prijsAdvies(tk, '5876502305').then(x => Object.assign({}, x, { fout: x.foutBenchmark || null })), { producten: {} }),
@@ -2082,6 +2082,9 @@ export default async function handler(req, res) {
           d = { t: Date.now(), at: new Date().toISOString(), fouten, a }; if (!fouten.length) { try { await kv.set(CK, d, { ex: 3 * 3600 }); } catch (e) {} } }
         res.setHeader('cache-control', 'no-store'); res.setHeader('x-robots-tag', 'noindex');
         if (vormG === 'diag') return res.status(200).json({ ok: !d.fouten.length, at: d.at, fouten: d.fouten, ...d.a });
+        if (vormG === 'toepas') { // 1 dec 2026 (Henkjan: "2 ja" op dit voorstel): wat de winkel in TAAK GF doorvoert. Prijs: alleen advies 'naar marktprijs' (marge blijft boven de grens). Merk: product met merk Kadoly waarvan de GTIN-reeks bij één ander merk hoort.
+          const pr = ((d.a.prijs || {}).rijen || []).filter(r => r.advies === 'naar marktprijs' && r.nieuw).map(r => ({ id: r.id, titel: r.titel, nu: r.nu, nieuw: r.nieuw })); const mk = ((d.a.merk || {}).nagaan || []).filter(r => (r.lijktOp || []).length === 1).map(r => ({ id: r.id, gtin: r.gtin, merk: r.lijktOp[0][0] }));
+          return res.status(200).json({ ok: !d.fouten.length, at: d.at, besluit: 'Henkjan 1 dec 2026: ja', prijzen: pr, merk: mk, aantal: { prijzen: pr.length, merk: mk.length } }); }
         res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(GV.voorstelHtml(d.a, { at: d.at, fouten: d.fouten })); }
       const [ks, pr, pd] = await Promise.all([M.kanaalStatus(tk, '5876502305').catch(e => ({ fout: String(e.message || e) })), M.prestaties(tk, '5876502305', 7).catch(e => ({ fout: String(e.message || e), producten: {} })), M.prestatiesPerDag(tk, '5876502305', 7).catch(e => ({ fout: String(e.message || e), perDag: {} }))]);
       const g = (ks.perKanaal || {}).FREE_LISTINGS || { goed: 0, wacht: 0, af: 0 }; const mel = ks.meldingenGratis || [];
