@@ -130,6 +130,43 @@ const sp = gwStatusPagina('nl', await gwKaart(kv, i, s));
 ok(/Ingetrokken/.test(sp), 'statuspagina toont stand');
 ok(/klopt niet/.test(gwStatusPagina('nl', null)), 'statuspagina zonder kaart');
 console.log('html in', dir);
+// Checkatrade-les (lib/sealed-route.js), proactieve helper en matchbeoordeling als proefwaarde (taak yd5d5f)
+{ const { intakeRoute, routeStuur } = await import('../lib/sealed-route.js');
+  const { helperSignaal, helperStand, helperActie } = await import('../lib/sealed-helper.js');
+  const { PROEF } = await import('../lib/sealed-blindevlek.js');
+  const eenv = { n: 1, stappen: [{ wie: 'bezoeker', zei: 'Ik wil een tv van 65 inch aan de muur laten hangen in Gouda.' }], feiten: { onderwerp: { waarde: 'tv ophangen' } }, intake: { usecase: 'tv-ophangen', bereik: 'op-locatie', criteria: { regio: { id: 'regio', hard: true, nodig: true } } } };
+  ok(intakeRoute(eenv) === 'eenvoudig', 'route: concrete klus is eenvoudig');
+  let r = routeStuur(eenv, { vraag: 'Welke kleur beugel?', veld: 'kleur', pills: ['Zwart', 'Wit'], klaar: false }, { gereed: true, taal: 'nl', max: 4 });
+  ok(r.gedaan === 'snel' && r.a.klaar && !r.a.vraag, 'route eenvoudig: extra verfijning vervalt, meteen concept');
+  r = routeStuur({ ...eenv, intake: { ...eenv.intake, criteria: { ...eenv.intake.criteria, muur: { id: 'muur', hard: true, nodig: true } } } }, { vraag: 'Wat voor muur?', veld: 'muur', pills: ['Steen', 'Gips'], klaar: false }, { gereed: true, taal: 'nl', max: 4 });
+  ok(!r.gedaan && r.a.vraag, 'route eenvoudig: een verplichte kwalificerende vraag blijft');
+  const comp = { n: 1, stappen: [{ wie: 'bezoeker', zei: 'Ik heb een zakelijk conflict met een leverancier.' }], feiten: {}, intake: { usecase: 'juridisch-conflict', bereik: 'open', criteria: {} } };
+  ok(intakeRoute(comp) === 'complex', 'route: conflict is complex');
+  r = routeStuur(comp, { vraag: 'Wat is het budget?', veld: 'budget', pills: ['Laag', 'Hoog'], klaar: false }, { gereed: false, taal: 'nl', max: 4 });
+  ok(r.gedaan === 'fase' && r.a.veld === 'fase' && r.a.pills.length === 5, 'route complex: eerst de fase');
+  ok(!routeStuur({ ...comp, feiten: { fase: { waarde: 'Het loopt al' } } }, { vraag: 'Wat is het budget?', veld: 'budget', pills: ['Laag', 'Hoog'] }, { gereed: false, taal: 'nl', max: 4 }).gedaan, 'route complex: fase bekend, geen herhaling');
+  ok(!routeStuur(comp, { vraag: 'Is er iets waardoor een partij meteen afvalt?', blindeVlek: true, veld: 'blinde-vlek', pills: ['a', 'b'] }, { gereed: true, taal: 'nl', max: 4 }).gedaan, 'route: afvallervraag blijft ongemoeid');
+  // helpersignaal
+  ok(helperSignaal({ taal: 'nl', bvVoorwaarde: 'Alleen met BRC-certificaat' })?.soort === 'afvaller' && /BRC/.test(helperSignaal({ taal: 'nl', bvVoorwaarde: 'Alleen met BRC-certificaat' }).voorstel), 'helper: afvaller met voorgestelde reactie');
+  const hs = helperSignaal({ taal: 'nl', onbekend: ['budget'], intake: { criteria: { budget: { id: 'budget', label: 'Budget', hard: true, nodig: true, pills: ['Tot €5.000', '€5.000 tot €20.000', 'Weet ik nog niet'] } } } });
+  ok(hs?.soort === 'hardonbekend' && /budget/.test(hs.voorstel) && /Tot €5.000/.test(hs.voorstel), 'helper: onbekende harde eis met voorstel');
+  ok(!helperSignaal({ taal: 'nl', onbekend: ['budget'], intake: { criteria: { budget: { id: 'budget', label: 'Budget', hard: false, nodig: true } } } }) && !helperSignaal({ proef: true, bvVoorwaarde: 'x' }), 'helper: zachte eis of proefgesprek geeft geen signaal');
+  // stand: signaal bovenaan
+  const basis = { kaart: { titel: 'x' }, stappen: [], feiten: {}, taal: 'nl' };
+  mem.set('gw:s:' + 'a'.repeat(24), JSON.stringify({ ...basis, kaart: { titel: 'Gewoon' } }));
+  mem.set('gw:s:' + 'b'.repeat(24), JSON.stringify({ ...basis, kaart: { titel: 'Met afvaller' }, bvVoorwaarde: 'Alleen met BRC-certificaat', bv: { arm: 'b', pf: { pid: 'abcdefabcdef', d: '2026-12-01', r: 1, c: 'd' } } }));
+  L.set('gw:hulp:lijst', ['a'.repeat(24), 'b'.repeat(24)]);
+  const st2 = await helperStand(kv);
+  ok(st2.gesprekken[0].kaart.titel === 'Met afvaller' && st2.gesprekken[0].signaal?.voorstel, 'helperscherm: afvaller staat bovenaan met voorstel');
+  // matchbeoordeling als proefwaarde
+  const ev = []; const nep = { proefEv: async (_kv, x) => { ev.push(x.e); return { ok: true }; } };
+  ok(PROEF.waarde.passend > PROEF.waarde.uitgezet && PROEF.waarde.nietpassend === 0, 'proef gwintake: passend hoogste waarde, niet passend 0');
+  const u = await helperActie(kv, { sid: 'b'.repeat(24), actie: 'uitkomst', uitkomst: 'passend', reden: 'Partij heeft BRC en levert in Zuid-Holland, bevestigd.' }, { proefApi: nep });
+  ok(u.ok && ev.join() === 'passend', 'helper: passende match telt in proef gwintake');
+  ev.length = 0; mem.set('gw:s:' + 'c'.repeat(24), JSON.stringify({ ...basis, bv: { arm: 'a', pf: { pid: 'abcdefabcdef', d: '2026-12-01', r: 1, c: 'd' } } }));
+  await helperActie(kv, { sid: 'c'.repeat(24), actie: 'uitkomst', uitkomst: 'nietpassend', reden: 'Geen partij met de juiste licentie gevonden.' }, { proefApi: nep });
+  ok(ev.join() === 'nietpassend', 'helper: niet passend telt in proef gwintake'); }
+
 console.log(fout ? fout + ' FOUT(EN)' : 'ALLES OK');
 process.exit(fout ? 1 : 0);
 
