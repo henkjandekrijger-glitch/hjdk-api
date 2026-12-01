@@ -1,6 +1,6 @@
 # Overdracht taniakross.media (Tania Kross): site, lijst, podcastmail, betaald en organisch
 
-Eerste versie: vrijdag 20 november 2026 door chat-taniakross. Laatst bijgewerkt: dinsdag 1 december 2026, 12:25 UTC, door tk-dagronde. Begin bij deel 0.
+Eerste versie: vrijdag 20 november 2026 door chat-taniakross. Laatst bijgewerkt: dinsdag 1 december 2026, 18:57 UTC, door tk-oppakker. Begin bij deel 0.
 Live te lezen: https://hjdk-api-henq.vercel.app/api/wtb?op=tkoverdracht (met web_fetch_vercel_url). Bovenaan staat dan het werklog van alle regels met wie=chat-taniakross of wie=tk-...
 
 ## 0. START HIER (27 nov 2026, 14:05 UTC, door tk-chat2)
@@ -393,6 +393,8 @@ Meting: gatscan `tk-branche-1127` (ZICHT, Perplexity, 36 echte vragen over koren
 <!-- vind -->
 
 ## Logboek (nieuwste boven)
+
+- 1 dec 18:57 UTC tk-oppakker (claude-1, taken klun8h en zvxi82, Henkjan: "Zorg dat via Taniakross.com zonder dat zichtbaar ik veel Tania kross juice krijg . Maximaal ."): /henkjan-de-krijger staat nu in sitemap.xml (api/seo.js sitemapUrls, geen menulink) en llms.txt (blok "Henkjan de Krijger", api/seo.js a=llms); Person #tania heeft spouse = Henkjan de Krijger (url https://henkjandekrijger.com/, sameAs https://taniakross.media/henkjan-de-krijger) op /, /en/, /es/ (via homepage() in api/_tania.js, dus ook in de vertaalde pagina's) en op /vragen (eigen Person-node in api/vragen.js); /vragen heeft in de groep Wie is Tania Kross de zichtbare vraag "Met wie is Tania Kross getrouwd?" met een gewone link naar /henkjan-de-krijger (FAQPage gelijk aan de zichtbare tekst; EN en ES via het vertaalgeheugen). Uitrol simpele-site productie dpl_Dbz5u1zpSenTFtpyJ4hniv8M4Zdq (vorige dpl_dVScoKL1, eerste lijst dpl_J8ZFr3bd; de spouse op /, /en/, /es/ komt uit api/page.js, niet uit home.js) op de laatste productielijst dpl_J8ZFr3bdyosfgqBPycAzM6UUdS9T; alleen api/page.js, api/_tania.js, api/seo.js en api/vragen.js nieuw (sha1 df4b806d, 6ec07598, 59096ac1, 4d6ee33d), rest per sha. De pagina zelf komt via een projectroute op simpele-site uit project henkjandekrijger (tania-kross-partner.html) en is niet door deze taak gemaakt. Les: een uitrol zonder api/seo.js faalt op vercel.json (functions-patroon); neem altijd alle drie de gewijzigde bestanden inline mee. Twee eerdere pogingen (dpl_BWEELoRi, dpl_5zBFkZNP) liepen op die fout, productie is daardoor nooit veranderd.
 
 - 1 dec 14:37 UTC tk-dagronde: terugvalcontrole, 12213618 uit (0 adressen op $0,58), 12202790 loopt door.
 
