@@ -134,3 +134,9 @@ test('hnkjn.me: projectpagina toont eigen distributie, project Distributie de he
   new Function(EXECUTIVE_SCRIPT.replace(/\(function executiveMain[\s\S]*$/, '')); // syntaxis van de meegestuurde functies
   assert.equal(maakOnOBord({ ...s, kanalenKaart: null }, { project: 'wam' }).includes('ono-dist'), false, 'zonder kaart geen lege sectie');
 });
+
+test('gearchiveerd project doet niet mee en staat onder buiten', () => {
+  const x = distributieData({ d: {}, agg: {}, stand: {}, nu: NU, archief: ['goonfree'] });
+  assert.equal(x.projecten.some(p => p.id === 'goonfree'), false);
+  assert.match(x.buiten.goonfree, /gearchiveerd/);
+});
