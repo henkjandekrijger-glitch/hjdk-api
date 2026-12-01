@@ -310,6 +310,7 @@ Henkjan: "beste is geen pills vooraf zelfs denk ik of wel maar dan starten ze ch
 **Leren.**
 - Elke variant is een Clickmind-proef in `lib/proef.js`, met een controle (versie a).
 - Stand: /api/mm/proefstand?site=<proef>&vorm=tekst.
+- Tikvraag Voor wie zoek je? (1 dec 2026, proef `kzvw`): in het sjabloon direct onder het korte antwoord, alleen arm b (`data-cm-v="voorwie:b"`, `SJ_VW` in lib/sjabloon.js); tik = POST /api/mm?op=voorwie met mmc en proefevent. Stopt zelf (voorwieStop) na 1.000 bezoeken bij <3 tikken per 100 of lagere doortik naar de winkel.
 - De centrale leerlus haalt elke 15 minuten /api/keuze-leerlus?site=kz (us, de) op. Lees voor werk aan de lus eerst https://propellerads-mcp.vercel.app/api/leerlus en volg de skill `leerlus-henkjan`.
 - De conversie van een campagnepagina is een echte vraag in de chat (dialoog), niet elke klik.
 
