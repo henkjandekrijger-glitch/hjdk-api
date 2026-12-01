@@ -64,6 +64,6 @@ test('een project koppelt de dagactie aan de week en toont een nog niet begonnen
  r.output={inzet:[{ref:'plan:2026-11-30:proef',project:r.id,versie:'1',status:'bezig',eigenaar:'Boekenronde',titel:'Klikken meten',wat:'Test de drie termen',weekbijdrage:'Na afloop kosten en bestellingen vergelijken.',intentie:'0–3 klikken uit de proef',toets:'Klikken uit de advertentiebron vastleggen.',eersteVerwachting:{waarde:1.5,eenheid:'klikken'}}]};
  r.periodeRamingen={dag:{tot:'2026-11-30',waarden:[30,45,80],model:'kdp-royalty',eenheid:'USD royalty'},week:{van:'2026-11-30',tot:'2026-12-06',waarden:[150,200,400],model:'kdp-royalty',eenheid:'USD royalty'}};
  const dag=maakOnOBord(s,{project:r.id,periode:'dag'}),week=maakOnOBord(s,{project:r.id,periode:'week'});
- assert.match(dag,/Dag-OnO/);assert.match(dag,/Verwachte weekuitkomst/);assert.match(dag,/200 USD royalty/);assert.match(dag,/0–3 klikken/);assert.match(dag,/Bijdrage aan de week/);assert.match(dag,/De doelmaand is nog niet begonnen/);
- assert.doesNotMatch(dag,/Gemeten stand · 0/);assert.match(week,/De advertentieproef afsluiten/);assert.match(week,/Verwachte daguitkomst/);assert.match(week,/Dag-OnO’s in deze week/);
+ assert.match(dag,/Vandaag · /);assert.match(dag,/Verwachte weekuitkomst/);assert.match(dag,/200 USD royalty/);assert.match(dag,/0–3 klikken/);assert.match(dag,/Bijdrage aan de week/);assert.match(dag,/De doelmaand is nog niet begonnen/);
+ assert.doesNotMatch(dag,/Gemeten stand · 0/);assert.match(week,/De advertentieproef afsluiten/);assert.match(week,/Verwachte daguitkomst/);assert.match(week,/Per dag deze week/);
 });
