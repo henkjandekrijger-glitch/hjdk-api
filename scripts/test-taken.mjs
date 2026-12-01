@@ -8,7 +8,7 @@ const kv = { get: async () => null, set: async () => {}, raw: async a => { const
   if (c === 'SET') { if (a.includes('NX') && S.has(k)) return null; S.set(k, f); return 'OK'; } if (c === 'GET') return S.get(k) ?? null; if (c === 'DEL') return S.delete(k) ? 1 : 0; throw new Error('kv ' + c); } };
 const ok = (c, n) => { if (!c) { console.log('FOUT', n); process.exitCode = 1; } };
 const nu = Date.parse('2026-11-27T12:00:00Z'), uur = 36e5, dg = 864e5, HJ = { henkjan: true };
-const VR = { omkeerbaar: false, geld: true, advies: 'Ja: drie ads binnen budget, beste ad nu 2,1% klikratio', bijJa: 'ze gaan morgen live', bijNee: 'ze blijven concept' };
+const VR = { doel: 'KDP: +3 verkopen per week richting $200 per dag', hefboom: 5, omkeerbaar: false, geld: true, advies: 'Ja: drie ads binnen budget, beste ad nu 2,1% klikratio', bijJa: 'ze gaan morgen live', bijNee: 'ze blijven concept' };
 
 // 1. zijn ja is onvervalsbaar: zonder toestel geen antwoord, opruimen, gewoonte of terugdraaien
 for (const b of [{ antwoord: { id: 'x', tekst: 'Ja' } }, { weg: ['x'] }, { terug: ['x'] }, { gewoonte: { id: 'x', aan: true } }, { terugdraai: 'x' }]) ok(!(await T.zetTaken(kv, b, 'Henkjan', nu)).ok, 'zonder toestel geweigerd: ' + Object.keys(b)[0]);
@@ -26,7 +26,7 @@ ok(!(await T.koppelCode(kv, code)).ok, 'code maar één keer');
 u = await T.zetTaken(kv, { pak: { account: 'claude-1', max: 3 } }, '', nu + 1); ok(u.taken.length === 1 && u.taken[0].model === 'haiku', 'pak');
 ok(!(await T.zetTaken(kv, { taakzet: { id, vraag: 'Mogen de drie advertenties aan?' } }, '', nu + uur)).ok, 'vraag zonder advies geweigerd');
 ok(!(await T.zetTaken(kv, { taakzet: Object.assign({ id, vraag: 'Mogen de drie advertenties aan?' }, VR) }, '', nu + uur)).ok, 'iets te bekijken zonder toon geweigerd');
-u = await T.zetTaken(kv, { taakzet: { id, vraag: 'Zal ik de oude kopie van de campagne opruimen?', omkeerbaar: true, geld: false, zichtbaar: false, advies: 'Ja, hij loopt al 3 dagen niet', bijJa: 'kopie weg', bijNee: 'blijft staan' } }, '', nu + uur);
+u = await T.zetTaken(kv, { taakzet: { id, vraag: 'Zal ik de oude kopie van de campagne opruimen?', doel: 'Project: +2 aanmeldingen per week richting doel', omkeerbaar: true, geld: false, zichtbaar: false, advies: 'Ja, hij loopt al 3 dagen niet', bijJa: 'kopie weg', bijNee: 'blijft staan' } }, '', nu + uur);
 ok(!u.ok && u.mandaat === 'A' && /beslis zelf/.test(u.fout), 'mandaat A: geen vraag');
 u = await T.zetTaken(kv, { taakzet: Object.assign({ id, vraag: 'Mogen de drie advertenties aan?', toon: 'https://voorbeeld.vercel.app/ads' }, VR) }, '', nu + uur); ok(u.ok && u.soort === 'ja', 'vraag met jouw ja');
 u = await T.zetTaken(kv, { antwoord: { id, tekst: 'Ja' } }, 'Henkjan', nu + 3 * uur, HJ); ok(u.status === 'wacht', 'antwoord via toestel');
@@ -34,7 +34,7 @@ s = await T.leesTaken(kv, nu + 3 * uur); const b2 = s.besluiten.find(b => b.soor
 ok(T.jaStand(s, b2.id).telt === true && T.jaStand(s, 'nope').ok === false, 'bewijs van zijn ja');
 // 4. stil akkoord voor omkeerbaar met zichtbaar effect
 u = await T.zetTaken(kv, { taak: { tekst: 'Nieuwe kop op de keuzehulp', project: 'keuzehulpen' } }, 'kz-chat', nu); const id3 = u.taak;
-u = await T.zetTaken(kv, { taakzet: { id: id3, vraag: 'Zal ik de nieuwe kop op de keuzehulp zetten?', omkeerbaar: true, geld: false, zichtbaar: true, advies: 'Ja, de oude kop scoort 0,8% klikratio', bijJa: 'nieuwe kop live', bijNee: 'oude kop blijft', toon: 'https://voorbeeld.vercel.app/kop' } }, '', nu);
+u = await T.zetTaken(kv, { taakzet: { id: id3, vraag: 'Zal ik de nieuwe kop op de keuzehulp zetten?', doel: 'Project: +2 aanmeldingen per week richting doel', omkeerbaar: true, geld: false, zichtbaar: true, advies: 'Ja, de oude kop scoort 0,8% klikratio', bijJa: 'nieuwe kop live', bijNee: 'oude kop blijft', toon: 'https://voorbeeld.vercel.app/kop' } }, '', nu);
 ok(u.ok && u.soort === 'stil' && Date.parse(u.stilT) === nu + 24 * uur, 'stil akkoord na 24 uur');
 ok(await T.stilSweep(kv, nu + 23 * uur) === 0, 'nog niet na 23 uur');
 ok(await T.stilSweep(kv, nu + 25 * uur) === 1, 'na 25 uur'); s = await T.leesTaken(kv, nu + 25 * uur);
@@ -59,13 +59,13 @@ ok(!(await T.zetTaken(kv, { terugdraai: zb }, 'kdp-chat', nu)).ok, 'terugdraaien
 u = await T.zetTaken(kv, { terugdraai: zb }, 'Henkjan', nu + 33 * uur, HJ); s = await T.leesTaken(kv, nu + 33 * uur); ok(u.taak && s.besluiten.find(b => b.id === zb).teruggedraaid && /Draai terug/.test(s.taken.find(x => x.id === u.taak).tekst), 'teruggedraaid');
 // 9. vragen uit een chatstand: poortChat, herzie, stil akkoord, antwoord via toestel
 const oud = T.poortChat('Ja op de posts', {}, nu); ok(oud.tekst === 'Ja op de posts' && /Oud formaat/.test(oud.melding), 'oude string blijft');
-ok(T.poortChat({ vraag: 'Oude kopie opruimen?', omkeerbaar: true, geld: false, zichtbaar: false, advies: 'ja, loopt niet meer', bijJa: 'weg', bijNee: 'blijft' }, {}, nu).weg, 'chatvraag onder mandaat A');
+ok(T.poortChat({ vraag: 'Oude kopie opruimen?', doel: 'Project: +2 aanmeldingen per week richting doel', omkeerbaar: true, geld: false, zichtbaar: false, advies: 'ja, loopt niet meer', bijJa: 'weg', bijNee: 'blijft' }, {}, nu).weg, 'chatvraag onder mandaat A');
 const pc = T.poortChat(Object.assign({ vraag: 'Mag de proef 10 dagen langer?' }, VR), {}, nu); ok(pc.meta.soort === 'ja' && pc.meta.eerst, 'chatvraag met poort');
 ok(T.poortChat('Mag de proef 10 dagen langer?', { 'Mag de proef 10 dagen langer?': pc.meta }, nu + uur).meta.soort === 'ja', 'oude string houdt zijn velden');
 await kv.raw(['HSET', 'mm:dash:chats', 'nexy|nexy-chat', JSON.stringify({ t: new Date(nu).toISOString(), waar: 'Posts staan klaar', wacht: ['Ja op de posts', 'Zet het oude concept weg', 'Nieuwe ondertitel op de pagina'], meta: {}, volgende: 'plaatsen', link: '' })]);
-u = await T.zetTaken(kv, { herzie: { project: 'nexy', chat: 'nexy-chat', vraag: 'Zet het oude concept weg', omkeerbaar: true, geld: false, zichtbaar: false, advies: 'Ja, niemand gebruikt het', bijJa: 'weg', bijNee: 'blijft' } }, 'oppakker', nu); ok(u.mandaat === 'A' && u.taak, 'herzie: mandaat A wordt een taak');
-u = await T.zetTaken(kv, { herzie: { project: 'nexy', chat: 'nexy-chat', vraag: 'Nieuwe ondertitel op de pagina', omkeerbaar: true, geld: false, zichtbaar: true, advies: 'Ja, korter en duidelijker', bijJa: 'live', bijNee: 'blijft', toon: 'https://voorbeeld.vercel.app/o' } }, 'oppakker', nu); ok(u.herzien === 'stil', 'herzie: stil akkoord');
-u = await T.zetTaken(kv, { herzie: { project: 'nexy', chat: 'nexy-chat', vraag: 'Ja op de posts', omkeerbaar: true, geld: false, publiek: true, advies: 'Ja, op maat per platform', bijJa: 'ze gaan uit', bijNee: 'niets', toon: 'https://nexy.now/api/redactie?merk=nexy&vorm=voorraad' } }, 'oppakker', nu); ok(u.herzien === 'ja', 'herzie: nieuw publiek blijft jouw ja');
+u = await T.zetTaken(kv, { herzie: { project: 'nexy', chat: 'nexy-chat', vraag: 'Zet het oude concept weg', doel: 'Project: +2 aanmeldingen per week richting doel', omkeerbaar: true, geld: false, zichtbaar: false, advies: 'Ja, niemand gebruikt het', bijJa: 'weg', bijNee: 'blijft' } }, 'oppakker', nu); ok(u.mandaat === 'A' && u.taak, 'herzie: mandaat A wordt een taak');
+u = await T.zetTaken(kv, { herzie: { project: 'nexy', chat: 'nexy-chat', vraag: 'Nieuwe ondertitel op de pagina', doel: 'Project: +2 aanmeldingen per week richting doel', omkeerbaar: true, geld: false, zichtbaar: true, advies: 'Ja, korter en duidelijker', bijJa: 'live', bijNee: 'blijft', toon: 'https://voorbeeld.vercel.app/o' } }, 'oppakker', nu); ok(u.herzien === 'stil', 'herzie: stil akkoord');
+u = await T.zetTaken(kv, { herzie: { project: 'nexy', chat: 'nexy-chat', vraag: 'Ja op de posts', doel: 'Project: +2 aanmeldingen per week richting doel', omkeerbaar: true, geld: false, publiek: true, advies: 'Ja, op maat per platform', bijJa: 'ze gaan uit', bijNee: 'niets', toon: 'https://nexy.now/api/redactie?merk=nexy&vorm=voorraad' } }, 'oppakker', nu); ok(u.herzien === 'ja', 'herzie: nieuw publiek blijft jouw ja');
 let st = JSON.parse(await kv.raw(['HGET', 'mm:dash:chats', 'nexy|nexy-chat'])); ok(st.wacht.length === 2 && st.afgedaan[0].door === 'mandaat A' && st.meta['Ja op de posts'].soort === 'ja', 'stand na herzie');
 ok(await T.stilSweep(kv, nu + 25 * uur + 6e5) === 1, 'chatvraag stil akkoord'); st = JSON.parse(await kv.raw(['HGET', 'mm:dash:chats', 'nexy|nexy-chat'])); ok(st.wacht.length === 1 && st.beantwoord[0].via === 'stil', 'stil akkoord in de stand');
 u = await T.zetTaken(kv, { antwoord: { project: 'nexy', chat: 'nexy-chat', vraag: 'Ja op de posts', tekst: 'Ja' } }, 'Henkjan', nu + 26 * uur, HJ); ok(u.ok && u.taak, 'chatantwoord wordt taak');
