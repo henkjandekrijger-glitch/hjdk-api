@@ -56,5 +56,8 @@ ok(/op=adviestekst/.test(js) && /\.catch\(function\(\)\{return null\}\)/.test(js
 ok(/setTimeout\(function\(\)\{r\(null\)\},1500\)/.test(js) && !/a:AM\.a/.test(js), 'de chat wacht hooguit 1500 ms op de proef en stuurt geen antwoord mee naar de server');
 ok(/advHit\('getoond'\)/.test(js) && /advHit\('getikt'\)/.test(js) && /advHit\('adres'\)/.test(js), 'tellen per tekst: getoond, getikt, adres');
 ok(/"adv":"Stuur mij dit advies per mail"/.test(h0), 'tekst staat in de pagina-config');
+// taak 0469f4 (1 dec 2026): een chatvraag meldt actie en dialoog aan Clickmind (pb dialoog van de chatcampagnes), vóór de fetch naar de chat
+ok(/function uit\(\)\{try\{if\(window\.mmUitkomst\)\{window\.mmUitkomst\('actie'\);window\.mmUitkomst\('dialoog'\)\}\}/.test(js), 'chatvraag meldt mmUitkomst actie en dialoog');
+ok(/hit\(C\.meet\.hitVraag\);conv\('start'\);uit\(\);/.test(js), 'elke vraag (pill of getypt) roept uit() aan');
 try { new Function(js.slice(8, -9)); ok(true, 'client-js is geldig'); } catch (e) { ok(false, 'client-js is geldig: ' + e.message); }
 console.log(fout ? fout + ' fout(en)' : 'alles goed'); process.exit(fout ? 1 : 0);
