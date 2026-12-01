@@ -316,12 +316,37 @@ async function verkoopWacht(alleenLezen = false, dagen = 3) {
   let clickmind = {}; try { const h = (await kv.raw(['HGETALL', 'cmv:tel'])) || []; for (let i = 0; i < h.length; i += 2) clickmind[h[i]] = Number(h[i + 1]) || 0; } catch (e) {}
   return { ok: !feedFout, at: new Date().toISOString(), dagen, feedFout, orderDekking: { ...dekking, afgekapt: regels.length > 300, vanaf: new Date(vanaf).toISOString(), tot: new Date(tot).toISOString() }, betaald: lijst.length, nieuwGemeld: nieuw, onbekend, perBron: perBron(lijst), clickmindBezoeken: clickmind, lijst, gemeld: log };
 }
+// Winkelstand (1 dec 2026, Henkjan: "Maak ONO voor dagelijkse import + ook dagelijkse update NIEUW in de winkel . De winkel moet leven"):
+// telt bij elke ophaling van de datapagina de producten per bron (voorvoegsel van het id: oc, dp, aw, sh, bjx) en welke ids voor het eerst
+// gezien worden. hjdk:shop:bekend = alle ooit geziene ids; de eerste keer wordt die set alleen gevuld (niets telt dan als nieuw).
+// Per dag: hash hjdk:shop:winkel:<dag> met n|<bron> (stand) en nieuw|<bron> (voor het eerst gezien die dag), 60 dagen bewaard.
+const bronVanId = id => { const m = String(id || '').match(/^([a-z]+)[_-]/i); return m ? m[1].toLowerCase() : 'overig'; };
+async function winkelTel(prod) {
+  const ids = [...new Set(prod.map(x => String((x && x.id) || '')).filter(Boolean))]; if (ids.length < 100) return; // een halve of lege datapagina telt niet
+  const per = {}; for (const id of ids) { const b = bronVanId(id); per[b] = (per[b] || 0) + 1; }
+  const k = 'hjdk:shop:winkel:' + DAY(); const eerst = !(Number(await kv.raw(['SCARD', 'hjdk:shop:bekend'])) > 0);
+  const nieuw = {};
+  if (!eerst) { const r = await kv.raw(['SMEMBERS', 'hjdk:shop:bekend']); if (!Array.isArray(r)) return; const bekend = new Set(r.map(String)); const vers = ids.filter(id => !bekend.has(id)); if (!vers.length) { await kv.raw(['HSET', k, 'at', new Date().toISOString()]); }
+    for (const id of vers) { const b = bronVanId(id); nieuw[b] = (nieuw[b] || 0) + 1; }
+    for (let i = 0; i < vers.length; i += 400) await kv.raw(['SADD', 'hjdk:shop:bekend', ...vers.slice(i, i + 400)]); }
+  else for (let i = 0; i < ids.length; i += 400) await kv.raw(['SADD', 'hjdk:shop:bekend', ...ids.slice(i, i + 400)]);
+  const velden = []; for (const [b, n] of Object.entries(per)) velden.push('n|' + b, String(n)); velden.push('n|totaal', String(ids.length), 'at', new Date().toISOString());
+  await kv.raw(['HSET', k, ...velden]); for (const [b, n] of Object.entries(nieuw)) await kv.raw(['HINCRBY', k, 'nieuw|' + b, String(n)]);
+  await kv.raw(['EXPIRE', k, String(60 * 86400)]);
+}
+async function winkelStand(dagen = 14) {
+  const uit = []; for (let i = 0; i < dagen; i++) { const d = DAY(-i); let h = null; try { h = await kv.raw(['HGETALL', 'hjdk:shop:winkel:' + d]); } catch (e) {} if (!h) continue; const o = {}; const L = Array.isArray(h) ? h : Object.entries(h).flat(); for (let j = 0; j + 1 < L.length; j += 2) o[L[j]] = L[j + 1]; if (!Object.keys(o).length) continue;
+    const n = {}, nw = {}; for (const [kk, v] of Object.entries(o)) { if (kk.startsWith('n|')) n[kk.slice(2)] = Number(v) || 0; else if (kk.startsWith('nieuw|')) nw[kk.slice(6)] = Number(v) || 0; }
+    uit.push({ dag: d, at: o.at || null, stand: n, nieuw: nw, nieuwTotaal: Object.values(nw).reduce((a, b) => a + b, 0) }); }
+  return { ok: true, uitleg: 'Producten in de winkel per bron (voorvoegsel id: oc Orderchamp, dp Droppery, aw AW Dropship, sh Shopify-inkoop, bjx Bijouxmode) en hoeveel er die dag voor het eerst in de datapagina stonden. Bron: /api/lus-feed van de shop, bij elke ophaling.', dagen: uit };
+}
 async function haalFeed() {
   // datapagina van de shop (briefing bovenaan Babita's pagina): inkoop per product en de bestellingen met kenmerk
   try { const r = await fetch(SHOP + '/api/lus-feed', { headers: shopKop() }); const st = { at: Date.now(), status: r.status, metSleutel: !!process.env.SHOP_FEED_KEY, sleutelLengte: String(process.env.SHOP_FEED_KEY || '').length, vingerafdruk: process.env.SHOP_FEED_KEY ? createHash('sha256').update(String(process.env.SHOP_FEED_KEY)).digest('hex').slice(0, 8) : null };
     if (!r.ok) { try { st.antwoord = (await r.text()).replace(/\s+/g, ' ').slice(0, 160); } catch (e) {} }
     if (r.ok) { const j = await r.json(); const prod = Array.isArray(j.products) ? j.products : Array.isArray(j.items) ? j.items : []; const orders = Array.isArray(j.orders) ? j.orders : [];
       const mk = await margeOntvang(kv, { items: prod.filter(x => x && (x.cost_price != null || x.margin != null)) }); st.producten = prod.length; st.metInkoop = mk.opgeslagen;
+      try { await winkelTel(prod); } catch (e) {} // 1 dec 2026 (OnO dagelijkse import en Nieuw in de winkel): producten per bron en nieuw per dag
       st.orders = orders.slice(0, 500).map(o => ({ id: String(o.order_id || o.id || '').slice(0, 40), at: String(o.created_at || o.date || '').slice(0, 25), p: String(o.product_id || '').slice(0, 30), n: num(o.quantity || 1), v: num(o.amount), hj: String(o.hj || '').replace(/[^a-z0-9]/gi, '').slice(0, 14), s: String(o.status || '').slice(0, 20), m: String(o.payment_method || '').slice(0, 16), g: String(o.gclid || o.gbraid || o.wbraid || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200), gs: (o.srsltid || o.ref_srsltid) ? 1 : 0, gt: o.gclid ? 'gclid' : o.gbraid ? 'gbraid' : o.wbraid ? 'wbraid' : '' })) // 23 nov: Google-klik bij de order (TAAK K), voor het terugmelden van verkopen aan Google Ads;
       st.sleutels = Object.keys(j).slice(0, 20); st.prodVelden = prod[0] ? Object.keys(prod[0]).slice(0, 40) : []; st.orderVelden = orders[0] ? Object.keys(orders[0]).slice(0, 40) : [];
       st.betaald = st.orders.filter(o => /paid|betaald/i.test(o.s)).length; st.metHj = st.orders.filter(o => o.hj).length;
@@ -2547,6 +2572,7 @@ export default async function handler(req, res) {
       { const n = live.nacht, oud = n ? (Date.now() - n.at) / 3600e3 : null; lv += '\n- Nachtronde winkel (05:00 UTC, op=taken): ' + (!n ? 'nog nooit gemeld' + (Date.now() > Date.parse('2026-11-24T07:00:00Z') ? ' (WAARSCHUWING)' : ' (eerste ronde 24 nov 05:00 UTC)') : new Date(n.at).toISOString().slice(0, 16) + ' UTC, ' + n.taken.length + ' taken gemeld (' + n.taken.map(t => t.id + ' ' + t.status).join(', ') + '), release ' + (n.release && n.release.gedaan ? (n.release.ok ? 'gedaan' : 'MISLUKT: ' + n.release.toelichting) : 'niet nodig') + (oud > 26 ? ' (WAARSCHUWING: ' + Math.round(oud) + ' uur oud)' : '')); }
       if (url.searchParams.get('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(md.replace(/\n## /, '\n' + lv + '\n## ')); }
       res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(overdrachtPagina(lv, md, esc)); }
+    if (op === 'winkelstand') { res.setHeader('cache-control', 'no-store'); return res.status(200).json(await winkelStand(Math.min(60, Number(url.searchParams.get('dagen')) || 14))); } // openbaar, alleen tellingen per bron en per dag
     if (op === 'feedcheck') { // openbaar, alleen tellingen: haalt de datapagina van de shop nu op (zonder de sleutel te tonen)
       const lk = await kv.get('hjdk:shop:feedlock'); if (lk) { const f = await kv.get('hjdk:shop:lusfeed'); return res.status(200).json({ ok: true, wacht: true, stand: f ? { at: f.at, status: f.status, fout: f.fout || null, producten: f.producten, metInkoop: f.metInkoop, bestellingen: (f.orders || []).length, betaald: f.betaald, metHj: f.metHj, nagemeld: f.nagemeld } : null }); }
       await kv.set('hjdk:shop:feedlock', 1, { ex: 60 }); const f = await haalFeed();
