@@ -1,0 +1,4 @@
+{
+  "uitleg": "Henkjan 1 dec 2026: 'Willen we dit dan moet dat niet zomaar kunnen wildgroeien.' Elke pagina op hnkjn.me staat hier. Een nieuwe erbij alleen met Henkjans ja; anders hoort het als OnO in het bestaande project. De uitrol faalt bij een hnkjn.me-route die hier niet staat.",
+  "routes": ["/news", "/", "/ai", "/tekst", "/verder", "/c/:id([a-z0-9-]{2,30})", "/dashboard", "/vraagkadoly", "/ono", "/:project([a-z0-9-]{2,20})", "/:pad((?!news/gedeeld/).*)", "/news/gedeeld/:token"]
+}

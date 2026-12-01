@@ -111,3 +111,9 @@ test('elk element dat het script direct aanspreekt staat ook op de pagina (keuze
  const direct=[...EXECUTIVE_SCRIPT.matchAll(/getElementById\('([a-z-]+)'\)\.(?!\?)/g)].map(m=>m[1]);
  for(const id of new Set(direct))assert.ok(h.includes('id="'+id+'"'),'ontbreekt op de pagina: #'+id);
 });
+test('geen wildgroei op hnkjn.me: elke route staat op de vaste lijst data/hnkjn-routes.json (Henkjan 1 dec 2026)',async()=>{
+ const fs=await import('node:fs');const v=JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
+ const lijst=JSON.parse(fs.readFileSync(new URL('../data/hnkjn-routes.json',import.meta.url),'utf8')).routes;
+ const nu=[...(v.redirects||[]),...(v.rewrites||[])].filter(r=>JSON.stringify(r.has||[]).includes('hnkjn.me')).map(r=>r.source);
+ for(const r of nu)assert.ok(lijst.includes(r),'Nieuwe hnkjn.me-pagina '+r+' zonder Henkjans ja: zet het als OnO in het project, of vraag eerst zijn ja en zet de route dan in data/hnkjn-routes.json');
+});
