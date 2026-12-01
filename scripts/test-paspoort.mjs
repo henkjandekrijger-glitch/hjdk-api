@@ -230,4 +230,19 @@ ok(!!(await P.lees('ad:propeller:o1')) && !(await P.lees('ad:propeller:o2')), 'e
   const l = await P.stukkenUitZernio({ haal });
   ok(paginas === 2 && l.filter(Boolean).length === 2, 'Zernio: alle pagina\'s worden gelezen');
 }
+// ---- bewijsniveau en uitkomstklasse (Henkjan 1 dec 2026, taak sccqwq fase 4) ----
+{
+  const drie = P.bewijsVan({ kenmerk: 'haak', waarde: 'vraag', oordeel: 'werkt', stukken: 3, uit: 3, verwacht: 1, wat: 'kliks' });
+  ok(drie.niveau === 'aanwijzing' && /minder dan 10/.test(drie.waarom) && drie.band[0] < 0, 'drie kliks zijn een aanwijzing, geen winnaar (band ' + drie.band + ')');
+  ok(P.bewijsVan({ kenmerk: 'haak', waarde: 'vraag', oordeel: 'werkt', stukken: 5, uit: 40, verwacht: 20, voorlopig: true }).niveau === 'aanwijzing', 'klik-signaal blijft aanwijzing');
+  const lok = P.bewijsVan({ kenmerk: 'haak', waarde: 'vraag', oordeel: 'werkt', stukken: 5, uit: 40, verwacht: 20 });
+  ok(lok.niveau === 'lokaal' && lok.band[0] > 0, 'getoetst met 40 tegen 20: lokaal getoetst');
+  const eld = P.bewijsVan({ kenmerk: 'haak', waarde: 'vraag', oordeel: 'werkt', stukken: 5, uit: 40, verwacht: 20 }, [{ kenmerk: 'haak', waarde: 'vraag', oordeel: 'werkt', stukken: 4, uit: 15, verwacht: 7, waar: 'x' }]);
+  ok(eld.niveau === 'elders' && eld.waar[0] === 'x', 'zelfde oordeel elders getoetst: elders bevestigd');
+  ok(P.bewijsVan({ kenmerk: 'haak', waarde: 'vraag', oordeel: 'werkt', stukken: 5, uit: 40, verwacht: 20 }, [{ kenmerk: 'haak', waarde: 'vraag', oordeel: 'werkt niet', stukken: 4, uit: 15, verwacht: 30 }]).niveau === 'lokaal', 'elders tegengesproken blijft lokaal');
+  ok(P.doelId('lezer') === 'lezer' && P.doelId('aanmelding') === 'aanmelding' && P.UITKOMST_KLASSE.koop === 'betaling' && P.UITKOMST_KLASSE.klik === 'aandacht/techniek', 'aanmelding, actieve lezer en betaling zijn aparte doelen; klik is aandacht/techniek');
+  const sb = await P.stand({ vers: true }), bp = await P.briefing({ medium: 'propeller', project: 'wam', doel: 'aanmelding' });
+  ok(sb.tel.bewijs && sb.lessen.every(l => l.bewijs && P.BEWIJS[l.bewijs.niveau]) && /BEWIJSNIVEAU/.test(P.standTekst(sb)) && /lokaal getoetst|aanwijzing/.test(P.standHtml(sb, '')), 'geheugen: elke les heeft een bewijsniveau ' + JSON.stringify(sb.tel.bewijs));
+  ok(/BEWIJSNIVEAU/.test(bp.tekst) && /UITKOMSTKLASSE van dit doel: aanmelding/.test(bp.tekst) && bp.werkt.every(l => l.bewijs), 'briefing: bewijsniveau en uitkomstklasse ' + JSON.stringify(bp.bewijsTel));
+}
 if (!process.env.LAAT) await kv.raw(["FLUSHDB"]); process.exit(process.exitCode || 0);
