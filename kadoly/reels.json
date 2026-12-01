@@ -1412,6 +1412,42 @@
       "tekst": "Mijn verlanglijst voor Sinterklaas. Wat staat op die van jou?\n\nTik op de link in ons profiel.\n\n#kadoly #verlichting #wooninspiratie #interieur #homedecor #verlanglijst",
       "tiktok_tekst": "Mijn verlanglijst voor Sinterklaas. Wat staat op die van jou? Tik op de link in ons profiel. #kadoly #verlichting #wooninspiratie #interieur #homedecor #verlanglijst",
       "bron": "kadoly-video"
+    },
+    {
+      "id": "u261201pakjes",
+      "soort": "uitleg",
+      "titel": "Laatste besteldag Sinterklaas 2026: er is er geen. 4 checks",
+      "gids": "redactie/laatste-besteldag-sinterklaas-2026-pakjesavond",
+      "url": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/kadoly-u261201pakjes-bio.mp4",
+      "url_link": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/kadoly-u261201pakjes-link.mp4",
+      "url_pin": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/kadoly-u261201pakjes-pin.mp4",
+      "pids": [],
+      "bron": "chat (uitlegvideo, VO eleven-v3, 50 s, geen productscene)",
+      "gepost": "2026-12-01",
+      "platforms": {
+        "tiktok": {
+          "zernio_id": "6b0eb4373b2eb89105d9e945",
+          "tijdvak": "21:00",
+          "status": "gepland"
+        },
+        "instagram": {
+          "zernio_id": "6b0eb4373b2eb89105d9e945",
+          "tijdvak": "20:30",
+          "status": "gepland"
+        },
+        "youtube": {
+          "zernio_id": "6b0eb4373b2eb89105d9e945",
+          "tijdvak": "18:00",
+          "status": "gepland",
+          "link": "https://go.kadoly.com/o/7smpc"
+        },
+        "pinterest": {
+          "zernio_id": "6b0eb4373b2eb89105d9e945",
+          "tijdvak": "21:30",
+          "status": "gepland",
+          "bord": "Cadeau-ideeën"
+        }
+      }
     }
   ],
   "lerend": {
@@ -1462,7 +1498,8 @@
       "2026-11-26: Henkjan: '4 platformen iedere dag mix van nuttig en gewoon product hq vids kort . Altijd links en CTAs niks intypen'. Soort uitleg erbij (1 per dag, kadoly/video-uitleg.md), TikTok en Pinterest erbij, 'zoek op' eruit: biolink toont de video-producten.",
       "2026-11-26: Henkjan: 19:30 NL voor alle platforms is 'niet ideale tijd'. Uitlegvideo's per platform: YouTube 18:00, Instagram 20:30, TikTok 21:00, Pinterest 21:30 NL; schuift elke zondag op Clickmind-kliks per 1000 weergaven.",
       "2026-11-27: eerste dag op 5 platforms (IG, FB weer gezond, TikTok, YouTube, Pinterest-videopin). 08:30 al voorbij (ronde 09:45 NL), dus 2 per platform: 15:30 n261127a (kleurkeuze, LanLivia lapis lazuli) en 21:00 n261127b (set, Soeji; set blijft de beste soort: n261124b 4 echt en 1 mandje). Uitlegvideo led-kaarsen 26 nov: TikTok 73 weergaven tegen IG 9 en YT 9, TikTok geeft verreweg het meeste bereik. IG productreels 26 nov 4 tot 7 weergaven. Pinterest meldt 0 voor alle pins; vermoedelijk nog niet gesynct, niet als 0 vastgelegd. CTA's 'zoek op' vervangen door 'Tik op de link in ons profiel' (TT/IG) en korte Clickmind-links (YT/FB).",
-      "2026-11-28: 08:30 al voorbij (ronde 09:45 NL); de AW-shorts staan al op 12:15 en 19:45 op TT/IG/YT/Pin, dus 1 erbij om 15:30: n261128a (set, LanLivia sieraden; set blijft de beste soort) op 5 platforms incl. Facebook, YouTube op het eigen kanaal Kadoly. Gisteren: YouTube 309 weergaven (lapis kleurkeuze 238), TikTok 179, Instagram 9, Facebook en Pinterest-video nog geen cijfers. YouTube en TikTok geven 20 tot 30 keer meer weergaven dan Instagram."
+      "2026-11-28: 08:30 al voorbij (ronde 09:45 NL); de AW-shorts staan al op 12:15 en 19:45 op TT/IG/YT/Pin, dus 1 erbij om 15:30: n261128a (set, LanLivia sieraden; set blijft de beste soort) op 5 platforms incl. Facebook, YouTube op het eigen kanaal Kadoly. Gisteren: YouTube 309 weergaven (lapis kleurkeuze 238), TikTok 179, Instagram 9, Facebook en Pinterest-video nog geen cijfers. YouTube en TikTok geven 20 tot 30 keer meer weergaven dan Instagram.",
+      "2026-12-01: uitlegvideo u261201pakjes (laatste besteldag Sinterklaas, 50 s) zonder productscene: het artikel toont geen Kadoly-cadeau met verwachte bezorging uiterlijk 4 december, dus geen producten in een pakjesavondvideo. Haak tegenspraak (er is geen laatste besteldag) tegen vraag bij led-kaarsen. Vorige uitlegvideo led-kaarsen (26 nov): TikTok 73, IG 11, YT 10, Pin 6 weergaven, 0 Clickmind-bezoeken via de link (Videomind). 27 tot 30 nov geen uitlegvideo gemaakt; lootjes-artikel (28 nov) is de volgende."
     ],
     "uitleg_tijd": {
       "youtube": "18:00",
