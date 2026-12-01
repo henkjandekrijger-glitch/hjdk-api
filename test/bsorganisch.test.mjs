@@ -26,7 +26,7 @@ test('Amazonbronregels blijven per site, onbekende historische site wordt niet g
 test('208 redirects naast 20 pagina-openingen worden niet als unieke kliks of groei gepresenteerd', async () => {
   const { tekst } = await rapportTekst(fixture(), day);
   assert.match(tekst, /Amazonverzoeken: 208 \(ruwe redirects, geen unieke personen\)/);
-  assert.match(tekst, /stockingbooks.com 3, lastingchange.works 5/);
+  assert.match(tekst, /stockingbooks.com 3, Lasting Change 5/);
   assert.match(tekst, /stockingbooks.com\/ 7/);
   assert.match(tekst, /lastingchange.works\/ 13/);
   assert.doesNotMatch(tekst, /Naar Amazon:|208 kliks|\(\+208\)|klikten er/);

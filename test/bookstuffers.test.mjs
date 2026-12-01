@@ -25,7 +25,7 @@ test('elk boek staat op de stocking stuffers-pagina, met omslag', () => {
 });
 
 test('interne links wijzen naar bestaande pagina\'s', () => {
-  for (const s of SLUGS) for (const m of render(s, echt).matchAll(/href="\/([a-z0-9-]*)(#[a-z0-9-]+)?"/g)) assert.ok(SLUGS.includes(m[1]), `${s}: link naar /${m[1]}`);
+  for (const s of SLUGS) for (const m of render(s, echt).matchAll(/href="\/([a-z0-9-]*)(#[a-z0-9-]+)?"/g)) assert.ok(SLUGS.includes(m[1]) || m[1] === 'lasting-change', `${s}: link naar /${m[1]}`);
 });
 
 test('ankers op de pagina bestaan', () => {
@@ -91,7 +91,7 @@ test('LC-check: keuzehulpchat met de zeven redenen, concept noindex, kennis in d
   const h = W.renderWaarom(c);
   assert.match(h, /noindex/); assert.match(h, /id="kx"/); assert.match(h, /keuze-tools\?tool=intentie&op=chat/); assert.match(h, /What stopped you, honestly\?/);
   for (const r of W.REDENEN) { assert.ok(r[1].length <= 40, r[0]); assert.ok(h.includes(r[1]), r[0]); }
-  const it = W.chatItems()[0]; assert.equal(it.slug, W.CHAT_SLUG); assert.match(it.pad, /^https:\/\/lastingchange\.works\//); assert.ok(it.uitleg.length < 2600, 'uitleg ' + it.uitleg.length);
+  const it = W.chatItems()[0]; assert.equal(it.slug, W.CHAT_SLUG); assert.match(it.pad, /^https:\/\/stockingbooks\.com\/lasting-change/); assert.ok(it.uitleg.length < 2600, 'uitleg ' + it.uitleg.length);
   assert.doesNotMatch(JSON.stringify(W.REDENEN) + it.kort + it.uitleg, /[—–]/);
   assert.match(W.renderWaarom({ ...c, waaromLive: true }), /index,follow/);
 });

@@ -33,7 +33,7 @@ test('alle geregistreerde producten in cooldown betekent een kleiner of leeg pla
 test('plan behoudt accountbestemmingen, UTM en maximaal twee pins per bord', () => {
   const pins = pinPlan({}, { aantal: 8, nu, rnd: () => 0 });
   const perBord = {};
-  for (const p of pins) { assert.ok(/^https:\/\/(stockingbooks.com|lastingchange.works)\//.test(p.link)); assert.equal(new URL(p.link).searchParams.get('utm_content'), p.id); assert.ok(p.id.startsWith('20261126-')); perBord[p.bord] = (perBord[p.bord] || 0) + 1; }
+  for (const p of pins) { assert.ok(/^https:\/\/(stockingbooks.com)\//.test(p.link)); assert.equal(new URL(p.link).searchParams.get('utm_content'), p.id); assert.ok(p.id.startsWith('20261126-')); perBord[p.bord] = (perBord[p.bord] || 0) + 1; }
   assert.ok(Object.values(perBord).every(n => n <= 2));
 });
 test('ongeldige historie of meettijd wordt geweigerd', () => {

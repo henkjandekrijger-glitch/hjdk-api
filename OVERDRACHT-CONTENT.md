@@ -1,5 +1,7 @@
 # OVERDRACHT CONTENT EN DISTRIBUTIE
 
+Actueel 1 december: Lasting Change staat op stockingbooks.com/lasting-change; lastingchange.works stuurt met een 301 per pad daarheen (zie 3 en het logboek).
+
 Actueel 28 november: dagelijks content/video en verkeer onder KDP op hnkjn.me; zie de nieuwe sectie onderaan en het gedeelde dagritme op codex/content-dagboek. Bestaande eerst-zien-regels en Kadoly-boekpinstop blijven gelden.
 
 Voor het Claude-account dat Henkjan (Henkjan 23 nov 2026: "Ik ga een account helemaal reserveren voor content en distributie") alleen inzet voor content en distributie: stockingbooks.com, lastingchange.works, Pinterest, de dagelijkse artikelen en de leerlus op organisch verkeer.
@@ -64,7 +66,11 @@ Pagina's (lib/bs.js SLUGS):
 
 Elke link naar Amazon gaat via /go/<ASIN>. Die redirect wordt geteld per boek en per bron, zonder affiliate-tag (het zijn eigen boeken, dus Henkjan verdient de royalty).
 
-### lastingchange.works (de Lasting Change Workbook-funnel)
+### stockingbooks.com/lasting-change (de Lasting Change Workbook-funnel, tot 1 dec 2026 op lastingchange.works)
+- Sinds 1 dec 2026 (Henkjan: "Stuur lastingchange.works naar LC paginan op stockingbooks. com"): alle LC-pagina's staan op https://stockingbooks.com/lasting-change en /lasting-change/<slug>, met canonical daarheen. Ook /lasting-change/go/<ASIN>, /thanks, /download en /favicon.svg (rewrites in vercel.json).
+- lastingchange.works en www.lastingchange.works sturen met een 301 per pad door: /<slug> naar /lasting-change/<slug>, / naar /lasting-change, /go/<ASIN> en /m/<code> mee, robots.txt, sitemap.xml en llms.txt naar die van stockingbooks.com, al het andere naar /lasting-change. De query blijft mee (oude download- en bedanklinks werken).
+- Sitemap, llms.txt, robots en IndexNow van stockingbooks.com dragen de LC-URL's. Pins (lib/bspin.js LCW), de distributielanding en korte links (lib/distlus.js kortVoor: lastingchange.works wordt stockingbooks.com/m/<code>) wijzen naar stockingbooks.com. Het afzenderadres john@lastingchange.works blijft (mail, geen website).
+- Telling: pagina-openingen staan in bs:tel onder site lc met pad /lasting-change/...; de oude paden (/, /guides) blijven in de historie.
 - Home: "Don't throw away another year". Met de datumkalender, een vergelijking (PDF $9 tegen paperback $19,99 en hardcover $59), FAQ en een vaste balk onderaan.
 - how-to-stick-to-new-years-resolutions
 - refund (60 dagen geld terug)
@@ -103,9 +109,9 @@ Elke link naar Amazon gaat via /go/<ASIN>. Die redirect wordt geteld per boek en
 - lib/bspin.js: Pinterest-borden, haken en het plan.
 - lib/bsmeet.js: het meetscript op elke pagina. Het bepaalt de bron uit de referrer (google, bing, chatgpt, perplexity, gemini, copilot, pinterest, social, mail, betaald, direct) en zet s=<bron> op elke /go-link.
 - lib/bsorganisch.js: dagcijfers en het Telegram-rapport.
-- fn/bs.js: het eindpunt (alle op=...; de LC-site via de host lastingchange.works of ?site=lc).
+- fn/bs.js: het eindpunt (alle op=...; de LC-site via stockingbooks.com/lasting-change of ?site=lc).
 - vercel.json:
-  - host-rewrites voor stockingbooks.com en lastingchange.works;
+  - host-rewrites voor stockingbooks.com (ook /lasting-change) en 301-redirects van lastingchange.works;
   - redirect bookstuffers.com;
   - cron /api/bs?op=dagrapport om 12:13 UTC.
 - test/bookstuffers.test.mjs: `node --test test/bookstuffers.test.mjs` moet slagen voor elke push.
@@ -235,10 +241,10 @@ Controle: 17 bestaande pagina- en rapporttests geslaagd, desktop visueel gecontr
 - PADDLE_API_KEY in Vercel (hjdk-api). Dan gaat de PDF-knop van $9 vanzelf aan.
 - De Resend-sleutel voor hjdk-api: kopers krijgen de downloadlink anders niet per mail. Kijk eerst of de LC-sleutel uit het oude project hergebruikt mag worden.
 - Google Search Console voor stockingbooks.com (TXT-record gezet op 23 nov) en lastingchange.works. Voeg daarna het serviceaccount seo-leerlus@hjdk-seo.iam.gserviceaccount.com toe als gebruiker, zodat ZICHT kan meten.
-- De coach-chatpagina op lastingchange.works live zetten (na ok).
+- De coach-chatpagina op stockingbooks.com/lasting-change live zetten (na ok).
 - LC-pins op het bord lc. Een aparte modal voor dagelijkse tips op LC ("maar eerst even de rest").
 - KDP-listings herschrijven (titels en beschrijvingen op zoekvraag) als concept. Henkjan klikt zelf op Publish.
-- IndexNow voor lastingchange.works (er is nog geen sleutelroute).
+- Search Console: de adreswijziging van lastingchange.works naar stockingbooks.com melden zodra beide eigendommen er staan (Henkjan, Change of Address). ZICHT-site lastingchange (lib/zicht.js) meet nog het oude domein; omzetten naar stockingbooks.com/lasting-change zodra GSC dat toont.
 
 ## 10. Starten in het nieuwe account
 
@@ -247,6 +253,8 @@ Plak dit als eerste bericht:
 "Lees eerst de overdracht content en distributie: https://hjdk-api-henq.vercel.app/api/bs?op=content (Vercel-tool web_fetch_vercel_url) en de repo henkjandekrijger-glitch/hjdk-api (OVERDRACHT-CONTENT.md, CLAUDE.md). Jij doet vanaf nu alleen content en distributie voor stockingbooks.com, lastingchange.works en Pinterest, met de dagelijkse leerlus uit hoofdstuk 7 en de strategie uit hoofdstuk 7b. Maak de twee geplande taken uit hoofdstuk 6 opnieuw aan in dit account. Begin met het grootste lek uit het rapport van vandaag en laat me alles eerst zien voor het live gaat."
 
 ## Logboek (nieuwste bovenaan)
+
+- 2026-12-01, oppakker taak 7dq5rl (Henkjan: "Stuur lastingchange.works naar LC paginan op stockingbooks. com"): omgekeerd t.o.v. eerst. stockingbooks.com/lasting-change is nu de LC-pagina (lib/lcfunnel.js BASE/PAD/url, canonical, og:url, JSON-LD), artikelen op /lasting-change/<slug>; lastingchange.works (ook www) geeft een 301 per pad (vercel.json redirects, tien oude host-rewrites weg). Sitemap/llms/robots/IndexNow van stockingbooks.com dragen LC; pins, distributielanding en korte links wijzen naar stockingbooks.com. Tests: node --test test/bookstuffers.test.mjs test/bsorganisch.test.mjs test/bspin-cooldown.test.mjs (30 geslaagd), router --check. Terug: deze commit terugdraaien.
 
 - 2026-11-27, oppakker taak 4qiye9 (Henkjan 27 nov, 'voer alles door': geen Engelse boekpins meer op het Kadoly-Pinterestaccount): schakelaar voor de boekenpinronde. `/api/bs?op=pinschakel&uit=1` (beschermde host) zet kv bs:pinuit; dan geeft `op=pinplan` een lege lijst met `boekpinsUit: true` en een reden. `uit=0` zet het terug, zonder `uit=` lees je alleen de stand. De ronde die pint (externe taak die `op=pinplan` leest): staat `boekpinsUit` op true, plaats dan niets op Pinterest en kies geen ander account; de boeken hebben geen eigen Pinterest-account tot Henkjan er een koppelt (dan `ACCOUNT` en `BORD` in lib/bspin.js aanpassen en de schakelaar terugzetten). Stand sinds 22 nov: 26 boekpins, 4 uitgaande kliks, 12 saves, 95 vertoningen. Lijst voor Henkjans ja op weghalen: `/api/bs?op=pinlijst`; er is niets verwijderd.
 

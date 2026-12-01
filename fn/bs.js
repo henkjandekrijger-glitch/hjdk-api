@@ -30,11 +30,12 @@ const isEcht = req => /(^|\.)stockingbooks\.com$/i.test(String(req.headers['x-fo
 const ctx = echt => ({ echt, L: s => echt ? '/' + s : '/api/bs?p=' + encodeURIComponent(s) });
 
 
-// Lasting Change-funnel (lastingchange.works, lib/lcfunnel.js). Voorbeeld buiten het domein: /api/bs?site=lc&p=<pagina> (noindex).
+// Lasting Change-funnel (stockingbooks.com/lasting-change sinds 1 dec 2026, lib/lcfunnel.js; lastingchange.works stuurt met 301 hierheen via vercel.json).
+// Voorbeeld buiten het domein: /api/bs?site=lc&p=<pagina> (noindex).
 const isLc = req => /(^|\.)lastingchange\.works$/i.test(String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0]);
 async function lcHandler(req, res, q, echt) {
   const op = q.get('op') || '', pdf = !!(await LCF.paddleSleutel(kv));
-  const c = { echt, pdf, L: s => echt ? '/' + s : '/api/bs?site=lc&p=' + encodeURIComponent(s), go: a => echt ? '/go/' + a : '/api/bs?site=lc&op=go&a=' + a };
+  const c = { echt, pdf, L: s => echt ? LCF.PAD + (s ? '/' + s : '') : '/api/bs?site=lc&p=' + encodeURIComponent(s), go: a => echt ? LCF.PAD + '/go/' + a : '/api/bs?site=lc&op=go&a=' + a };
   const noidx = echt ? '' : 'noindex, nofollow';
   // Artikelen (lib/lcfunnel.js): index lc:arts, stuk lc:art:<slug>, modus lc:art:modus
   const index = (await kv.get('lc:arts').catch(() => null)) || [];
@@ -43,7 +44,7 @@ async function lcHandler(req, res, q, echt) {
   if (op === 'lcartikel' || op === 'lclive' || op === 'lcmodus') {
     if (!beschermd(req)) return stuur(res, 403, 'application/json', '{"ok":false,"fout":"alleen via de beschermde host"}', { cache: 'no-store' });
     if (op === 'lcmodus') { const m = q.get('m') === 'direct' ? 'direct' : 'eerst-zien'; await kv.set('lc:art:modus', m); return stuur(res, 200, 'application/json', JSON.stringify({ ok: true, modus: m }), { cache: 'no-store' }); }
-    if (op === 'lclive') { const sl = q.get('slug') || '', a = await kv.get('lc:art:' + sl).catch(() => null); if (!a) return stuur(res, 404, 'application/json', '{"ok":false}', { cache: 'no-store' }); a.status = q.get('live') === '0' ? 'concept' : 'live'; await kv.set('lc:art:' + sl, a); const i = index.find(x => x.slug === sl); if (i) i.status = a.status; await kv.set('lc:arts', index); return stuur(res, 200, 'text/html; charset=utf-8', `<p style="font:18px system-ui;padding:24px">${a.status === 'live' ? 'Live gezet' : 'Teruggezet naar concept'}: <a href="${LCF.BASE}/${sl}">${LCF.BASE}/${sl}</a></p>`, { cache: 'no-store', robots: 'noindex' }); }
+    if (op === 'lclive') { const sl = q.get('slug') || '', a = await kv.get('lc:art:' + sl).catch(() => null); if (!a) return stuur(res, 404, 'application/json', '{"ok":false}', { cache: 'no-store' }); a.status = q.get('live') === '0' ? 'concept' : 'live'; await kv.set('lc:art:' + sl, a); const i = index.find(x => x.slug === sl); if (i) i.status = a.status; await kv.set('lc:arts', index); return stuur(res, 200, 'text/html; charset=utf-8', `<p style="font:18px system-ui;padding:24px">${a.status === 'live' ? 'Live gezet' : 'Teruggezet naar concept'}: <a href="${LCF.url(sl)}">${LCF.url(sl)}</a></p>`, { cache: 'no-store', robots: 'noindex' }); }
     let a = null; try { a = req.method === 'POST' ? (typeof req.body === 'object' && req.body ? req.body : JSON.parse(await new Promise(r => { let d = ''; req.on('data', x => d += x); req.on('end', () => r(d)); }))) : q.get('z') ? JSON.parse(zlib.inflateRawSync(Buffer.from(q.get('z'), 'base64url')).toString('utf8')) : JSON.parse(q.get('j') || 'null'); } catch (e) {}
     const fout = LCF.checkArtikel(a); if (fout.length) return stuur(res, 400, 'application/json', JSON.stringify({ ok: false, fout }), { cache: 'no-store' });
     const modus = (await kv.get('lc:art:modus').catch(() => null)) || 'eerst-zien';
@@ -55,7 +56,7 @@ async function lcHandler(req, res, q, echt) {
   c.waaromLive = String(await kv.get('lc:w:live').catch(() => '')) === '1';
   if (op === 'lcwaaromlive') {
     if (!beschermd(req)) return stuur(res, 403, 'application/json', '{"ok":false,"fout":"alleen via de beschermde host"}', { cache: 'no-store' });
-    { const aan = q.get('live') !== '0'; await kv.set('lc:w:live', aan ? '1' : '0'); return stuur(res, 200, 'application/json', JSON.stringify({ ok: true, live: aan, pagina: LCF.BASE + '/' + LCW.SLUG }), { cache: 'no-store' }); }
+    { const aan = q.get('live') !== '0'; await kv.set('lc:w:live', aan ? '1' : '0'); return stuur(res, 200, 'application/json', JSON.stringify({ ok: true, live: aan, pagina: LCF.url(LCW.SLUG) }), { cache: 'no-store' }); }
   }
   if (op === 'lcartikelen') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify({ modus: (await kv.get('lc:art:modus').catch(() => null)) || 'eerst-zien', artikelen: index }), { cache: 'no-store', robots: 'noindex' });
   if (op === 'robots') return stuur(res, 200, 'text/plain; charset=utf-8', echt ? LCF.ROBOTS : 'User-agent: *\nDisallow: /\n');
@@ -78,7 +79,7 @@ async function lcHandler(req, res, q, echt) {
     const txn = String(q.get('txn') || '');
     const r = await LCF.checkTransactie(kv, txn);
     if (!r.ok) return stuur(res, 200, 'text/html; charset=utf-8', LCF.bedanktPagina(c, { ok: false, reden: r.reden }), { cache: 'no-store', robots: 'noindex' });
-    const link = (echt ? LCF.BASE + '/download?' : 'https://' + (req.headers.host || HOST) + '/api/bs?site=lc&op=download&') + LCF.tekenDownload(txn);
+    const link = (echt ? LCF.url('download') + '?' : 'https://' + (req.headers.host || HOST) + '/api/bs?site=lc&op=download&') + LCF.tekenDownload(txn);
     try { const nieuw = await kv.raw(['SET', 'lc:koop:' + txn, new Date().toISOString(), 'NX', 'EX', String(400 * 86400)]); if (nieuw) { await kv.raw(['HINCRBY', 'lc:verkoop', new Date().toISOString().slice(0, 10), '1']); await LCF.mailDownload(kv, r.email, link); } } catch (e) {}
     return stuur(res, 200, 'text/html; charset=utf-8', LCF.bedanktPagina(c, { ok: true, link }), { cache: 'no-store', robots: 'noindex' });
   }
@@ -104,9 +105,9 @@ async function lcHandler(req, res, q, echt) {
 
 // IndexNow voor alle pagina's, één keer per versie (BIJGEWERKT + aantal pagina's); ook vanuit de dagelijkse cron (dagrapport), nooit in een lus.
 async function indexNow() {
-  const oud = await kv.get('bs:indexnow').catch(() => null), versie = BIJGEWERKT + '-' + SLUGS.length;
+  const oud = await kv.get('bs:indexnow').catch(() => null), versie = BIJGEWERKT + '-' + SLUGS.length + '-lc' + LCF.BIJGEWERKT;
   if (oud && oud.versie === versie) return { al: true, ...oud };
-  const urlList = SLUGS.map(s => BASE + '/' + s); let status = 0;
+  const urlList = [...SLUGS.map(s => BASE + '/' + s), ...[...LCF.SLUGS, 'guides'].map(LCF.url)]; let status = 0;
   try { const r = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host: HOST, key: INDEXNOW_KEY, keyLocation: `${BASE}/${INDEXNOW_KEY}.txt`, urlList }), signal: AbortSignal.timeout(15000) }); status = r.status; } catch (e) {}
   if (status === 200 || status === 202) await kv.set('bs:indexnow', { versie, t: new Date().toISOString(), status, n: urlList.length }).catch(() => {});
   return { status, n: urlList.length };
@@ -114,12 +115,15 @@ async function indexNow() {
 
 export default async function handler(req, res) {
   const u = new URL(req.url, 'https://' + HOST), q = u.searchParams, op = q.get('op') || '', echt = isEcht(req);
-  if ((isLc(req) || q.get('site') === 'lc') && !['go', 'tel', 'dagrapport'].includes(op)) return lcHandler(req, res, q, isLc(req));
+  if ((isLc(req) || q.get('site') === 'lc') && !['go', 'tel', 'dagrapport'].includes(op)) return lcHandler(req, res, q, isLc(req) || echt);
   const noidx = echt ? '' : 'noindex, nofollow';
   if (op === 'robots') return stuur(res, 200, 'text/plain; charset=utf-8', echt ? ROBOTS : 'User-agent: *\nDisallow: /\n');
   const nieuwLive = ((await kv.get('bs:live').catch(() => null)) || []).filter(x => NIEUW.includes(x));
-  if (op === 'sitemap') return stuur(res, 200, 'application/xml; charset=utf-8', sitemap(nieuwLive), { robots: noidx });
-  if (op === 'llms') return stuur(res, 200, 'text/plain; charset=utf-8', llms() + (nieuwLive.length ? '\n## Free Christmas extras\n' + nieuwLive.map(x => `- ${BASE}/${x}`).join('\n') + '\n' : ''), { robots: noidx });
+  // Lasting Change staat sinds 1 dec 2026 onder /lasting-change: zijn URL's (live artikelen, coach-chat als die live is) horen in deze sitemap en llms.txt
+  const lcIndex = (op === 'sitemap' || op === 'llms') ? ((await kv.get('lc:arts').catch(() => null)) || []).filter(x => x.status === 'live') : [];
+  const lcWaarom = (op === 'sitemap') && String(await kv.get('lc:w:live').catch(() => '')) === '1';
+  if (op === 'sitemap') return stuur(res, 200, 'application/xml; charset=utf-8', sitemap(nieuwLive).replace('</urlset>', LCF.lcUrlRegels(lcWaarom ? [{ slug: LCW.SLUG, datum: '2026-11-22' }, ...lcIndex] : lcIndex).join('\n') + '\n</urlset>'), { robots: noidx });
+  if (op === 'llms') return stuur(res, 200, 'text/plain; charset=utf-8', llms() + (nieuwLive.length ? '\n## Free Christmas extras\n' + nieuwLive.map(x => `- ${BASE}/${x}`).join('\n') + '\n' : '') + '\n' + LCF.llms('##') + lcIndex.map(a => `- [${a.titel}](${LCF.url(a.slug)})`).join('\n') + (lcIndex.length ? '\n' : ''), { robots: noidx });
   // Nieuwe pagina's live zetten na Henkjans ok (beschermde host): zet de slug in bs:live en meldt alleen die URL bij IndexNow.
   if (op === 'bslive') {
     if (!/-henq\.vercel\.app$/i.test(String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0])) return stuur(res, 403, 'application/json', '{"ok":false}', { cache: 'no-store' });
@@ -174,7 +178,8 @@ export default async function handler(req, res) {
     if (q.get('droog') === '1' && q.get('vorm') === 'json') {
       const gelezen = await kv.get('lc:arts').catch(() => null);
       const arts = Array.isArray(gelezen) ? gelezen : [];
-      const publiekePaden = { bs: SLUGS.map(sl => '/' + sl), lc: ['/', '/guides', '/refund', '/how-to-stick-to-new-years-resolutions', ...arts.filter(a => a.status === 'live').map(a => '/' + a.slug)] };
+      const lcPaden = ['', 'guides', 'refund', 'how-to-stick-to-new-years-resolutions', ...arts.filter(a => a.status === 'live').map(a => a.slug)];
+      const publiekePaden = { bs: SLUGS.map(sl => '/' + sl), lc: [...lcPaden.map(sl => '/' + sl), ...lcPaden.map(sl => LCF.PAD + (sl ? '/' + sl : ''))] }; // oude paden (lastingchange.works, tot 1 dec 2026) en nieuwe (/lasting-change)
       const r = await rapportData(kv, { publiekePaden });
       return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(r), { cache: 'no-store', robots: 'noindex' });
     }
@@ -280,7 +285,8 @@ export default async function handler(req, res) {
     return stuur(res, 200, 'application/json', JSON.stringify(await indexNow()), { cache: 'no-store' });
   }
   const slug = String(q.get('p') || '').replace(/^\/+|\/+$/g, '');
-  if (slug === 'lasting-change') { res.statusCode = 301; res.setHeader('Location', LC_URL); res.setHeader('Cache-Control', 'public, max-age=3600'); return res.end(); }
+  // Lasting Change op dit domein (1 dec 2026): op stockingbooks.com vangen de rewrites in vercel.json /lasting-change al af; dit is het vangnet en het voorbeeld (?p=lasting-change).
+  if (slug === 'lasting-change' || slug.startsWith('lasting-change/')) { q.set('p', slug === 'lasting-change' ? '' : slug.slice('lasting-change/'.length)); return lcHandler(req, res, q, echt); }
   let concept = false;
   if (NIEUW.includes(slug) && !nieuwLive.includes(slug)) { if (q.get('concept') !== '1') { res.statusCode = 302; res.setHeader('Location', echt ? '/' : '/api/bs?p='); res.setHeader('Cache-Control', 'no-store'); return res.end(); } concept = true; }
   const html = render(slug, ctx(echt && !concept));

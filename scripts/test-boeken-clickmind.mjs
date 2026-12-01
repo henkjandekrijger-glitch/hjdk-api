@@ -13,7 +13,7 @@ const res = () => { const h = {}; return { h, statusCode: 0, setHeader: (k, v) =
 
 // 1) domeinen
 ok(D.kortVoor('https://stockingbooks.com/white-elephant-gifts', 'bcdfg') === 'https://stockingbooks.com/m/bcdfg', 'kortVoor stockingbooks.com');
-ok(D.kortVoor('https://www.lastingchange.works/how-to-start-over', 'bcdfg') === 'https://lastingchange.works/m/bcdfg', 'kortVoor lastingchange.works (www weg)');
+ok(D.kortVoor('https://www.lastingchange.works/how-to-start-over', 'bcdfg') === 'https://stockingbooks.com/m/bcdfg', 'kortVoor lastingchange.works: korte link op stockingbooks.com (301 sinds 1 dec 2026)');
 ok(D.kortVoor('https://bookstuffers.com/x', 'bcdfg') === null, 'oud domein bookstuffers.com blijft geen doel (stuurt zelf door)');
 ok(D.kortVoor('http://stockingbooks.com/x', 'bcdfg') === null, 'alleen https');
 ok(D.kortVoor('https://curacao.day/x', 'bcdfg') === 'https://curacao.day/d/bcdfg', 'bestaande domeinen ongewijzigd (curacao.day /d/)');
@@ -36,7 +36,7 @@ const post = await kv.get('dist:r:' + m.id);
 ok(post.kliks === 2 && post.scans === 1 && post.status === 'geplaatst', 'klik: 2 mensen geteld, de bot als scan: ' + post.kliks + '/' + post.scans);
 const r4 = res(); await PL.klikAntwoord(req(), r4, 'zzzzz'); ok(r4.statusCode === 404, 'onbekende code: 404, niets geschreven');
 const lc = await D.maak({ kanaal: 'pinterest', project: 'content', doel: 'https://lastingchange.works/how-to-start-over?utm_source=pinterest&utm_content=lc1', doelsoort: 'klik' });
-ok(lc.ok && lc.link.startsWith('https://lastingchange.works/m/'), 'maak: korte link op lastingchange.works');
+ok(lc.ok && lc.link.startsWith('https://stockingbooks.com/m/'), 'maak: korte link voor LC op stockingbooks.com');
 ok(!(await D.maak({ kanaal: 'pinterest', project: 'content', doel: 'https://amazon.com/dp/B0TEST' })).ok, 'nooit direct naar Amazon');
 
 // mailtracking intact: een mailcode (12 hex + linknummer) en een korte mailcode gaan naar de mail, niet naar de post

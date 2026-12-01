@@ -957,101 +957,71 @@
       "destination": "/api/bs?op=omslag&i=:i"
     },
     {
-      "source": "/",
+      "source": "/lasting-change",
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?lastingchange\\.works"
+          "value": "(www\\.)?stockingbooks\\.com"
         }
       ],
       "destination": "/api/bs?site=lc&p="
     },
     {
-      "source": "/robots.txt",
+      "source": "/lasting-change/",
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?lastingchange\\.works"
+          "value": "(www\\.)?stockingbooks\\.com"
         }
       ],
-      "destination": "/api/bs?site=lc&op=robots"
+      "destination": "/api/bs?site=lc&p="
     },
     {
-      "source": "/sitemap.xml",
+      "source": "/lasting-change/favicon.svg",
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?lastingchange\\.works"
-        }
-      ],
-      "destination": "/api/bs?site=lc&op=sitemap"
-    },
-    {
-      "source": "/llms.txt",
-      "has": [
-        {
-          "type": "host",
-          "value": "(www\\.)?lastingchange\\.works"
-        }
-      ],
-      "destination": "/api/bs?site=lc&op=llms"
-    },
-    {
-      "source": "/favicon.svg",
-      "has": [
-        {
-          "type": "host",
-          "value": "(www\\.)?lastingchange\\.works"
+          "value": "(www\\.)?stockingbooks\\.com"
         }
       ],
       "destination": "/api/bs?site=lc&op=fav"
     },
     {
-      "source": "/favicon.ico",
+      "source": "/lasting-change/go/:a([A-Za-z0-9]{10})",
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?lastingchange\\.works"
-        }
-      ],
-      "destination": "/api/bs?site=lc&op=fav"
-    },
-    {
-      "source": "/go/:a([A-Za-z0-9]{10})",
-      "has": [
-        {
-          "type": "host",
-          "value": "(www\\.)?lastingchange\\.works"
+          "value": "(www\\.)?stockingbooks\\.com"
         }
       ],
       "destination": "/api/bs?site=lc&op=go&a=:a"
     },
     {
-      "source": "/thanks",
+      "source": "/lasting-change/thanks",
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?lastingchange\\.works"
+          "value": "(www\\.)?stockingbooks\\.com"
         }
       ],
       "destination": "/api/bs?site=lc&op=thanks"
     },
     {
-      "source": "/download",
+      "source": "/lasting-change/download",
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?lastingchange\\.works"
+          "value": "(www\\.)?stockingbooks\\.com"
         }
       ],
       "destination": "/api/bs?site=lc&op=download"
     },
     {
-      "source": "/:p([a-z0-9-]+)",
+      "source": "/lasting-change/:p([a-z0-9-]+)",
       "has": [
         {
           "type": "host",
-          "value": "(www\\.)?lastingchange\\.works"
+          "value": "(www\\.)?stockingbooks\\.com"
         }
       ],
       "destination": "/api/bs?site=lc&p=:p"
@@ -3267,6 +3237,116 @@
     }
   },
   "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lastingchange\\.works"
+        }
+      ],
+      "destination": "https://stockingbooks.com/lasting-change",
+      "statusCode": 301
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lastingchange\\.works"
+        }
+      ],
+      "destination": "https://stockingbooks.com/robots.txt",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lastingchange\\.works"
+        }
+      ],
+      "destination": "https://stockingbooks.com/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/llms.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lastingchange\\.works"
+        }
+      ],
+      "destination": "https://stockingbooks.com/llms.txt",
+      "statusCode": 301
+    },
+    {
+      "source": "/favicon.svg",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lastingchange\\.works"
+        }
+      ],
+      "destination": "https://stockingbooks.com/lasting-change/favicon.svg",
+      "statusCode": 301
+    },
+    {
+      "source": "/favicon.ico",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lastingchange\\.works"
+        }
+      ],
+      "destination": "https://stockingbooks.com/lasting-change/favicon.svg",
+      "statusCode": 301
+    },
+    {
+      "source": "/go/:a([A-Za-z0-9]{10})",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lastingchange\\.works"
+        }
+      ],
+      "destination": "https://stockingbooks.com/lasting-change/go/:a",
+      "statusCode": 301
+    },
+    {
+      "source": "/m/:code",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lastingchange\\.works"
+        }
+      ],
+      "destination": "https://stockingbooks.com/m/:code",
+      "statusCode": 301
+    },
+    {
+      "source": "/:p([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lastingchange\\.works"
+        }
+      ],
+      "destination": "https://stockingbooks.com/lasting-change/:p",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?lastingchange\\.works"
+        }
+      ],
+      "destination": "https://stockingbooks.com/lasting-change",
+      "statusCode": 301
+    },
     {"source":"/news","has":[{"type":"host","value":"hnkjn.me"}],"destination":"https://hjdk-api-henq.vercel.app/news","permanent":false},
     {
       "source": "/",
