@@ -375,6 +375,7 @@ export default async function handler(req, res) {
     }
     if (op === 'mailontvang') { if (!beschermd(host)) return res.status(404).send('Niet gevonden'); return res.status(200).json(await POST.ontvangAan('https://wearemany.now/api/wam?op=mailin')); }
     // WhatsApp-koppeling (repo whatsappp-mcp, src/wam.js): aanmelden, binnenkomende berichten, wachtrij ophalen. Alles met de sleutel van de koppeling.
+    if (op === 'vkuit') { if (req.method !== 'POST') return res.status(405).end(); const VK = await import('../lib/vraagkadoly.js'); const r = await VK.uit(leesBody(req) || {}); return res.status(r.fout === 'sleutel' ? 401 : 200).json(r); } // 1 dec 2026: seintjes van Vraag Kadoly voor de WhatsApp-koppeling (whatsappp-mcp src/seintje.js)
     if (op === 'wareg' || op === 'wain' || op === 'wauit' || op === 'wakoppel' || op === 'wanr') {
       if (req.method !== 'POST') return res.status(405).end(); const b = leesBody(req) || {};
       const r = W.wamSchoon(op === 'wareg' ? await W.waReg(b) : op === 'wain' ? await W.waIn(b) : op === 'wakoppel' ? await W.waKoppel(b) : op === 'wanr' ? await W.waNr(b) : await W.waUit(b));

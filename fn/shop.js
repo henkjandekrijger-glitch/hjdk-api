@@ -1406,6 +1406,15 @@ export default async function handler(req, res) {
       res.setHeader('cache-control', 's-maxage=1800'); res.setHeader('access-control-allow-origin', '*');
       if (url.searchParams.get('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(checkTekst(r, Number(url.searchParams.get('max')) || 40)); }
       return res.status(200).json(Object.assign({ ok: true, at: new Date().toISOString(), uitleg: 'voorstel = nieuwe titel (null = titel blijft); uitvoering = twee materialen zonder keuze, eerst bij de leverancier bevestigen; categorie = voorgestelde categorie' }, r)); }
+    if (op === 'vk' || op === 'vkrapport') { // 1 dec 2026: Vraag Kadoly (lib/vraagkadoly.js). vk: de winkel meldt gebeurtenissen en seintjes (POST, X-Lus-Key = SHOP_FEED_KEY, TAAK Q). vkrapport: dagrapport op de beschermde host
+      const VK = await import('../lib/vraagkadoly.js'); res.setHeader('cache-control', 'no-store'); res.setHeader('x-robots-tag', 'noindex');
+      const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0];
+      if (op === 'vkrapport') { if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden'); const d = String(url.searchParams.get('dag') || ''); const u = await VK.rapport(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined);
+        if (url.searchParams.get('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(VK.rapportTekst(u) + '\n'); } return res.status(200).json(u); }
+      const sk = String(req.headers['x-lus-key'] || req.headers['x-shop-sleutel'] || ''), s0 = await geheim();
+      if (req.method !== 'POST' || !((process.env.SHOP_FEED_KEY && sk === process.env.SHOP_FEED_KEY) || (s0 && sk === s0))) return res.status(404).send('Niet gevonden');
+      let b = {}; try { b = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {}); } catch (e) { return res.status(400).json({ ok: false, fout: 'geen geldige JSON' }); }
+      return res.status(200).json(await VK.ontvang(b)); }
     if (op === 'win') return await winAanmeld(req, res);
     if (op === 'winmee') { // 27 nov 2026: één tik uit de uitslagmail zet het lot voor de volgende zondag klaar; de pagina bevestigt via een POST (linkscanners in mailprogramma's doen geen POST)
       res.setHeader('cache-control', 'no-store'); res.setHeader('x-robots-tag', 'noindex');
