@@ -28,13 +28,20 @@ jobs:
         run: |
           git config user.name "hnkjn-oppakker"
           git config user.email "oppakker@users.noreply.github.com"
+      # De Claude-sleutel komt soms met een regelafbreking uit de terminal (gekopieerd uit een smal venster); haal witruimte weg.
+      - name: Claude-sleutel opschonen
+        env:
+          T: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          S=$(printf '%s' "$T" | tr -d '\r\n\t ')
+          echo "::add-mask::$S"
+          echo "CC_TOKEN=$S" >> "$GITHUB_ENV"
       - uses: anthropics/claude-code-action@v1
         env:
           VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
         with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_code_oauth_token: ${{ env.CC_TOKEN }}
           claude_args: "--allowedTools Bash,Read,Edit,Write,Glob,Grep --max-turns 120"
-          show_full_output: true
           prompt: |
             Je bent de oppakker van Henkjans dashboard hnkjn.me, account claude-1, gestart door GitHub zodra Henkjan een bericht stuurde (taak ${{ github.event.client_payload.taak }}, project ${{ github.event.client_payload.project }}).
             Elke aanroep van de beschermde host doe je met curl en de header "x-vercel-protection-bypass: $VERCEL_BYPASS" (lees de variabele uit de omgeving; zet de waarde nooit in tekst, bestanden, commits of meldingen).
