@@ -1,0 +1,147 @@
+{
+  "uitleg": "Kanalenkaart (Henkjan 1 dec 2026: \"alle kanalen voor alle projecten inrichten en testen betaald en niet betaald, en de totale distributie lerend maken\"). Per project per kanaal de basis: account (ingericht, met handle), geen (account ontbreekt en is zinvol), nee (niet zinvol, met reden), blok (geblokkeerd, met reden) of elders (gemeten door een eigen ronde buiten het paspoort). De status op de kaart komt uit de meting: een stuk dat in 14 dagen geplaatst en gemeten is (paspoortgeheugen) = werkt. De dagelijkse distributie-ronde werkt dit bestand bij als een account erbij komt of wegvalt (commit alleen bij verandering).",
+  "bijgewerkt": "2026-12-01",
+  "bron": "Zernio accounts_list en accounts_get_all_accounts_health 1 dec 2026 15:40 UTC; paspoortgeheugen /api/mm/dashboard?vorm=distributie; campagnestand /api/mm/dashboard?vorm=tekst&project=campagnes; memory Google Ads (werkt weer sinds 24 nov), Microsoft Ads (geschorst okt), Meta (geblokkeerd), TikTok Ads Kadoly (gepauzeerd).",
+  "standaard": {
+    "propeller": ["account", "gedeeld PropellerAds-account"],
+    "mondiad": ["account", "gedeeld Mondiad-account"],
+    "mgid": ["account", "gedeeld MGID-account"],
+    "richads": ["account", "gedeeld RichAds-account"],
+    "gads": ["account", "Google Ads-account (werkt weer sinds 24 nov 2026)"],
+    "bing": ["blok", "Microsoft Ads geschorst sinds oktober 2026; bezwaar met bedrijfsverificatie"],
+    "meta": ["blok", "Meta-advertenties geblokkeerd; herbeoordeling loopt"],
+    "tiktok-ads": ["nee", "Alleen Kadoly heeft een TikTok Ads-account; eerst organisch bewijs"],
+    "pinterest-ads": ["nee", "Alleen kadolyshop heeft Pinterest Ads; eerst organisch bewijs"],
+    "amazon-ads": ["nee", "Alleen voor eigen KDP-boeken"],
+    "*": ["nee", "Geen doelgroep van dit project op dit kanaal"]
+  },
+  "projecten": {
+    "kadoly": {
+      "site": ["account", "gids.kadoly.com"], "mail": ["blok", "Spaarpot-mail staat uit tot Henkjans woord"],
+      "youtube": ["account", "kadolyshop"], "tiktok": ["account", "kadoly.com"], "instagram": ["account", "kadoly.shop"], "facebook": ["account", "Kadoly"], "pinterest": ["account", "kadolyshop"],
+      "threads": ["geen", "Threads via Instagram kadoly.shop (één tik in de Threads-app)"], "whatsapp": ["geen", "WhatsApp-kanaal Kadoly"],
+      "propeller": ["blok", "Geen Kadoly-advertenties tot betalen werkt (Henkjan 1 dec 2026)"], "mondiad": ["blok", "Geen Kadoly-advertenties tot betalen werkt"], "mgid": ["blok", "Geen Kadoly-advertenties tot betalen werkt"], "richads": ["blok", "Geen Kadoly-advertenties tot betalen werkt"],
+      "gads": ["blok", "Geen Kadoly-advertenties tot betalen werkt"], "meta": ["blok", "Meta geblokkeerd en geen Kadoly-advertenties tot betalen werkt"],
+      "tiktok-ads": ["blok", "Account Kadoly NL gepauzeerd tot betalen werkt"], "pinterest-ads": ["blok", "kadolyshop gekoppeld in Zernio; uit tot betalen werkt"]
+    },
+    "nexy": {
+      "site": ["account", "nexy.now en nexy.help"], "mail": ["nee", "Nexy werkt in WhatsApp en Telegram, geen mailinglijst"],
+      "youtube": ["account", "nexynow"], "tiktok": ["account", "nexynow"], "instagram": ["account", "nexy.works"], "facebook": ["account", "Nexy"], "pinterest": ["account", "nexyapp"],
+      "linkedin": ["account", "Nexy Works (bedrijfspagina)"], "x": ["account", "NexyWorks"], "threads": ["account", "eigen postmotor (clickmind-distribution)"], "bluesky": ["account", "nexyapp.bsky.social"], "telegram": ["account", "nexyworks"],
+      "whatsapp": ["geen", "WhatsApp-kanaal Nexy: koppeling met QR open sinds 26 nov"], "forums": ["nee", "Zelfpromotie wordt verwijderd; alleen echte antwoorden via de distributielus"]
+    },
+    "tk": {
+      "site": ["account", "taniakross.media"], "mail": ["account", "Mailmind tk-mailchimp"],
+      "facebook": ["geen", "Pagina van Tania bestaat, maar hangt niet aan Zernio-profiel Tania Kross"], "instagram": ["geen", "Instagram van Tania bestaat, maar hangt niet aan Zernio-profiel Tania Kross"],
+      "whatsapp": ["geen", "WhatsApp-kanaal Tania Kross"],
+      "meta": ["blok", "Henkjans Meta geblokkeerd; route via Tania's eigen advertentieaccount"]
+    },
+    "kdp": {
+      "amazon-ads": ["elders", "KDP-ronde A en B (eigen 40%-regel, Oversight)"], "site": ["account", "stockingbooks.com"], "youtube": ["account", "henkjandekrijger (KDP-video's)"], "mail": ["account", "Mailmind kdp-review"],
+      "pinterest": ["blok", "Boekpins lopen via project content; Kadoly-boekpinstop blijft"],
+      "propeller": ["nee", "Amazon-landing: uitkomstpoort dicht (522.266 kliks zonder uitkomst); ads via Amazon Ads"], "mondiad": ["nee", "Amazon-landing, poort dicht; ads via Amazon Ads"], "mgid": ["nee", "Amazon-landing, poort dicht; ads via Amazon Ads"], "richads": ["nee", "Amazon-landing, poort dicht; ads via Amazon Ads"], "gads": ["nee", "Amazon-landing; ads via Amazon Ads"]
+    },
+    "curacao": {
+      "site": ["account", "curacao.day"], "mail": ["account", "ochtendmail (todayin)"], "facebook": ["account", "A Curaçao day"], "youtube": ["account", "curacaoday"],
+      "instagram": ["blok", "curacao.day: token door Meta ingetrokken sinds 25 nov; opnieuw koppelen in Zernio (1 minuut)"],
+      "tiktok": ["geen", "TikTok @curacao.day"], "pinterest": ["geen", "Pinterest curacaoday"], "whatsapp": ["geen", "WhatsApp-kanaal A Curaçao Day"],
+      "forums": ["account", "Tripadvisor-antwoorden via de distributielus"], "x": ["nee", "Toeristen zoeken op TikTok, Instagram en Pinterest, niet op X"]
+    },
+    "wam": {
+      "site": ["account", "wearemany.now"], "mail": ["account", "Mailmind wam-volg en wam-week"], "youtube": ["account", "wearemanynow"],
+      "x": ["geen", "X @wearemanynow (webcare van bedrijven zit op X)"], "facebook": ["geen", "Facebookpagina We Are Many"], "whatsapp": ["geen", "WhatsApp-kanaal We Are Many (volgers = de outcome)"], "tiktok": ["geen", "TikTok @wearemany.now"]
+    },
+    "youandai": {
+      "site": ["account", "youandai.now"], "mail": ["account", "nieuwsbrief (todayin)"], "youtube": ["account", "youandai-now"],
+      "linkedin": ["geen", "LinkedIn-bedrijfspagina You and AI"], "x": ["geen", "X @youandainow"], "bluesky": ["geen", "Bluesky youandai.now (eigen domein als handle)"],
+      "threads": ["nee", "Vraagt een Instagram-account; eerst LinkedIn, X en Bluesky"]
+    },
+    "keuzehulpen": {
+      "site": ["account", "keuzehulp.best, whichtobuy.best, kaufberater.best"], "pinterest": ["geen", "Pinterest keuzehulpbest (pinconcepten liggen klaar in lib/social-keuzehulpen.js)"]
+    },
+    "chirurgie": {
+      "site": ["account", "whichtobuy.best/surgery"], "pinterest": ["geen", "Bord Chirurgie op het keuzehulp-Pinterestaccount (zelfde login)"],
+      "forums": ["nee", "Medische zelfpromotie op Reddit wordt verwijderd"],
+      "propeller": ["nee", "Medische ingreep: eerst organisch bewijs; push trekt verkeerde klikkers"], "mondiad": ["nee", "Medische ingreep: eerst organisch bewijs"], "mgid": ["nee", "Medische ingreep: eerst organisch bewijs"], "richads": ["nee", "Medische ingreep: eerst organisch bewijs"],
+      "gads": ["nee", "Google eist certificering voor cosmetische chirurgie"]
+    },
+    "content": {
+      "site": ["account", "lastingchange.works en stockingbooks.com"], "pinterest": ["account", "kadolyshop, bord Boeken (bspin)"],
+      "youtube": ["blok", "Lasting Change-kanaal: akkoord op de YouTube-voorwaarden door Henkjan nodig"]
+    },
+    "mylevel": {
+      "site": ["account", "mylevel.today"], "youtube": ["account", "myleveltoday"], "tiktok": ["geen", "TikTok @mylevel.today (zelfde Shorts)"], "instagram": ["geen", "Instagram mylevel.today (zelfde Shorts als Reels)"]
+    },
+    "sealed": {
+      "site": ["account", "sealedintent.com"], "linkedin": ["geen", "LinkedIn-bedrijfspagina MyWay"], "x": ["geen", "X @sealedintent"]
+    },
+    "sharedby": {
+      "site": ["account", "sharedby.ai"], "x": ["geen", "X @sharedbyai"], "linkedin": ["geen", "LinkedIn-bedrijfspagina SharedBy"], "bluesky": ["geen", "Bluesky sharedby.ai (eigen domein als handle)"]
+    },
+    "goonfree": {
+      "site": ["account", "goonfree.app"], "forums": ["geen", "Reddit u/goonfree_app voor echte antwoorden (nooit NoFap-merk)"], "x": ["geen", "X @goonfreeapp"],
+      "tiktok": ["nee", "18+-thema valt onder het TikTok-beleid"], "instagram": ["nee", "18+-thema valt onder het Meta-beleid"],
+      "propeller": ["blok", "App 2.0 nog niet in de store"], "mondiad": ["blok", "App 2.0 nog niet in de store"], "mgid": ["blok", "App 2.0 nog niet in de store"], "richads": ["blok", "App 2.0 nog niet in de store"], "gads": ["blok", "App 2.0 nog niet in de store"]
+    }
+  },
+  "nieuw": [
+    { "id": "cur-ig", "project": "curacao", "kanaal": "instagram", "actie": "koppelen", "handle": "curacao.day", "minuten": 1, "zernio": "Default", "stappen": "Zernio, account curacao.day, Reconnect, inloggen met Facebook, pagina A Curaçao day kiezen." },
+    { "id": "nexy-wa", "project": "nexy", "kanaal": "whatsapp", "actie": "koppelen", "handle": "WhatsApp-kanaal Nexy", "minuten": 2, "stappen": "Scan de QR van de WhatsApp-MCP met de telefoon die het kanaal beheert (open sinds 26 nov)." },
+    { "id": "lc-yt", "project": "content", "kanaal": "youtube", "actie": "akkoord", "handle": "Lasting Change", "minuten": 2, "stappen": "YouTube Studio van het kanaal Lasting Change, voorwaarden accepteren, daarna in Zernio koppelen (Connect YouTube)." },
+    { "id": "tk-fb", "project": "tk", "kanaal": "facebook", "actie": "koppelen", "handle": "pagina Tania Kross", "minuten": 3, "zernio": "Tania Kross", "stappen": "Zernio, profiel Tania Kross, Connect Facebook, inloggen met een account dat admin is van Tania's pagina, pagina kiezen. Daarna Connect Instagram (inloggen via Facebook)." },
+    { "id": "wam-fb", "project": "wam", "kanaal": "facebook", "actie": "maken", "handle": "We Are Many", "naam": "We Are Many", "bio": "Samen sta je sterker tegen bedrijven die niet luisteren. Tel mee, volg het dossier, stuur door.", "link": "https://wearemany.now/?utm_source=facebook&utm_medium=social&utm_campaign=dist-wam&utm_content=bio", "beeld": "WAM-teken (rood blok van stippen) uit lib/wam-punch.js", "minuten": 4, "zernio": "We Are Many", "stappen": "facebook.com/pages/create, categorie Community, naam We Are Many, bio en link hierboven, beeld. Daarna Zernio profiel We Are Many, Connect Facebook." },
+    { "id": "wam-x", "project": "wam", "kanaal": "x", "actie": "maken", "handle": "@wearemanynow", "naam": "We Are Many", "bio": "Klachten bundelen per bedrijf tot ze luisteren. Tel mee en volg je dossier.", "link": "https://wearemany.now/?utm_source=x&utm_medium=social&utm_campaign=dist-wam&utm_content=bio", "beeld": "WAM-teken", "minuten": 4, "zernio": "We Are Many", "stappen": "x.com/i/flow/signup met een eigen e-mailadres, handle @wearemanynow, bio, link, beeld. Daarna Zernio profiel We Are Many, Connect X." },
+    { "id": "wam-wa", "project": "wam", "kanaal": "whatsapp", "actie": "maken", "handle": "WhatsApp-kanaal We Are Many", "naam": "We Are Many", "bio": "Elke week wat er bewoog in de dossiers. Samen niet machteloos.", "link": "https://wearemany.now/?utm_source=whatsapp&utm_medium=social&utm_campaign=dist-wam&utm_content=bio", "minuten": 2, "stappen": "WhatsApp, Updates, plus, Kanaal maken, naam en beschrijving hierboven, link in de beschrijving. Deel de kanaallink in de stand of hier." },
+    { "id": "wam-tt", "project": "wam", "kanaal": "tiktok", "actie": "maken", "handle": "@wearemany.now", "naam": "We Are Many", "bio": "Samen tegen bedrijven die niet luisteren. Tel mee.", "link": "https://wearemany.now/?utm_source=tiktok&utm_medium=social&utm_campaign=dist-wam&utm_content=bio", "minuten": 4, "zernio": "We Are Many", "stappen": "TikTok-app, nieuw account met e-mail, handle @wearemany.now, bio en link. Daarna Zernio, Connect TikTok." },
+    { "id": "cur-tt", "project": "curacao", "kanaal": "tiktok", "actie": "maken", "handle": "@curacao.day", "naam": "A Curaçao Day", "bio": "Elke dag het beste van Curaçao: stranden, eten, wat er open is.", "link": "https://curacao.day/?utm_source=tiktok&utm_medium=social&utm_campaign=dist-curacao&utm_content=bio", "beeld": "zelfde beeld als YouTube curacaoday", "minuten": 4, "zernio": "Default", "stappen": "TikTok-app, nieuw account met e-mail, handle @curacao.day, bio en link. Daarna Zernio, Connect TikTok." },
+    { "id": "cur-pin", "project": "curacao", "kanaal": "pinterest", "actie": "maken", "handle": "curacaoday", "naam": "A Curaçao Day", "bio": "Gidsen voor Curaçao: stranden, restaurants, tours en wat nu open is.", "link": "https://curacao.day/?utm_source=pinterest&utm_medium=social&utm_campaign=dist-curacao&utm_content=bio", "minuten": 3, "zernio": "Default", "stappen": "pinterest.com/business/create, naam en bio, site curacao.day claimen (meta-tag zet de ronde). Daarna Zernio, Connect Pinterest." },
+    { "id": "cur-wa", "project": "curacao", "kanaal": "whatsapp", "actie": "maken", "handle": "WhatsApp-kanaal A Curaçao Day", "naam": "A Curaçao Day", "bio": "Elke ochtend wat er vandaag op Curaçao te doen is.", "link": "https://curacao.day/?utm_source=whatsapp&utm_medium=social&utm_campaign=dist-curacao&utm_content=bio", "minuten": 2, "stappen": "WhatsApp, Updates, plus, Kanaal maken, naam en beschrijving hierboven." },
+    { "id": "yai-li", "project": "youandai", "kanaal": "linkedin", "actie": "maken", "handle": "You and AI", "naam": "You and AI", "bio": "Dagelijks nieuws, onderzoek en ideeën over AI, in gewone taal.", "link": "https://youandai.now/?utm_source=linkedin&utm_medium=social&utm_campaign=dist-youandai&utm_content=bio", "minuten": 3, "zernio": "You and AI.", "stappen": "linkedin.com/company/setup/new, pagina You and AI (Henkjan is alleen beheerder; er wordt niets op zijn persoonlijke profiel geplaatst). Daarna Zernio, Connect LinkedIn, pagina kiezen." },
+    { "id": "yai-x", "project": "youandai", "kanaal": "x", "actie": "maken", "handle": "@youandainow", "naam": "You and AI", "bio": "Elke dag wat er in AI gebeurt en wat het voor jou betekent.", "link": "https://youandai.now/?utm_source=x&utm_medium=social&utm_campaign=dist-youandai&utm_content=bio", "minuten": 4, "zernio": "You and AI.", "stappen": "x.com/i/flow/signup, handle @youandainow, bio, link. Daarna Zernio, Connect X." },
+    { "id": "yai-bs", "project": "youandai", "kanaal": "bluesky", "actie": "maken", "handle": "youandai.now", "naam": "You and AI", "bio": "Dagelijks AI-nieuws en onderzoek, zonder hype.", "link": "https://youandai.now/?utm_source=bluesky&utm_medium=social&utm_campaign=dist-youandai&utm_content=bio", "minuten": 3, "zernio": "You and AI.", "stappen": "bsky.app, account maken met e-mail; domein als handle zet de ronde (DNS-record). Daarna Zernio, Connect Bluesky met een app-wachtwoord (Henkjan typt het zelf in Zernio)." },
+    { "id": "kz-pin", "project": "keuzehulpen", "kanaal": "pinterest", "actie": "maken", "handle": "keuzehulpbest", "naam": "Keuzehulp", "bio": "Welke past bij jou? Keuzehulpen voor huis, keuken en meer.", "link": "https://keuzehulp.best/?utm_source=pinterest&utm_medium=social&utm_campaign=dist-keuzehulpen&utm_content=bio", "minuten": 3, "zernio": "Keuzehulpen", "stappen": "pinterest.com/business/create, naam Keuzehulp, borden per categorie plus Chirurgie, site claimen (meta-tag zet de ronde). Daarna Zernio profiel Keuzehulpen, Connect Pinterest." },
+    { "id": "ml-tt", "project": "mylevel", "kanaal": "tiktok", "actie": "maken", "handle": "@mylevel.today", "naam": "MyLevel", "bio": "Elke dag 2 oefenvragen. Haal je examen in één keer.", "link": "https://mylevel.today/?utm_source=tiktok&utm_medium=social&utm_campaign=dist-mylevel&utm_content=bio", "minuten": 4, "zernio": "MyLevel", "stappen": "TikTok-app, nieuw account, handle @mylevel.today, bio en link. Daarna Zernio profiel MyLevel, Connect TikTok." },
+    { "id": "ml-ig", "project": "mylevel", "kanaal": "instagram", "actie": "maken", "handle": "mylevel.today", "naam": "MyLevel", "bio": "2 oefenvragen per dag voor je examen.", "link": "https://mylevel.today/?utm_source=instagram&utm_medium=social&utm_campaign=dist-mylevel&utm_content=bio", "minuten": 4, "zernio": "MyLevel", "stappen": "Instagram-app, nieuw zakelijk account mylevel.today. Daarna Zernio, Connect Instagram (Instagram-login)." },
+    { "id": "si-li", "project": "sealed", "kanaal": "linkedin", "actie": "maken", "handle": "MyWay", "naam": "MyWay", "bio": "Verkoop je bedrijf op jouw manier: kopers vinden jou, jij blijft anoniem tot je wilt.", "link": "https://sealedintent.com/?utm_source=linkedin&utm_medium=social&utm_campaign=dist-sealed&utm_content=bio", "minuten": 3, "zernio": "MyWay", "stappen": "linkedin.com/company/setup/new, pagina MyWay. Daarna Zernio profiel MyWay, Connect LinkedIn, pagina kiezen." },
+    { "id": "si-x", "project": "sealed", "kanaal": "x", "actie": "maken", "handle": "@sealedintent", "naam": "MyWay", "bio": "Bedrijf verkopen zonder makelaar. Kopers melden zich, jij kiest.", "link": "https://sealedintent.com/?utm_source=x&utm_medium=social&utm_campaign=dist-sealed&utm_content=bio", "minuten": 4, "zernio": "MyWay", "stappen": "x.com/i/flow/signup, handle @sealedintent. Daarna Zernio profiel MyWay, Connect X." },
+    { "id": "sb-x", "project": "sharedby", "kanaal": "x", "actie": "maken", "handle": "@sharedbyai", "naam": "SharedBy", "bio": "Post en deel wat je echt meemaakte, samen met AI.", "link": "https://sharedby.ai/?utm_source=x&utm_medium=social&utm_campaign=dist-sharedby&utm_content=bio", "minuten": 4, "zernio": "SharedBy", "stappen": "x.com/i/flow/signup, handle @sharedbyai. Daarna Zernio profiel SharedBy, Connect X." },
+    { "id": "sb-li", "project": "sharedby", "kanaal": "linkedin", "actie": "maken", "handle": "SharedBy", "naam": "SharedBy", "bio": "Delen wat je weet, met AI als redacteur.", "link": "https://sharedby.ai/?utm_source=linkedin&utm_medium=social&utm_campaign=dist-sharedby&utm_content=bio", "minuten": 3, "zernio": "SharedBy", "stappen": "linkedin.com/company/setup/new, pagina SharedBy. Daarna Zernio profiel SharedBy, Connect LinkedIn." },
+    { "id": "sb-bs", "project": "sharedby", "kanaal": "bluesky", "actie": "maken", "handle": "sharedby.ai", "naam": "SharedBy", "bio": "Delen wat je weet, met AI als redacteur.", "link": "https://sharedby.ai/?utm_source=bluesky&utm_medium=social&utm_campaign=dist-sharedby&utm_content=bio", "minuten": 3, "zernio": "SharedBy", "stappen": "bsky.app, account met e-mail; domein als handle zet de ronde. Daarna Zernio profiel SharedBy, Connect Bluesky met app-wachtwoord (Henkjan typt het zelf)." },
+    { "id": "gf-rd", "project": "goonfree", "kanaal": "forums", "actie": "maken", "handle": "u/goonfree_app", "naam": "GoonFree", "bio": "Maker van GoonFree, de 18+-app om te stoppen. Ik beantwoord vragen, geen reclame.", "link": "https://goonfree.app/?utm_source=reddit&utm_medium=social&utm_campaign=dist-goonfree&utm_content=bio", "minuten": 3, "zernio": "GoonFree", "stappen": "reddit.com/register, gebruikersnaam goonfree_app. Daarna Zernio profiel GoonFree, Connect Reddit." },
+    { "id": "gf-x", "project": "goonfree", "kanaal": "x", "actie": "maken", "handle": "@goonfreeapp", "naam": "GoonFree", "bio": "Stoppen zonder schaamte. 18+.", "link": "https://goonfree.app/?utm_source=x&utm_medium=social&utm_campaign=dist-goonfree&utm_content=bio", "minuten": 4, "zernio": "GoonFree", "stappen": "x.com/i/flow/signup, handle @goonfreeapp, account als 18+ markeren. Daarna Zernio profiel GoonFree, Connect X." },
+    { "id": "kad-wa", "project": "kadoly", "kanaal": "whatsapp", "actie": "maken", "handle": "WhatsApp-kanaal Kadoly", "naam": "Kadoly", "bio": "Elke week een cadeau-idee dat echt aankomt.", "link": "https://gids.kadoly.com/?utm_source=whatsapp&utm_medium=social&utm_campaign=dist-kadoly&utm_content=bio", "minuten": 2, "stappen": "WhatsApp, Updates, plus, Kanaal maken, naam en beschrijving hierboven." },
+    { "id": "kad-th", "project": "kadoly", "kanaal": "threads", "actie": "maken", "handle": "kadoly.shop", "naam": "Kadoly", "bio": "Cadeau-ideeën die echt aankomen.", "link": "https://gids.kadoly.com/?utm_source=threads&utm_medium=social&utm_campaign=dist-kadoly&utm_content=bio", "minuten": 1, "zernio": "Kadoly", "stappen": "Threads-app, inloggen met Instagram kadoly.shop, profiel overnemen. Daarna Zernio profiel Kadoly, Connect Threads." },
+    { "id": "tk-wa", "project": "tk", "kanaal": "whatsapp", "actie": "maken", "handle": "WhatsApp-kanaal Tania Kross", "naam": "Tania Kross", "bio": "Muziek als medicijn: elke week een stuk en een lied.", "link": "https://taniakross.media/?utm_source=whatsapp&utm_medium=social&utm_campaign=dist-tk&utm_content=bio", "minuten": 2, "stappen": "Met Tania: WhatsApp, Updates, plus, Kanaal maken op haar telefoon." }
+  ],
+  "voorspellingen": {
+    "kanaal": {
+      "kadoly": { "waarde": 0, "laag": 0, "hoog": 1, "kanalen": ["whatsapp", "threads"] },
+      "nexy": { "waarde": 0.3, "laag": 0, "hoog": 2, "kanalen": ["whatsapp"] },
+      "tk": { "waarde": 5, "laag": 0, "hoog": 20, "kanalen": ["facebook", "instagram", "whatsapp"] },
+      "curacao": { "waarde": 15, "laag": 0, "hoog": 60, "kanalen": ["instagram", "tiktok", "pinterest"] },
+      "wam": { "waarde": 8, "laag": 0, "hoog": 30, "kanalen": ["whatsapp", "x", "facebook"] },
+      "youandai": { "waarde": 3, "laag": 0, "hoog": 10, "kanalen": ["linkedin", "x", "bluesky"] },
+      "keuzehulpen": { "waarde": 0.02, "laag": 0, "hoog": 0.2, "kanalen": ["pinterest"] },
+      "chirurgie": { "waarde": 0.3, "laag": 0, "hoog": 2, "kanalen": ["pinterest"] },
+      "content": { "waarde": 1, "laag": 0, "hoog": 5, "kanalen": ["youtube"] },
+      "mylevel": { "waarde": 0.05, "laag": 0, "hoog": 1, "kanalen": ["tiktok", "instagram"] },
+      "sealed": { "waarde": 0.3, "laag": 0, "hoog": 2, "kanalen": ["linkedin", "x"] },
+      "sharedby": { "waarde": 2, "laag": 0, "hoog": 8, "kanalen": ["x", "linkedin", "bluesky"] },
+      "goonfree": { "waarde": 0.5, "laag": 0, "hoog": 3, "kanalen": ["forums", "x"] }
+    },
+    "leert": {
+      "kadoly": { "waarde": 0.2, "laag": 0, "hoog": 1 }, "nexy": { "waarde": 0.5, "laag": 0, "hoog": 3 }, "tk": { "waarde": 3, "laag": 0, "hoog": 15 },
+      "kdp": { "waarde": 20, "laag": 0, "hoog": 200 }, "curacao": { "waarde": 10, "laag": 0, "hoog": 40 }, "wam": { "waarde": 3, "laag": 0, "hoog": 10 },
+      "youandai": { "waarde": 2, "laag": 0, "hoog": 6 }, "keuzehulpen": { "waarde": 0.02, "laag": 0, "hoog": 0.1 }, "chirurgie": { "waarde": 0.2, "laag": 0, "hoog": 1 },
+      "content": { "waarde": 1, "laag": 0, "hoog": 5 }, "mylevel": { "waarde": 0.05, "laag": 0, "hoog": 1 }, "sealed": { "waarde": 0.2, "laag": 0, "hoog": 1 },
+      "sharedby": { "waarde": 1, "laag": 0, "hoog": 5 }, "goonfree": { "waarde": 0.2, "laag": 0, "hoog": 2 }
+    },
+    "geheel": { "project": "dashboard", "waarde": 12, "laag": 4, "hoog": 25, "eenheid": "toegepaste getoetste distributielessen per week (project x les, alle projecten)" }
+  },
+  "testplannen": [
+    { "project": "youandai", "net": "mgid", "budget": "$5 per dag, 10 dagen (testregel, mandaat B)", "landing": "https://youandai.now", "doel": "aanmelding", "tekst": "Bestaande raak-teksten van TODAYIN AI EN US UK CA (PropellerAds 12203298); nieuwe teksten eerst als voorstel", "stop": "Stop bij $8 zonder bevestigde aanmelding of bij kosten per aanmelding boven $2", "meting": "Clickmind camp mgid, aanmelding op youandai.now, nameting 24u, 72u, D7" },
+    { "project": "wam", "net": "mondiad", "budget": "$5 per dag, 10 dagen (testregel, mandaat B)", "landing": "https://wearemany.now/start", "doel": "aanmelding", "tekst": "Bestaande raak-teksten van de WAM-campagnes op PropellerAds (emotie bang werkt: les z 5,1)", "stop": "Stop bij $10 zonder nieuwe volger of bij kosten per volger boven $2", "meting": "Clickmind camp mondiad, volgers en Me too, nameting 24u, 72u, D7" },
+    { "project": "curacao", "net": "richads", "budget": "$5 per dag, 10 dagen (testregel, mandaat B)", "landing": "https://curacao.day", "doel": "aanmelding", "tekst": "Bestaande raak-teksten van TODAYIN op PropellerAds", "stop": "Stop bij $8 zonder aanmelding of bij minder dan 25% echte mensen na 200 kliks", "meting": "Clickmind camp richads, aanmeldingen en echte mensen, nameting 24u, 72u, D7" },
+    { "project": "keuzehulpen", "net": "gads", "budget": "$5 per dag, 10 dagen (testregel, mandaat B)", "landing": "https://keuzehulp.best", "doel": "koop", "tekst": "Zoekadvertentie op de 3 keuzehulpen met de meeste vertoningen in Search Console; teksten eerst als voorstel", "stop": "Stop bij $15 zonder bol-klik met order of bij CPC boven $0,40", "meting": "Clickmind camp gads, bol-kliks en bevestigde aankopen, nameting 24u, 72u, D7" }
+  ]
+}

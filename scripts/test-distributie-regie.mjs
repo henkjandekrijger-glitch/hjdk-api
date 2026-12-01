@@ -77,3 +77,60 @@ test('leesDistributie cachet het geheugen een uur en leest de stand van het pasp
   await leesDistributie(kv, {}, { nu: NU + 2 * 3600e3, P }); assert.equal(alle, 2);
   await leesDistributie(kv, {}, { nu: NU + 2 * 3600e3, P, vers: true }); assert.equal(alle, 3);
 });
+
+test('kanalenkaart: status uit meting en inventaris, telling, lessen niet toegepast, zelfstandige weergave', async () => {
+  const K = await import('../lib/kanalen-kaart.js');
+  const st = [stuk({ project: 'wam', medium: 'propeller', betaald: true }), stuk({ project: 'nexy', medium: 'x', doel: 'store', cijfers: { kliks: 4 } }), stuk({ project: 'curacao', medium: 'tripadvisor', cijfers: { kliks: 1 } })];
+  st[0].inhoud = { emotie: 'nieuwsgierig' };
+  const lessen = [{ medium: 'propeller', doel: 'aanmelding', kenmerk: 'emotie', waarde: 'bang', oordeel: 'werkt', verschil: 11, uit: 10, verwacht: 5, stukken: 9, wat: 'conversies' }];
+  const toep = K.lesToepassing(st, lessen, [['emotie', s => s.inhoud.emotie]], NU);
+  assert.equal(toep.wam[0], 'niet'); assert.equal(toep.kadoly[0], 'geen stukken');
+  const x = distributieData({ d: {}, agg: aggregeer(st, NU, 7), stand: { lessen }, nu: NU });
+  x.lessen = lessen;
+  const k = K.bouwKaart({ x, d14: aggregeer(st, NU, 14), toepassing: toep, nu: NU });
+  const P = id => k.p.find(p => p.id === id);
+  assert.equal(P('wam').c.propeller[0], 'w'); assert.equal(P('wam').c.x[0], 'o'); assert.equal(P('wam').c.linkedin[0], 'n');
+  assert.equal(P('nexy').c.x[0], 'w'); assert.equal(P('nexy').c.linkedin[0], 'i');
+  assert.equal(P('curacao').c.forums[0], 'w', 'tripadvisor telt onder forums'); assert.equal(P('curacao').c.instagram[0], 'b');
+  assert.equal(P('kdp').c['amazon-ads'][0], 'w', 'gemeten door de KDP-rondes'); assert.equal(P('kadoly').c.propeller[0], 'b');
+  assert.equal(Object.values(k.n).reduce((a, b) => a + b, 0), DIST_PROJECTEN.length * K.KANALEN.length);
+  assert.deepEqual(k.lesNiet[0].projecten, ['We Are Many']); assert.match(P('wam').les[0], /bang/);
+  const zelf = new Function('return ' + K.kanalenKaartHtml.toString())();
+  const vol = zelf(k), een = zelf(k, ['wam']), todayin = zelf(k, ['curacao', 'wam', 'youandai']);
+  assert.match(vol, /Kanalenkaart/); assert.match(vol, /Accounts maken/); assert.match(vol, /Betaalde tests/); assert.match(vol, /niet via Zernio/);
+  assert.match(een, /<details class="dist-proj"><summary><strong>Distributie<\/strong>/); assert.match(een, /Lessen nog niet toegepast/);
+  assert.equal((todayin.match(/class="dist-proj"/g) || []).length, 3);
+  assert.ok(!/undefined|NaN|#[0-9a-f]{3,6}(?![0-9a-f])|grey|gray/i.test(vol.replace(/&#39;/g, '')), 'geen grijs, geen undefined');
+  const t = K.kaartTekst(k); assert.match(t, /KANALENKAART/); assert.match(t, /ACCOUNTS VOORBEREID/); assert.ok(!/undefined|NaN/.test(t));
+});
+
+test('lerende OnO\'s: kanaal (max 3 kanalen) en leert per project, één voor heel hnkjn.me, idempotent', async () => {
+  const K = await import('../lib/kanalen-kaart.js');
+  const x = distributieData({ d: {}, agg: {}, stand: {}, nu: NU });
+  const k = K.bouwKaart({ x, d14: {}, toepassing: {}, nu: NU });
+  const ids = ['wam', 'kdp', 'curacao', 'dashboard'];
+  const d = { sturing: { rijen: ids.map(id => ({ id, doel: { versie: 'v-' + id, eenheid: id + '-eenheid' } })) } };
+  const plan = K.onoPlan(k, d);
+  assert.ok(plan.find(p => p.project === 'wam' && p.soort === 'kanaal' && /We Are Many$/.test(p.titel)));
+  assert.ok(!plan.find(p => p.project === 'kdp' && p.soort === 'kanaal'), 'KDP heeft geen kanaal-OnO');
+  assert.ok(plan.find(p => p.titel === 'Distributie leert: heel hnkjn.me' && p.project === 'dashboard'));
+  assert.ok(plan.every(p => p.meetmoment >= '2026-12-08' && p.meetmoment <= '2026-12-20T23:59:59Z' && Number.isFinite(p.waarde) && p.laag <= p.waarde && p.waarde <= p.hoog));
+  assert.ok(plan.filter(p => p.soort === 'kanaal').every(p => p.titel.split(',').length <= 3));
+  const m = new Map(); const kv = { get: async key => m.get(key) ?? null, set: async (key, v) => m.set(key, structuredClone(v)) };
+  let n = 0; const deps = { output: { zetOutput: async (kv2, project, o) => { const l = m.get('mm:dash:out:' + project) || []; const id = 'o' + (++n); l.unshift({ id, wat: o.wat, titel: o.titel }); m.set('mm:dash:out:' + project, l); return { ok: true, output: id }; } }, regie: { outputRegieActie: async () => ({ ok: true }) } };
+  const a = await K.registreerOnOs(kv, k, d, 'test', NU, deps); const b = await K.registreerOnOs(kv, k, d, 'test', NU, deps);
+  assert.equal(a.length, plan.length); assert.ok(a.every(x => !x.fout)); assert.ok(b.every(x => x.bestaand)); assert.equal(n, plan.length);
+});
+
+test('hnkjn.me: projectpagina toont eigen distributie, project Distributie de hele kaart, client kent de weergave', async () => {
+  const K = await import('../lib/kanalen-kaart.js'); const { maakOnOBord } = await import('../lib/ono-bord.js'); const { EXECUTIVE_SCRIPT } = await import('../lib/executive-client.js');
+  const x = distributieData({ d: {}, agg: {}, stand: {}, nu: NU }); const k = K.bouwKaart({ x, d14: {}, toepassing: {}, nu: NU });
+  const rij = (id, naam) => ({ id, naam, doel: { waarde: 100, eenheid: 'x', datum: '2026-12-31', versie: 'v1' }, nu: { waarde: null, label: 'Bron ontbreekt' }, verwacht: { waarde: null, onderbouwd: false }, output: { inzet: [] }, regie: { dagoutput: [] } });
+  const s = { gemaakt: new Date(NU).toISOString(), kanalenKaart: k, sturing: { dag: '2026-12-01', rijen: [rij('wam', 'We Are Many'), rij('distributie', 'Distributie')] } };
+  const w = maakOnOBord(s, { project: 'wam' }), d = maakOnOBord(s, { project: 'distributie' });
+  assert.match(w, /class="ono-dist"/); assert.ok(!/Kanalenkaart/.test(w));
+  assert.match(d, /Kanalenkaart/); assert.ok(!/class="ono-dist"/.test(d));
+  assert.match(EXECUTIVE_SCRIPT, /var kanalenKaartHtml=function kanalenKaartHtml/);
+  new Function(EXECUTIVE_SCRIPT.replace(/\(function executiveMain[\s\S]*$/, '')); // syntaxis van de meegestuurde functies
+  assert.equal(maakOnOBord({ ...s, kanalenKaart: null }, { project: 'wam' }).includes('ono-dist'), false, 'zonder kaart geen lege sectie');
+});
