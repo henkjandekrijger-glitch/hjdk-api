@@ -1410,7 +1410,8 @@ export default async function handler(req, res) {
       const VK = await import('../lib/vraagkadoly.js'); res.setHeader('cache-control', 'no-store'); res.setHeader('x-robots-tag', 'noindex');
       const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0];
       if (op === 'vkrapport') { if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden'); const d = String(url.searchParams.get('dag') || ''); const u = await VK.rapport(/^\d{4}-\d{2}-\d{2}$/.test(d) ? d : undefined);
-        if (url.searchParams.get('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(VK.rapportTekst(u) + '\n'); } return res.status(200).json(u); }
+        if (url.searchParams.get('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(VK.rapportTekst(u) + '\n'); }
+        const bw = await VK.bewaking(); if (url.searchParams.get('vorm') === 'html') { res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(VK.rapportHtml(u, bw)); } return res.status(200).json(Object.assign({}, u, { bewaking: bw })); }
       const sk = String(req.headers['x-lus-key'] || req.headers['x-shop-sleutel'] || ''), s0 = await geheim();
       if (req.method !== 'POST' || !((process.env.SHOP_FEED_KEY && sk === process.env.SHOP_FEED_KEY) || (s0 && sk === s0))) return res.status(404).send('Niet gevonden');
       let b = {}; try { b = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {}); } catch (e) { return res.status(400).json({ ok: false, fout: 'geen geldige JSON' }); }

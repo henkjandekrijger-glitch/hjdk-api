@@ -3334,6 +3334,7 @@
       "destination": "https://hjdk-api-henq.vercel.app/dashboard",
       "permanent": false
     },
+    {"source":"/vraagkadoly","has":[{"type":"host","value":"hnkjn.me"}],"destination":"https://hjdk-api-henq.vercel.app/api/shop?op=vkrapport&vorm=html","permanent":false},
     {"source":"/ono","has":[{"type":"host","value":"hnkjn.me"}],"destination":"https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=onoprotocol","permanent":false},
     {
       "source": "/:project([a-z0-9-]{2,20})",
