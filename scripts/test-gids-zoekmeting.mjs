@@ -19,6 +19,7 @@ import * as binnenkort from '../lib/binnenkort.js';
 import * as gidsbeeld from '../lib/gidsbeeld.js';
 import * as llmgat from '../lib/gids-llmgat.js';
 import * as zoek from '../lib/gidsen-zoek.js';
+import * as radar from '../lib/gidsen-radar.js';
 import { shopGidsHtml } from '../lib/gids-shop.js';
 const catalog=(fs.existsSync('catalog-audit.json') ? JSON.parse(fs.readFileSync('catalog-audit.json','utf8')) : ['Witte Phalaenopsis Orchidee', 'Bloempot wit', 'Tafellamp oplaadbaar', 'Bamboe sokken', 'Kaars rood', '3D houten puzzel', 'Vaas glas', 'Serviesset beige', ...Array.from({length:25},(_,i)=>'Glazen mok '+i)].map((t,i)=>({id:'oc_'+i,t,vr:true}))).map(i=>({...i,p:20,vk:4.95,c:'wonen',s:'decoratie',lt:3,l:Date.now(),img:'',sc:0}));
 for(const g of Object.values(gidsen.GIDSEN)) for(const k of g.keuze) if(k.pid&&!catalog.some(i=>i.id===k.pid)) catalog.push({id:k.pid,t:k.naam,vr:true,p:20,vk:4.95,c:'wonen',s:'decoratie',lt:3,l:Date.now(),img:'',sc:0});
@@ -28,6 +29,10 @@ catalog.push({id:'oc_ring',t:'Metalen Paddenstoelring voor Plantenpotten',vr:tru
 catalog.push({id:'oc_4174005539848193',t:'Gevlochten Roze Bedbumper 2m Katoen voor Baby',vr:true,p:20,vk:4.95,lt:8,c:'kids',s:'baby',l:Date.now()+60000,img:''});
 catalog.push({id:'oc_4174005507129345',t:'Grijze Baby Slaapzak met Fleece',vr:true,p:20,vk:4.95,lt:8,c:'kids',s:'baby',l:Date.now()+60000,img:''});
 catalog.push({id:'dp_1019',t:'Yakiniku BBQ Kamado 22 inch XL',vr:true,p:1629,vk:0,lt:8,c:'wonen',s:'tuin',l:Date.now(),img:''});
+// Vier duidelijk verschillende, leverbare kussens plus een uitverkochte kandidaat.
+for (const [id,t,p] of [['oc_990000001','Katoenen Sierkussen Blauw 40x40',29],['oc_990000002','Linnen Kussenhoes Naturel 50x50',35],['oc_990000003','Velours Sierkussen Groen Rond',42],['oc_990000004','Wollen Sierkussen Rood 60x40',55]]) catalog.push({id,t,p,vk:4.95,vr:true,c:'wonen',s:'sierkussens',lt:3,l:Date.now(),img:'https://example.test/'+id+'.jpg'});
+for(const t of ['Hondenkussen voor sofa','Kattenkussen voor vensterbank','Kussen met kat','Katkussen zacht','Sierkussen voor katten','Kussenhoes kattenmand'])catalog.push({id:'oc_99888'+catalog.length,t,p:30,vk:4.95,vr:true,c:'wonen',s:'sierkussens',lt:3,l:Date.now(),img:'https://example.test/dier.jpg'});
+catalog.push({id:'oc_990000005',t:'Sierkussen Uitverkocht Geel',p:30,vk:4.95,vr:false,c:'wonen',s:'sierkussens',lt:3,l:Date.now(),img:'https://example.test/uit.jpg'});
 const context=vm.createContext({console,URL,Buffer,Date,Set,Map,process:{env:{}},AbortSignal,fetch:()=>{throw Error('Geen externe requests in rendertest');}});
 const synth=obj=>new vm.SyntheticModule(Object.keys(obj),function(){for(const [k,v]of Object.entries(obj))this.setExport(k,v);},{context});
 const code=fs.readFileSync('fn/gids.js','utf8');
@@ -45,7 +50,9 @@ stubs['../lib/groepscadeau.js']={gcLijst:()=>[],gcLlms:()=>'',LIVE:new Set(),gcO
 stubs['../lib/gidsen-zoek.js']=zoek;
 stubs['../lib/gids-ritueel.js']=ritueel;
 const imports=[];
-const module=new vm.SourceTextModule(code,{context,importModuleDynamically:async name=>{imports.push(name);if(name==='../lib/gidsen-alle.js'||name==='../lib/openaifeed.js'||name==='../lib/gids-shop.js'){const m=synth(name==='../lib/gidsen-alle.js'?alle:name==='../lib/gids-shop.js'?{shopGidsHtml}:openaifeed);await m.link(()=>{});await m.evaluate();return m;}throw Error('Geen externe modules in routeproef');}});await module.link(name=>{assert.ok(stubs[name],name);return synth(stubs[name]);});await module.evaluate();
+const renderFouten=[];
+context.console={...console,error:(...args)=>{renderFouten.push(args.join(' '));}};
+const module=new vm.SourceTextModule(code,{context,importModuleDynamically:async name=>{imports.push(name);if(name==='../lib/gidsen-radar.js'||name==='../lib/gidsen-alle.js'||name==='../lib/openaifeed.js'||name==='../lib/gids-shop.js'){const m=synth(name==='../lib/gidsen-radar.js'?radar:name==='../lib/gidsen-alle.js'?alle:name==='../lib/gids-shop.js'?{shopGidsHtml}:openaifeed);await m.link(()=>{});await m.evaluate();return m;}throw Error('Geen externe modules in routeproef');}});await module.link(name=>{assert.ok(stubs[name],name);return synth(stubs[name]);});await module.evaluate();
 async function render(query,host='gids.kadoly.com',opt={}){let body='',status=200;const headers={};const res={setHeader:(k,v)=>headers[k]=v,status(n){status=n;return this;},send(x){body=x;return this;},json(x){body=x;return this;},end(){return this;}};await module.namespace.default({url:'/api/gids?'+query,method:'GET',headers:{host,'user-agent':opt.ua||'render-test-bot',cookie:opt.cookie||''}},res);assert.equal(status,opt.status||200,typeof body==='string'?body.slice(0,200):JSON.stringify(body));if(typeof body==='string'&&body.includes('<html')){assert.equal((body.match(/<h1[ >]/g)||[]).length,1);for(const match of body.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))JSON.parse(match[1]);}return {body,headers};}
 
 // De server-HTML bevat alle zoekgidsen in de bestaande uitklaplijst, ook zonder JavaScript.
@@ -66,6 +73,22 @@ assert.ok(section.includes('Toon alle '+homeLinks.length+' gidsen'),'teller omva
 assert.ok(section.includes('<details class="si-meer">'),'bestaande rustige uitklapvorm blijft');
 assert.ok(!/<meta[^>]+(?:name="robots"[^>]+content="[^"]*noindex|content="[^"]*noindex[^>]+name="robots")/i.test(homeHtml),'homepage indexeerbaar');
 console.log('ok homepage: tien nieuwe gidslinks, titels, volgorde, telling en uitklapvorm; echte SSR');
+
+// De nieuwe radargidsen worden echt geladen, niet stil door catch overgeslagen.
+const radarHtml=(await render('slug=sierkussen')).body;
+assert.ok(imports.includes('../lib/gidsen-radar.js'),'echte radarmodule geladen');
+assert.deepEqual(renderFouten,[],'geen stil ingeslikte radar-/renderfouten');
+const koopLinks=[...radarHtml.matchAll(/href="([^"]*\/naar\/[^"]*)"/g)].map(m=>new URL(m[1].replace(/&amp;/g,'&'),'https://gids.kadoly.com'));
+assert.ok(koopLinks.length>=4,'radargids heeft productuitgangen');
+for(const link of koopLinks){
+ assert.equal(link.searchParams.get('g'),'sierkussen','concrete gidsbron blijft behouden');
+ assert.ok(['p','k'].includes(link.searchParams.get('a')),'details- of kooparm expliciet');
+ assert.notEqual(link.pathname,'/naar/oc_990000005','uitverkochte kandidaat niet koopbaar getoond');
+ assert.ok(!link.pathname.startsWith('/naar/oc_99888'),'dierenkussens blijven uitgesloten');
+}
+for(const id of ['oc_990000001','oc_990000002','oc_990000003','oc_990000004'])assert.ok(koopLinks.some(u=>u.pathname==='/naar/'+id&&u.searchParams.get('a')==='k'),id+' heeft directe koopuitgang');
+assert.ok(radarHtml.includes('rel="canonical" href="https://gids.kadoly.com/sierkussen"'),'canonical bij echte radargids');
+console.log('ok radargids: echte module, vier leverbare keuzes, broncode, kooparmen en uitverkochtfilter; geen live events');
 
 // De echte tellerroute, met alleen een lokale fake-KV. Geen live signalen of netwerkverkeer.
 for (const slug of [...zoek.NIEUW_SLUGS, ...zoek.BOL_SLUGS, ...Object.keys(zoek.SCHERP)]) {

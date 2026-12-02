@@ -1,0 +1,88 @@
+{
+  "datum": "2026-12-02",
+  "gemeten": "2026-12-02T09:46:00Z",
+  "familie": "kadoly-productselectie",
+  "ref": "plan:2026-12-02:sierkussen-filter",
+  "doelversie": "bestaand-2e0896bd899a7eff4edf",
+  "verwachting": {
+    "dag": 0,
+    "week": 0,
+    "hoog": null,
+    "eenheid": "extra bevestigde organische aankopen",
+    "status": "voorlopig",
+    "reden": "Nog geen bevestigde organische koop; vrijwel geen zoekblootstelling. Werkelijk effect onbekend bij ontbrekende toerekening.",
+    "meetmoment": "2026-12-09T09:43:00Z",
+    "technisch": "Vier beschikbare fixtures en juiste bron-/kooplinks; dieren en uitverkocht afwijzen."
+  },
+  "kanalenCumulatief": {
+    "facebook": {
+      "kliks": 54,
+      "echt": 22,
+      "actie": 2,
+      "mandje": 3
+    },
+    "pinterest": {
+      "kliks": 3
+    },
+    "youtube": {
+      "winkelkliks": 11
+    },
+    "gids": {
+      "ruweRedirects": 3070,
+      "echtEvents": 29,
+      "actie": 2,
+      "mandje": 2,
+      "generiekeEchtEvents": 26
+    }
+  },
+  "koopmeting": {
+    "venster": "25nov04:00Z tot2dec04:00Z, zeven afgesloten Curacao-dagen",
+    "betaaldAantal": 2,
+    "googleAdsEUR": 75.6,
+    "onbekendeBronEUR": 69.95,
+    "organischBevestigd": 0,
+    "werkelijkOrganisch": null
+  },
+  "gsc": {
+    "vensters": [
+      "2026-11-16/2026-11-22",
+      "2026-11-23/2026-11-29"
+    ],
+    "impressies": [
+      5,
+      3
+    ],
+    "klikken": [
+      0,
+      0
+    ],
+    "tijdzone": "America/Los_Angeles",
+    "indexInspectie": {
+      "dag": "2026-12-01",
+      "geindexeerd": 6,
+      "geinspecteerd": 100
+    },
+    "sitemapURLs": 172
+  },
+  "bewijs": {
+    "voor": "Echte radarmodule eerst stil overgeslagen; echte vierproductfixture geeft410 door Katoenen/kat.",
+    "na": "200 met4/4 leverbare fixtures; correct g=sierkussen en a=k/p; geen dieren of uitverkocht; renderfouten niet inslikken.",
+    "catalogusKatoenResultaten": 117,
+    "causaliteit": "Observationeel, geen controle; catalogus en redactie veranderen mee.",
+    "audit": "Onafhankelijke alleen-lezen audit zonder blokkerende fout."
+  },
+  "bronnen": [
+    "https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=15",
+    "https://hjdk-api-henq.vercel.app/api/shop?op=koperprofiel&dagen=8",
+    "https://gids.kadoly.com/api/gids?op=groei&f=json",
+    "https://gids.kadoly.com/sierkussen"
+  ],
+  "kostenExtraDienstenEUR": 0,
+  "beperkingen": [
+    "geen onafhankelijke ontdubbeling unieke dagbezoekers",
+    "kooptoerekening onvolledig",
+    "pushmelding en volledige mobiele UX onbevestigd",
+    "bouw/modelkosten onbekend"
+  ],
+  "volgendeToets": "D7 9dec05:43Curacao, eind21dagen via bestaande ZICHT-lus"
+}
