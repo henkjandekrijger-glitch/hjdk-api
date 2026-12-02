@@ -401,7 +401,14 @@
           "datum": "2026-11-24",
           "bevinding": "Intrum beschrijft een interne klachtenprocedure en een route naar Kifid voor klachten over gedrag. De juistheid van de vordering zelf valt volgens deze pagina onder de burgerlijke rechter."
         }
-      ]
+      ],
+      "actueel": {
+        "datum": "2026-12-02",
+        "kop": "Alektum-dossier wordt sinds 30 november door Intrum behandeld",
+        "tekst": "Intrum Nederland meldt dat het vanaf 30 november 2026 de dossiers van Alektum B.V. behandelt en betrokkenen daarover per brief of e-mail informeert. Ontvang je hierover een bericht, controleer dan je eigen dossier via de officiële uitleg van Intrum. Deze overdracht bewijst niet dat het gevraagde bedrag in jouw zaak klopt. De historische reviewprofielen van Intrum en Alektum worden hier niet samengevoegd.",
+        "bron": "https://www.intrum.nl/klanten/dit-is-intrum/uw-dossier-bij-alektum/",
+        "bronNaam": "Intrum · uw dossier bij Alektum"
+      }
     },
     {
       "id": "anwb",

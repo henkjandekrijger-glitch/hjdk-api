@@ -8,9 +8,9 @@ import { wamLlms } from '../lib/wam-vindbaarheid.js';
 test('ANP-onderzoek blijft naast de eigen claim staan, met volledige primaire bronnen en eerlijke datums', async () => {
   const d = DOSSIERLIJST.find(d => d.id === 'anp'), h = pagina('dossier/anp', true);
   assert.equal(d.laatsteStuk, '2025-04-03');
-  assert.equal(d.bijgewerkt, '2026-11-25');
+  assert.equal(d.bijgewerkt, '2026-12-02');
   assert.equal(d.onderzoek.rechtspraak.length, 8);
-  assert.equal(sitemapLastmod('/dossier/anp'), '2026-11-25');
+  assert.equal(sitemapLastmod('/dossier/anp'), '2026-12-02');
   assert.equal(sitemapLastmod('/dossier/hosters'), '2026-11-25');
   assert.ok(h.includes('De tijdlijn van de eigen claim') && h.includes('id="openbare-ontwikkelingen"'));
   const body = h.slice(h.indexOf('<body>'));

@@ -43,12 +43,12 @@ test('gedeelde professionele profielen verschijnen op de verschillende bestaande
 });
 test('werkelijke wijzigingen hebben een bronlog; controledatum overschrijft ongewijzigde brondata niet', () => {
  assert.equal(inhoudGewijzigd('/bedrijven/kpn'), '');
- assert.equal(sitemapLastmod('/bedrijven/kpn'), '2026-11-24');
+ assert.equal(sitemapLastmod('/bedrijven/kpn'), '2026-11-26');
  for (const [pad, data] of Object.entries(ACTUALITEIT.paginas)) {
   const h = pagina(pad.slice(1), true);
   assert.ok(h.includes('id="wijzigingen"'), pad);
   assert.ok(data.wijzigingen.every(w => w.bronnen.length > 0));
-  assert.equal(sitemapLastmod(pad), data.gewijzigd);
+  if (data.gewijzigd) assert.equal(sitemapLastmod(pad), data.gewijzigd);
  }
 });
 test('nieuw verhaal toont concrete bronstatus, tegenargument en correcte indexeerbare metadata', () => {

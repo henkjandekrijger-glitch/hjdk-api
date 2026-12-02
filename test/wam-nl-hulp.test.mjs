@@ -58,7 +58,7 @@ test('praktische antwoorden staan voor reviews, brondata en FAQ stemmen overeen'
     const g = PRAKTISCHE_HULP[id], h = pagina('bedrijven/' + id, true), graph = schema(h);
     assert.ok(h.includes(g.antwoord));
     assert.ok(h.indexOf('class="praktische-hulp"') < h.indexOf('<section id="bronnenbeeld">'));
-    assert.ok(h.includes('Reactie van het bedrijf') && h.includes('2026-11-24'));
+    assert.ok(h.includes('Reactie van het bedrijf') && h.includes(g.bijgewerkt));
     assert.equal(graph.find(g => g['@type'] === 'Article').headline, g.kop);
     for (const q of graph.find(g => g['@type'] === 'FAQPage').mainEntity) assert.ok(h.includes(q.name) && h.includes(q.acceptedAnswer.text));
     assert.ok(g.seoTitel.length <= 60);
@@ -67,13 +67,13 @@ test('praktische antwoorden staan voor reviews, brondata en FAQ stemmen overeen'
   const postnl = pagina('bedrijven/postnl', true), hulp = PRAKTISCHE_HULP.postnl;
   assert.ok(postnl.includes('alleen de afzender opdracht kan geven'));
   assert.ok(postnl.includes('Je kunt als ontvanger wel een bezorgklacht'));
-  assert.ok(postnl.includes('<time datetime="2026-11-25">25 november 2026</time>'));
-  assert.ok(postnl.includes('Praktische hulp · <time datetime="2026-11-25">25 november 2026</time>'));
+  assert.ok(postnl.includes('<time datetime="2026-11-30">30 november 2026</time>'));
+  assert.ok(postnl.includes('Praktische hulp · <time datetime="2026-11-30">30 november 2026</time>'));
   assert.ok(postnl.indexOf('class="praktische-hulp"') < postnl.indexOf('<section id="bronnenbeeld">'));
   assert.ok(wamLlms().includes('/bedrijven/postnl#pakket-niet-ontvangen'));
   assert.ok(WAM_INDEXNOW_URLS.includes('https://wearemany.now/bedrijven/postnl'));
-  assert.equal(sitemapLastmod('/bedrijven/postnl'), '2026-11-25');
-  assert.equal(sitemapLastmod('/bedrijven/kpn'), '2026-11-24');
+  assert.equal(sitemapLastmod('/bedrijven/postnl'), '2026-11-30');
+  assert.equal(sitemapLastmod('/bedrijven/kpn'), '2026-11-26');
   const h = pagina('incassokosten-berekenen', true), graph = schema(h);
   assert.equal(graph.find(g => g['@type'] === 'FAQPage').mainEntity.length, INCASSO_VRAGEN.length);
   for (const q of INCASSO_VRAGEN) assert.ok(h.includes(q.vraag) && h.includes(q.antwoord));

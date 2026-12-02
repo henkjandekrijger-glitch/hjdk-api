@@ -20,7 +20,7 @@ test('ieder onderzoeksfeit heeft een geldige bronverwijzing; broncatalogus en an
   assert.equal(new Set(ids).size, ids.length, 'dubbele HTML-id');
   for (const m of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(m[1]), m[1]);
   assert.equal(new Set(d.bronnen.map(b => b.id)).size, d.bronnen.length);
-  for (const b of d.bronnen) { assert.equal(new URL(b.url).protocol, 'https:'); assert.equal(b.datum || b.geraadpleegd, '2026-11-25'); assert.ok(html.includes(b.naam.replace(/&/g, '&amp;').replace(/'/g, '&#39;'))); }
+  for (const b of d.bronnen) { assert.equal(new URL(b.url).protocol, 'https:'); assert.equal(b.datum || b.geraadpleegd, ['bakx-afwijzing', 'hr-belang-wet'].includes(b.id) ? '2026-12-02' : '2026-11-25'); assert.ok(html.includes(b.naam.replace(/&/g, '&amp;').replace(/'/g, '&#39;'))); }
   assert.throws(() => onderzoekBronnen(d, ['bestaat-niet']), /Ontbrekende onderzoeksbron/);
   const cases = d.verdieping.find(s => s.id === 'rechtszaken').items;
   assert.equal(cases.length, 2);
@@ -36,9 +36,9 @@ test('twee fondsen en de hangende processtand worden als afzonderlijke zaken wee
 });
 test('zichtbare datum, Article, sitemap en FAQ blijven gelijk; scripts parsen', () => {
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
-  assert.equal(graph.find(x => x['@type'] === 'Article').dateModified, '2026-11-25');
-  assert.equal(sitemapLastmod('/dossier/anp'), '2026-11-25');
-  assert.ok(html.includes('bijgewerkt <time datetime="2026-11-25">'));
+  assert.equal(graph.find(x => x['@type'] === 'Article').dateModified, '2026-12-02');
+  assert.equal(sitemapLastmod('/dossier/anp'), '2026-12-02');
+  assert.ok(html.includes('bijgewerkt <time datetime="2026-12-02">'));
   const faq = graph.find(x => x['@type'] === 'FAQPage');
   assert.equal(faq.mainEntity.length, d.vragen.length);
   for (const q of faq.mainEntity) assert.ok(html.includes(q.name.replace(/&/g, '&amp;')));

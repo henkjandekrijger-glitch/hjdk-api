@@ -1,14 +1,28 @@
 {
   "frequentie": "Wekelijkse controle",
-  "volgendeControle": "2026-12-02",
+  "volgendeControle": "2026-12-09",
   "controleDag": "woensdag",
   "tijdzone": "America/Curacao",
   "toelichting": "Inhoudelijke wijzigingen krijgen een datum en bron. Een controle zonder inhoudelijke wijziging verandert de oorspronkelijke brondatum of publicatiedatum niet.",
   "paginas": {
     "/dossier/anp": {
-      "gecontroleerd": "2026-11-25",
-      "gewijzigd": "2026-11-25",
+      "gecontroleerd": "2026-12-02",
+      "gewijzigd": "2026-12-02",
       "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "De processtand van Bakx is aangescherpt met haar bericht van 10 november over afwijzing en haar verzoek om heroverweging. Dit is een partijverslag; geen zelfstandig ingezien afwijzingsbesluit of later arrest. De aparte Kaviaar-zaak blijft afzonderlijk vermeld.",
+          "bronnen": [
+            {
+              "naam": "Bakx · bericht 10 november",
+              "url": "https://www.martinebakx.com/2026/11/briefje-naar-de-hoge-raad.html"
+            },
+            {
+              "naam": "Hoge Raad · uitleg bijzondere cassatieroute",
+              "url": "https://www.hogeraad.nl/bijzondere-taken/cassatie-belang-wet/"
+            }
+          ]
+        },
         {
           "datum": "2026-11-25",
           "tekst": "Eigen mailzaken apart toegevoegd: Hollandse Hoogte, Roel Dijkstra, twee ANP-claims, Mads Peter Iversen en Belga. Foto-identificatie en bewijsgrenzen per zaak vermeld.",
@@ -33,10 +47,11 @@
             }
           ]
         }
-      ]
+      ],
+      "controle": "De professionele bronlinks en beeldrechten zijn nagekeken. LinkedIn blokkeerde de directe hercontrole van de persoonlijke profielen; de eerdere identiteitsverificatie blijft op 25 november staan. Dit bewijst niet dat een profiel is verdwenen of een functie is gewijzigd."
     },
     "/dossier/hosters": {
-      "gecontroleerd": "2026-11-25",
+      "gecontroleerd": "2026-12-02",
       "gewijzigd": "2026-11-25",
       "wijzigingen": [
         {
@@ -49,16 +64,36 @@
             }
           ]
         }
-      ]
+      ],
+      "controle": "De professionele bronlinks en beeldrechten zijn nagekeken. LinkedIn blokkeerde de directe hercontrole van de persoonlijke profielen; de eerdere identiteitsverificatie blijft op 25 november staan. Dit bewijst niet dat een profiel is verdwenen of een functie is gewijzigd."
     },
     "/dossier/blendle": {
-      "gecontroleerd": "2026-11-26",
-      "gewijzigd": "2026-11-26",
+      "gecontroleerd": "2026-12-02",
+      "gewijzigd": "2026-12-02",
       "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "De nieuwe uitleg van 2 december over storneren, de onderliggende rekening en de opzegging heeft nu ook de juiste inhoudsdatum in pagina, Article en sitemap. Dit is geen nieuwe betaling of bedrijfsreactie.",
+          "bronnen": [
+            {
+              "naam": "ACM ConsuWijzer · incasso",
+              "url": "https://consument.acm.nl/rekeningen-en-incassoprocedures/automatisch-incasso-terugboeken"
+            },
+            {
+              "naam": "Blendle · uitleg bij dit dossier",
+              "url": "/dossier/blendle#vragen"
+            }
+          ]
+        },
         {
           "datum": "2026-11-26",
           "tekst": "Tijdlijn bijgewerkt: op de vraag van 25 november kwam alleen een automatische ticketmelding van Blendle; de termijn loopt tot 2 december. Stand bovenaan met dagen sinds de klacht en het aantal lezers.",
-          "bronnen": []
+          "bronnen": [
+            {
+              "naam": "Ingeziene correspondentie en ticketmelding (besloten)",
+              "url": null
+            }
+          ]
         },
         {
           "datum": "2026-11-25",
@@ -74,10 +109,11 @@
             }
           ]
         }
-      ]
+      ],
+      "controle": "De professionele bronlinks en beeldrechten zijn nagekeken. LinkedIn blokkeerde de directe hercontrole van de persoonlijke profielen; de eerdere identiteitsverificatie blijft op 25 november staan. Dit bewijst niet dat een profiel is verdwenen of een functie is gewijzigd."
     },
     "/fotoclaims-verdienmodel": {
-      "gecontroleerd": "2026-11-25",
+      "gecontroleerd": "2026-12-02",
       "gewijzigd": "2026-11-25",
       "wijzigingen": [
         {
@@ -93,9 +129,19 @@
       ]
     },
     "/werkwijze": {
-      "gecontroleerd": "2026-11-25",
-      "gewijzigd": "2026-11-25",
+      "gecontroleerd": "2026-12-02",
+      "gewijzigd": "2026-12-02",
       "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "De eerste wekelijkse broncontrole is verwerkt. De volgende reguliere controle staat op 9 december; bronbeperkingen en werkelijke veranderingen staan bij de betrokken pagina.",
+          "bronnen": [
+            {
+              "naam": "Controle en wijzigingen ANP",
+              "url": "/dossier/anp#wijzigingen"
+            }
+          ]
+        },
         {
           "datum": "2026-11-25",
           "tekst": "Beeldbeleid, verificatie van personen en wekelijkse controle met zichtbaar wijzigingenlog toegevoegd.",
@@ -111,6 +157,191 @@
           ]
         }
       ]
+    },
+    "/us/planet-fitness": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "Corrected the cancellation deadlines: at least 7 days before your own monthly billing date and annual fee date. Replaced the fixed 10th/17th and 25th deadlines and linked the current official FAQ.",
+          "bronnen": [
+            {
+              "naam": "Planet Fitness · official FAQ",
+              "url": "https://www.planetfitness.com/about-planet-fitness/customer-service/"
+            }
+          ]
+        }
+      ],
+      "gewijzigd": "2026-12-02",
+      "controle": "The published FAQ was checked. Actual online cancellation and an individual membership agreement were not tested. Location-specific policies can differ."
+    },
+    "/bedrijven/intrum": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "Intrums bericht toegevoegd dat het sinds 30 november 2026 Alektum-dossiers behandelt. Historische reviews blijven gescheiden; een overdracht bewijst geen individuele betalingsplicht.",
+          "bronnen": [
+            {
+              "naam": "Intrum · uw dossier bij Alektum",
+              "url": "https://www.intrum.nl/klanten/dit-is-intrum/uw-dossier-bij-alektum/"
+            }
+          ]
+        }
+      ],
+      "gewijzigd": "2026-12-02",
+      "controle": "Officiële aanvraag-, contact- of opzegbronnen nagekeken. Reviewcijfers en zoekvolumes blijven de op de pagina gedateerde momentopnamen; zij zijn niet opnieuw gemeten."
+    },
+    "/vriendenloterij-opzeggen": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "Verschil tussen het telefoonnummer in reglement 66 en de huidige officiële opzegpagina in de zoekindex zichtbaar gemaakt. De belkeuze verwijst naar de officiële telefoonpagina; geen onbevestigd nummer als actueel gepresenteerd.",
+          "bronnen": [
+            {
+              "naam": "VriendenLoterij · telefonisch opzeggen",
+              "url": "https://www.vriendenloterij.nl/over-opzeggen/telefonisch-opzeggen"
+            },
+            {
+              "naam": "Deelnemersreglement 66",
+              "url": "https://a.storyblok.com/f/291263997880938/722e8c4bfd/deelnemersreglement-versie-66.pdf"
+            }
+          ]
+        }
+      ],
+      "gewijzigd": "2026-12-02",
+      "controle": "Rechtstreeks openen van de opzegpagina lukte bij deze controle niet. De officiële zoekindex noemt 088 020 10 57; het eerder gelezen reglement noemt 088 020 10 20. Geen beltest of ingelogde opzegtest gedaan."
+    },
+    "/privacy": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "De achterhaalde tekst dat WAM nog geen automatische dossiermails verstuurt is vervangen door de bestaande vrijwillige welkomst-, dossier- en weekmails met persoonlijke afmeldlink.",
+          "bronnen": [
+            {
+              "naam": "Privacy en updates",
+              "url": "/privacy#updates"
+            }
+          ]
+        }
+      ],
+      "gewijzigd": "2026-12-02"
+    },
+    "/dossier/errezeta": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "De vermelding van nationaliteit en woonland is verwijderd uit de zakelijke functieomschrijving. De historische directorfunctie en de registerbron blijven staan; geen nieuwe uitkomst van de zaak vastgesteld.",
+          "bronnen": [
+            {
+              "naam": "Companies House · Errezeta Publishing",
+              "url": "https://find-and-update.company-information.service.gov.uk/company/13678815"
+            }
+          ]
+        }
+      ],
+      "gewijzigd": "2026-12-02"
+    },
+    "/en/dossier/errezeta": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "Removed nationality and country of residence from the professional role description. Historical company roles and registry sources remain; no new case outcome was established.",
+          "bronnen": [
+            {
+              "naam": "Companies House · Errezeta Publishing",
+              "url": "https://find-and-update.company-information.service.gov.uk/company/13678815"
+            }
+          ]
+        }
+      ],
+      "gewijzigd": "2026-12-02"
+    },
+    "/de/dossier/errezeta": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "Staatsangehörigkeit und Wohnsitzland aus der beruflichen Funktionsbeschreibung entfernt. Historische Unternehmensfunktionen und Registerquellen bleiben erhalten; kein neues Verfahrensergebnis festgestellt.",
+          "bronnen": [
+            {
+              "naam": "Companies House · Errezeta Publishing",
+              "url": "https://find-and-update.company-information.service.gov.uk/company/13678815"
+            }
+          ]
+        }
+      ],
+      "gewijzigd": "2026-12-02"
+    },
+    "/it/dossier/errezeta": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [
+        {
+          "datum": "2026-12-02",
+          "tekst": "Rimossi nazionalità e paese di residenza dalla descrizione del ruolo professionale. Restano i ruoli societari storici e le fonti del registro; nessun nuovo esito della vicenda accertato.",
+          "bronnen": [
+            {
+              "naam": "Companies House · Errezeta Publishing",
+              "url": "https://find-and-update.company-information.service.gov.uk/company/13678815"
+            }
+          ]
+        }
+      ],
+      "gewijzigd": "2026-12-02"
+    },
+    "/bedrijven/vriendenloterij": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [],
+      "controle": "Officiële aanvraag-, contact- of opzegbronnen nagekeken. Reviewcijfers en zoekvolumes blijven de op de pagina gedateerde momentopnamen; zij zijn niet opnieuw gemeten."
+    },
+    "/bedrijven/postcodeloterij": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [],
+      "controle": "Officiële aanvraag-, contact- of opzegbronnen nagekeken. Reviewcijfers en zoekvolumes blijven de op de pagina gedateerde momentopnamen; zij zijn niet opnieuw gemeten. De tekst van deelnemersreglement 92 kon niet rechtstreeks worden opgehaald; de eerdere versiebeperking blijft zichtbaar."
+    },
+    "/bedrijven/videoland": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [],
+      "controle": "Officiële aanvraag-, contact- of opzegbronnen nagekeken. Reviewcijfers en zoekvolumes blijven de op de pagina gedateerde momentopnamen; zij zijn niet opnieuw gemeten. De rechtstreekse voorwaardenpagina gaf een CSS-fout; de genoemde voorwaarden zijn via de officiële zoekindex gecontroleerd, niet via een ingelogde opzegtest."
+    },
+    "/bedrijven/flanderijn": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [],
+      "controle": "Officiële aanvraag-, contact- of opzegbronnen nagekeken. Reviewcijfers en zoekvolumes blijven de op de pagina gedateerde momentopnamen; zij zijn niet opnieuw gemeten."
+    },
+    "/bedrijven/ziggo": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [],
+      "controle": "Officiële aanvraag-, contact- of opzegbronnen nagekeken. Reviewcijfers en zoekvolumes blijven de op de pagina gedateerde momentopnamen; zij zijn niet opnieuw gemeten."
+    },
+    "/bedrijven/ns": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [],
+      "controle": "Officiële aanvraag-, contact- of opzegbronnen nagekeken. Reviewcijfers en zoekvolumes blijven de op de pagina gedateerde momentopnamen; zij zijn niet opnieuw gemeten."
+    },
+    "/bedrijven/postnl": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [],
+      "controle": "Officiële aanvraag-, contact- of opzegbronnen nagekeken. Reviewcijfers en zoekvolumes blijven de op de pagina gedateerde momentopnamen; zij zijn niet opnieuw gemeten."
+    },
+    "/bedrijven/kpn": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [],
+      "controle": "Officiële aanvraag-, contact- of opzegbronnen nagekeken. Reviewcijfers en zoekvolumes blijven de op de pagina gedateerde momentopnamen; zij zijn niet opnieuw gemeten."
+    },
+    "/bedrijven/anwb": {
+      "gecontroleerd": "2026-12-02",
+      "wijzigingen": [],
+      "controle": "Officiële aanvraag-, contact- of opzegbronnen nagekeken. Reviewcijfers en zoekvolumes blijven de op de pagina gedateerde momentopnamen; zij zijn niet opnieuw gemeten."
+    },
+    "/dossier/odido": {
+      "gecontroleerd": "2026-12-02",
+      "controle": "CUIC-aanmelding, FAQ, het Rechtspraak-register en de openbare Odido-bron nagekeken. In de bekeken registerstand is geen nieuw inhoudelijk oordeel gevonden; dit is geen garantie dat elders geen processtuk bestaat.",
+      "wijzigingen": []
     }
   }
 }

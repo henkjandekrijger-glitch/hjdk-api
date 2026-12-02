@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-11-25",
+  "bijgewerkt": "2026-12-02",
   "titel": "ANP Fair Licensing: spelers, rechtszaken en crowdfunding",
   "seoTitel": "ANP Fair Licensing: rechtszaken en crowdfunding | WAM",
   "kort": "De fotoclaims, makers, claimpartijen en het verzet. Met Martine Bakx, Joke Kaviaar, twee crowdfundings, tien uitspraken en de eigen claim van €391,29.",
@@ -362,6 +362,20 @@
       "url": "https://www.jingleweb.nl/index.php/tag/jelle-boonstra/",
       "uitleg": "Eigen aankondiging van Jelle Boonstra op NPO Radio 1 over ANP-claims en hobbyarchieven.",
       "datum": "2026-11-25"
+    },
+    {
+      "id": "bakx-afwijzing",
+      "naam": "Martine Bakx · brief over afwijzing, 10 november 2026",
+      "url": "https://www.martinebakx.com/2026/11/briefje-naar-de-hoge-raad.html",
+      "uitleg": "Eigen partijpublicatie: Bakx meldt afwijzing, verwijst naar een brief van 5 november en vraagt heroverweging. Geen zelfstandig door WAM ingezien commissiebesluit of arrest.",
+      "datum": "2026-12-02"
+    },
+    {
+      "id": "hr-belang-wet",
+      "naam": "Hoge Raad · cassatie in het belang der wet",
+      "url": "https://www.hogeraad.nl/bijzondere-taken/cassatie-belang-wet/",
+      "uitleg": "Officiële uitleg: geen rechtsgevolgen voor de betrokken partijen. Op 2 december via de officiële zoekindex gecontroleerd; rechtstreeks openen via de onderzoeksverbinding lukte niet.",
+      "datum": "2026-12-02"
     }
   ],
   "verdieping": [
@@ -404,10 +418,13 @@
         {
           "kop": "Verzoek om cassatie in het belang der wet",
           "alineas": [
-            "In een update van 12 november 2026 schrijft Bakx dat haar verzoek vooralsnog niet in behandeling wordt genomen. WAM heeft geen beslissing van de procureur-generaal of Hoge Raad over dat verzoek ingezien. Een verzoek is geen ingestelde gewone cassatieprocedure en geen vernietiging van het oorspronkelijke vonnis."
+            "Op 10 november 2026 meldt Bakx dat haar verzoek om cassatie in het belang der wet is afgewezen. In haar gepubliceerde reactie verwijst zij naar een brief van 5 november en vraagt zij de commissie om heroverweging. Dit is haar eigen verslag; WAM heeft het oorspronkelijke afwijzingsbesluit en een eventuele latere beslissing niet zelfstandig ingezien. De archieftekst van 12 november gebruikt nog de formulering dat het verzoek vooralsnog niet in behandeling wordt genomen.",
+            "Een verzoek aan de commissie is geen ingestelde gewone cassatieprocedure en geen nieuw arrest over Bakx' eigen zaak. De Hoge Raad legt uit dat cassatie in het belang der wet geen rechtsgevolgen heeft voor de betrokken partijen: de eerdere uitspraak blijft voor hen gelden. De afzonderlijke Kaviaar-procedure en de volgens Bakx geplande zitting van 21 januari 2027 staan hiervan los."
           ],
           "bronIds": [
-            "bakx-november"
+            "bakx-afwijzing",
+            "bakx-november",
+            "hr-belang-wet"
           ]
         },
         {
@@ -1039,6 +1056,6 @@
         "petitie"
       ]
     }
-  ]
+  ],
+  "status": "Eigen claim: uitkomst onbekend · openbaar onderzoek bijgewerkt 2 december 2026"
 }
-

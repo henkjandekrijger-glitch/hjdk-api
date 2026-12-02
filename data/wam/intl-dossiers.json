@@ -1,6 +1,6 @@
 {
   "us/planet-fitness": {
-    "bijgewerkt": "2026-11-26",
+    "bijgewerkt": "2026-12-02",
     "titel": "Cancelling Planet Fitness: just the facts.",
     "seo": "How to cancel Planet Fitness: official routes, deadlines and the record (2026) | we are many now",
     "kort": "About 90,500 people in the US search every month how to cancel their Planet Fitness membership. These are the official ways to cancel, the deadlines that decide what you still pay, and what is on the public record.",
@@ -57,14 +57,14 @@
       }
     ],
     "termijnen": [
-      "To stop monthly billing on the 17th, the club must receive your request by the 10th of the month. Billing changes can take up to seven business days.",
-      "To avoid the annual fee, the club must receive your request by the 25th of the month before the annual fee date.",
-      "Ending a membership with a minimum term before the term ends costs a $58 buyout fee."
+      "To stop the next monthly payment, cancel at least 7 days before your next billing date. Check your own billing date in the member portal or membership agreement.",
+      "To stop the annual fee, cancel at least 7 days before your annual fee date. Do not rely on one fixed calendar deadline for every membership.",
+      "If your membership has a minimum term and you end it before that term expires, the FAQ lists a $58 buyout fee."
     ],
     "bronRoute": {
       "naam": "Planet Fitness, Frequently Asked Questions",
-      "url": "https://www.planetfitness.com/mobileapp/FAQ",
-      "gelezen": "2026-11-26"
+      "url": "https://www.planetfitness.com/about-planet-fitness/customer-service/",
+      "gelezen": "2026-12-02"
     },
     "feiten": [
       {
@@ -87,7 +87,7 @@
       },
       {
         "vraag": "When do I have to cancel to avoid the next payment?",
-        "antwoord": "The club must receive your request by the 10th of the month to stop billing on the 17th, and by the 25th of the month before your annual fee date to avoid that fee."
+        "antwoord": "Cancel at least 7 days before your next monthly billing date, and at least 7 days before your annual fee date to stop that fee. Find your own dates in the member portal or membership agreement. The official FAQ says policies can vary by location."
       },
       {
         "vraag": "Is there a fee to cancel?",

@@ -7,7 +7,7 @@ import { WAM_VRAGEN, wamZichtManifest, wamLlms, WAM_INDEXNOW_URLS } from '../lib
 const grafiek = html => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
 test('de voorkant opent met concrete dossiers en linkt de reviews als achtergrond', () => {
   const h = pagina('nl', true), b = pagina('bedrijven', true);
-  assert.equal((h.match(/class="dossier-teaser"/g) || []).length, 4);
+  assert.equal((h.match(/class="dossier-teaser"/g) || []).length, 5);
   const v = h.slice(h.indexOf('class="dossier-teaser"'));
   assert.ok(v.indexOf('/dossier/blendle') < v.indexOf('Vast aan een loterij?') && v.indexOf('Vast aan een loterij?') < v.indexOf('/dossier/anp') && v.indexOf('/dossier/anp') < v.indexOf('/dossier/errezeta'));
   assert.ok(h.indexOf('Blendle: abonnement gestopt') < h.indexOf('Praktische hulp en ervaringen'));
