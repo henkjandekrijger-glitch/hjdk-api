@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "round": "morning",
+  "utc_date": "2026-12-02",
+  "local_date_curacao": "2026-12-02",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-02T14:19:39.138Z",
+      "round": "morning",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-02T14:12:55.080Z",
+        "dag": {
+          "meetdag": "2026-12-01",
+          "meetperiode": {
+            "vanaf": "2026-12-01T00:00:00.000Z",
+            "totExclusief": "2026-12-02T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 2,
+              "perBron": {
+                "google": 2,
+                "direct": 3
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/white-elephant-rules",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 46
+            },
+            "lc": {
+              "paginaOpeningen": null,
+              "organischeOpeningen": null,
+              "perBron": null,
+              "paginas": [],
+              "amazonVerzoeken": 5
+            }
+          },
+          "amazonVerzoeken": 51,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-01": "gelezen",
+            "bs:klik:2026-12-01": "gelezen",
+            "bs:gosrc:2026-12-01": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-11-30",
+          "meetperiode": {
+            "vanaf": "2026-11-30T00:00:00.000Z",
+            "totExclusief": "2026-12-01T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 9,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 9
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 9
+                }
+              ],
+              "amazonVerzoeken": 49
+            },
+            "lc": {
+              "paginaOpeningen": 2,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 2
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 2
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 51,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-30": "gelezen",
+            "bs:klik:2026-11-30": "gelezen",
+            "bs:gosrc:2026-11-30": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "reach_and_search": {
+        "source": "Existing ZICHT read-only caches",
+        "observed_day": "2026-12-02",
+        "stockingbooks": {
+          "site_cache_gsc": {
+            "imp": 123,
+            "clicks": 2,
+            "provider_window": null
+          },
+          "index": {
+            "source_day": "2026-12-01",
+            "checked": 17,
+            "indexed": 14
+          },
+          "query_day": {
+            "day": "2026-12-01",
+            "queries": 9,
+            "impressions": 11,
+            "clicks": 0,
+            "coverage": "Query subset, anonymized/missing queries excluded; provisional provider data. Not all Google traffic."
+          },
+          "ai_panel": {
+            "cited": 0,
+            "questions": 8,
+            "panel": "f2429e1ea6268d80"
+          }
+        },
+        "lastingchange": {
+          "gsc": null,
+          "queries": null,
+          "ai_panel": {
+            "cited": 0,
+            "questions": 4,
+            "panel": "94af3b369c8c22c9"
+          },
+          "cache_host": "lastingchange.works",
+          "current_canonical": "stockingbooks.com/lasting-change",
+          "migration_scope": "Old-host panel is not proof of new canonical site's AI visibility."
+        }
+      },
+      "pinterest": {
+        "synced": 22,
+        "pending": 4,
+        "impressions": 237,
+        "saves": 15,
+        "generic_clicks": 5,
+        "post_count": 26,
+        "source": "Zernio get_post_analytics per post",
+        "window": null,
+        "organic_outbound_clicks": null,
+        "per_pin_landings": null,
+        "delta": null,
+        "reason": "Unspecified metric window and generic clicks. Four pending placeholders excluded. Full per-pin snapshots in PIN-LEERREGISTER.json.",
+        "winner": null
+      },
+      "health": {
+        "ok": true,
+        "pdf_checkout": false,
+        "mail": false,
+        "pdf_sales": null,
+        "live_articles": 3,
+        "concept_articles": 5
+      },
+      "commercial": {
+        "store_id": "yoors01-20",
+        "source": "content/dagrapport/2026-11-29-associates-meetcontrole.json",
+        "closure_source_date": "2026-10-19",
+        "later_automated_notice": "2026-11-25",
+        "active_eligibility": null,
+        "active_content_tracking_id": null,
+        "earned_december_commission_after_adjustments": null,
+        "amazon_revenue": null,
+        "organic_kdp_sales": null,
+        "reason": "Stored first-party closure and later automated notice do not establish reinstatement. No new authenticated status evidence. No new tag/account or retrospective organic attribution."
+      },
+      "chosen_leak": {
+        "what": "Full source → canonical book page → voluntary Amazon event join remains unconfirmed.",
+        "evidence": "Current source and actual live LC HTML, two offline script checks, manual CM event API not called by book page.",
+        "hypothesis": "An explicit voluntary book-click event joined to the original click record can make the book-route test verifiable; passing source tags alone cannot.",
+        "primary_metric": "Confirmed synthetic source/page/voluntary Amazon joins, separated from human traffic",
+        "control": "No live requests from test script; preserve old posts, historical measurements, live content, and financial goals.",
+        "previous_lesson": "1Dec offline bsmeet source-only finding reused; this run adds actual migrated LC HTML and internal navigation coverage."
+      },
+      "technical_test": {
+        "observed_at_utc": "2026-12-02T14:19:39.138Z",
+        "source": "Actual live HTML meter executed offline in Node VM",
+        "actual_page": "https://stockingbooks.com/lasting-change/how-to-start-over-in-life",
+        "tests": [
+          {
+            "test": "LC landing with Pinterest/content/mmc",
+            "site_lc": true,
+            "source_preserved": true,
+            "path_preserved": true,
+            "go_source": true,
+            "beacon_content_id": null,
+            "go_mmc": null
+          },
+          {
+            "test": "LC same-host internal follow with prior Pinterest source",
+            "site_lc": true,
+            "source_preserved": true,
+            "path_preserved": true,
+            "go_source": true,
+            "beacon_content_id": null,
+            "go_mmc": null
+          }
+        ],
+        "real_network_requests": 0,
+        "tests_passed": 2,
+        "tests_total": 2,
+        "full_join_confirmed": 0,
+        "full_join_target": 2,
+        "target_is_conditional_not_deadline_result": true,
+        "static_audit": {
+          "actual_page": "https://stockingbooks.com/lasting-change/how-to-start-over-in-life",
+          "cm_loaded": true,
+          "page_calls_mmUitkomst": false,
+          "meter_has_mmc": false,
+          "meter_has_utm_content": false,
+          "go_handler_mmc": false,
+          "cm_exposes_manual_outcome": true
+        },
+        "limits": "Offline page-script test does not execute browser/network/backend join or prove missing LC traffic means failure. Global CM exposes manual outcome; page has no call, no automatic Amazon link handler found in inspected CM."
+      },
+      "execution": {
+        "newly_delivered": "Current-route audit and precise acceptance specification, all26 fresh provider snapshots, closed-day addition.",
+        "live_site_changes": false,
+        "publications": [],
+        "new_creative": false,
+        "code_changed": false,
+        "review": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-meetketen-1201",
+        "forecast_ref": "plan:2026-11-30:organic-bronmeting-1130",
+        "forecast_id": "e0a6ecdb7fd33d620d76",
+        "forecast_original_meet_at": "2026-12-02T16:00:00Z",
+        "forecast_state": "opruimen retained; not reopened or rescheduled. Current user-authorized read/test morning round logged independently.",
+        "forecast_result": "Early check: 2 source/path script cases pass, 0 full joins confirmed. Not a completed deadline evaluation.",
+        "registration_note": "First current-run central expectation write failed missing sender; retry saved after test, so not claimed as new preregistration. Original1Dec forecast predates test."
+      },
+      "concepts": [
+        {
+          "id": "goal-setting-worksheet",
+          "status": "concept, unchanged this round",
+          "preview": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=goal-setting-worksheet&concept=1"
+        },
+        {
+          "id": "kdp-wordsearch-use-1201",
+          "status": "proposal, unchanged this round",
+          "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-wordsearch-use-1201"
+        },
+        {
+          "id": "kdp-lc-actioncard-1201",
+          "status": "full video concept, no channel/provider publication",
+          "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-lc-actioncard-1201"
+        }
+      ],
+      "daily_research": {
+        "file": "content/dagrapport/2026-12-02-traffic-onderzoek.md",
+        "primary": "https://secretsantahat.com/",
+        "application": "Reinforce existing free-tool task before optional gift route, no automatic messaging or new product route.",
+        "causal_traffic_effect": null
+      },
+      "lessons": [
+        {
+          "evidence": "SB5vs9,2Google3direct; LC missing",
+          "lesson": "Partial organic improvement at SB does not establish combined site growth or sales."
+        },
+        {
+          "evidence": "Two actual migrated LC meter fixtures pass, no page CM outcome call",
+          "lesson": "Missing LC day row is not by itself a proven script outage; source-only success is not a full join."
+        },
+        {
+          "evidence": "26 provider snapshots with22synced4pending and unknown outbound/window",
+          "lesson": "No reliable per-pin traffic winner or daily delta."
+        }
+      ],
+      "next_test": {
+        "technical": "2026-12-02T16:00:00Z, existing checkpoint; do not activate or reopen archived work",
+        "traffic": "Next closed UTC day, same definitions; deadline4Dec end result available5Dec",
+        "content": "14to21days from actual approved publication plus comparable data; video48h/7d",
+        "primary_business_outcome": null
+      },
+      "scope_limits": [
+        "No new automation/task/cron/budget, no ads/payment/mail/outreach/Telegram, no main push/build, no live UX/publication, no credentials or private content in shared journal."
+      ]
+    }
+  ]
+}
