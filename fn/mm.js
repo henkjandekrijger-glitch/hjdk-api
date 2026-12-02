@@ -613,6 +613,12 @@ export default async function handler(req, res) {
       // wat Henkjan zelf op de pagina doet: taak typen, antwoorden, opruimen, gewoonte aan of uit. Altijd een POST-formulier (veld taak of doe=<JSON>), nooit een GET-link; daarna terug naar de pagina met een melding
       if (req.method === 'POST') { let fb = req.body; if (Buffer.isBuffer(fb)) fb = fb.toString('utf8'); if (!fb || typeof fb !== 'object') fb = /^\s*\{/.test(String(fb || '')) ? (leesJson(String(fb)) || {}) : Object.fromEntries(new URLSearchParams(String(fb || '')));
         const terug = (m, h = '#taken') => { if (fb.format === 'json') return res.status(m.f ? 400 : 200).json({ ok: !m.f, ...m, ...(h === '#koppel' && m.f ? { koppel: true } : {}) }); res.statusCode = 303; res.setHeader('location', '/dashboard?' + new URLSearchParams(m).toString() + h); return res.end(); };
+        if (fb.praat != null) { // de assistent van hnkjn.me: meteen antwoord, zoekstappen live (Henkjan 2 dec 2026), lib/assistent.js
+          if (!(await DS.dashboardKeuzeOk(kv, req, fb))) return res.status(403).json({ ok: false, fout: 'Je dashboardsessie is verlopen. Ververs de pagina en probeer opnieuw.', inloggen: true });
+          const A = await import('../lib/assistent.js'); res.statusCode = 200; res.setHeader('content-type', 'application/x-ndjson; charset=utf-8'); res.setHeader('cache-control', 'no-store, no-transform'); res.setHeader('x-accel-buffering', 'no');
+          const stuur = o => { try { res.write(JSON.stringify(o) + '\n'); } catch (e) {} };
+          try { await A.praat(kv, typeof fb.praat === 'object' ? fb.praat : { tekst: String(fb.praat) }, stuur); } catch (e) { stuur({ soort: 'fout', tekst: 'Het antwoord kon niet worden gemaakt: ' + String(e.message || e).slice(0, 160) }); }
+          return res.end(); }
         if (fb.koppel != null || fb.code != null) return terug({ f: 'Extra koppelen is vervallen. Ververs de pagina; je bestaande login is voldoende.' });
         if ((fb.taak != null || fb.doe != null) && !(await DS.dashboardKeuzeOk(kv,req,fb))) {
           if(fb.format==='json')return res.status(403).json({ok:false,fout:'Je dashboardsessie is verlopen. Ververs de pagina en probeer opnieuw.',inloggen:true});

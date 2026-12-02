@@ -39,9 +39,9 @@ function browser(extra={},reply,search){
  const requests=[];const fetch=async(url,o={})=>{requests.push({url,o});return {ok:true,status:200,redirected:false,headers:{get:()=> 'application/json'},json:async()=>reply||({ok:true,bericht:'Staat in je lijst.'})}};
  vm.runInNewContext(EXECUTIVE_SCRIPT,{document:doc,fetch,AbortSignal,Set,Date,Error,Intl,URL,URLSearchParams,console,...(search?{location:{search}}:{})});return {nodes,requests,nav};
 }
-test('chatopdracht gaat meteen met sessiebescherming naar de server',async()=>{
+test('chatbericht gaat meteen met sessiebescherming naar de assistent',async()=>{
  const f=browser();f.nodes.message.value='Onderzoek de marge van dit boek';await f.nodes.compose.onsubmit({preventDefault(){}});
- assert.equal(f.requests.length,1);assert.equal(f.requests[0].o.method,'POST');const b=JSON.parse(f.requests[0].o.body);assert.equal(b.csrf,'fixture-csrf');assert.equal(JSON.parse(b.doe).coach.actie,'bericht');assert.equal(b.koppel,undefined);
+ assert.equal(f.requests.length,1);assert.equal(f.requests[0].o.method,'POST');const b=JSON.parse(f.requests[0].o.body);assert.equal(b.csrf,'fixture-csrf');assert.equal(b.praat.tekst,'Onderzoek de marge van dit boek');assert.equal(b.koppel,undefined);
  assert.ok(!EXECUTIVE_SCRIPT.includes('send-code')&&!EXECUTIVE_SCRIPT.includes('device-form'));
 });
 test('coach toont geen koppelvak; echte serverroute controleert sessie voor persoonlijke acties',async()=>{
