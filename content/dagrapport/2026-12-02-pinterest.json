@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "round": "pinterest",
+  "utc_date": "2026-12-02",
+  "local_date_curacao": "2026-12-02",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-02T19:45:16.218Z",
+      "round": "distribution",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-02T19:40:37.051Z",
+        "dag": {
+          "meetdag": "2026-12-01",
+          "meetperiode": {
+            "vanaf": "2026-12-01T00:00:00.000Z",
+            "totExclusief": "2026-12-02T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 2,
+              "perBron": {
+                "google": 2,
+                "direct": 3
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/white-elephant-rules",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 46
+            },
+            "lc": {
+              "paginaOpeningen": null,
+              "organischeOpeningen": null,
+              "perBron": null,
+              "paginas": [],
+              "amazonVerzoeken": 5
+            }
+          },
+          "amazonVerzoeken": 51,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-01": "gelezen",
+            "bs:klik:2026-12-01": "gelezen",
+            "bs:gosrc:2026-12-01": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-11-30",
+          "meetperiode": {
+            "vanaf": "2026-11-30T00:00:00.000Z",
+            "totExclusief": "2026-12-01T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 9,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 9
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 9
+                }
+              ],
+              "amazonVerzoeken": 49
+            },
+            "lc": {
+              "paginaOpeningen": 2,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 2
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 2
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 51,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-11-30": "gelezen",
+            "bs:klik:2026-11-30": "gelezen",
+            "bs:gosrc:2026-11-30": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "publication": {
+        "new_posts": [],
+        "approved23Novbatch": "Already published24Nov; not reposted, no repeat consent request.",
+        "kadoly_stop": true,
+        "source": "op=pinstand/pinplan boekpinsUit=true",
+        "scheduled_kadoly_count": 0,
+        "inventory_scope": "Zernio scheduled query limit50; no exhaustive-all-history claim",
+        "account_health": "kadolyshop connected",
+        "own_new_books_account_in_zernio": false,
+        "last_change_channel_id": null,
+        "last_change_ownership": null,
+        "last_change_legal_status": "Existing separate Terms decision pending per current kdp-content; no new question or substitute channel.",
+        "scope": "Current user restricts Pinterest to Kadoly; no new account operation even if another publisher is awaiting a books account."
+      },
+      "pinterest": {
+        "posts": 26,
+        "synced": 22,
+        "pending": 4,
+        "impressions": 239,
+        "saves": 15,
+        "provider_generic_clicks": 5,
+        "organic_outbound_clicks": null,
+        "per_pin_landings": null,
+        "window": null,
+        "delta": null,
+        "source": "Fresh Zernio get_post_analytics individually; complete snapshots in PIN-LEERREGISTER.json",
+        "reason": "Unknown cumulative/window/outbound definitions, pending zeros excluded; no CMnumbers or pinuitkomst."
+      },
+      "video": {
+        "id": "kdp-lc-step-reveal-20261202",
+        "project": "kdp",
+        "platform": "youtube",
+        "vorm": "short",
+        "titel": "Start Small: Write One Promise You Can Keep #Shorts",
+        "haak": "quote",
+        "onderwerp": "start-small-cue-action",
+        "pagina": "https://stockingbooks.com/lasting-change/how-to-start-over-in-life",
+        "lengte": 25,
+        "taal": "en",
+        "doelsoort": "actie",
+        "variant": "native",
+        "paar": "",
+        "notitie": "Concept. 1decactioncardcontrole behouden. Alleen de bestaande slottekst gefaseerd zichtbaar:cue19sec,actie20.7sec,invulzin22sec. Zelfdeopening/stem/muziek/ondertitels/route/duur. Geen kanaal/provider/publicatiedatum. Media:https://chatgpt.com/library?file_id=libfile_fde3_f-b9f0a0e79f9881919366cdffc37a9474_c1a66c7dc6848191a282c0152b9010e3&account_id=personal",
+        "script": "You don't need to fix your whole life tonight. You need one promise you can keep when you're tired. Not: change everything. Try: read one page. Send one message. Put your shoes by the door. Small enough to do is better than impressive enough to avoid. Before you scroll, name your one small step. Write it down. That's where you start.",
+        "caption": "You don't need to fix your whole life tonight.\n\nWrite one line: After ____, I will ____.\nExample: After dinner, I will read one page.\n\nChoose a cue that fits your day and a small action you can actually try. Review what happens; a plan is not a guarantee.\n\nAn original Lasting Change reflection. The free seven-day guide is now on Stocking Books.\n\n#LastingChange #StartSmall #SelfReflection",
+        "status": "concept",
+        "media": "https://chatgpt.com/library?file_id=libfile_fde3_f-b9f0a0e79f9881919366cdffc37a9474_c1a66c7dc6848191a282c0152b9010e3&account_id=personal",
+        "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-lc-step-reveal-1202",
+        "receipt": {
+          "local_path": "/workspace/scratch/05eaa339768d/LastingChange_StepReveal_20261202_CONCEPT.mp4",
+          "purpose": "create_library_file",
+          "status": "succeeded",
+          "file_id": "file_000000005a608212995d203a625b392e",
+          "library_file_id": "libfile_fde3_f-b9f0a0e79f9881919366cdffc37a9474_c1a66c7dc6848191a282c0152b9010e3",
+          "file_name": "LastingChange_StepReveal_20261202_CONCEPT.mp4",
+          "local_metadata_applied": true,
+          "path": "/LastingChange_StepReveal_20261202_CONCEPT.mp4",
+          "current_version_number": 0
+        },
+        "validation": {
+          "full_decode": "passed",
+          "frames_inspected": [
+            19.8,
+            21.3,
+            23
+          ],
+          "duration": 24.77,
+          "width": 1080,
+          "height": 1920,
+          "video_codec": "h264",
+          "audio_codec": "aac",
+          "audio_identical_to_control": true,
+          "audio_sha256": "023d8dd6b54b684f4e328d91cafaf5a1e2d787b034770ccfcd71040981c832d1",
+          "video_sha256": "7f2ff604ff4728967312aac1f31c5330c2788a94a29dbaa19d0bde3831c0b209",
+          "bytes": 2806174,
+          "perceived_voice_music_quality": "Not newly listening-tested; stream bytes preserved. No100xquality/performanceclaim."
+        }
+      },
+      "creation_expectation": {
+        "recorded_before_render": true,
+        "central_lesson_id": "1ec01357625c00436a423055",
+        "expected_delivery": 1,
+        "actual_delivery": 1,
+        "unit": "Complete native MP4 concept with preserved AAC and staged endcard",
+        "business_increment": null,
+        "control": "kdp-lc-actioncard-20261201 preserved unchanged",
+        "improvement": "Only reveal timing of two existing endcard lines changed; same opening/copy/voice/music/captions/length/route.",
+        "hypothesis": "One visible information step at a time may improve recognition of cue and action.",
+        "primary_metric": "Retention/completion through endcard at48h/7d after approved actual publication; website organic arrivals only at channel level.",
+        "outcome": "Technical file delivery passed; audience effect unknown."
+      },
+      "lessons_applied": [
+        {
+          "from": "1Decactioncard",
+          "evidence": "Original filled cue/action example present, no published viewerdata",
+          "application": "Reveal cue first, then action, then blank line. Editorial hypothesis, not a proven performance lesson."
+        },
+        {
+          "from": "Videomind acrossprojects28Nov/2Dec",
+          "evidence": "MyLevel pageopens include scanners, no confirmed human outcome",
+          "application": "Do not convert video views/linkchecks into visitors or organic sales."
+        }
+      ],
+      "research": {
+        "shared_case": "content/dagrapport/2026-12-02-traffic-onderzoek.md reused; SecretSantaHat taskfirst method not causallift",
+        "primary_youtube_form": "https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/",
+        "source_date": "2025-01-28",
+        "observed_date": "2026-12-02",
+        "observation": "Official creator interview: concise mini-story and immediate hook. Historical advice, no newniche trend.",
+        "recent_trend_verified": false,
+        "recent_search_attempts": "Two engines found third-party examples; two candidate primaryYouTubeShortURLs inaccessible. No independently verified primary counts, no paid retry.",
+        "trend_twin": null
+      },
+      "cm": {
+        "id": "bookdraft:lc-step-reveal-1202",
+        "medium": "youtube",
+        "project": "kdp",
+        "goal": "actie",
+        "status": "concept",
+        "cijfers": null
+      },
+      "video_register": {
+        "before": 4,
+        "placed_before": 0,
+        "after": 5,
+        "placed_after": 0,
+        "reason": "All registered KDPvideos have no at/providerID; no manufactured48h/7doutcomes."
+      },
+      "commercial": {
+        "historical_us_store_id": "yoors01-20",
+        "source": "29Novassociates-meetcontrole plus currentcontent centralaccounttask",
+        "historical_closure_date": "2026-10-19",
+        "later_automated_notice": "2026-11-25",
+        "active_eligibility": null,
+        "active_content_tracking_id": null,
+        "earned_commission_after_adjustments": null,
+        "amazon_revenue": null,
+        "organic_kdp_sales": null,
+        "reason": "Current account task says terminated; no reinstatement or eligible commission evidence. No new account/tag or retagging."
+      },
+      "measurement_checkpoint": {
+        "original_at": "2026-12-02T16:00:00Z",
+        "reviewed_after_deadline_at": "2026-12-02T19:45:16.218Z",
+        "target": "2 full source/page/voluntaryAmazon joins, conditional",
+        "confirmed_full_joins": 0,
+        "actual_chain_outcome": null,
+        "evidence": "Morning2026-12-02-meetketen-controle.md:2source/pathVMtests passed, no full backendjoin. No newer productionrepair evidence in sources read. Source-only passes do not meet end-to-endtarget.",
+        "business_contribution": null,
+        "original_forecast_id": "e0a6ecdb7fd33d620d76",
+        "existing_work_state": "opruimen retained; no restart/newtask",
+        "lesson": "Deadline delivery of the full join has not been demonstrated. Keep expectation unchanged and technical limitation explicit.",
+        "next": "Existing authorized measurement route: verify exact implementation consent/servercontract and backendreadback, no independent rollout."
+      },
+      "actual_live_improvements": [],
+      "actual_internal_changes": [
+        "One full25secvideo concept rendered, decoded, visually checked at3times, durablemedia saved, CM/VMregistered",
+        "All26posts fresh snapshots appended",
+        "Shared2Decmakerresearch reused; existing controls preserved"
+      ],
+      "next_test": {
+        "file": "Completed in this round",
+        "video": "48h/7d from actual approved publication, currently not started",
+        "content": "14to21days after actualpublication with sufficient matcheddata",
+        "traffic": "Closed2DecUTC available3Dec;4Decclosed-target result5Dec",
+        "measurement": "Existing route contract/consent/readback before counting any full join; no new deadline invented"
+      },
+      "limits": [
+        "No new automation/task/cron,budget,ads,mail,outreach,extraTelegram,payments,accountcreation,liveUXorpublication.",
+        "No mainpush or websitebuild; journal branch only."
+      ]
+    }
+  ]
+}
