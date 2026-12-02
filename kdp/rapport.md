@@ -139,6 +139,21 @@ Alle Amazon-campagnes: Dynamic bids down only, alleen Amazon (Limit reach to Ama
 | Duitse titels (paperback EUR 12,99, vanaf ~20 nov) | | ~EUR 5,5 | ~EUR 2,75 |
 | Adventskalender fuer Maenner DE (EUR 13,90) | B0HRRCXTNV | ~EUR 5,74 | ~EUR 2,87 |
 
+## Seizoen, momentum en geen ads als het toch al verkoopt (Henkjan 2 dec 2026)
+
+"Ok maak voor boeken aparte calculatie op basis van eerdere jaren . Zodat we momentum max meepakken maar niet adverteren als toch al verkoopt en teens moeten we positie in ranking veilig stellen ?"
+
+- De seizoenkaart staat op hnkjn.me onder Boeken (Seizoen) en in `/oversight?voorspeldata=1` niet, wel in de rekenronde: `seizoen` in `kdp:voorspel:laatst` (`seizoenModel` in `lib/kdp-voorspel.js`). Per boek: novembertempo nu x verhouding december/november vorig jaar (laag 70%, hoog de hoogste van twee jaar, hooguit 1,6x), wat vorig jaar in december en januari verkocht, en een ads-advies uit de laatste 30 dagen. Elke ronde A leest hem vóór ze iets aan ads doet.
+- Stand 2 dec 2026: verwacht december ~$3.500 royalty ($2.400 tot $4.900); vorig jaar $11.614. Novembertempo $1.150 tegen $3.151 vorig jaar. Momentum dat ontbreekt ~$9.000: Lasting Change ~$3.700 (vorig jaar dec $3.782 en januari 2025 x1,22 op december: een nieuwjaarsboek), PIT BOSS ~$3.500 (dec 2025 $3.678; nu rang ~869.000), Teens ~$1.100.
+- Ads per boek (soort uit de kaart):
+  - verdient (royalty uit ad-kopers ≥ ad-kosten): houden, opschalen binnen de grens.
+  - geen kopers in 30 dagen: uit (LC AUTO, Apocrypha, Bible Color, Wait That's True, Enoch, Traeger op 2 dec).
+  - verkoopt toch al (minder dan 35% van de verkopen via ads en verlies): uit, behalve campagnes met royalty-ROI ≥ -15%. Twijfel = pauze-toets: 2 dagen uit, totale verkoop van het boek tegen dezelfde weekdagen ervoor. Daalt de totale verkoop minder dan het aantal ad-kopers, dan claimden de ads bestaande kopers: uit laten.
+  - rang beschermen (verkoopt toch al, maar vorig jaar december ≥ $1.000; tot 20 december): alleen de campagnes met royalty-ROI ≥ -15% (Teens op 2 dec: WINNERS EXACT), de rest bod naar break-even (max CPC) of pauze. Elke dag: totale Teens-royalty min Teens-ads moet boven de week ervoor liggen, anders verder terug. Na 20 december geen rang-ads meer: Teens zakt in januari naar ~1% van december (jan 2025 $38 tegen dec 2024 $3.328), dus rang in januari levert niets. Henkjans grens van 27 nov (Teens-ads hoogstens 60% van de Teens-royalty tot 31 dec) blijft het plafond.
+  - alleen via ads met verlies (PIT BOSS: 75% van de verkopen via ads, ROI -60%): geen ads met verlies; eerst de oorzaak oplossen (prijs, drukkosten, beschikbaarheid, reviews; taak 3s4hs7). Alleen KDP PIT BOSS CA AUTO houden zolang hij zichzelf terugverdient.
+- Teens-rang Canada 2 dec 14:30 UTC: #1.005 in Books (#8 Curiosities & Wonders, #16 Trivia, #18 Children's Q&A Games); vorig jaar half november #840, 20 december #99. BSR weegt recente verkopen het zwaarst (Amazon Seller Central en KDP Help); de rang volgt verkoop, ads tellen mee via hun kopers.
+- Lasting Change is het januariboek: vanaf ~20 december editie, prijs en NIEUWJAAR-zoekwoorden klaar; ads alleen op break-even.
+
 ## ROI en ROAS (Henkjan 16 nov: "HOu mn ROI in de gaten en de ROAS !!")
 
 - ROAS = ad-omzet / ad-kosten (ACOS = 1 / ROAS). Break-even ROAS = prijs / royalty: daaronder kost elke ad-verkoop meer dan hij oplevert. Doel-ROAS (margeregel, ads hoogstens 40% van de royalty) = 2,5 x break-even. Uitzonderingen tot 31 dec: Teens hoogstens 60% van de Teens-royalty (Henkjan 27 nov: "Ja om ranking nu te verbeteren voor echte kerst aan kopen ."), PIT BOSS hoogstens 55% over 7 dagen (besluit 26 nov).
