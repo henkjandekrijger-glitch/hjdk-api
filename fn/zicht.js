@@ -47,11 +47,28 @@ export default async function handler(req, res) {
       const j = await vraagAI(q.model || process.env.ZICHT_LLM_MODEL || 'perplexity/sonar', q.q || 'welke airfryer kopen', q.taal || 'nl', oidc, { fn: 'zicht-llmtest', vers: true }); const raw = JSON.stringify(j);
       return res.status(200).json({ ok: true, sleutels: Object.keys(j), bericht: Object.keys(((j.choices || [])[0] || {}).message || {}), urls: (raw.match(/https?:\/\/[^\s"'<>)\]]+/g) || []).slice(0, 20), tekst: String((((j.choices || [])[0] || {}).message || {}).content || '').slice(0, 600), ruw: raw.slice(0, 2500) });
     }
+    if (op === 'gevonden') { // Gevonden-motor (taak 9i8m5e): LP per open gap branche x stad, mailconcepten, meting; code lib/gevonden.js
+      const G = await import('../lib/gevonden.js'); const id = String(q.gap || ''); if (id && !G.GAPS[id]) return res.status(404).json({ fout: 'onbekende gap', gaps: Object.keys(G.GAPS) });
+      if (q.meet) { const { kv } = await import('../lib/db.js'); if (!mag(req)) { const n = Number(await kv.raw(['INCR', 'gevonden:meet:n:' + DAY()]).catch(() => 0)); if (n > 3) return res.status(429).json({ fout: 'daglimiet meting (3)' }); }
+        const ids = id ? [id] : Object.keys(G.GAPS); const talen = q.taal ? [String(q.taal)] : ['nl', 'en']; const uit = [];
+        for (const g of ids) for (const t of talen) uit.push(await G.meet(g, t, oidc).catch(e => ({ id: g, taal: t, fout: String(e.message).slice(0, 120) })));
+        return res.status(200).json({ ok: true, gemeten: uit }); }
+      if (id && q.mails) { res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(await G.mailPagina(id)); }
+      if (id) { res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('x-robots-tag', 'noindex'); return res.status(200).send(await G.lp(id, String(q.taal || 'nl'))); }
+      return res.status(200).json({ ok: true, gaps: await G.overzicht() });
+    }
     if (op === 'gapscan') { // gatscan: stel tot 40 keuzevragen aan een AI-assistent en laat zien waar de antwoorden zwak zijn (zonder token hooguit 6 scans per dag)
       const { kv } = await import('../lib/db.js'); if (!mag(req)) { const n = Number(await kv.raw(['INCR', 'zicht:gapscan:n:' + DAY()]).catch(() => 0)); if (n > 6) return res.status(429).json({ fout: 'daglimiet gatscan (6)' }); }
       const vragen = (Array.isArray(q.vragen) ? q.vragen : String(q.v || '').split('|')).map(x => String(x).trim()).filter(Boolean).slice(0, 40); if (!vragen.length) return res.status(400).json({ fout: 'geef v=vraag1|vraag2|... of POST {vragen:[...]}' });
       const r = await gapScan(vragen, q.taal || 'nl', oidc, q.model); const naam = String(q.naam || 'scan').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
       await kv.set('zicht:gapscan:' + DAY() + ':' + naam, r, { ex: 60 * 86400 }).catch(() => {}); await kv.raw(['LPUSH', 'zicht:gapscan:index', 'zicht:gapscan:' + DAY() + ':' + naam]).catch(() => {}); await kv.raw(['LTRIM', 'zicht:gapscan:index', '0', '49']).catch(() => {}); return res.status(200).json(Object.assign({ ok: true, naam }, r)); }
+    if (op === 'localgaps') { // gap-kaart lokaal (taak 74y0fi): AI-gaten per branche x stad; lezen = view, &draai=1 = meten (hooguit 8 vragen per run, kostenplafond per dag)
+      const L = await import('../lib/localgaps.js'); const lijst = v => String(v || '').split(',').map(x => x.trim()).filter(Boolean);
+      if (q.draai) { const { kv } = await import('../lib/db.js'); if (!mag(req)) { const n = Number(await kv.raw(['INCR', 'localgaps:runs:' + DAY()]).catch(() => 0)); await kv.raw(['EXPIRE', 'localgaps:runs:' + DAY(), '172800']).catch(() => {}); if (n > 12) return res.status(429).json({ fout: 'daglimiet localgaps (12 runs)' }); }
+        const r = await L.draai({ branches: lijst(q.branches), steden: lijst(q.steden), ais: lijst(q.ais), oidc, max: Math.min(Number(q.max) || 8, 8) }); return res.status(r.ok ? 200 : 429).json(r); }
+      const k = await L.kaart({ niveau: lijst(q.niveau), stad: q.stad }); if (q.t) { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(L.kaartTekst(k)); }
+      if (q.config) return res.status(200).json({ ok: true, branches: L.BRANCHES, steden: L.STEDEN, modellen: L.MODELLEN, plafond: L.KOST_PLAFOND });
+      return res.status(200).json(k); }
     if (op === 'organisch') {
       const ids = q.site ? [q.site].filter(s => ['kz', 'us', 'de'].includes(s)) : ['kz', 'us', 'de'];
       const { MARKETS } = await import('../lib/wtb.js');
