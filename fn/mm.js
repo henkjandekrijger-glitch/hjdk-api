@@ -617,7 +617,7 @@ export default async function handler(req, res) {
           if (!(await DS.dashboardKeuzeOk(kv, req, fb))) return res.status(403).json({ ok: false, fout: 'Je dashboardsessie is verlopen. Ververs de pagina en probeer opnieuw.', inloggen: true });
           const A = await import('../lib/assistent.js'); res.statusCode = 200; res.setHeader('content-type', 'application/x-ndjson; charset=utf-8'); res.setHeader('cache-control', 'no-store, no-transform'); res.setHeader('x-accel-buffering', 'no');
           const stuur = o => { try { res.write(JSON.stringify(o) + '\n'); } catch (e) {} };
-          try { await A.praat(kv, typeof fb.praat === 'object' ? fb.praat : { tekst: String(fb.praat) }, stuur); } catch (e) { stuur({ soort: 'fout', tekst: 'Het antwoord kon niet worden gemaakt: ' + String(e.message || e).slice(0, 160) }); }
+          try { await A.praat(kv, Object.assign(typeof fb.praat === 'object' ? fb.praat : { tekst: String(fb.praat) }, { oidc: req.headers['x-vercel-oidc-token'] || '' }), stuur); } catch (e) { stuur({ soort: 'fout', tekst: 'Het antwoord kon niet worden gemaakt: ' + String(e.message || e).slice(0, 160) }); }
           return res.end(); }
         if (fb.koppel != null || fb.code != null) return terug({ f: 'Extra koppelen is vervallen. Ververs de pagina; je bestaande login is voldoende.' });
         if ((fb.taak != null || fb.doe != null) && !(await DS.dashboardKeuzeOk(kv,req,fb))) {
