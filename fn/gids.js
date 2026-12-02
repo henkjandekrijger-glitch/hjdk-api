@@ -659,15 +659,19 @@ ${NF.n ? `<section class="si-sec" aria-labelledby="nieuw"><p class="eb" id="nieu
 
 // 13 nov 2026 (Henkjan: verlanglijst voor alles, lootjes, cadeauzoeker; fn/w.js): eigen pagina's op deze host, met de dag van de laatste echte inhoudswijziging
 const W_PAGINAS = [{ pad: TV_PAD, versie: 'tv1', lm: '2026-11-24', naam: TV_TITEL }, { pad: '/w', versie: 'w1', lm: '2026-11-13', naam: 'Verlanglijstje maken: één lijst voor alles, uit elke winkel' }, { pad: '/w/lootjes', versie: 'w1', lm: '2026-11-13', naam: 'Lootjes trekken online, met ieders verlanglijst' }, { pad: '/w/gedicht', versie: 'w1', lm: '2026-11-14', naam: 'Sinterklaasgedicht maken: gratis gedichtengenerator' }, { pad: '/w/zoek', versie: 'w1', lm: '2026-11-13', naam: 'Cadeauzoeker: cadeau-ideeën uit alle winkels' }];
+// Groepscadeauroutes gaan vóór gewone gidsen, ook in de publieke exports.
+const indexbareExportGidsen = () => INDEXBAAR().filter(id => !GC.LIVE.has(id));
+
 async function sitemap() {
   const cat = await catalogus();
   const R = await rubrieken();
-  const u = [{ loc: HOST + '/', lm: null, img: [] }, ...W_PAGINAS.concat(GC.gcLijst()).map(x => ({ loc: HOST + x.pad, lm: x.lm, img: [] })), ...RED.RED_PAGINAS().map(x => ({ loc: HOST + x.pad, lm: x.lm, img: [] })), {loc: HOST + '/alle-producten', lm:null, img:[] }, ...BINNENKORT_SLUGS.filter(x => !GIDSEN[x]).map(x => ({ loc: HOST + '/' + x, lm: null, img: [] }))].concat(INDEXBAAR().map(id => ({ loc: HOST + '/' + id, lm: GIDSEN[id].bijgewerkt, img: GIDSEN[id].keuze.map(k => cat[k.pid]).filter(i => i && i.img && i.vr !== false).map(i => i.img) }))).concat(R.map(r => ({ loc: HOST + '/rubriek/' + r.c, lm: null, img: r.items.slice().sort(rang({}, 0)).filter(i => i.img).slice(0, 5).map(i => i.img) })));
+  const u = [{ loc: HOST + '/', lm: null, img: [] }, ...W_PAGINAS.concat(GC.gcLijst()).map(x => ({ loc: HOST + x.pad, lm: x.lm, img: [] })), ...RED.RED_PAGINAS().map(x => ({ loc: HOST + x.pad, lm: x.lm, img: [] })), {loc: HOST + '/alle-producten', lm:null, img:[] }, ...BINNENKORT_SLUGS.filter(x => !GIDSEN[x]).map(x => ({ loc: HOST + '/' + x, lm: null, img: [] }))].concat(indexbareExportGidsen().map(id => ({ loc: HOST + '/' + id, lm: GIDSEN[id].bijgewerkt, img: GIDSEN[id].keuze.map(k => cat[k.pid]).filter(i => i && i.img && i.vr !== false).map(i => i.img) }))).concat(R.map(r => ({ loc: HOST + '/rubriek/' + r.c, lm: null, img: r.items.slice().sort(rang({}, 0)).filter(i => i.img).slice(0, 5).map(i => i.img) })));
   for (const z of ZOEK_NIEUW) if (!GIDSEN[z]) u.push({ loc: HOST + '/' + z, lm: ZGS.ZOEK_DAG, img: [] }); // zoekgidsen (28 nov 2026)
   for (const g of Object.values(RITUEEL)) u.push({loc:HOST+'/'+g.slug,lm:g.bijgewerkt,img:[HOST+'/beeld/'+g.slug+'.jpg?v='+g.bijgewerkt]});
   const NF = await nieuwFeiten(); if (NF.n) u.push({ loc: HOST + NIEUW_PAD, lm: null, img: NF.L.filter(i => i.img).slice(0, 20).map(i => i.img) }); // lastmod = dag van het nieuwste product (echte wijziging)
   u.push({ loc: HOST + '/onderzoek-en-bronnen', lm: ONDERZOEK_DAG, img: [] }, ...ONDERZOEK.map(p => ({ loc: HOST + '/onderzoek-' + p.id, lm: onderwerpDag(p), img: [] })));
   for (const x of u) { const pad = String(x.loc).slice(HOST.length + 1); let f = null, v = null; // eigen hoofdbeeld van de pagina vooraan in de beeldsitemap (25 nov 2026)
+    if (GC.LIVE.has(pad)) continue;
     if (GIDSEN[pad]) { f = pad; v = GIDSEN[pad].bijgewerkt; } else if (BINNENKORT[pad]) { f = pad; v = BINNENKORT[pad].datum; } else if (/^redactie\/[a-z0-9-]+$/.test(pad) && RED.ART[pad.slice(9)]) { f = 'redactie-' + pad.slice(9); v = RED.ART[pad.slice(9)].bijgewerkt; }
     if (ONDERZOEK_MEDIA.has(pad)) { f = pad; v = onderzoekBeeld(pad, cat).v; }
     if (f) x.img = [HOST + '/beeld/' + f + '.jpg?v=' + encodeURIComponent(v || '1')].concat(x.img || []); }
@@ -676,12 +680,13 @@ async function sitemap() {
 // alles wat AI moet kunnen citeren in platte tekst (llms-full.txt)
 async function llmsVol() {
   const cat = await catalogus(); let t = '# Kadoly gids: volledige tekst\n\nVolledig bladeroverzicht: ' + HOST + '/alle-producten\n\nKeuzehulpen van Kadoly (kadoly.com, ADSFAIR B.V.), wat er nieuw is in de winkel en het hele aanbod per rubriek. Prijzen inclusief btw en verzending en levertijden (in werkdagen) komen live uit de winkel. Bij elk product in een keuzehulp staat waarvoor het niet geschikt is.\n\n';
-  for (const id of INDEXBAAR()) { const g = GIDSEN[id]; t += '## ' + g.h1 + '\n\n' + HOST + '/' + id + '\n\n' + g.kort + '\n\n### Onze keuze\n\n';
+  for (const id of indexbareExportGidsen()) { const g = GIDSEN[id]; t += '## ' + g.h1 + '\n\n' + HOST + '/' + id + '\n\n' + g.kort + '\n\n### Onze keuze\n\n';
     for (const k of g.keuze) { const i = cat[k.pid]; if (!i || i.vr === false) continue; t += '- ' + k.label + ': ' + (k.naam || i.t) + ', ' + euro(thuis(i)) + ' inclusief btw en verzending, https://kadoly.com/product/' + k.pid + '. ' + k.waarom + (k.beperking ? ' Let op: ' + k.beperking : '') + '\n'; }
     if (g.tabel && g.tabel.length) { t += '\n### ' + (g.tabelKop || 'Welke past bij jouw situatie?') + '\n\n'; for (const r of g.tabel) t += '- ' + r.situatie + ': ' + r.advies + '\n'; }
     { const A = alleVan(g.slug, g.keuze.map(k => k.pid), cat, {}, thuis); if (A && A.n) t += '\n### ' + A.def.kop + ' bij Kadoly\n\n' + A.totaal + ' producten van deze soort, van ' + euro(A.van) + ' tot ' + euro(A.tot) + ' inclusief btw en verzending: ' + A.groepen.map(x => x.naam.toLowerCase() + ' (' + x.items.length + ')').join(', ') + '. Volledige lijst met prijs en bezorgdag: ' + HOST + '/' + g.slug + '#alle\n'; }
     for (const b of (g.uitleg || [])) t += '\n### ' + b.kop + '\n\n' + b.alineas.join('\n\n') + '\n';
     t += '\n### Zo kozen we\n\n' + g.zoKozenWe + '\n\n### Veelgestelde vragen\n\n' + (g.faq || []).map(f => '**' + f.v + '**\n' + f.a).join('\n\n') + '\n\n'; if(g.bronnen?.length)t+='### Bronnen en beperkingen\n\n'+g.bronnen.map(id=>{const b=BRONNEN[id];return '- '+b.titel+', '+b.organisatie+', '+b.datum+'. '+b.url+'. '+b.grens;}).join('\n')+'\n\n'; }
+  t += GC.gcLlms(cat, HOST);
   t += ritueelTekst(HOST, true);
   for (const z of ZOEK_NIEUW) { const g = ZGS.nieuweGids(z) || ZGS.bolGids(z); t += '## ' + g.h1 + '\n\n' + HOST + '/' + z + '\n\n' + g.kort + '\n\n' + (g.uitleg || []).map(b => '### ' + b.kop + '\n\n' + b.alineas.join('\n\n')).join('\n\n') + '\n\n### Veelgestelde vragen\n\n' + (g.faq || []).map(x => '**' + x.v + '**\n' + x.a).join('\n\n') + '\n\n'; }
   const NF = await nieuwFeiten(); if (NF.n) t += '## Nieuw bij Kadoly (afgelopen ' + NIEUW_DAGEN + ' dagen)\n\n' + HOST + NIEUW_PAD + '\n\n' + NF.kort + '\n\n' + NF.groepen.map(([c, l]) => '- ' + naamR(c) + ': ' + l.length + ' nieuw, ' + HOST + NIEUW_PAD + '#n-' + c).join('\n') + '\n\nIn het aanbod hieronder staat de opgegeven winkelcatalogusdatum; herimport kan die veranderen.\n\n';
@@ -706,7 +711,7 @@ async function llms() {
   t += GC.gcLlms(cat, HOST);
   const R = await rubrieken(); t += '## Rubrieken\n\n' + R.map(r => '- ' + r.naam + ': ' + r.n + ' producten van ' + r.merken.size + ' makers, ' + euro(r.min) + ' tot ' + euro(r.max) + ' inclusief btw en verzending, ' + HOST + '/rubriek/' + r.c).join('\n') + '\n\n';
   const NF = await nieuwFeiten(); if (NF.n) t += '## Nieuw bij Kadoly\n\n' + HOST + NIEUW_PAD + '\n\n' + NF.kort + ' De volledige lijst staat in ' + HOST + '/llms-full.txt.\n\n' + NF.L.slice(0, 20).map(i => llmRegel(i, true)).join('\n') + '\n\n';
-  for (const id of INDEXBAAR()) { const g = GIDSEN[id]; t += '## ' + g.h1 + '\n\n' + HOST + '/' + id + '\n\n' + g.kort + '\n\n'; for (const k of g.keuze) { const i = cat[k.pid]; if (!i || i.vr === false) continue; t += '- ' + k.label + ': ' + (k.naam || i.t) + ', ' + euro(thuis(i)) + ' inclusief btw en verzending. ' + k.waarom + (k.beperking ? ' Let op: ' + k.beperking : '') + '\n'; } t += '\n'; }
+  for (const id of indexbareExportGidsen()) { const g = GIDSEN[id]; t += '## ' + g.h1 + '\n\n' + HOST + '/' + id + '\n\n' + g.kort + '\n\n'; for (const k of g.keuze) { const i = cat[k.pid]; if (!i || i.vr === false) continue; t += '- ' + k.label + ': ' + (k.naam || i.t) + ', ' + euro(thuis(i)) + ' inclusief btw en verzending. ' + k.waarom + (k.beperking ? ' Let op: ' + k.beperking : '') + '\n'; } t += '\n'; }
   t += ritueelTekst(HOST);
   t += '## Keuzehulpen op zoekvraag\n\n' + ZOEK_NIEUW.map(z => { const g = ZGS.nieuweGids(z) || ZGS.bolGids(z); const o = ZGS.ONDERWERPEN.find(x => x.slug === z); return '- ' + g.h1 + ': ' + HOST + '/' + z + (o ? '\n  Vraag: ' + o.vraag : '') + '\n  ' + g.kort; }).join('\n') + '\n\n';
   t += bkLlms(HOST, false, BK_OPEN()); // 25 nov 2026: binnenkort-pagina's (nog niet te koop, wel advies) ook voor AI-assistenten
