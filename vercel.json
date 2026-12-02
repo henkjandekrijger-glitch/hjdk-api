@@ -2109,6 +2109,16 @@
       "destination": "/api/gids?op=kies"
     },
     {
+      "source": "/categorie/:c([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "gids\\.kadoly\\.com"
+        }
+      ],
+      "destination": "/api/gids?kcat=:c"
+    },
+    {
       "source": "/rubriek/:c([a-z0-9-]+)",
       "has": [
         {
