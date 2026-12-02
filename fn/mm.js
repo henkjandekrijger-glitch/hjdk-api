@@ -594,7 +594,9 @@ export default async function handler(req, res) {
         const u = q('droog') === '1' ? { ok: true, droog: true } : await T.vulRooster(kv);
         let prognose = null;
         if(q('droog') !== '1'){
-          try { const D=await import('../lib/dashboard.js'),O=await import('../lib/outcome-regie.js');const stand=await D.dashData(kv,{alleenLezen:true});prognose=await O.bewaarDagPrognose(kv,stand); }
+          try { const D=await import('../lib/dashboard.js'),O=await import('../lib/outcome-regie.js');const stand=await D.dashData(kv,{alleenLezen:true});prognose=await O.bewaarDagPrognose(kv,stand);
+            // Radar per project (Henkjan 2 dec 2026, self-healing): elke ochtend met deze ronde; het slot voorkomt een tweede ronde via het vangnet
+            try { if (await kv.raw(['SET','mm:radar:ronde:'+new Date(Date.now()-4*3600e3).toISOString().slice(0,10),String(Date.now()),'NX','EX','86400'])) { const R=await import('../lib/radar.js'); const rr=await R.radarRonde(kv,stand); prognose={...(prognose||{}),radar:{projecten:rr.projecten,checks:rr.checks,vondsten:rr.vondsten,taken:rr.taken}}; } } catch {} }
           catch { prognose={ok:false,fout:'De dagprognoses konden niet worden vastgelegd. Controleer de bronnen en probeer opnieuw.'}; }
         }
         return res.status(prognose?.ok===false?503:200).json({ ...u, rooster: T.roosterStand(await T.leesTaken(kv)), prognose });
@@ -672,7 +674,10 @@ export default async function handler(req, res) {
       if (q('archiveer') || q('terug')) { const id = q('archiveer') || q('terug'); const u = await D.zetDash(kv, { project: id, archief: !!q('archiveer') }, 'dashboard'); if (!u.ok) return res.status(400).json(u); melding = { id, aan: !!q('archiveer') }; }
       if (q('vorm') === 'toestel') { const s=await DS.leesDashboardSessie(kv,req);return res.status(200).json({ok:true,toestel:!!s,sessie:!!s,telegram:false}); }
       if(q('vorm')==='sturing' && q('dag')) { const O=await import('../lib/outcome-regie.js');const u=await O.leesDagPrognoses(kv,String(q('dag')));const id=String(q('project')||'');return res.status(u.ok?200:400).json({...u,...(u.rijen?{rijen:id?u.rijen.filter(r=>r.id===id):u.rijen}:{})}); }
-      const d = await D.dashData(kv, { dagen: q('dagen') || q('periode'), alleenLezen:['sturing','continuiteit','outputregie','distributie','capaciteit'].includes(q('vorm')) });
+      const d = await D.dashData(kv, { dagen: q('dagen') || q('periode'), alleenLezen:['sturing','continuiteit','outputregie','distributie','capaciteit','radar'].includes(q('vorm')) });
+      if(q('vorm')==='radar'){const R=await import('../lib/radar.js');const id=String(q('project')||'');res.setHeader('cache-control','no-store');
+        if(q('nu')==='1'){if(!beschermd(req))return res.status(403).json({ok:false,fout:'alleen de beschermde host'});const rr=await R.radarRonde(kv,d,{project:id,taken:q('taken')!=='0'});return res.status(200).json({...rr,standen:q('kort')==='1'?undefined:rr.standen});}
+        const st=await R.radarLees(kv,(d.projecten||[]).map(p=>p.id).filter(x=>!id||x===id));if(q('json')==='1')return res.status(200).json({ok:true,standen:st});res.setHeader('content-type','text/plain; charset=utf-8');return res.status(200).send(R.radarTekst(st));}
       if(q('vorm')==='outputregie'){const id=String(q('project')||''),ref=String(q('ref')||'');return res.status(200).json({gemaakt:d.gemaakt,...d.sturing.outputregie,projecten:d.sturing.rijen.filter(r=>!id||r.id===id).map(r=>({project:r.id,doel:r.doel,output:(r.output?.inzet||[]).filter(x=>!ref||x.ref===ref)})),...(id&&ref?{historie:d.outputRegie?.[id]?.[ref]||null}:{})});}
       if(q('vorm')==='distributie'){const X=await import('../lib/distributie-regie.js');const u=await X.leesDistributie(kv,d,{vers:q('vers')==='1'});if(q('onos')==='1'){const K=await import('../lib/kanalen-kaart.js');u.onos=await K.registreerOnOs(kv,u.kaart,d,q('wie')||'distributie-regie');return res.status(200).json({onos:u.onos});}if(q('format')==='json')return res.status(200).json(u);res.setHeader('content-type','text/plain; charset=utf-8');return res.status(200).send(X.distributieTekst(u));} // distributie-regie alle projecten (Henkjan 1 dec 2026): draaiboek, stand per project, 3 sterkste lessen
       if(q('vorm')==='capaciteit'){const C=await import('../lib/capaciteit.js');res.setHeader('content-type','text/plain; charset=utf-8');return res.status(200).send(C.capaciteitTekst(d.capaciteit));}
