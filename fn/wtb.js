@@ -1,4 +1,4 @@
-import { sbBlock, SB_SCRIPT } from '../lib/sharedby-terug.js';
+import { sbBlock, sbIn, SB_SCRIPT } from '../lib/sharedby-terug.js';
 import { rankUsage, usageDays, dailyUsage } from '../lib/guide-usage.js';
 import { guideAnswers, guideDecision } from '../lib/us-demand-guides.js';
 import { decisionHtml, guideSections } from '../lib/us-demand-view.js';
@@ -352,6 +352,6 @@ export default async function handler(req, res) {
     const G = await import('../lib/gappagina.js'); const gid = Object.keys(G.GAP_DEF).find(k => G.GAP_DEF[k].host === m.host && G.GAP_DEF[k].slug === it.slug);
     const d = gid && G.gapVanGids(gid, it, await G.meting()); if (d) { res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', 'no-store'); res.setHeader('x-robots-tag', 'noindex'); return res.status(200).send(G.gapHtml(d, { noindex: true })); } }
   await count(m, req, q, it.slug);
-  const pg = await page(m, it, all, req); if (pg && pg.sj) { res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', q.get('sjabloon') ? 'no-store' : 'public, max-age=0, must-revalidate'); if (/noindex/.test(pg.sj.slice(0, 3000))) res.setHeader('x-robots-tag', 'noindex'); return res.status(200).send(pg.sj.replace('</body>', '<div class="wrap">' + sbBlock(m.id==='de'?'de':'en',it.title||it.h1,'https://'+m.host+'/'+it.slug) + '</div>' + SB_SCRIPT + '</body>')); }
+  const pg = await page(m, it, all, req); if (pg && pg.sj) { res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', q.get('sjabloon') ? 'no-store' : 'public, max-age=0, must-revalidate'); if (/noindex/.test(pg.sj.slice(0, 3000))) res.setHeader('x-robots-tag', 'noindex'); return res.status(200).send(sbIn(pg.sj, m.id==='de'?'de':'en', it.title||it.h1, 'https://'+m.host+'/'+it.slug, it.term||it.title||it.h1)); }
   return send(pg, it.term);
 }
