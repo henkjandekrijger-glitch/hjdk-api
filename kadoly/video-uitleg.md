@@ -2,7 +2,7 @@
 
 Henkjan 26 nov 2026: "Heb goede ervaring bij Youtub maak goede uitleg filmpjes van de artikelen van iedere dag", "niks verkopen maar wel naar de winkel verwijzen", "Mag geen robot voice zijn" en "4 platformen iedere dag mix van nuttig en gewoon product hq vids kort . Altijd links en CTAs niks intypen zorg dat CM er tussen zit".
 
-Eén video per dag, nuttig (geen verkoop), 30 tot 50 seconden, echte stem en muziek, naar TikTok, Instagram, YouTube en Pinterest. De productvideo's komen apart uit kadoly-video (taak-social.md stap 7b). Voorbeeld: `u261126led` in reels.json (led kaarsen).
+Sinds 2 dec 2026 (Henkjan, voorstel jaj40u) twee video's per dag: A native uitleg en B op de TikTok-trend van dat moment (kadoly/trend.json, briefing), allebei naar TikTok, YouTube Shorts en Instagram Reels, in Videomind als variant native en trend met paar=<id>; na 7 dagen houden wat de meeste kliks per 1000 weergaven geeft. Per video: nuttig (geen verkoop), 30 tot 50 seconden, echte stem en muziek, naar TikTok, Instagram, YouTube en Pinterest. De productvideo's komen apart uit kadoly-video (taak-social.md stap 7b). Voorbeeld: `u261126led` in reels.json (led kaarsen).
 
 ## Stappen
 
