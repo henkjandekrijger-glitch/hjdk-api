@@ -1888,6 +1888,18 @@ export default async function handler(req, res) {
       if (!pid) { res.statusCode = 302; res.setHeader('location', kaal); res.setHeader('cache-control', 'no-store'); return res.end(); }
       const clickid = 'org-' + k + '-' + (post || 'x') + '-' + randomBytes(6).toString('hex');
       return await direct(req, res, { net: 'x', clickid, zone: 'o' + k, cr: '', camp: post, pid, pakket: pk ? pk.slug : null, code: shortId('x:' + clickid), bot, vrij: true, bron: { source: KAN[k], medium: 'social', campaign: post || KAN[k] } }); } // zone = kanaal, camp = post: Clickmind telt de hele keten (klik, echt mens, actie, mandje, koop) per kanaal en per post (sh-x-zo<k>-<stap>, sh-x-k<post>-<stap>)
+    if (op === 'producttekst') { // 2 dec 2026 (OnO sgu3tr): eigen titel en omschrijving voor de top 100 op echte mensen, lib/producttekst.js. Openbaar: de teksten; ?vorm=top (beschermde host): de rangorde met nulmeting en feed-gegevens
+      const PT = await import('../lib/producttekst.js'); const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0]; res.setHeader('cache-control', 'no-store');
+      if (url.searchParams.get('vorm') !== 'top') { const t = PT.teksten(), ok = {}; for (const [pid, x] of Object.entries(t)) if (!PT.tekstOk(x)) ok[pid] = x; return res.status(200).json({ ok: true, aantal: Object.keys(ok).length, teksten: ok }); }
+      if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
+      const n = Math.min(200, Number(url.searchParams.get('n')) || 100), cat = await catalog(true), SRT = ['dm', 'lm', 'dv', 'himp', 'cart', 'koop'], keys = [];
+      cat.items.forEach(i => SRT.forEach(x => keys.push('c:sh-p-' + pk(i.id) + '-' + x))); const vals = []; for (let i = 0; i < keys.length; i += 480) vals.push(...await kv.mget(...keys.slice(i, i + 480)));
+      const rij = cat.items.map((it, i) => { const o = {}; SRT.forEach((x, j) => { o[x] = num(vals[i * SRT.length + j]); }); return { id: it.id, t: it.t, b: it.b || null, c: it.c, s: it.s, p: it.p, vr: it.vr !== false, echt: o.dm + o.lm, bezoeken: o.dv + o.himp, mandje: o.cart, koop: o.koop }; })
+        .filter(x => x.echt > 0 && x.vr).sort((a, b) => b.echt - a.echt).slice(0, n);
+      let feed = {}; try { const r = await fetch('https://cdn.kadoly.com/uploads/feeds/google-shopping-nl.xml', { headers: { 'user-agent': 'KadolyTitels/1.0' }, signal: AbortSignal.timeout(25000) }); if (r.ok) feed = PT.feedItems(await r.text()); } catch (e) {}
+      const nul = (await kv.get('hjdk:shop:ptnul').catch(() => null)) || {}; let nieuw = 0; const skip = Math.max(0, Number(url.searchParams.get('van')) || 0), tot = Math.min(rij.length, skip + (Number(url.searchParams.get('aantal')) || n));
+      if (url.searchParams.get('nul') === '1') { for (const x of rij.slice(skip, tot)) if (!nul[x.id]) { nul[x.id] = { at: new Date().toISOString(), echt: x.echt, bezoeken: x.bezoeken, mandje: x.mandje, koop: x.koop }; nieuw++; } if (nieuw) await kv.set('hjdk:shop:ptnul', nul); }
+      return res.status(200).json({ ok: true, totaal: rij.length, nulmetingNieuw: nieuw, feedProducten: Object.keys(feed).length, rijen: rij.slice(skip, tot).map((x, i) => Object.assign({ rang: skip + i + 1, nul: nul[x.id] || null, feed: feed[x.id] || null }, x)) }); }
     if (op === 'orgstand') { // openbaar, alleen totalen: kliks per organisch kanaal per dag (?dagen=7)
       const n = Math.min(30, Math.max(1, Number(url.searchParams.get('dagen')) || 7));
       return res.status(200).json(Object.assign({ ok: true, uitleg: 'kliks per dag (org:d), keten per kanaal en per post via Clickmind (kliks, echt mens, actie, mandje, koop; sinds 16 nov 23:00 UTC)' }, await orgStand(kv, n))); }
