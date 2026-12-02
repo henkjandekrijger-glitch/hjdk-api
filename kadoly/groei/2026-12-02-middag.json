@@ -1,0 +1,65 @@
+{
+  "datum": "2026-12-02",
+  "ronde": "middag",
+  "gemeten": "2026-12-02T17:45:00Z",
+  "ref": "plan:2026-12-02:gids-brondekking",
+  "verwachting": {
+    "dag": 0,
+    "week": 0,
+    "hoog": null,
+    "eenheid": "extra bevestigde organische aankopen",
+    "directeBijdrage": "interne meetduiding, geen extra aanbod of distributie",
+    "indirecteBijdrage": null,
+    "meetmoment": "2026-12-09T17:43:00Z"
+  },
+  "cumulatief": {
+    "gids": {
+      "kliks": 3655,
+      "echt": 97,
+      "generiekEcht": 94,
+      "actie": 2,
+      "mandje": 2
+    },
+    "facebook": {
+      "kliks": 54,
+      "echt": 22,
+      "mandje": 3
+    },
+    "pinterest": {
+      "kliks": 3
+    },
+    "youtube": {
+      "winkelkliks": 11
+    }
+  },
+  "koop": {
+    "betaald": 2,
+    "adsEUR": 75.6,
+    "onbekendeBronEUR": 69.95,
+    "nieuwOrganischBevestigd": 0,
+    "werkelijkOrganisch": null
+  },
+  "ochtendControle": {
+    "status": 200,
+    "canonical": "https://gids.kadoly.com/sierkussen",
+    "hoofdkeuzes": 6,
+    "eerste": "Handgeweven Katoenen Kussenhoes 40x40 of 50x50 cm Decoratief Rahayu",
+    "telcorrectie": "7 unieke productuitgangen waren geen 7 hoofdkeuzes."
+  },
+  "technischeToets": "7 gerichte tests geslaagd; algemene bron ook bij afgekapt register, fouten/tegenstrijdigheid/nulnoemer zonder aandeel. Totaaltellers intact.",
+  "bronnen": [
+    "https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=15",
+    "https://hjdk-api-henq.vercel.app/api/shop?op=koperprofiel&dagen=8",
+    "https://hjdk-api-henq.vercel.app/api/gids?op=stand&dagen=7",
+    "https://gids.kadoly.com/sierkussen"
+  ],
+  "nieuweDienstenEUR": 0,
+  "beperkingen": [
+    "geen unieke dagbezoekers",
+    "kooptoerekening onvolledig",
+    "niet-atomair gelezen tellers",
+    "mobiele UX en pushmelding onbevestigd",
+    "bouw/modelkosten onbekend"
+  ],
+  "volgende": "Bestaande ochtend3dec en D7 9dec13:43Curacao, geen nieuwe taak."
+}

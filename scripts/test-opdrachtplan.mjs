@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {bewaarOpdrachtplan,controleerPlan,eerstePlan,leesOpdrachtplannen,planBijBericht,stuurPlaninput} from '../lib/opdrachtplan.js';
 function geheugen(){
  const values=new Map();
- return {raw:async ([cmd,key,...args])=>{
+ // Lokale intakefixture: de nieuwe uitslaglookup mag geen echte ECB-fetch starten.
+ return {get:async key=>key==='mm:dash:koers'?{dag:new Date().toISOString().slice(0,10),EUR:1.16}:null,raw:async ([cmd,key,...args])=>{
   if(cmd==='HMGET')return args.map(id=>values.get(key+id));
   const [id,value]=args;
   if(cmd==='HSETNX'&&values.has(key+id))return 0;

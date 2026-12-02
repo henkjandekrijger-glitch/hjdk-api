@@ -71,3 +71,35 @@ test('verkooprapport telt een bevestigde order één keer en sluit refunds, unpa
   assert.equal(r.dekking.zonderDatum, 1);
   assert.equal(r.dekking.zonderOrderId, 1);
 });
+
+// Zelfde gidsketen, maar bronloze events mogen niet als groei van een concrete gids gelden.
+function gidsFixture(totaal, generiek, lijst = []) {
+ const lees = vm.runInNewContext('(' + fn + ')', { Date: Clock, KAN_ORG: { g: 'gids' } });
+ return lees({raw: async a => a[0] === 'SMEMBERS' ? lijst : [], mget: async key => {
+   const v = key === 'c:sh-x-zog-dv' ? totaal : key === 'c:sh-x-kg-gids-dv' ? generiek : Array(5).fill(null);
+   if (v === 'fout') throw Error('offline');
+   return v;
+ }}, 1);
+}
+test('algemene gidsbron blijft apart, ook als de postlijst is afgekapt', async () => {
+ const r = await gidsFixture(['3655','97',null,'2',null],['589','94',null,null,null],Array.from({length:301},(_,i)=>'andere-'+i));
+ assert.equal(r.postDekking.afgekapt,true);
+ assert.equal(r.gidsBrondekking.status,'gelezen');
+ assert.equal(r.gidsBrondekking.algemeen.echt,94);
+ assert.equal(r.gidsBrondekking.aandeelAlgemeenEcht,94/97);
+ assert.equal(r.kanalen.gids.echt,97);
+ assert.equal(r.kanalen.gids.mandje,2);
+ assert.equal(Object.hasOwn(r.posts,'g-gids'),false);
+});
+test('onleesbare, lege en tegenstrijdige bronmetingen geven geen verzonnen aandeel', async () => {
+ for (const [t,g,status] of [
+  ['fout',[null,'94',null,null,null],'onbekend'],
+  [[null,'97',null,null,null],'fout','onbekend'],
+  [[null,'90',null,null,null],[null,'94',null,null,null],'inconsistent'],
+  [Array(5).fill(null),Array(5).fill(null),'gelezen']
+ ]) {
+  const r=await gidsFixture(t,g);
+  assert.equal(r.gidsBrondekking.status,status);
+  assert.equal(r.gidsBrondekking.aandeelAlgemeenEcht,null);
+ }
+});

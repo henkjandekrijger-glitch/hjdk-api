@@ -159,16 +159,31 @@ async function orgStand(kv, n) {
       else if (Object.keys(o).length) posts[p] = o;
     }
   }
+  // Algemene gidsbron rechtstreeks lezen: org:posts kan afgekapt zijn. Dit geeft bronlabels, geen unieke mensen.
+  const algemeen = await reeks('c:sh-x-kg-gids');
+  const gidsLeesbaar = ['gelezen', 'geen events'].includes(kanaalDekking.gids);
+  const gidsKanaal = gidsLeesbaar ? (kanalen.gids || {}) : null;
+  const totaalEcht = gidsKanaal === null ? null : (gidsKanaal.echt || 0);
+  const algemeenEcht = algemeen === null ? null : (algemeen.echt || 0);
+  const vergelijkbaar = totaalEcht !== null && algemeenEcht !== null && algemeenEcht <= totaalEcht;
+  const gidsBrondekking = {
+    campagne: 'g-gids', algemeen, kanaal: gidsKanaal,
+    status: !gidsLeesbaar || algemeen === null ? 'onbekend' : vergelijkbaar ? 'gelezen' : 'inconsistent',
+    aandeelAlgemeenEcht: vergelijkbaar && totaalEcht > 0 ? algemeenEcht / totaalEcht : null,
+    uitleg: 'Algemene gidsbron heeft geen concrete gidsnaam. Cumulatieve events, geen unieke bezoekers of bewezen organische aankopen. Reads zijn niet atomair; onbekende of inconsistente dekking geeft geen aandeel. Historie en totalen blijven intact.'
+  };
   const meetbasis = {
     dagen: 'Dagelijkse linkevents, begrensd door dagen. Vandaag is open.',
     kanalenEnPosts: 'Cumulatieve Clickmind-events sinds 16 november 23:00 UTC, onafhankelijk van dagen. Geen unieke bezoekers of gezamenlijke cohorten.',
   };
-  return { dagen: uit, kanalen, posts, dagdekking, kanaalDekking, postDekking, meetbasis, tijdzone: 'UTC' };
+  return { dagen: uit, kanalen, posts, dagdekking, kanaalDekking, postDekking, gidsBrondekking, meetbasis, tijdzone: 'UTC' };
 }
 function orgRegels(st) {
   const ket = o => ['kliks', 'echt', 'actie', 'mandje', 'koop'].filter(x => o[x]).map(x => o[x] + ' ' + x).join(', ');
   const r = ['## Live stand Clickmind (nu, ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC)', ''];
   const kn = Object.entries(st.kanalen || {}); r.push('Cumulatief per kanaal sinds 16 november, geen weekcijfers of unieke bezoekers: ' + (kn.length ? kn.map(([k, o]) => k + ' ' + ket(o)).join('; ') : 'geen kanaalevents beschikbaar') + '.');
+  const gd = st.gidsBrondekking;
+  if (gd) r.push('Gidsbrondekking: ' + (gd.status === 'gelezen' ? (gd.algemeen?.echt || 0) + ' van ' + (gd.kanaal?.echt || 0) + ' als echt getelde events onder algemene g-gids, zonder concrete gidsnaam.' : gd.status + '; geen betrouwbaar aandeel.') + ' Geen unieke bezoekers of koopbewijs.');
   const ds = Object.entries(st.dagen || {}).sort((a, b) => b[0] < a[0] ? -1 : 1).slice(0, 7);
   if (ds.length) { r.push('', 'Kliks per dag (uit = klik naar de shop, voorbeeld = linkvoorvertoning door een bot):'); for (const [d, o] of ds) r.push('- ' + d + ': ' + Object.entries(o).map(([k, v]) => k.replace('|', ' ') + ' ' + v).join(', ')); }
   const ps = Object.entries(st.posts || {}).sort((a, b) => ((b[1].koop || 0) * 100 + (b[1].mandje || 0) * 10 + (b[1].echt || 0) * 2 + (b[1].kliks || 0)) - ((a[1].koop || 0) * 100 + (a[1].mandje || 0) * 10 + (a[1].echt || 0) * 2 + (a[1].kliks || 0))).slice(0, 12);
