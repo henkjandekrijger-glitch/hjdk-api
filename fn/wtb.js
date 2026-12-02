@@ -1,4 +1,4 @@
-import { sbBlock, sbIn, SB_SCRIPT } from '../lib/sharedby-terug.js';
+import { sbIn, sbSectie, SB_CSS, SB_SCRIPT } from '../lib/sharedby-terug.js';
 import { rankUsage, usageDays, dailyUsage } from '../lib/guide-usage.js';
 import { guideAnswers, guideDecision } from '../lib/us-demand-guides.js';
 import { decisionHtml, guideSections } from '../lib/us-demand-view.js';
@@ -154,7 +154,7 @@ async function page(m, it, all, req) {
     return { sj: SJ.sjabloonHtml({ taal: T, host: m.host, logo: m.id === 'us' ? 'whichtobuy' : 'kaufberater', winkel: 'Amazon', slug: it.slug, term: it.term || it.title, h1: it.title || it.h1, title: it.seoTitle || it.h1, desc: it.metaDesc, canonical: base + '/' + (DUN && DUN.naar ? DUN.naar : it.slug), noindex: sjQ === '2' || !!(DUN && !DUN.naar), jsonld: ld,
       crumbs: [[m.name, '/'], [it.cat, catPad(m, it.cat)]], bijgewerkt: upd, zoekUrl: adv.link,
       kortKop: k0 ? SJ.KEUS_LABEL[T] + ': ' + SJ.kortNaam(k0.title) + '.' : '', kort: SJ.zinnen(Array.isArray(it.kort) ? it.kort.join(' ') : it.kort, 2), keus: k0 ? { naam: SJ.kortNaam(k0.title), prijs: geld(k0), url: k0.url } : null,
-      prods, pills: q0s, pillVraag: q0 ? q0.q : '', situaties: [], letop, faq: faqZonderDubbel(it.faq || []), verder: rel.slice(0, 3).map(r => [r.title, '/' + r.slug]),
+      prods, pills: q0s, pillVraag: q0 ? q0.q : '', situaties: [], letop, faq: faqZonderDubbel(it.faq || []), verder: SJ.verderVerwant(it, all.filter(x => !(KW.dun || {})[x.slug])),
       meet: { site: m.id === 'us' ? 'whichtobuy' : 'kaufberater', hitPage: 'wtb-' + m.id + '-' + it.slug + '-page', hitClk: 'wtb-' + m.id + '-' + it.slug + '-clk', hitClkAll: 'wtb-' + m.id + '-clk', hitVraag: 'wtb-' + m.id + '-sj-vraag', hitVolg: 'wtb-' + m.id + '-sj-volg', hitMail: 'wtb-' + m.id + '-sj-mail', proef: 'kzvw' } }) };
   }
   const KZ = await import('./kz.js'); // opmaak van outname.now, zelfde als keuzehulp.best (18 nov 2026)
@@ -178,7 +178,7 @@ function load(){var id=++seq;status.textContent=U.upd;document.getElementById('a
 document.querySelectorAll('.q').forEach(function(q){var qi=+q.getAttribute('data-q');q.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){seq++;q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');cur[qi]=+b.getAttribute('data-o');var u=new URL(location.href);u.searchParams.set('answers',cur.join('-'));history.replaceState(null,'',u);if(!st){st=1;h('wtb-'+M+'-'+S+'-start');h('wtb-'+M+'-start')}clearTimeout(t);status.textContent=U.upd;document.getElementById('adv').setAttribute('aria-busy','true');t=setTimeout(load,200)})})});
 document.getElementById('share-guide').addEventListener('click',function(){var u=new URL('https://${m.host}/'+S);u.searchParams.set('answers',cur.join('-'));var out=document.getElementById('share-status');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u.href).then(function(){out.textContent=U.copied},function(){out.textContent=U.copy});else out.textContent=U.copy;h('wtb-'+M+'-'+S+'-share')});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-amz]');if(a){h('wtb-'+M+'-'+S+'-clk');h('wtb-'+M+'-'+S+'-clkd-'+new Date().toISOString().slice(0,10));h('wtb-'+M+'-clk');h('wtb-'+M+'-clkd-'+new Date().toISOString().slice(0,10))}},true);})();</script>`;
-  const html = shell(m, { title: it.seoTitle || it.h1, desc: it.metaDesc || it.intro, path: '/' + (DUN && DUN.naar ? DUN.naar : it.slug), og: 'article', image: adv.products[0] && adv.products[0].image, ld, body: body+sbBlock(m.id==='de'?'de':'en',it.title||it.h1,base+'/'+it.slug)+SB_SCRIPT });
+  const html = shell(m, { title: it.seoTitle || it.h1, desc: it.metaDesc || it.intro, path: '/' + (DUN && DUN.naar ? DUN.naar : it.slug), og: 'article', image: adv.products[0] && adv.products[0].image, ld, body: body+sbSectie(m.id==='de'?'de':'en',it.title||it.h1,base+'/'+it.slug,{term:it.term||it.title,product:!it.decisionKind||it.decisionKind==='boek',tekst:[].concat(it.kort||[],it.guide||[]).join(' '),cat:it.cat})+SB_CSS+SB_SCRIPT });
   return DUN && !DUN.naar ? html.replace('content="index,follow,max-snippet:-1,max-image-preview:large"', 'content="noindex,follow"') : html;
 }
 async function home(m, all, o3) {

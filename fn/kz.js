@@ -1,4 +1,4 @@
-import { sbBlock, sbIn, SB_SCRIPT } from '../lib/sharedby-terug.js';
+import { sbIn, sbSectie, SB_CSS, SB_SCRIPT } from '../lib/sharedby-terug.js';
 import { faqZonderDubbel } from '../lib/faq-dubbel.js';
 import { vulAan } from '../lib/aanvulling.js';
 import { HUISSTIJL_CSS, FAVICON, voetEenRegel, chatErbij } from '../lib/huisstijl.js';
@@ -607,7 +607,7 @@ async function page(item, res, req) {
     const html2 = SJ.sjabloonHtml({ taal: 'nl', host: 'keuzehulp.best', logo: 'keuzehulp', winkel: 'bol', slug: item.slug, term: item.term || item.title, h1: item.title, title: kzTitle(item), desc: item.metaDesc || item.kort || item.intro, canonical: DUN && DUN.naar ? base + pathOf(req, '/keuzehulp/' + DUN.naar) : url, noindex: q.get('sjabloon') === '2' || !!(DUN && !DUN.naar) || kernDicht(await kernNu(), item.slug), ldHtml: ld,
       crumbs: [['Keuzehulp', '/keuzehulp'], [item.cat, '/keuzehulp/categorie/' + catSlug(item.cat)], [item.term || item.title]], bijgewerkt: item.updatedAt || item.publishAt || UPDATED,
       kortKop: k0 ? SJ.KEUS_LABEL.nl + ': ' + SJ.kortNaam(k0.title) + '.' : '', kort: SJ.zinnen(item.kort, 2), keus: k0 ? { naam: SJ.kortNaam(k0.title), prijs: eur(k0.price), was: k0.strike && k0.strike > k0.price ? eur(k0.strike) : '', url: k0.url } : null,
-      prods, pills: q0s, pillVraag: q0 ? q0.q : '', situaties: sitR, letop, faq: item.faq || [], verder: rel.slice(0, 3).map(i => [i.title, '/' + i.slug]),
+      prods, pills: q0s, pillVraag: q0 ? q0.q : '', situaties: sitR, letop, faq: item.faq || [], verder: SJ.verderVerwant(item, all.filter(i => !(KW.dun || {})[i.slug])),
       meet: { site: 'keuzehulp', hitPage: 'hjdk6-kz-' + item.slug + '-page', hitClk: 'hjdk6-kz-' + item.slug + '-clk', hitClkAll: 'hjdk6-kz-clk', hitVraag: 'hjdk6-kz-sj-vraag', hitVolg: 'hjdk6-kz-sj-volg', hitMail: 'hjdk6-kz-sj-mail', proef: 'kzvw', conv: postback ? { pb: postback, c: code } : null } });
     res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', clickid || src || q.get('sjabloon') ? 'no-store' : 'public, max-age=600'); if (/noindex/.test(html2.slice(0, 3000))) res.setHeader('x-robots-tag', 'noindex'); return res.status(200).send(sbIn(html2, 'nl', item.title, url, item.term || item.title));
   }
@@ -634,7 +634,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 try{var m=(location.hash||'').match(/a=([\\d-]+)/);if(m){var p=m[1].split('-');var ch=false;p.forEach(function(v,i){if(i<n){var b=document.querySelector('.q[data-q="'+i+'"] .opt[data-o="'+v+'"]');if(b){cur[i]=+v;ch=true;b.parentNode.querySelectorAll('.opt').forEach(function(x){x.classList.remove('on')});b.classList.add('on')}}});if(ch)load()}}catch(e){}
 hit('hjdk6-kz-'+S+'-page');})();</script>`;
   res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', clickid || src ? 'no-store' : 'public, max-age=600');
-  const html = shell(kzTitle(item), item.metaDesc || item.kort || item.intro, body + sbBlock('nl',item.title,url) + SB_SCRIPT + (await gateHtml(req, { slug: item.slug, term: item.term, clientId })), DUN && DUN.naar ? base + pathOf(req, '/keuzehulp/' + DUN.naar) : url, ld + (adv.products && adv.products[0] && adv.products[0].image ? '<meta property="og:image" content="' + esc(adv.products[0].image) + '">' : '') + '<meta property="og:url" content="' + esc(url) + '">');
+  const html = shell(kzTitle(item), item.metaDesc || item.kort || item.intro, body + sbSectie('nl', item.title, url, { term: item.term || item.title, product: true, tekst: [item.kort, item.uitleg].join(' '), cat: item.cat }) + SB_CSS + SB_SCRIPT + (await gateHtml(req, { slug: item.slug, term: item.term, clientId })), DUN && DUN.naar ? base + pathOf(req, '/keuzehulp/' + DUN.naar) : url, ld + (adv.products && adv.products[0] && adv.products[0].image ? '<meta property="og:image" content="' + esc(adv.products[0].image) + '">' : '') + '<meta property="og:url" content="' + esc(url) + '">');
   const KERNP = await kernNu(); // buiten de kern: dicht voor Google tot de kern bekend is (zie kernBereken)
   return res.status(200).send((DUN && !DUN.naar) || kernDicht(KERNP, item.slug) ? html.replace('content="index,follow,max-snippet:-1,max-image-preview:large"', 'content="noindex,follow"') : html);
 }
