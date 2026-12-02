@@ -74,7 +74,7 @@
   "bronnen": [
     "https://hjdk-api-henq.vercel.app/api/shop?op=orgstand&dagen=15",
     "https://hjdk-api-henq.vercel.app/api/shop?op=koperprofiel&dagen=8",
-    "https://gids.kadoly.com/api/gids?op=groei&f=json",
+    "https://hjdk-api-henq.vercel.app/api/gids?op=groei&f=json",
     "https://gids.kadoly.com/sierkussen"
   ],
   "kostenExtraDienstenEUR": 0,
@@ -84,5 +84,20 @@
     "pushmelding en volledige mobiele UX onbevestigd",
     "bouw/modelkosten onbekend"
   ],
-  "volgendeToets": "D7 9dec05:43Curacao, eind21dagen via bestaande ZICHT-lus"
+  "volgendeToets": "D7 9dec05:43Curacao, eind21dagen via bestaande ZICHT-lus",
+  "liveControle": {
+    "commit": "6daf8e9fa313a1e859516fe3697841369c140b04",
+    "deployment": "READY",
+    "status": 200,
+    "voorKeuzes": 6,
+    "naKeuzes": 7,
+    "eersteNu": "oc_4173958178750466",
+    "titel": "Handgeweven Katoenen Kussenhoes 40x40 of 50x50 cm Decoratief Rahayu",
+    "canonical": "https://gids.kadoly.com/sierkussen",
+    "sitemapLlmsRobots": "200, pagina opgenomen en Allow /",
+    "bronEnKooparm": "Alle productlinks g=sierkussen en a=k/p",
+    "jsonLd": "geldig",
+    "mobieleUX": null,
+    "koopbewijs": null
+  }
 }
