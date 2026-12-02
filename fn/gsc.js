@@ -136,7 +136,23 @@ async function ronde(oidc) {
       await kv.set('hjdk:gsc:' + id, res); out.sites[id] = { host, totaal: res.totaal, open: a.open.length, laagCtr: a.laagCtr.length, titelsVernieuwd: fixes.length, kwaliteit: res.kwaliteit, faqErbij: faqs.reduce((t, f) => t + ((f.vragen || []).length), 0) };
     } catch (e) { out.sites[id] = { host, fout: String(e.message).slice(0, 200) }; }
   }
-  await log({ wat: 'ronde', sites: out.sites, sitemaps: out.sitemaps, speerpunt: out.speerpunt }); return out;
+  try { out.gap = await gapRonde(oidc, false); } catch (e) { out.gap = { fout: String(e.message || e).slice(0, 120) }; }
+  await log({ wat: 'ronde', sites: out.sites, sitemaps: out.sitemaps, speerpunt: out.speerpunt, gap: out.gap }); return out;
+}
+
+// Gap-pagina's (lib/gappagina.js, taak t6ekbc 2 dec 2026): elke week bij deze dagronde een nieuwe AI-meting uit Demand Radar (kv kz:gap:meting)
+// en de opschoonlijst opnieuw (kv kz:gap:opschoon). forceer = nu, ook binnen de week. Voert geen 301 of 410 uit.
+async function gapRonde(oidc, forceer) {
+  if (!forceer && await kv.get('kz:gap:week').catch(() => null)) return { overgeslagen: 'deze week al ververst' };
+  const G = await import('../lib/gappagina.js'); let m = null, metingFout = null;
+  try { m = await G.haalMeting(); await kv.set('kz:gap:meting', m); } catch (e) { metingFout = String(e.message || e).slice(0, 120); m = await G.meting(); }
+  const gaten = G.gatenLijst(m); const l = await sites(oidc); const uit = { at: new Date().toISOString(), metingDag: m.dag, metingFout, gaten, sites: [] };
+  for (const [id, host] of Object.entries(SITES)) { const prop = propFor(l, host);
+    try { const mk = id === 'kz' ? null : MARKETS[id]; const its = mk ? await wtbItems(mk) : await kzItems(); const kw = (await kv.get('hjdk:kw:' + id).catch(() => null)) || {};
+      const rs = prop ? await pageRows(prop, 90, oidc).catch(() => null) : null; uit.sites.push(G.opschoonSite(id, host, its, rs, gaten, { dun: kw.dun || {} })); }
+    catch (e) { uit.sites.push({ site: id, host, fout: String(e.message || e).slice(0, 120), telling: {}, rijen: [] }); } }
+  await kv.set('kz:gap:opschoon', uit); await kv.set('kz:gap:week', uit.at, { ex: 7 * 86400 });
+  return { gaten: gaten.length, metingFout, telling: uit.sites.map(s => s.site + ' ' + JSON.stringify(s.telling)) };
 }
 
 export default async function handler(req, res) {
@@ -234,6 +250,13 @@ export default async function handler(req, res) {
       const maps = ['https://keuzehulp.best/api/shop/sitemap', 'https://yoo.rs/sitemap/xml/sitemap-image-index.xml']; const uit = {};
       for (const m of maps) uit[m] = await submitSitemap(prop, m, oidc);
       return res.status(200).json({ ok: true, eigendom: prop, sitemaps: uit });
+    }
+    if (op === 'gapopschoon') { // opschoonlijst keuzehulpen en AI-gaten (lib/gappagina.js, taak t6ekbc 2 dec 2026): lezen als pagina (vorm=html) of JSON; &nu=1 maakt hem opnieuw. Alleen via de beschermde host. Voert niets uit.
+      if (!/\.vercel\.app$/i.test(String(req.headers.host || '')) && !isToken && !isCron) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });
+      res.setHeader('cache-control', 'no-store'); let ronde0 = null; if (url.searchParams.get('nu') === '1') ronde0 = await gapRonde(oidc, true);
+      const L = await kv.get('kz:gap:opschoon').catch(() => null); const G = await import('../lib/gappagina.js');
+      if (url.searchParams.get('vorm') === 'html') { res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(L ? G.opschoonHtml(L) : '<!doctype html><meta charset="utf-8"><p>Nog geen lijst. Maak hem met &amp;nu=1.</p>'); }
+      return res.status(200).json({ ok: !!L, ronde: ronde0, lijst: L ? Object.assign({}, L, { sites: L.sites.map(s => Object.assign({}, s, url.searchParams.get('rijen') === '1' ? {} : { rijen: undefined })) }) : null });
     }
     if (op === 'paginas') { // 27 nov 2026 (Henkjan: "kijk ook naar airfryer en batterijen en chirurgie want daar was verkeer"): vertoningen en kliks per pagina per week over hoogstens 180 dagen, gefilterd op een stukje van het adres; alleen lezen, alleen via de beschermde host
       if (!/\.vercel\.app$/i.test(String(req.headers.host || '')) && !isToken) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });

@@ -108,6 +108,8 @@ De volledige regels staan in de skill `zicht-seo-llm`, sectie AI-gaten (regel 1 
 
 Deze lijst is een geheugensteun. De sitemap en de lijst met `guide=none` zijn de waarheid.
 
+**Gap-pagina is de standaard (Henkjan, 2 dec 2026, taak t6ekbc).** Elk bevestigd AI-gat (geen eerste keus bij Demand Radar én minstens 2 van 3 andere AI's zonder keus) krijgt één pagina in het vaste sjabloon `lib/gappagina.js` (`gapHtml`): vraag als titel in de echte zoekwoorden, kort antwoord van 40 tot 60 woorden met eerste keus en waarom, keuzepills met de chat, vergelijking met een bron per feit, blok "wat de AI's nu antwoorden" met de meetdatum, echte vragen als FAQ, bronnen, schema zonder verzonnen ratings, datum bijgewerkt. Een nieuw gat: zet een regel in `GAP_DEF` (host, slug, vraag, kort, eerste keus en per keuzeregel de bron). Domein volgt de eigenaar (`eigenaarHost`): gids.kadoly.com, keuzehulp.best / whichtobuy.best / kaufberater.best, curacao.day, outname.now. Bestaat er al een pagina over het onderwerp, dan wordt die de gap-pagina op hetzelfde adres. De weekronde ververst meting en opschoonlijst: https://hjdk-api-henq.vercel.app/api/gsc?op=gapopschoon&vorm=html (nooit zelf 301 of 410 uitvoeren zonder Henkjans ja).
+
 ## 3. Mag er gebouwd worden: nieuwbouwrem en kernfase
 
 Henkjan, 18 nov 2026: "Eerst vindbaar worden, dan pas meer pagina's."

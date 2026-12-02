@@ -348,6 +348,9 @@ export default async function handler(req, res) {
   { const KWL = await import('../lib/kwaliteit.js'); const op0 = await KWL.opruimen(m.id, it.slug, q, s => all.some(i => i.slug === s)); // opschonen 27 nov 2026 (lib/kwaliteit.js)
     if (op0 && op0.code === 301) { res.setHeader('location', 'https://' + m.host + '/' + op0.naar); res.setHeader('cache-control', 'public, max-age=3600'); return res.status(301).end(); }
     if (op0) { res.setHeader('x-robots-tag', 'noindex'); res.setHeader('cache-control', 'public, max-age=3600'); return res.status(410).send(shell(m, { title: '410: ' + m.name, desc: '', path: '/', body: `<h1>${m.id === 'de' ? 'Dieser Ratgeber wurde entfernt' : 'This guide has been removed'}</h1><p><a href="/">${esc(m.s.home)}</a></p>` })); } }
+  if (q.get('gap') === '1') { // voorbeeld gap-sjabloon (lib/gappagina.js, taak t6ekbc 2 dec 2026): noindex tot Henkjans ja op de opschoonlijst
+    const G = await import('../lib/gappagina.js'); const gid = Object.keys(G.GAP_DEF).find(k => G.GAP_DEF[k].host === m.host && G.GAP_DEF[k].slug === it.slug);
+    const d = gid && G.gapVanGids(gid, it, await G.meting()); if (d) { res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', 'no-store'); res.setHeader('x-robots-tag', 'noindex'); return res.status(200).send(G.gapHtml(d, { noindex: true })); } }
   await count(m, req, q, it.slug);
   const pg = await page(m, it, all, req); if (pg && pg.sj) { res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', q.get('sjabloon') ? 'no-store' : 'public, max-age=0, must-revalidate'); if (/noindex/.test(pg.sj.slice(0, 3000))) res.setHeader('x-robots-tag', 'noindex'); return res.status(200).send(pg.sj.replace('</body>', '<div class="wrap">' + sbBlock(m.id==='de'?'de':'en',it.title||it.h1,'https://'+m.host+'/'+it.slug) + '</div>' + SB_SCRIPT + '</body>')); }
   return send(pg, it.term);

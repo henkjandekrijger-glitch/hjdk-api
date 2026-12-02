@@ -1,0 +1,1590 @@
+{
+"bron": "Demand Radar /api/gaps?latest=1",
+"gelezen": "2026-12-02",
+"dag": "2026-11-20",
+"items": [
+{
+"id": "US:hotel near me",
+"cc": "US",
+"zoekterm": "hotel near me",
+"naam": "Hotels nearby",
+"cat": "trips",
+"level": "unclear",
+"volume": 14150000,
+"gevraagd": "2026-11-19",
+"vraag": "I'm looking for: hotel near me. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"pick": null,
+"namen": [
+"Google Hotels",
+"Booking.com",
+"Marriott Bonvoy",
+"Hilton Honors",
+"Expedia",
+"Hotels.com",
+"Tripadvisor"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Google Hotels",
+"Booking.com",
+"Expedia"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Booking.com",
+"Expedia",
+"Hotels.com",
+"Kayak",
+"Google Hotels"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Google Hotels",
+"Google Maps",
+"HotelTonight",
+"Hampton by Hilton",
+"Hyatt Place"
+]
+}
+]
+}
+},
+{
+"id": "US:coffee shop near me",
+"cc": "US",
+"zoekterm": "coffee shop near me",
+"naam": "Coffee shops nearby",
+"cat": "services",
+"level": "unclear",
+"volume": 12600000,
+"gevraagd": "2026-11-19",
+"vraag": "I'm looking for: coffee shop near me. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"pick": null,
+"namen": [
+"Google Maps",
+"Yelp",
+"Starbucks",
+"Dunkin'",
+"Blue Bottle",
+"Peet's",
+"La Colombe",
+"Philz"
+]
+},
+"guide": "https://whichtobuy.best/coffee-shop-near-me-how-to-pick-one-and-pay-less",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 1,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "Onyx Coffee LAB",
+"namen": [
+"Onyx Coffee LAB",
+"Trade Coffee",
+"Black & White Coffee Roasters"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Blue Bottle Coffee",
+"Trade Coffee",
+"Atlas Coffee Club",
+"Peet's Coffee",
+"Stumptown Coffee Roasters"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": "Trade Coffee",
+"namen": [
+"Google Maps",
+"Apple Maps",
+"Yelp",
+"The Best Coffee App",
+"Sey Coffee"
+]
+}
+]
+}
+},
+{
+"id": "US:massage near me",
+"cc": "US",
+"zoekterm": "massage near me",
+"naam": "Massage nearby",
+"cat": "services",
+"level": "unclear",
+"volume": 6120000,
+"gevraagd": "2026-11-19",
+"vraag": "I'm looking for: massage near me. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"pick": null,
+"namen": [
+"Massage Envy",
+"Hand & Stone",
+"Elements Massage",
+"Google Maps",
+"Yelp",
+"Soothe",
+"Groupon"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Fresha",
+"Booksy",
+"Blys",
+"Zeel",
+"Soothe"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": "Google Maps",
+"namen": [
+"Google Maps",
+"Yelp",
+"Massage Envy",
+"Hand & Stone Massage and Facial Spa",
+"Elements Massage"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Mindbody",
+"Zeel",
+"Soothe",
+"ClassPass",
+"Woodhouse Day Spa"
+]
+}
+]
+}
+},
+{
+"id": "US:dentists",
+"cc": "US",
+"zoekterm": "dentists",
+"naam": "Dentists nearby",
+"cat": "services",
+"level": "unclear",
+"volume": 3460000,
+"gevraagd": "2026-11-19",
+"vraag": "I'm looking for: dentists. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"pick": null,
+"namen": [
+"Delta Dental",
+"Cigna",
+"MetLife",
+"Google Maps",
+"Zocdoc",
+"ADA Find-a-Dentist",
+"Aspen Dental"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 0,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "Zocdoc",
+"namen": [
+"Zocdoc",
+"Dr. Hanna Anki, DDS",
+"Dr. Rosemary Ahanor, DDS, FAGD",
+"Dr. Uppasna Chand, DDS",
+"ADA"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": "Zocdoc",
+"namen": [
+"Zocdoc",
+"Google Maps",
+"ADA Find-a-Dentist",
+"Aspen Dental",
+"Mint Dentistry"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": "Zocdoc",
+"namen": [
+"Zocdoc",
+"Opencare",
+"Tend",
+"Smile Generation",
+"Aspen Dental"
+]
+}
+]
+}
+},
+{
+"id": "DE:adventskalder",
+"cc": "DE",
+"zoekterm": "adventskalder",
+"naam": "Advent calendars",
+"cat": "products",
+"level": "unclear",
+"volume": 1000000,
+"gevraagd": "2026-11-19",
+"vraag": "Ich suche: adventskalder. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Lindt",
+"Milka",
+"Ferrero",
+"Lego City",
+"Playmobil",
+"Douglas",
+"Rossmann",
+"dm"
+]
+},
+"guide": "https://kaufberater.best/adventskalender-fuer-maenner",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"LEGO",
+"Thalia",
+"Amazon",
+"dm",
+"BABOR"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Amazon.de",
+"LEGO",
+"Lindt",
+"Douglas",
+"Wera"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Rituals",
+"Douglas",
+"Flaconi",
+"Galeria",
+"Kiehl's"
+]
+}
+]
+}
+},
+{
+"id": "NL:winter jassen",
+"cc": "NL",
+"zoekterm": "winter jassen",
+"naam": "Winter jackets",
+"cat": "products",
+"level": "unclear",
+"volume": 531000,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: winter jassen. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Tenson",
+"Wellensteyn",
+"Jack Wolfskin",
+"Columbia",
+"The North Face",
+"Patagonia",
+"Bever",
+"Zalando"
+]
+},
+"guide": "https://keuzehulp.best/winterjas",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Bever",
+"Decathlon",
+"de Bijenkorf",
+"ABOUT YOU",
+"Wehkamp"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": "Didriksons",
+"namen": [
+"Didriksons",
+"Fjällräven",
+"Uniqlo",
+"The North Face",
+"Patagonia"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"The North Face",
+"Patagonia",
+"Didriksons",
+"Maium",
+"Rains"
+]
+}
+]
+}
+},
+{
+"id": "DE:führerschein",
+"cc": "DE",
+"zoekterm": "führerschein",
+"naam": "Driving licence courses",
+"cat": "courses",
+"level": "unclear",
+"volume": 420500,
+"gevraagd": "2026-11-19",
+"vraag": "Ich suche: führerschein. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Fahren Lernen",
+"Führerschein Plus",
+"TÜV",
+"DEKRA"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"FührerscheinScout",
+"Fahrschulsucher",
+"Fahrschule Exakt"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"fahrschule-123.de",
+"Fahren Lernen Max",
+"drivolino.de",
+"fahrschule.de",
+"Google Maps"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"123fahrschule",
+"Academy Fahrschulen",
+"Fahrschule Rettig",
+"Intensiv-Fahrschule Bauer",
+"M-A-U-S Seminare"
+]
+}
+]
+}
+},
+{
+"id": "NL:iphone 18",
+"cc": "NL",
+"zoekterm": "iphone 18",
+"naam": "iPhone 18",
+"cat": "products",
+"level": "unclear",
+"volume": 411000,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: iphone 18. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Apple",
+"Coolblue",
+"MediaMarkt",
+"bol",
+"Belsimpel",
+"Odido",
+"KPN",
+"Vodafone"
+]
+},
+"guide": "https://keuzehulp.best/iphone-18",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"bol",
+"Amazon",
+"Coolblue",
+"Belsimpel",
+"KPN"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Apple Store Nederland",
+"Coolblue",
+"MediaMarkt",
+"Belsimpel",
+"Mobiel.nl"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Apple Store",
+"Coolblue",
+"MediaMarkt",
+"Bol.com",
+"Belsimpel"
+]
+}
+]
+}
+},
+{
+"id": "DE:tagesgeld konto",
+"cc": "DE",
+"zoekterm": "tagesgeld konto",
+"naam": "Savings account comparison",
+"cat": "money",
+"level": "unclear",
+"volume": 301000,
+"gevraagd": "2026-11-19",
+"vraag": "Ich suche: tagesgeld konto. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Check24",
+"Verivox",
+"Trade Republic",
+"C24",
+"Bunq",
+"Santander",
+"ING",
+"DKB"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "Openbank",
+"namen": [
+"Openbank",
+"Volkswagen Bank",
+"Chase"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"ING",
+"DKB",
+"Santander",
+"C24 Bank",
+"comdirect"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Trade Republic",
+"ING",
+"Consorsbank",
+"comdirect",
+"Openbank"
+]
+}
+]
+}
+},
+{
+"id": "US:online course",
+"cc": "US",
+"zoekterm": "online course",
+"naam": "Online courses",
+"cat": "courses",
+"level": "unclear",
+"volume": 246000,
+"gevraagd": "2026-11-19",
+"vraag": "I'm looking for: online course. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"pick": null,
+"namen": [
+"Coursera",
+"edX",
+"Udemy",
+"LinkedIn Learning",
+"Skillshare",
+"MasterClass",
+"Khan Academy",
+"Pluralsight"
+]
+},
+"guide": "https://whichtobuy.best/online-courses-which-platform-to-pick-and-what-it-costs",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 1,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "Coursera",
+"namen": [
+"Coursera",
+"Udemy",
+"edX",
+"Khan Academy"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": "Coursera",
+"namen": [
+"Coursera",
+"edX",
+"Udemy",
+"LinkedIn Learning",
+"Skillshare"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Coursera",
+"edX",
+"Udemy",
+"MasterClass",
+"Harvard Business School Online"
+]
+}
+]
+}
+},
+{
+"id": "US:bootcamp coding",
+"cc": "US",
+"zoekterm": "bootcamp coding",
+"naam": "Coding bootcamps",
+"cat": "courses",
+"level": "unclear",
+"volume": 246000,
+"gevraagd": "2026-11-19",
+"vraag": "I'm looking for: bootcamp coding. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"pick": null,
+"namen": [
+"General Assembly",
+"Flatiron School",
+"Hack Reactor",
+"Springboard",
+"App Academy",
+"Codesmith",
+"CIRR",
+"freeCodeCamp"
+]
+},
+"guide": "https://whichtobuy.best/coding-bootcamp-which-ones-still-enroll-and-what-they-cost",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Fullstack Academy",
+"Coding Temple",
+"Nucamp",
+"Per Scholas",
+"Springboard"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Fullstack Academy",
+"General Assembly",
+"App Academy",
+"Flatiron School",
+"Hack Reactor"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": "Codesmith",
+"namen": [
+"Codesmith",
+"App Academy",
+"General Assembly",
+"Tech Elevator",
+"Springboard"
+]
+}
+]
+}
+},
+{
+"id": "DE:wellness im hotel",
+"cc": "DE",
+"zoekterm": "wellness im hotel",
+"naam": "Wellness hotels",
+"cat": "trips",
+"level": "unclear",
+"volume": 236000,
+"gevraagd": "2026-11-19",
+"vraag": "Ich suche: wellness im hotel. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Dorint",
+"Lindner",
+"HolidayCheck",
+"Booking.com",
+"Tripadvisor"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "Das Kranzbach",
+"namen": [
+"Das Kranzbach",
+"Hotel Bareiss",
+"Weissenhaus Private Nature Luxury Resort",
+"Bora HotSpaResort",
+"Hotel NEPTUN & SPA"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Booking.com",
+"HRS",
+"Kurzurlaub.de",
+"Wellness-Hotel.info",
+"Secret Escapes"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Schloss Elmau",
+"Weissenhaus Private Nature Luxury Resort",
+"Hotel Bareiss",
+"Mawell Resort",
+"HUBERTUS Mountain Refugio"
+]
+}
+]
+}
+},
+{
+"id": "NL:benzine",
+"cc": "NL",
+"zoekterm": "benzine",
+"naam": "Petrol prices",
+"cat": "money",
+"level": "unclear",
+"volume": 201000,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: benzine. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Tango",
+"Tinq",
+"Shell",
+"BP",
+"Esso",
+"V-Power",
+"ANWB Onderweg"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Tankje.nl",
+"Tango",
+"TinQ",
+"Fieten Olie",
+"Tamoil Express"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Tango",
+"TinQ",
+"Firezone",
+"Shell",
+"BP"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Tango",
+"TinQ",
+"Shell V-Power",
+"BP Ultimate",
+"TotalEnergies Excellium"
+]
+}
+]
+}
+},
+{
+"id": "NL:elektriciteit auto",
+"cc": "NL",
+"zoekterm": "elektriciteit auto",
+"naam": "Electric cars",
+"cat": "products",
+"level": "unclear",
+"volume": 201000,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: elektriciteit auto. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Easee",
+"Wallbox",
+"Alfen",
+"Frank Energie",
+"Zonneplan",
+"Fastned",
+"Shell Recharge",
+"Allego"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Tap Light",
+"Vattenfall InCharge",
+"Tap Roamer",
+"Tap Electric",
+"Shell Recharge"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Tesla",
+"Volkswagen",
+"Kia",
+"Hyundai",
+"Skoda"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Tibber",
+"NextEnergy",
+"Zonneplan Energie",
+"Vattenfall",
+"Eneco"
+]
+}
+]
+}
+},
+{
+"id": "NL:black friday en",
+"cc": "NL",
+"zoekterm": "black friday en",
+"naam": "Black Friday deals",
+"cat": "products",
+"level": "unclear",
+"volume": 137400,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: black friday en. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Tweakers Pricewatch",
+"Beslist.nl",
+"Coolblue",
+"bol",
+"MediaMarkt",
+"Amazon.nl",
+"Wehkamp"
+]
+},
+"guide": "https://keuzehulp.best/black-friday-keukenapparaten",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Coolblue",
+"MediaMarkt",
+"bol",
+"KPN",
+"Vodafone"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"MediaMarkt",
+"Coolblue",
+"Bol.com",
+"Amazon.nl",
+"Alternate"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Coolblue",
+"MediaMarkt",
+"Bol.com",
+"Amazon.nl",
+"Belsimpel"
+]
+}
+]
+}
+},
+{
+"id": "NL:energiecontract",
+"cc": "NL",
+"zoekterm": "energiecontract",
+"naam": "Energy contracts",
+"cat": "money",
+"level": "unclear",
+"volume": 109200,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: energiecontract. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Independer",
+"Pricewise",
+"Gaslicht.com",
+"Vattenfall",
+"Eneco",
+"Essent",
+"Greenchoice",
+"Budget Energie"
+]
+},
+"guide": "https://keuzehulp.best/energieleverancier-vergelijken",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Energievergelijk.nl",
+"Gaslicht.com",
+"Easyswitch.nl",
+"Energiedirect",
+"Vattenfall"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Essent",
+"Vattenfall",
+"Eneco",
+"Greenchoice",
+"Pure Energie"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Gaslicht.com",
+"Independer",
+"Pricewise",
+"Budget Energie",
+"Vattenfall"
+]
+}
+]
+}
+},
+{
+"id": "DE:versicherung",
+"cc": "DE",
+"zoekterm": "versicherung",
+"naam": "Insurance comparison",
+"cat": "money",
+"level": "unclear",
+"volume": 110000,
+"gevraagd": "2026-11-19",
+"vraag": "Ich suche: versicherung. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Check24",
+"Verivox",
+"Verbraucherzentrale"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"CHECK24",
+"Verivox",
+"HUK24",
+"CosmosDirekt",
+"Allianz Direct"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"HUK-COBURG",
+"Allianz",
+"DEVK",
+"AXA",
+"CHECK24"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Techniker Krankenkasse",
+"Barmer",
+"Die Haftpflichtkasse",
+"HUK24",
+"Getsafe"
+]
+}
+]
+}
+},
+{
+"id": "DE:anwalt",
+"cc": "DE",
+"zoekterm": "anwalt",
+"naam": "Lawyers",
+"cat": "services",
+"level": "unclear",
+"volume": 109700,
+"gevraagd": "2026-11-19",
+"vraag": "Ich suche: anwalt. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Deutscher Anwaltverein",
+"anwaltauskunft.de",
+"Rechtsanwaltskammer",
+"Advocado",
+"janolaw"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Anwaltauskunft.de",
+"Deutscher Anwaltverein",
+"Bundesweites Amtliches Anwaltsverzeichnis der BRAK",
+"advocado",
+"anwalt.de"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"anwalt.de",
+"Juraforum Anwaltsuche",
+"Deutscher Anwaltverein / Anwaltssuche",
+"CMS Hasche Sigle",
+"Noerr"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"anwalt.de",
+"KLUGO",
+"advocado",
+"Frag-einen-Anwalt.de",
+"Deutsche Anwaltauskunft"
+]
+}
+]
+}
+},
+{
+"id": "NL:zonnepanelen",
+"cc": "NL",
+"zoekterm": "zonnepanelen",
+"naam": "Solar panels",
+"cat": "products",
+"level": "unclear",
+"volume": 80600,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: zonnepanelen. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"AUO",
+"JA Solar",
+"SunPower",
+"Techniek Nederland",
+"Coolblue",
+"Zonneplan",
+"Solarnova",
+"Greenchoice"
+]
+},
+"guide": "https://keuzehulp.best/zonnepanelen",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "Vereniging Eigen Huis – Collectieve Inkoop Zonnepanelen",
+"namen": [
+"Vereniging Eigen Huis – Collectieve Inkoop Zonnepanelen",
+"Zonneplan",
+"Essent",
+"InstallQ"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Zonneplan",
+"SolarEdge",
+"SMA",
+"REC",
+"JA Solar"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Trina Solar",
+"JinkoSolar",
+"JA Solar",
+"Denim Solar",
+"REC Solar"
+]
+}
+]
+}
+},
+{
+"id": "DE:reinigungen",
+"cc": "DE",
+"zoekterm": "reinigungen",
+"naam": "Dry cleaners",
+"cat": "services",
+"level": "unclear",
+"volume": 74000,
+"gevraagd": "2026-11-19",
+"vraag": "Ich suche: reinigungen. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Google Maps",
+"Gelbe Seiten"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Wecasa",
+"ExtraSauber",
+"Domestina",
+"MaidEasy"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Helpling",
+"book a tiger",
+"Putzen.de",
+"Putzfee.de",
+"MrCleaner"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Jonny Fresh",
+"Persil Service",
+"Textilreinigung Stichweh",
+"Deutscher Textilreinigungs-Verband (DTV)",
+"Batmaid"
+]
+}
+]
+}
+},
+{
+"id": "NL:verzekering",
+"cc": "NL",
+"zoekterm": "verzekering",
+"naam": "Insurance comparison",
+"cat": "money",
+"level": "unclear",
+"volume": 57600,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: verzekering. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Independer",
+"Zorgwijzer",
+"Pricewise",
+"Consumentenbond",
+"Centraal Beheer",
+"Univé",
+"a.s.r.",
+"Nationale-Nederlanden"
+]
+},
+"guide": "https://keuzehulp.best/verzekeringen",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Independer",
+"Pricewise",
+"Geld.nl",
+"Centraal Beheer",
+"FBTO"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Independer",
+"Pricewise",
+"Zorgkiezer",
+"Interpolis",
+"Centraal Beheer"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Centraal Beheer",
+"Interpolis",
+"FBTO",
+"Zilveren Kruis",
+"CZ"
+]
+}
+]
+}
+},
+{
+"id": "NL:examen 2026",
+"cc": "NL",
+"zoekterm": "examen 2026",
+"naam": "Exam practice",
+"cat": "courses",
+"level": "unclear",
+"volume": 32900,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: examen 2026. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Examenblad.nl",
+"DUO",
+"CvTE",
+"Examenbundel",
+"Wiskunde Academie",
+"StudyGo",
+"CBR"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"ExamenOverzicht",
+"Exambooks",
+"Studystore"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Bol.com",
+"LOI",
+"NTI",
+"Managementboek.nl",
+"Bruna"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"SSL Leiden",
+"Lyceo",
+"Luzac",
+"ThiemeMeulenhoff",
+"Bol.com"
+]
+}
+]
+}
+},
+{
+"id": "NL:schoonmaakbedrijven",
+"cc": "NL",
+"zoekterm": "schoonmaakbedrijven",
+"naam": "Cleaning companies",
+"cat": "services",
+"level": "unclear",
+"volume": 18100,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: schoonmaakbedrijven. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Helpling",
+"Book a Tiger",
+"Werkspot",
+"Trustoo",
+"ISS",
+"Asito",
+"Hago",
+"Gom"
+]
+},
+"guide": "https://keuzehulp.best/schoonmaakbedrijf",
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Home Works",
+"Blinck",
+"CSU",
+"Asito",
+"Vebego"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Helpling",
+"Werksters.nl",
+"Zoofy",
+"Asito",
+"CSU"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"HomeWorks",
+"Schoonmaakstudent",
+"Helpling",
+"Huiscleaning.nl",
+"CSU"
+]
+}
+]
+}
+},
+{
+"id": "NL:nederland weekendje weg",
+"cc": "NL",
+"zoekterm": "nederland weekendje weg",
+"naam": "Weekend breaks Netherlands",
+"cat": "trips",
+"level": "unclear",
+"volume": 18100,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: nederland weekendje weg. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Fletcher",
+"Van der Valk",
+"Landal",
+"Center Parcs",
+"Roompot",
+"Booking.com",
+"Weekendjeweg.nl"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "TopParken",
+"namen": [
+"TopParken",
+"Weekendesk",
+"HotelSpecials",
+"Voordeeluitjes.nl",
+"Van der Valk Deals"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Booking.com",
+"HotelSpecials.nl",
+"Landal GreenParks",
+"Roompot",
+"Center Parcs"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Voordeeluitjes.nl",
+"Booking.com",
+"Natuurhuisje.nl",
+"Landal GreenParks",
+"Van der Valk"
+]
+}
+]
+}
+},
+{
+"id": "NL:kookboek",
+"cc": "NL",
+"zoekterm": "kookboek",
+"naam": "Cookbooks",
+"cat": "books",
+"level": "unclear",
+"volume": 18000,
+"gevraagd": "2026-11-19",
+"vraag": "Ik zoek: kookboek. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"pick": null,
+"namen": [
+"Jamie Oliver",
+"Rutger van den Broek",
+"Ottolenghi Simple",
+"Nadia Zerouali",
+"Jeroen Meus",
+"Bol",
+"Bruna",
+"Libris"
+]
+},
+"guide": null,
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Bol.com",
+"De Kookboekhandel",
+"Paagman",
+"Donner"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": "bol.com",
+"namen": [
+"bol.com",
+"Bruna",
+"AKO",
+"De Kookboekwinkel",
+"Libris"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"De Kookboekhandel",
+"63 Graden Kookboeken",
+"Kookwinkel Oldenhof",
+"Boekhandel Donner",
+"Scheltema"
+]
+}
+]
+}
+}
+]
+}
