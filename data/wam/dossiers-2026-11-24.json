@@ -117,6 +117,12 @@
           "naam": "Blendle · verkoop- en gebruiksvoorwaarden",
           "url": "https://www.blendle.com/nl/conditions",
           "uitleg": "Algemene bedrijfsinformatie. De huidige voorwaarden bewijzen niet welke voorwaarden in eerdere jaren voor deze melder golden."
+        },
+        {
+          "naam": "ACM ConsuWijzer · automatische incasso terugboeken",
+          "url": "https://consument.acm.nl/rekeningen-en-incassoprocedures/automatisch-incasso-terugboeken",
+          "uitleg": "Onderscheid tussen terugboeken via de bank, een incasso zonder geldige machtiging en een onderliggende rekening.",
+          "geraadpleegd": "2026-12-02"
         }
       ],
       "vragen": [
@@ -137,6 +143,11 @@
           "vraag": "Waar kan ik Blendle rechtstreeks opzeggen?",
           "antwoord": "Blendle beschrijft de routes via Mijn Account, Apple en andere aanbieders in het eigen helpcentrum. Controleer waar jouw abonnement is afgesloten en bewaar de bevestiging. De juiste route staat bij de officiële bron.",
           "bron": 0
+        },
+        {
+          "vraag": "Is een Blendle-afschrijving terugboeken hetzelfde als opzeggen of geld terugkrijgen van Blendle?",
+          "antwoord": "Bij een standaard Europese automatische incasso kun je binnen acht weken terugboeken via je bank. Had de incassant geen geldige machtiging, meld dit dan binnen dertien maanden bij de bank. De bank beoordeelt dan de machtiging. Een terugboeking beslist niet of de rekening nog verschuldigd is. Controleer apart of je abonnement is beëindigd en wie de betaling verwerkte. Bij een betaling via bijvoorbeeld Apple of PayPal controleer je de betaal- en geschilprocedure van die aanbieder.",
+          "bron": 2
         }
       ],
       "bijgewerkt": "2026-11-26",
