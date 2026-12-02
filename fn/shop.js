@@ -1916,7 +1916,7 @@ export default async function handler(req, res) {
       return await direct(req, res, { net: 'x', clickid, zone: 'og', cr: '', camp: gcamp, pid, code: shortId('x:' + clickid), bot, vrij: true, kassa: arm === 'k', bron: { source: 'gids.kadoly.com', medium: 'gids', campaign: g || 'gids' }, extra: gidsHerkomst(req.headers.referer || req.headers.referrer || ''), fn: fn.length === 16 ? fn : '' }); }
     if (op === 'snelheid') { // openbaar, alleen lezen: hoe zwaar de productpagina is voor een NL-telefoon (omleidingen, scripts, css, beelden); 6 uur bewaard
       const { snelheid } = await import('../lib/shopsnelheid.js'); const pid = pidOk(url.searchParams.get('p')) || 'oc_4174004347453441';
-      res.setHeader('cache-control', 'no-store'); return res.status(200).json(await snelheid(kv, pid, !!url.searchParams.get('vers'))); }
+      res.setHeader('cache-control', 'no-store'); const pad = String(url.searchParams.get('pad') || '').replace(/[^\w\/\-?=&.%]/g, '').slice(0, 200); return res.status(200).json(await snelheid(kv, pid, !!url.searchParams.get('vers'), pad && pad[0] === '/' ? pad : '')); }
     if (op === 'warm') { // warm publiek (4 nov): hoeveel Clickmind-personen een mandjespoor hebben, en of de remarketing-link ze vond. ?vul=1 op de beschermde host: eenmalig aanvullen uit de klikrecords van de laatste 7 dagen
       const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0]; let gevuld = null;
       if (url.searchParams.get('vul') === '1') { if (!/\.vercel\.app$/i.test(host)) return res.status(403).json({ ok: false });
