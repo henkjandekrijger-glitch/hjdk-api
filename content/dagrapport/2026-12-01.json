@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "meetdag": "2026-12-01",
+  "meetperiode": {
+    "vanaf": "2026-12-01T00:00:00.000Z",
+    "totExclusief": "2026-12-02T00:00:00.000Z"
+  },
+  "waarnemingstijd": "2026-12-02T03:42:48.114Z",
+  "exacte_bron": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+  "meetdefinitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+  "observations": [
+    {
+      "round": "article",
+      "observed_at_utc": "2026-12-02T03:49:05.428Z",
+      "cijfers": {
+        "meetdag": "2026-12-01",
+        "meetperiode": {
+          "vanaf": "2026-12-01T00:00:00.000Z",
+          "totExclusief": "2026-12-02T00:00:00.000Z"
+        },
+        "site": {
+          "bs": {
+            "paginaOpeningen": 5,
+            "organischeOpeningen": 2,
+            "perBron": {
+              "google": 2,
+              "direct": 3
+            },
+            "paginas": [
+              {
+                "pad": "/",
+                "openingen": 3
+              },
+              {
+                "pad": "/white-elephant-rules",
+                "openingen": 1
+              },
+              {
+                "pad": "/stocking-stuffers",
+                "openingen": 1
+              }
+            ],
+            "amazonVerzoeken": 46
+          },
+          "lc": {
+            "paginaOpeningen": null,
+            "organischeOpeningen": null,
+            "perBron": null,
+            "paginas": [],
+            "amazonVerzoeken": 5
+          }
+        },
+        "amazonVerzoeken": 51,
+        "pdfVerkoop": null,
+        "leesstatus": {
+          "bs:tel:2026-12-01": "gelezen",
+          "bs:klik:2026-12-01": "gelezen",
+          "bs:gosrc:2026-12-01": "gelezen",
+          "verkoop": "ontbreekt"
+        }
+      },
+      "vorige": {
+        "meetdag": "2026-11-30",
+        "meetperiode": {
+          "vanaf": "2026-11-30T00:00:00.000Z",
+          "totExclusief": "2026-12-01T00:00:00.000Z"
+        },
+        "site": {
+          "bs": {
+            "paginaOpeningen": 9,
+            "organischeOpeningen": 0,
+            "perBron": {
+              "direct": 9
+            },
+            "paginas": [
+              {
+                "pad": "/",
+                "openingen": 9
+              }
+            ],
+            "amazonVerzoeken": 49
+          },
+          "lc": {
+            "paginaOpeningen": 2,
+            "organischeOpeningen": 0,
+            "perBron": {
+              "direct": 2
+            },
+            "paginas": [
+              {
+                "pad": "/",
+                "openingen": 2
+              }
+            ],
+            "amazonVerzoeken": 2
+          }
+        },
+        "amazonVerzoeken": 51,
+        "pdfVerkoop": null,
+        "leesstatus": {
+          "bs:tel:2026-11-30": "gelezen",
+          "bs:klik:2026-11-30": "gelezen",
+          "bs:gosrc:2026-11-30": "gelezen",
+          "verkoop": "ontbreekt"
+        }
+      },
+      "beperkingen": [
+        "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+        "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+        "Alleen bekende publieke paginapaden worden getoond.",
+        "LCrowmissing,nocombinedtotal/growthoruniquepersonclaim.",
+        "RuweAmazonrequestsareseparatefromwebsiteopeningsandnotconfirmedhumanclicks."
+      ],
+      "lessen": [
+        {
+          "evidence": "4newexplicitreviewcasesvsoriginalopenquestions.",
+          "lesson": "Make thenextchoiceobservablewithouttreatingtaskcountasgoalattainment.",
+          "next": "Reusecaselogicinexistingconceptswhereitgivesnewutility,notbulkrewrite."
+        },
+        {
+          "evidence": "1DecSB5known,LCrowmissing.",
+          "lesson": "Partialsitecoveragepreventscombinedgrowthcomparison;unknownnotzero.",
+          "next": "Existing2DecmeasurementcheckkeepsLCseparate."
+        }
+      ],
+      "uitgevoerde_verbeteringen": [
+        {
+          "status": "concept",
+          "preview": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=goal-setting-worksheet&concept=1"
+        },
+        {
+          "status": "concept",
+          "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-wordsearch-use-1201"
+        }
+      ],
+      "controles": {
+        "preview_http": 200,
+        "noindex": true,
+        "canonical": "<link rel=\"canonical\" href=\"https://stockingbooks.com/lasting-change/goal-setting-worksheet\">",
+        "cases": true,
+        "live": [
+          "how-to-stop-procrastinating",
+          "how-to-start-over-in-life",
+          "i-wasted-another-year"
+        ],
+        "concepts": 5,
+        "sitemap_excludes_concept": true,
+        "sitemap_is_xml": true,
+        "sb_proposal_http": 200,
+        "sb_proposal_noindex": true
+      },
+      "volgende_toets": {
+        "technical_at_utc": "2026-12-02T16:00:00Z",
+        "local_curacao": "2 december12:00",
+        "owner": "Existingmorninground",
+        "acceptance": "VerifyLCsource/pagerowaftercanonicalmigrationandvoluntaryAmazonjoin,orpreciselyrecordmissingcoverage. Proposalstayspreviewuntilauthorized.",
+        "content_after_actual_approved_publication_days": [
+          14,
+          21
+        ],
+        "content_review_requires": "Sufficientcomparabledata;reviewcarduseandsourcearrivalseparate.",
+        "first_postpublication_signals": "24h/72h/D7onlyafteractualpublication"
+      },
+      "details": "content/dagrapport/2026-12-02-artikel.json"
+    }
+  ]
+}

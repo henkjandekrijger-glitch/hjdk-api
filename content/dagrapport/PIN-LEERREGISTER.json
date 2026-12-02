@@ -5,7 +5,7 @@
     "lastingchange.works",
     "Pinterest books kadolyshop"
   ],
-  "updated_at_utc": "2026-12-01T19:41:05.320Z",
+  "updated_at_utc": "2026-12-02T03:49:05.428Z",
   "purpose": "Learn from every real published book pin; outbound traffic is primary, posting count is execution only.",
   "source": {
     "url": "https://hjdk-api-henq.vercel.app/api/bs?op=pinstand",
@@ -643,6 +643,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:44.339Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b03305e0c584efce0d64de2",
+          "published_at_utc": "2026-11-22T18:11:48.079Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 9.397,
+          "account": "kadolyshop",
+          "board": "271060540011963291",
+          "topic": "we-regels",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 16,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:49.977Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -657,7 +686,7 @@
       "verified_media_urls": [
         "https://bookstuffers.com/pin/B0DNQ61ZJM-we-regels.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:49.977Z",
+      "last_checked_at_utc": "2026-12-02T03:43:44.339Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319653361",
@@ -1174,6 +1203,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:45.740Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b033065c4d17d4a0f103be1",
+          "published_at_utc": "2026-11-22T18:11:52.586Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 9.397,
+          "account": "kadolyshop",
+          "board": null,
+          "topic": "sok-tiener",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 0,
+          "saves": 0,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:50.900Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -1188,7 +1246,7 @@
       "verified_media_urls": [
         "https://bookstuffers.com/pin/B0DJQLBM75-sok-tiener.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:50.900Z",
+      "last_checked_at_utc": "2026-12-02T03:43:45.740Z",
       "clickmind": {
         "id": "bookpin:6b033065c4d17d4a0f103be1",
         "registered_at_utc": "2026-11-27T13:37:51.129Z",
@@ -1834,6 +1892,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:46.687Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b03306970f37227beb16166",
+          "published_at_utc": "2026-11-22T18:11:57.788Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 9.397,
+          "account": "kadolyshop",
+          "board": "271060540011963294",
+          "topic": "enoch-wat",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 13,
+          "saves": 1,
+          "provider_generic_clicks": 2,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:51.836Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -1848,7 +1935,7 @@
       "verified_media_urls": [
         "https://bookstuffers.com/pin/B0B5KV79N1-enoch-wat.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:51.836Z",
+      "last_checked_at_utc": "2026-12-02T03:43:46.687Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319653370",
@@ -2502,6 +2589,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:47.930Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b03306ec4d17d4a0f103bf2",
+          "published_at_utc": "2026-11-22T18:12:02.901Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 9.397,
+          "account": "kadolyshop",
+          "board": "271060540011963294",
+          "topic": "apo-14",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 12,
+          "saves": 1,
+          "provider_generic_clicks": 1,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:53.273Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -2516,7 +2632,7 @@
       "verified_media_urls": [
         "https://bookstuffers.com/pin/B0DDBTXC9J-apo-14.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:53.273Z",
+      "last_checked_at_utc": "2026-12-02T03:43:47.930Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319653376",
@@ -3051,6 +3167,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:48.795Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b0344b6783be3b4addd3e43",
+          "published_at_utc": "2026-11-22T19:38:34.357Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 9.337,
+          "account": "kadolyshop",
+          "board": null,
+          "topic": "we-ruzie",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 0,
+          "saves": 0,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:54.049Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -3065,7 +3210,7 @@
       "verified_media_urls": [
         "https://bookstuffers.com/pin/B0DNDQZ3G3-we-ruzie.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:54.049Z",
+      "last_checked_at_utc": "2026-12-02T03:43:48.795Z",
       "clickmind": {
         "id": "bookpin:6b0344b6783be3b4addd3e43",
         "registered_at_utc": "2026-11-27T13:37:51.129Z",
@@ -3711,6 +3856,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:49.765Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b0344ba9978cd4d9a1ca580",
+          "published_at_utc": "2026-11-22T19:38:38.599Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 9.337,
+          "account": "kadolyshop",
+          "board": "271060540011963292",
+          "topic": "sok-haar",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 30,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:55.038Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -3725,7 +3899,7 @@
       "verified_media_urls": [
         "https://bookstuffers.com/pin/B0DMR1MSSK-sok-haar.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:55.038Z",
+      "last_checked_at_utc": "2026-12-02T03:43:49.765Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319655654",
@@ -4379,6 +4553,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:50.658Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b0344bf56bdc437db134475",
+          "published_at_utc": "2026-11-22T19:38:43.497Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 9.337,
+          "account": "kadolyshop",
+          "board": "271060540011963291",
+          "topic": "we-dad",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 20,
+          "saves": 1,
+          "provider_generic_clicks": 1,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:55.870Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -4393,7 +4596,7 @@
       "verified_media_urls": [
         "https://bookstuffers.com/pin/B0DK3CSYXW-we-dad.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:55.870Z",
+      "last_checked_at_utc": "2026-12-02T03:43:50.658Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319655656",
@@ -4922,6 +5125,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:51.465Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b0344c49978cd4d9a1ca59e",
+          "published_at_utc": "2026-11-22T19:38:47.021Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 9.337,
+          "account": "kadolyshop",
+          "board": null,
+          "topic": "sok-gids-hem",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 0,
+          "saves": 0,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:56.787Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -4936,7 +5168,7 @@
       "verified_media_urls": [
         "https://bookstuffers.com/pin/B0DMP31FSP-sok-gids-hem.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:56.787Z",
+      "last_checked_at_utc": "2026-12-02T03:43:51.465Z",
       "clickmind": {
         "id": "bookpin:6b0344c49978cd4d9a1ca59e",
         "registered_at_utc": "2026-11-27T13:37:51.129Z",
@@ -5554,6 +5786,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:52.345Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b049678d511266d6a856bec",
+          "published_at_utc": "2026-11-23T19:39:39.054Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 8.336,
+          "account": "kadolyshop",
+          "board": "271060540011963292",
+          "topic": "sok-puzzel",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 31,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:57.509Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -5568,7 +5829,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0DN65PRD9-sok-puzzel.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:57.509Z",
+      "last_checked_at_utc": "2026-12-02T03:43:52.345Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319684937",
@@ -6201,6 +6462,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:53.466Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b04967b5d67d2299ad22eb9",
+          "published_at_utc": "2026-11-23T19:39:42.100Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 8.336,
+          "account": "kadolyshop",
+          "board": "271060540011963291",
+          "topic": "we-ideeen",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 14,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:58.363Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -6215,7 +6505,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0DNB1T9JT-we-ideeen.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:58.363Z",
+      "last_checked_at_utc": "2026-12-02T03:43:53.466Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319684940",
@@ -6854,6 +7144,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:54.302Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b04967fd511266d6a856c13",
+          "published_at_utc": "2026-11-23T19:39:45.169Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 8.336,
+          "account": "kadolyshop",
+          "board": "271060540011963291",
+          "topic": "we-onder10",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 18,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:35:59.184Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -6868,7 +7187,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0DP42FXB1-we-onder10.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:35:59.184Z",
+      "last_checked_at_utc": "2026-12-02T03:43:54.302Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319684942",
@@ -7500,6 +7819,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:55.787Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b049681d511266d6a856c28",
+          "published_at_utc": "2026-11-23T19:39:48.379Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 8.336,
+          "account": "kadolyshop",
+          "board": "271060540011963293",
+          "topic": "lc-jaar",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 9,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:00.438Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -7514,7 +7862,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0F1SM1L5J-lc-jaar.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:00.438Z",
+      "last_checked_at_utc": "2026-12-02T03:43:55.787Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319684943",
@@ -8033,6 +8381,35 @@
           "reason": "Pending values excluded; no zero result inferred.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:56.731Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b05e7df7a6d18398505d60a",
+          "published_at_utc": "2026-11-24T19:39:15.178Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 7.337,
+          "account": "kadolyshop",
+          "board": null,
+          "topic": "ss-gen",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "pending",
+          "impressions": null,
+          "saves": null,
+          "provider_generic_clicks": null,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:01.134Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "Pending values excluded; missing is not measured zero.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -8047,7 +8424,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0DNCLDHD6-ss-gen.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:01.134Z",
+      "last_checked_at_utc": "2026-12-02T03:43:56.731Z",
       "clickmind": {
         "id": "bookpin:6b05e7df7a6d18398505d60a",
         "registered_at_utc": "2026-11-27T13:37:51.129Z",
@@ -8605,6 +8982,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:57.679Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b05e7e46cf47dfab007ad2f",
+          "published_at_utc": "2026-11-24T19:39:20.434Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 7.337,
+          "account": "kadolyshop",
+          "board": "271060540011963292",
+          "topic": "sok-gids-haar",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 27,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:02.177Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -8619,7 +9025,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0DMNGLKLT-sok-gids-haar.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:02.177Z",
+      "last_checked_at_utc": "2026-12-02T03:43:57.679Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319713890",
@@ -9185,6 +9591,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:58.627Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b05e7e952ad165c265fa790",
+          "published_at_utc": "2026-11-24T19:39:24.246Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 7.337,
+          "account": "kadolyshop",
+          "board": "271060540011963293",
+          "topic": "lc-66",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 5,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:03.298Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -9199,7 +9634,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0F1SM1L5J-lc-66.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:03.298Z",
+      "last_checked_at_utc": "2026-12-02T03:43:58.627Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319713892",
@@ -9765,6 +10200,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:43:59.561Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b05e7ec6cf47dfab007ad4b",
+          "published_at_utc": "2026-11-24T19:39:28.690Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 7.336,
+          "account": "kadolyshop",
+          "board": "271060540011963293",
+          "topic": "lc-stappen",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 7,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:04.241Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -9779,7 +10243,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0F1SM1L5J-lc-stappen.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:04.241Z",
+      "last_checked_at_utc": "2026-12-02T03:43:59.561Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319713895",
@@ -10358,6 +10822,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:44:00.523Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b05f89c3ea213a32f7d5a66",
+          "published_at_utc": "2026-11-24T20:54:16.973Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 7.285,
+          "account": "kadolyshop",
+          "board": "271060540011963292",
+          "topic": "sok-puzzel",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 19,
+          "saves": 1,
+          "provider_generic_clicks": 1,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:05.089Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -10372,7 +10865,7 @@
       "verified_media_urls": [
         "https://media.zernio.com/media/1795553433810_03f8479c2b184ccd_2026-11-23-pin-woordzoekers.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:05.089Z",
+      "last_checked_at_utc": "2026-12-02T03:44:00.523Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319715665",
@@ -10893,6 +11386,35 @@
           "reason": "Pending values excluded; no zero result inferred.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:44:01.692Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b05f9fdacf4072f8e620181",
+          "published_at_utc": "2026-11-24T20:56:31.789Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 7.283,
+          "account": "kadolyshop",
+          "board": null,
+          "topic": "sok-hem",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "pending",
+          "impressions": null,
+          "saves": null,
+          "provider_generic_clicks": null,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:05.753Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "Pending values excluded; missing is not measured zero.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
@@ -10907,7 +11429,7 @@
       "verified_media_urls": [
         "https://media.zernio.com/media/1795553786180_79140876bf87bb5e_B0HRGNJ7CY-sok-hem.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:05.753Z",
+      "last_checked_at_utc": "2026-12-02T03:44:01.692Z",
       "clickmind": {
         "id": "bookpin:6b05f9fdacf4072f8e620181",
         "registered_at_utc": "2026-11-27T13:37:51.129Z",
@@ -11460,6 +11982,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:44:02.957Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b07397bcb651a6eadc070bb",
+          "published_at_utc": "2026-11-25T19:39:43.777Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 6.336,
+          "account": "kadolyshop",
+          "board": "271060540011963294",
+          "topic": "enoch-wat",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 2,
+          "saves": 0,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:06.691Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "publication_verification": "Internal pinlog plus separate round central worklog, not direct provider UI in this run.",
@@ -11475,7 +12026,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0B5KV79N1-enoch-wat.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:06.691Z",
+      "last_checked_at_utc": "2026-12-02T03:44:02.957Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319741575",
@@ -12022,6 +12573,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:44:03.739Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b073986be3f02dcc0ff44d7",
+          "published_at_utc": "2026-11-25T19:39:54.507Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 6.336,
+          "account": "kadolyshop",
+          "board": "271060540011963291",
+          "topic": "we-dad",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 5,
+          "saves": 0,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:07.428Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "publication_verification": "Internal pinlog plus separate round central worklog, not direct provider UI in this run.",
@@ -12037,7 +12617,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0DK3CSYXW-we-dad.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:07.428Z",
+      "last_checked_at_utc": "2026-12-02T03:44:03.739Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319741582",
@@ -12584,6 +13164,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:44:04.949Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b073998b436184d7f495f0b",
+          "published_at_utc": "2026-11-25T19:40:13.311Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 6.336,
+          "account": "kadolyshop",
+          "board": "271060540011963294",
+          "topic": "apo-14",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 2,
+          "saves": 0,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:08.148Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "publication_verification": "Internal pinlog plus separate round central worklog, not direct provider UI in this run.",
@@ -12599,7 +13208,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0DDBTXC9J-apo-14.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:08.148Z",
+      "last_checked_at_utc": "2026-12-02T03:44:04.949Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319741588",
@@ -13138,6 +13747,35 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:44:05.893Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b0739a3be3f02dcc0ff4563",
+          "published_at_utc": "2026-11-25T19:40:23.516Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 6.336,
+          "account": "kadolyshop",
+          "board": null,
+          "topic": "sok-hem",
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 0,
+          "saves": 0,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:09.756Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "publication_verification": "Internal pinlog plus separate round central worklog, not direct provider UI in this run.",
@@ -13153,7 +13791,7 @@
       "verified_media_urls": [
         "https://stockingbooks.com/pin/B0DK3CSYXW-sok-hem.png"
       ],
-      "last_checked_at_utc": "2026-12-01T19:36:09.756Z",
+      "last_checked_at_utc": "2026-12-02T03:44:05.893Z",
       "clickmind": {
         "id": "bookpin:6b0739a3be3f02dcc0ff4563",
         "registered_at_utc": "2026-11-27T13:37:51.129Z",
@@ -13570,11 +14208,40 @@
           "reason": "Pending values excluded; no zero result inferred.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:44:06.669Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b088afe6edb5e8d51c8b5eb",
+          "published_at_utc": "2026-11-26T19:39:45.452Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 5.336,
+          "account": "kadolyshop",
+          "board": null,
+          "topic": null,
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "pending",
+          "impressions": null,
+          "saves": null,
+          "provider_generic_clicks": null,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:11.132Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "Pending values excluded; missing is not measured zero.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
       "registration_is_not_exact_publication_time": false,
-      "last_checked_at_utc": "2026-12-01T19:36:11.132Z",
+      "last_checked_at_utc": "2026-12-02T03:44:06.669Z",
       "clickmind": {
         "id": "bookpin:6b088afe6edb5e8d51c8b5eb",
         "registered_at_utc": "2026-11-27T13:37:51.129Z",
@@ -13989,11 +14656,40 @@
           "reason": "Pending values excluded; no zero result inferred.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:44:07.470Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b088af9810e459fa7791c82",
+          "published_at_utc": "2026-11-26T19:39:41.626Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 5.336,
+          "account": "kadolyshop",
+          "board": null,
+          "topic": null,
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "pending",
+          "impressions": null,
+          "saves": null,
+          "provider_generic_clicks": null,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:11.868Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "Pending values excluded; missing is not measured zero.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
       "registration_is_not_exact_publication_time": false,
-      "last_checked_at_utc": "2026-12-01T19:36:11.868Z",
+      "last_checked_at_utc": "2026-12-02T03:44:07.470Z",
       "clickmind": {
         "id": "bookpin:6b088af9810e459fa7791c82",
         "registered_at_utc": "2026-11-27T13:37:51.129Z",
@@ -14414,11 +15110,40 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:44:08.451Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b088af5e1654dc25d265332",
+          "published_at_utc": "2026-11-26T19:39:37.175Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 5.336,
+          "account": "kadolyshop",
+          "board": null,
+          "topic": null,
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 4,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:16.382Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
       "registration_is_not_exact_publication_time": false,
-      "last_checked_at_utc": "2026-12-01T19:36:16.382Z",
+      "last_checked_at_utc": "2026-12-02T03:44:08.451Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319768464",
@@ -14847,11 +15572,40 @@
           "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
           "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
           "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
+        },
+        {
+          "observed_at_utc": "2026-12-02T03:44:09.284Z",
+          "round": "article",
+          "source": "Zernio get_post_analytics",
+          "provider_post_id": "6b088af06edb5e8d51c8b5af",
+          "published_at_utc": "2026-11-26T19:39:33.155Z",
+          "publication_precision": "provider timestamp",
+          "age_days": 5.337,
+          "account": "kadolyshop",
+          "board": null,
+          "topic": null,
+          "period": {
+            "from": null,
+            "to": null,
+            "cumulative_confirmed": false
+          },
+          "status": "synced",
+          "impressions": 3,
+          "saves": 1,
+          "provider_generic_clicks": 0,
+          "organic_outbound_clicks": null,
+          "website_per_pin_openings": null,
+          "previous_snapshot_at": "2026-12-01T19:36:17.174Z",
+          "delta": null,
+          "definition": "Provider post snapshot, unspecified window/cumulative definition. Generic clicks are not verified organic OUTBOUND_CLICK. Pending defaults excluded.",
+          "reason": "No explicit organic outbound definition/window or historic per-pin landing join.",
+          "lesson": "No reliable individual traffic winner from unmatched window/outbound data.",
+          "next_choice": "Keep this pin and control/history. Verify named outbound and matched window next round; English Kadoly bookpin stop retained."
         }
       ],
       "lesson": "Geen nieuwe verkeersles: uitgaande organische klikken en pinlandingen ontbreken; generieke clicks zijn geen bewijs.",
       "registration_is_not_exact_publication_time": false,
-      "last_checked_at_utc": "2026-12-01T19:36:17.174Z",
+      "last_checked_at_utc": "2026-12-02T03:44:09.284Z",
       "native_recheck": {
         "at": "2026-11-27T19:40:31.871Z",
         "pin_id": "271060471319768463",
