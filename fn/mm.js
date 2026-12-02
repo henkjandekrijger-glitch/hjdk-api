@@ -632,7 +632,7 @@ export default async function handler(req, res) {
           const u = b && typeof b === 'object' && T.isTaken(b) ? await T.zetTaken(kv, b, 'Henkjan', undefined, { henkjan: true }) : { ok: false, fout: 'onbekende actie' };
           let intakeStand=null;
           const invoer=b?.coach?.actie==='bericht'?b.coach:b?.taak;
-          if(u.ok&&u.taak&&invoer?.tekst&&!u.aanwijzing){
+          if(u.ok&&u.taak&&invoer?.tekst&&!u.aanwijzing&&!u.fix){ // geen automatisch plan bij een NoNo (Henkjan 2 dec 2026: niets nieuws starten dat hij niet vroeg)
             const {planBijBericht}=await import('../lib/opdrachtplan.js');
             intakeStand=await D.dashData(kv);
             const plan=await planBijBericht(kv,u.taak,String(invoer.tekst),String(invoer.project||''),intakeStand);
