@@ -188,5 +188,50 @@
     "bron": "Eigen cijfers Clickmind-geheugen 27 nov 2026 (13.483 PropellerAds-advertenties, 1 aug t/m 26 nov) en Henkjan 27 nov 2026: \"Ja doe 1-3\"",
     "sterkte": 3,
     "vast": false
+  },
+  {
+    "id": "dist-emotie-bang-propeller",
+    "les": "PropellerAds, doel aanmelding: emotie 'bang' gaf 9% meer conversies dan verwacht (1272 tegen 1166, 11 stukken, z 3,1).",
+    "media": [
+      "propeller"
+    ],
+    "doelen": [
+      "aanmelding"
+    ],
+    "kenmerk": "emotie",
+    "waarde": "bang",
+    "richting": "meer",
+    "bron": "https://hjdk-api-henq.vercel.app/api/mm?op=briefing&medium=propeller&doel=aanmelding&vorm=tekst (distributie-ronde 2026-12-02)",
+    "sterkte": 5
+  },
+  {
+    "id": "dist-haak-nieuwsgierig-propeller",
+    "les": "PropellerAds, doel echt: haak 'nieuwsgierig' gaf 4% minder conversies dan verwacht (6571 tegen 6816, 94 stukken, z 3).",
+    "media": [
+      "propeller"
+    ],
+    "doelen": [
+      "echt"
+    ],
+    "kenmerk": "haak",
+    "waarde": "nieuwsgierig",
+    "richting": "minder",
+    "bron": "https://hjdk-api-henq.vercel.app/api/mm?op=briefing&medium=propeller&doel=echt&vorm=tekst (distributie-ronde 2026-12-02)",
+    "sterkte": 5
+  },
+  {
+    "id": "dist-haak-angst-propeller",
+    "les": "PropellerAds, doel aanmelding: haak 'angst' gaf 20% meer conversies dan verwacht (196 tegen 163, 4 stukken, z 2,6).",
+    "media": [
+      "propeller"
+    ],
+    "doelen": [
+      "aanmelding"
+    ],
+    "kenmerk": "haak",
+    "waarde": "angst",
+    "richting": "meer",
+    "bron": "https://hjdk-api-henq.vercel.app/api/mm?op=briefing&medium=propeller&doel=aanmelding&vorm=tekst (distributie-ronde 2026-12-02)",
+    "sterkte": 4
   }
 ]
