@@ -1,1 +1,108 @@
-{"uitleg":"Eigen titel en omschrijving per product (lib/producttekst.js, OnO sgu3tr). batches: { <batchnummer>: { <product-id>: { titel, omschrijving, zoekterm } } }. Alleen feiten uit de productgegevens.","start":"2026-12-02","batches":{}}
+{
+ "uitleg": "Eigen titel en omschrijving per product (lib/producttekst.js, OnO sgu3tr). batches: { <batchnummer>: { <product-id>: { titel, omschrijving, zoekterm } } }. Alleen feiten uit de productgegevens van de winkelfeed (maat, materiaal, levertijd); niets verzonnen. Levertijd alleen waar de feed voor NL 1 tot 2 werkdagen verzending en 1 tot 2 dagen transport geeft.",
+ "start": "2026-12-02",
+ "batches": {
+  "1": {
+   "oc_4173959354744833": {
+    "zoekterm": "scheerolie",
+    "titel": "Scheerolie natuurlijk, 30 ml flesje met pipet, green-goose",
+    "omschrijving": "Natuurlijke scheerolie voor wie zonder schuimbus of plastic fles wil scheren. Het flesje van 30 ml gaat ongeveer 180 scheerbeurten mee en past ook in je toilettas. Je wrijft 3 tot 5 druppels uit de pipet in je handen, smeert ze op de huid en laat het 10 seconden intrekken. Gemaakt van plantaardige ingrediënten, zoals arganolie, vitamine E-olie en jojoba-olie. Het glazen flesje kan in de glasbak. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4173958884671489": {
+    "zoekterm": "orchidee cadeau",
+    "titel": "Orchidee cadeauset met succulent in keramische potten, Kolibri",
+    "omschrijving": "Cadeauset met een paarse Phalaenopsis orchidee (Vienna) en een succulent, elk in een keramische pot met kleurverloop van roze naar wit. Een Cloud Plate hoort erbij. De orchidee komt met 2 of 3 takken, afhankelijk van wat er beschikbaar is. Het zijn levende planten, dus aantal takken en bloemen kunnen licht verschillen van de foto. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4174003627704321": {
+    "zoekterm": "windlicht cortenstaal",
+    "titel": "Windlicht van cortenstaal met schedels, 15 cm hoog, Rostikal",
+    "omschrijving": "Windlicht van echt cortenstaal met uitgesneden schedels, 15 cm hoog en 12 cm doorsnede. Het komt al gerost bij je aan, zoals op de foto, dus je hoeft niet op roest te wachten. Staat op drie gelaste staalbollen en is geschikt voor theelichtjes. Handgemaakt in Beieren, elk stuk is een beetje anders. Voor op het terras, de vensterbank of in een donkere hoek van de woonkamer."
+   },
+   "oc_4173959357939713": {
+    "zoekterm": "kurk portemonnee dames",
+    "titel": "Dames portemonnee van kurk in Delfts blauw, met ritsvak",
+    "omschrijving": "Portemonnee van 100% natuurlijk kurk, 19 x 9,5 x 2,5 cm. Binnenin zitten acht kaartvakken, twee extra vakken en een afsluitbaar ritsvak voor munten en briefgeld. De kurk voelt zacht aan en de portemonnee is vegan. Past bij wie een cadeau zoekt dat duurzaam is. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4174003462815745": {
+    "zoekterm": "bloempot buiten antraciet",
+    "titel": "Bloempot buiten antraciet, 33 cm doorsnede, gerecycled plastic, Mica",
+    "omschrijving": "Ronde bloempot op poten, 18,5 cm hoog en 33 cm in doorsnede, in antraciet. Gemaakt van gerecycled plastic en daardoor licht om te verplaatsen en bestand tegen weer. Geschikt voor kleinere buitenplanten op balkon, terras of in de tuin. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4174004606468097": {
+    "zoekterm": "whiskyglazen set",
+    "titel": "Whiskyglazen set van 2 met houten standaard en 4 keramische ijsblokjes",
+    "omschrijving": "Twee whiskyglazen met een houten standaard en vier keramische ijsblokjes, samen 28 x 13 x 10 cm. De glazen zijn transparant. Let op: niet geschikt voor vaatwasser, magnetron of oven, dus afwassen met de hand. Een cadeau voor iemand die graag een glas whisky drinkt. Bij verzending naar België is de levertijd 1 tot 2 werkdagen verwerking en 2 tot 3 dagen transport."
+   },
+   "oc_4174003366658049": {
+    "zoekterm": "lantaarn terracotta",
+    "titel": "Lantaarn van Portugese terracotta, antraciet, met hengsel, Mica",
+    "omschrijving": "Lantaarn van terracotta klei uit Portugal in antraciet, met ronde gaten waar het kaarslicht doorheen valt. Aan het hengsel verplaats je hem makkelijk over het terras of het balkon. Deze lantaarn is er ook in andere kleuren en maten, handig om te combineren. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4174003417645057": {
+    "zoekterm": "bloempot op standaard",
+    "titel": "Bloempot op standaard van ijzer, 60 cm hoog, groen, Mica Decorations",
+    "omschrijving": "Slanke bloempot op standaard van ijzer, 60 cm hoog en 19 cm in doorsnede. In de bovenkant past een binnenpot van 7 cm doorsnede. Onder de pot zit een rond plateau voor een klein plantje of een ander voorwerp. Door de smalle vorm geschikt voor een hal, een studio of een balkon, binnen en buiten. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4174002164744193": {
+    "zoekterm": "tafelhaard",
+    "titel": "Tafelhaard rond van metaal en glas, 26,5 cm hoog, bio-ethanol, Housevitamin",
+    "omschrijving": "Compacte tafelhaard van metaal en glas, 18 x 18 x 26,5 cm, met een echte vlam zonder rook of geur. Decoratieve stenen en een metalen brandblusser zitten erbij. Je hebt bio-ethanol nodig, die zit niet in de verpakking. Past op een eettafel of salontafel, binnen en op het terras."
+   },
+   "oc_4173958843039745": {
+    "zoekterm": "keramische sierpot",
+    "titel": "Sierpot keramiek wit met bobbelige afwerking, Ø9 cm, Bubble",
+    "omschrijving": "Sierpot van keramiek in wit met een bobbelige afwerking, voor een plant met een potmaat van 9 cm. De neutrale kleur past bij de meeste meubels en accessoires. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4173959229243393": {
+    "zoekterm": "oplaadbare tafellamp",
+    "titel": "Oplaadbare tafellamp draadloos met USB-C, 19 cm hoog, Tavellio",
+    "omschrijving": "Draadloze lamp van 12 cm doorsnede en 19 cm hoog met een ingebouwde accu die je met de meegeleverde USB-C kabel oplaadt. Je kunt hem dimmen: op volle sterkte brandt hij ongeveer 10 uur, op de zachtste stand tot 100 uur. Je zet hem overal neer waar geen stopcontact is, zoals op een buitentafel of een nachtkastje. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4173959227441153": {
+    "zoekterm": "oplaadbare lamp",
+    "titel": "Kleine oplaadbare lamp donkerbruin, draadloos, 9 cm hoog, Tavellio",
+    "omschrijving": "Draadloze lamp van 8 cm doorsnede en 9 cm hoog in donkerbruin. De accu laad je op met de meegeleverde USB-C kabel. Afhankelijk van de stand brandt hij tussen de 4 en 30 uur, op volle sterkte ongeveer 10 uur. Klein genoeg voor een bijzettafel of een gedekte tafel. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4173959372324865": {
+    "zoekterm": "wellness cadeauset",
+    "titel": "Wellness cadeauset met badolie, bruisbal en glazen waterfles",
+    "omschrijving": "Cadeauset voor een rustige avond thuis. Erin zitten 100 ml badolie, een bruisbal van 50 g en een herbruikbare glazen waterfles van 550 ml. Mooi verpakt, zodat je hem zo kunt geven aan iemand die een moment voor zichzelf verdient. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4173959356153857": {
+    "zoekterm": "make-up kwasten set",
+    "titel": "Make-up kwasten set van 10 met bamboe handvat en synthetische haren",
+    "omschrijving": "Set van 10 make-up kwasten met een handvat van bamboe en synthetische haren, 16 tot 18 cm lang. De haren zijn vegan en veroorzaken geen allergie zoals natuurlijke haren. Er zit een bewaartasje van biokatoen bij. Genoeg kwasten voor foundation, concealer, wenkbrauwen en oogschaduw. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4174003419430913": {
+    "zoekterm": "lantaarn zwart metaal",
+    "titel": "Lantaarn voor kaarsen, zwart metalen frame met glas, 23 cm hoog, Storm",
+    "omschrijving": "Glazen lantaarn van 13,5 x 13 cm en 23 cm hoog met een zwart metalen frame. Door het vele glas zie je het kaarslicht goed. Voor de woonkamer of buiten op het terras of de veranda. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4254790012796929": {
+    "zoekterm": "creolen parel",
+    "titel": "Creolen met drie parels, 925 zilver met goudkleurige vergulding, Polly",
+    "omschrijving": "Kleine huggie creolen met drie parels van 2,5 mm. Handgemaakt van 925 sterling zilver met een goudkleurige vergulding. De creool is 0,2 cm dik en 1,2 cm groot. Een cadeau voor iemand die fijne sieraden draagt."
+   },
+   "oc_4173958841761793": {
+    "zoekterm": "orchidee rood",
+    "titel": "Rode orchidee Phalaenopsis, set van 2, potmaat 9 cm, Kolibri",
+    "omschrijving": "Twee rode Phalaenopsis orchideeën, potmaat 9 cm, met veel kleine rode bloemen. Ze worden ongeveer 30 tot 35 cm hoog en staan goed op een salontafel. Water geven één keer per week: de kweekpot onderdompelen en daarna goed laten uitlekken. Het zijn levende planten. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4174003356876801": {
+    "zoekterm": "serviesset 4 personen",
+    "titel": "Serviesset 16 delig voor 4 personen, steengoed grijs, Racco",
+    "omschrijving": "Serviesset van steengoed met 16 delen voor 4 personen: 4 dinerborden, 4 ontbijtborden, 4 mokken en 4 schaaltjes. Neutrale kleuren met kleine accenten. Geschikt voor de magnetron en de vaatwasser, dus bruikbaar voor elke dag. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4174003397361666": {
+    "zoekterm": "kerstballen glas wit",
+    "titel": "Kerstballen van glas, wit, set van 26 in drie maten, Mica Decorations",
+    "omschrijving": "Set van 26 glazen kerstballen in wit, deels glanzend en deels met glitter. De ballen zijn 7, 6 of 5 cm groot. Een complete basis voor de kerstboom, te combineren met andere kerstdecoratie. Wordt binnen 1 tot 2 werkdagen verstuurd en is daarna 1 tot 2 dagen onderweg."
+   },
+   "oc_4254790057590785": {
+    "zoekterm": "threader oorbellen parel",
+    "titel": "Threader oorbellen met zoetwaterparels, 925 zilver verguld, 7 cm, Aurelia",
+    "omschrijving": "Draadoorbellen met zes zoetwaterparels, handgemaakt van 925 sterling zilver met goudkleurige vergulding. De totale lengte is 7 cm. Een cadeau voor iemand die graag sieraden met parels draagt."
+   }
+  }
+ }
+}
