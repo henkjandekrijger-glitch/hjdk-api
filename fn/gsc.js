@@ -149,7 +149,11 @@ async function gapRonde(oidc, forceer) {
   const gaten = G.gatenLijst(m); const l = await sites(oidc); const uit = { at: new Date().toISOString(), metingDag: m.dag, metingFout, gaten, sites: [] };
   for (const [id, host] of Object.entries(SITES)) { const prop = propFor(l, host);
     try { const mk = id === 'kz' ? null : MARKETS[id]; const its = mk ? await wtbItems(mk) : await kzItems(); const kw = (await kv.get('hjdk:kw:' + id).catch(() => null)) || {};
-      const rs = prop ? await pageRows(prop, 90, oidc).catch(() => null) : null; uit.sites.push(G.opschoonSite(id, host, its, rs, gaten, { dun: kw.dun || {} })); }
+      const rs = prop ? await pageRows(prop, 90, oidc).catch(() => null) : null; const s0 = G.opschoonSite(id, host, its, rs, gaten, { dun: kw.dun || {} });
+      try { const eind = new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10), begin = new Date(Date.now() - 92 * 864e5).toISOString().slice(0, 10); // dekking: op welke dagen gaf Search Console echt data
+        const r = await fetch('https://www.googleapis.com/webmasters/v3/sites/' + encodeURIComponent(prop) + '/searchAnalytics/query', { method: 'POST', headers: { authorization: 'Bearer ' + await token(oidc), 'content-type': 'application/json' }, body: JSON.stringify({ startDate: begin, endDate: eind, dimensions: ['date'], rowLimit: 200 }) });
+        const dg = ((await r.json().catch(() => ({}))).rows || []).filter(x => x.impressions > 0).map(x => x.keys[0]).sort(); s0.dekking = { periode: begin + ' t/m ' + eind, vanaf: dg[0] || null, dagenMetData: dg.length }; } catch (e) {}
+      uit.sites.push(s0); }
     catch (e) { uit.sites.push({ site: id, host, fout: String(e.message || e).slice(0, 120), telling: {}, rijen: [] }); } }
   await kv.set('kz:gap:opschoon', uit); await kv.set('kz:gap:week', uit.at, { ex: 7 * 86400 });
   return { gaten: gaten.length, metingFout, telling: uit.sites.map(s => s.site + ' ' + JSON.stringify(s.telling)) };
