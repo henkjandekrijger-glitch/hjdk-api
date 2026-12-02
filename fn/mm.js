@@ -646,6 +646,11 @@ export default async function handler(req, res) {
       if (q('vorm') === 'skill') { const t = D.skillTekst(String(q('naam') || '')); res.setHeader('content-type', 'text/markdown; charset=utf-8'); return t ? res.status(200).send(t) : res.status(404).send('skill niet gevonden; overzicht: ' + D.SKILLS.map(s => s.naam).join(', ')); }
       if (q('vorm') === 'leerprompt') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send((await D.leesLeerprompt(kv)).tekst + '\n'); }
       if (q('vorm') === 'onoprotocol') { const O=await import('../lib/ono-protocol.js');res.setHeader('content-type','text/html; charset=utf-8');return res.status(200).send(O.onoProtocolHtml()); }
+      if(q('vorm')==='kasboek'){ // Henkjan 2 dec 2026 ("vind ALLE kosten"): ruwe kasboekregels per project, om te controleren wat er geboekt is (alleen beschermde host)
+        const G=await import('../lib/dashgeld.js');const pr=String(q('project')||'').replace(/[^a-z0-9_-]/gi,'');const dg=Math.max(1,Math.min(366,Number(q('dagen'))||90));
+        let h=[];try{h=(await kv.raw(['HGETALL','mm:dash:geld']))||[];}catch(e){} if(h&&!Array.isArray(h))h=Object.entries(h).flat();
+        const vanaf=new Date(Date.now()-(dg-1)*864e5).toISOString().slice(0,10),rij=[];for(let i=0;i+1<h.length;i+=2){const[dag,project,soort,munt,...r]=String(h[i]).split('|');if(dag>=vanaf&&(!pr||project===pr))rij.push({dag,project,soort,munt,post:r.join('|'),bedrag:Number(h[i+1])});}
+        rij.sort((a,b)=>a.dag.localeCompare(b.dag)||a.project.localeCompare(b.project));return res.status(200).json({ok:true,koers:await G.koersen(kv),regels:rij});}
       if(q('vorm')==='onolessen'){const L=await import('../lib/ono-leren.js');const u=await L.leesOnOLessen(kv,{project:String(q('project')||''),onderwerp:String(q('onderwerp')||'')});return res.status(u.ok?200:400).json(u);}
       if (q('vorm') === 'sturing' && q('protocol') === '1') { const W=await import('../lib/outcome-werkwijze.js');res.setHeader('content-type','text/plain; charset=utf-8');return res.status(200).send(W.OUTCOME_WERKWIJZE); }
       if(q('vorm')==='opdrachtstatus'){
