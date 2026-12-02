@@ -1034,6 +1034,21 @@ export default async function handler(req, res) {
       const formulieren = [...html.matchAll(/<form\b[^>]*>/gi)].map(m => m[0].slice(0, 200));
       const tekst = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
       const van = N(q.get('van'));
+      if (q.get('ld')) { // 2 dec 2026 (kadoly rich-results): JSON-LD van de pagina plus controle tegen Google's merchant-listing-velden (Rich Results Test is niet bereikbaar vanuit de cloud)
+        const blokken = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].map(m => { try { return JSON.parse(m[1]); } catch (e) { return { fout: 'ongeldige JSON' }; } });
+        const alle = []; const loop = o => { if (Array.isArray(o)) o.forEach(loop); else if (o && typeof o === 'object') { alle.push(o); Object.values(o).forEach(loop); } }; loop(blokken);
+        const types = o => [].concat(o['@type'] || []);
+        const prod = alle.find(o => types(o).includes('Product') && o.offers); const org = alle.filter(o => types(o).some(t => /Organization|Store/.test(t)));
+        const off = prod && [].concat(prod.offers)[0]; const mist = [];
+        if (!prod) mist.push('geen Product met offers'); else {
+          for (const k of ['name', 'image']) if (!prod[k]) mist.push('Product.' + k);
+          for (const k of ['description', 'brand', 'sku']) if (!prod[k]) mist.push('aanbevolen Product.' + k);
+          for (const k of ['price', 'priceCurrency', 'availability']) if (!off || !off[k]) mist.push('Offer.' + k);
+          for (const k of ['url', 'priceValidUntil', 'shippingDetails', 'hasMerchantReturnPolicy']) if (!off || !off[k]) mist.push('aanbevolen Offer.' + k);
+          const sd = off && [].concat(off.shippingDetails || [])[0]; if (sd) { if (!sd.shippingRate) mist.push('shippingDetails.shippingRate'); if (!sd.shippingDestination) mist.push('shippingDetails.shippingDestination'); if (!sd.deliveryTime) mist.push('aanbevolen shippingDetails.deliveryTime'); }
+        }
+        const mrp = alle.filter(o => types(o).includes('MerchantReturnPolicy')); if (!mrp.length) mist.push('MerchantReturnPolicy (Product of Organization) ontbreekt'); else mrp.forEach(o => { for (const k of ['applicableCountry', 'returnPolicyCategory']) if (!o[k]) mist.push('MerchantReturnPolicy.' + k); });
+        return res.status(200).json({ ok: true, status: r && r.status, eind: u, blokken: blokken.length, typen: [...new Set(alle.flatMap(types))], organisatieRetour: org.some(o => o.hasMerchantReturnPolicy), prijs: off && off.price, mist }); }
       return res.status(200).json({ ok: true, hops, status: r && r.status, bytes: html.length, formulieren, velden, scripts, ontdekking: gidsOntdekking(html, u, { contentType: r && r.headers.get('content-type') || '' }), tekst: tekst.slice(van, van + 6000) }); }
     if (op === 'shopapi') { // hoeveel producten geeft de shop-API echt (alleen lezen, beschermde host)? 31 okt, Henkjan: "Er zijn er veel meer producten"
       if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
