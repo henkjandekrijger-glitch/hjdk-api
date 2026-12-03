@@ -842,6 +842,12 @@ export default async function handler(req, res) {
   { const bd = botDag(req); if (bd.length) { try { await kv.incrMany(bd); } catch (e) {} } }
   try { const host = String(req.headers.host || ''); if (SITE.domain && host === SITE.domain && !domainSeen) { domainSeen = true; await kv.set('hjdk:kz:domainok', { at: Date.now() }); } } catch (e) {} /* eigen domein gezien -> mails linken ernaar */
   const slug = (url.searchParams.get('slug') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  // Opschoonlijst uitgevoerd (taak piyogr 3 dec 2026): ook pagina's met een eigen handler (dienstgidsen, verzekeringen, energie) krijgen op hun gap-URL
+  // de MyWay-keuze en "Wat de AI's nu zeggen", en op een noindex-besluit noindex. Eén omhulsel rond res.send; nooit dubbel (gapInMet controleert).
+  if (slug && !op && req.method === 'GET') { try { const G = await import('../lib/gappagina.js'); const GB = await G.besluitVoor('kz', slug, url.searchParams);
+    if (GB && (GB.gap || GB.noindex) && typeof res.send === 'function') { const g = GB.gap ? ((await G.meting()).items || []).find(x => x.id === GB.gap.id) || null : null; const send1 = res.send.bind(res);
+      if (GB.noindex) res.setHeader('x-robots-tag', 'noindex');
+      res.send = b => { if (typeof b === 'string' && b.indexOf('<html') >= 0) { if (GB.gap) b = G.gapInMet(b, GB.gap, 'nl', g); if (GB.noindex) b = G.noindexHtml(b); } return send1(b); }; } } catch (e) {} }
   try {
     if (op === 'koopgezien') {
       res.setHeader('cache-control','no-store');
