@@ -1,0 +1,32 @@
+name: Oversight production browser
+on:
+  schedule:
+    - cron: '17 * * * *'
+  push:
+    branches: [main]
+  deployment_status:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: oversight-production-browser
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Install pinned browser runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/oversight" --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.2
+          "$RUNNER_TEMP/oversight/node_modules/.bin/playwright" install --with-deps chromium webkit
+          node --check scripts/sensebrowser-live.mjs
+      - name: Read-only production audit, evidence to protected Health
+        env:
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+        run: node scripts/sensebrowser-live.mjs
