@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {journeyPlan,validateCohort,analyseCohort,paidLines} from '../lib/journey-learning.js';
+import {validateContact,exactReply} from '../lib/mailmind-contacten.js';
+const now=Date.parse('2026-12-03T15:00:00Z'),x={dag:'2026-11-25',kanaal:'alle',apparaat:'alle',venster:7,uniek:true,zelfdeCohort:true,telling:{aankomst:100,interesse:60,start:30,resultaat:10,terug:null},bron:'https://example.com/meting?token=secret',bewijs:'100 unieke deelnemers, zelfde gesloten cohort'};
+const c=validateCohort(x,now);assert.ok(c);assert.equal(c.bron,'https://example.com/meting');assert.equal(analyseCohort(c).conversie,10);assert.equal(analyseCohort(c).lek.weg,40);
+assert.equal(validateCohort({...x,dag:'2026-12-02'},now),null);
+assert.equal(validateCohort({...x,telling:{...x.telling,start:80}},now),null);
+assert.equal(analyseCohort(validateCohort({...x,telling:{...x.telling,start:null}},now)).conversie,null);
+assert.equal(analyseCohort(validateCohort({...x,telling:{aankomst:10,interesse:8,start:3,resultaat:0}},now)).status,'Te weinig waarnemingen');
+assert.equal(journeyPlan([{id:'dashboard'},{id:'nieuw',site:'https://example.com'},{id:'old',archief:true}]).length,2);
+assert.equal(paidLines({lijnen:[{project:'sealed',kliks:100,bezoek:0,aankomstOnbekend:true} ]})[0].bezoek,null);
+const d={project:'wam',soort:'foto',grond:'rolrelevant-gecontroleerd',aan:'redactie@example.com',bron:'https://example.com/contact',context:'https://example.com/artikel',doel:'Verifieer foto gebruiksrecht',relevantie:'De maker is op de gepubliceerde bron bij deze foto vermeld.',onderwerp:'Vraag over gebruik van uw foto',tekst:'Mogen wij deze foto gebruiken? Welke licentie en naamsvermelding zijn vereist? Het gaat om dit artikel.'};
+assert.ok(validateContact(d,['wam']));assert.equal(validateContact({...d,tekst:'Hallo, wat denkt u van onze website? Dank voor uw vriendelijke reactie.'},['wam']),null);
+const sent={id:'out',threadId:'abc'},contact={aan:d.aan,verstuurd:'2026-12-03T12:00:00Z'},m={id:'in',threadId:'abc',from:{email:d.aan},date:'2026-12-03T13:00:00Z',subject:'Re: Vraag'};
+assert.equal(exactReply(contact,sent,m),true);assert.equal(exactReply(contact,sent,{...m,threadId:'different'}),false);assert.equal(exactReply(contact,sent,{...m,date:'2026-12-03T11:00:00Z'}),false);assert.equal(exactReply(contact,sent,{...m,subject:'Automatisch antwoord'}),false);assert.equal(exactReply(contact,sent,{...m,from:{email:'other@example.com'}}),false);
+console.log('Journey: cohortintegriteit, meetgaten, bron en segments. Mailmind: context, rechten, exacte replykoppeling OK');
