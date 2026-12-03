@@ -1,6 +1,6 @@
 # Overdracht taniakross.media (Tania Kross): site, lijst, podcastmail, betaald en organisch
 
-Eerste versie: vrijdag 20 november 2026 door chat-taniakross. Laatst bijgewerkt: woensdag 2 december 2026, 17:45 UTC, door tk-oppakker. Begin bij deel 0.
+Eerste versie: vrijdag 20 november 2026 door chat-taniakross. Laatst bijgewerkt: donderdag 3 december 2026, 15:40 UTC, door tk-podcastmail. Begin bij deel 0.
 Live te lezen: https://hjdk-api-henq.vercel.app/api/wtb?op=tkoverdracht (met web_fetch_vercel_url). Bovenaan staat dan het werklog van alle regels met wie=chat-taniakross of wie=tk-...
 
 ## 0. START HIER (27 nov 2026, 14:05 UTC, door tk-chat2)
@@ -226,8 +226,19 @@ Bijgewerkt 24 nov 2026 11:30 UTC: de pauze tot maandag 20:00 is voorbij. Campagn
 - **Ochtendverslag (api/rapport.js) toont sinds 25 nov ook de e-mailadressen:** nieuwe adressen van gisteren (Curaçao-dag) met land en herkomst, totaal in de lijst en het aantal erbij in de 7 dagen daarvoor. Gebouwd in api/_logboek.js (recent() en mailBlok(), alleen door rapport.js gebruikt), omdat rapport.js adressen bevat en niet inline uitgerold kan worden. Adressen staan alleen in die mail, nergens op de site.
 - Stand 20 nov 15:12 UTC: 20 leden. Betaald verkeer: venster pv 4.418 getoond / 5 aan, pv3 1.782 / 4, pv2 1.758 / 1; cadeau g1 23 / 1, g2 30 / 1, g3 25 / 0, p1 35 / 0. Gewone modal: m1 20 / 2, p3 20 / 2, t1 14 / 1 (3 ja).
 
-## 6. Wekelijkse podcastmail (fn/nieuwsbrief.js)
+## 6. Wekelijkse podcastmail (api/nieuwsbrief.js in simpele-site)
 
+**Nieuw sinds 3 dec 2026 (tk-podcastmail, Henkjan: "De mail voor podcast aankondiging kan beter en duidelijker ... de volgende gast ook aankondigen", "Maak de timestamps meer granulair neem over van de youtube", "Youtube moet er wel expliciet bij", "Vragen en opmerkingen kunnen gewoon gereplied worden", en "Ja" op: elke link via Clickmind, opens apart van Apple, meten). Eerst getoond als voorbeeld: https://claude.ai/artifact/Aww5VLqjFMnuCoyQcVtLmV**
+- De afleveringsmail (afleveringHtml): foto uit de aflevering, kop "Tania in gesprek met <gast>", opening uit Tania's eigen tekst bij de video, grote knop "Kijk op YouTube · <duur>", Spotify en Apple eronder, alle hoofdstukken van YouTube met tijd (elke tijd springt naar dat moment in de video), blok Volgende aflevering met foto en fotoregel, "Vragen of opmerkingen? Beantwoord deze mail gewoon.", deelregel via WhatsApp, afmeldlink. Nooit "aan tafel": het is een wandel- en rijpodcast.
+- Gegevens per aflevering: `data/mail/<slug>.json` op de site (nummer, youtube, duur, foto, fotoAlt, intro, apple, preheader, hoofdstukken [[seconden, titel]], onderwerpen [{id, t}], volgende = slug van de gast die we aankondigen). Gast die we aankondigen: `data/mail/<slug>.json` met foto, credit {tekst, licentie, url} en tekst. Zonder bestand valt de mail terug op de homepage (bio, YouTube-thumbnail). Volgende aflevering: maak `data/mail/<slug>.json` aan zodra hij live staat, hoofdstukken uit de YouTube-beschrijving.
+- Foto's van de mail staan in hjdk-api `public/tk/mail/` (https://whichtobuy.best/tk/mail/...). Valika: still uit de eigen video met warm filter. Kurt: Kaya Kaya-muurschildering van Numak en Jhomar Loaiza, foto Kattiel op Wikimedia Commons, CC BY-SA 4.0 (fotoregel in de mail verplicht; Henkjans regel: bedankje aan de fotograaf zodra de mail uitgaat). Geen foto van Kurt zelf van internet zonder zijn toestemming; een still uit de eigen opname mag.
+- Meten: elke link loopt via de Clickmind-wissel **tk-pmail** (https://whichtobuy.best/w/tk-pmail, n=mail, c=slug, z=onderwerp, s=lezer, b=welke link; arm naar `/api/nieuwsbrief?a=ga`). a=ga telt de klik voor het onderwerp en per link (blob `nieuwsbrief/meet/<slug>.json`) en stuurt door. Eigen open-pixel `?a=o`: echt, Apple (Mail Privacy Protection, adressen 17.x, opent alles vanzelf) en scanners apart; alleen echte opens tellen voor het onderwerp. Leesbaar: `?a=meting&s=<slug>&t=<teken van het voorbeeld>` (staat ook op de pagina na Verstuur).
+- Onderwerpen per aflevering uit het databestand (Valika: vs1 tot vs4), Thompson op kliks (api/_mailleer.js).
+- Voorbeeld opnieuw sturen na een wijziging: `?a=voorbeeld&s=<slug>&t=<teken>` (alleen naar NB_VOORBEELD_AAN). De voorbeeldbalk zegt nu: "Alleen in jullie voorbeeld. Deze mail gaat naar <n> lezers, pas als een van jullie op Verstuur klikt."
+- Mailmind: de mail gaat via Resend naar de eigen lijst; de POST-lus van Mailmind telt hem mee als Resend-stroom. Per lezer leren van het verzendmoment zit er nog niet in (volgende stap, eerst Henkjans ja).
+- De vooruitblik (soort binnenkort) is nog de oude opmaak en loopt via de oude teller (api/lijst?a=k).
+
+Oudere stand:
 - Cron elke dag 14:30 UTC (vercel.json). Is de vorige mail minstens 6 dagen oud en staat er een nieuwe aflevering live (soort aflevering) of een gast met "Binnenkort" (soort binnenkort), dan gaat er een **voorbeeld** naar Tania en Henkjan met de knoppen Nu versturen en Niet versturen.
 - **Sinds 20 nov 14:47 UTC: niet meer vanzelf versturen.** De mail gaat alleen naar de lijst als iemand op Nu versturen klikt (a=ja met teken). Zonder klik vervalt het voorbeeld na 6 dagen en komt er een nieuw. Daarvoor ging hij na 23 uur vanzelf naar iedereen.
 - Adressen staan niet meer in de code. **Henkjan moet in Vercel (simpele-site, Environment Variables, Production) nog zetten:**
