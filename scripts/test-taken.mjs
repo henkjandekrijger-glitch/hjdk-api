@@ -182,5 +182,6 @@ ok(leesFout && (await T.leesTaken(kv, rt)).taken.length === 0, 'rooster: geen ni
   const a = await T.zetTaken(kv2, { pak: { account: 'chatgpt', max: 10 } }, '', t0 + 60e3);
   const b = await T.zetTaken(kv2, { pak: { account: 'chatgpt', max: 10, model: 'thinking' } }, '', t0 + 120e3);
   ok(z.taak && !a.taken.some(x => x.id === z.taak) && b.taken.some(x => x.id === z.taak && /denkmodel/.test(x.model)), 'model: ChatGPT standaard laat opus-werk liggen, ChatGPT thinking pakt het met de juiste modelopdracht');
+  ok(T.pakKlasse('chatgpt', 'gpt-6.2 sol high') === 3 && T.pakKlasse('chatgpt', 'gpt-6.2 sol medium') === 2 && T.pakKlasse('chatgpt', 'gpt-6.2 sol light') === 1, 'model: ChatGPT-denkdiepte (Effort) bepaalt de klasse');
 }
 console.log(process.exitCode ? 'taken: FOUT' : 'taken ok');
