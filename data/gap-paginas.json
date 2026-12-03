@@ -9618,6 +9618,502 @@
 "volume": 450000,
 "gat": false,
 "live": false
+},
+{
+"id": "DE:girokonto",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "girokonto-kostenlos-ohne-bedingungen-2026-vergleich",
+"term": "Girokonto",
+"vraag": "Kostenloses Girokonto 2026: welches ist wirklich ohne Bedingungen gratis?",
+"kort": "Erste Wahl: eines der nur noch zwölf Girokonten, die laut Stiftung Warentest ohne Bedingungen kostenlos sind, wenn du sie online führst. Der Unterschied ist groß: Im Vergleich von 758 Konten reichen die Kosten von 0 bis 780 Euro im Jahr, die Modellkundin zahlt im Schnitt knapp 130 Euro. Achte auf Buchungsposten, nicht nur auf den Grundpreis.",
+"eerste": {
+"naam": "Kostenloses Konto aus dem Finanztest-Vergleich",
+"url": "https://test.de/girokonto"
+},
+"pillVraag": "Was brauchst du?",
+"pills": [
+"Gratis ohne Bedingungen",
+"Mit Filiale",
+"Unter 25 Jahre"
+],
+"rows": [
+{
+"situatie": "Online-Konto ohne Bedingungen",
+"keus": "Eines der 12 Gratiskonten",
+"feit": "Nur noch 12 Konten sind ohne Wenn und Aber kostenlos, vor fünf Jahren waren es rund 20",
+"bron": {
+"t": "Stiftung Warentest: Girokonten im Vergleich",
+"u": "https://www.test.de/Girokonten-Dispozinsen-4586765-0/"
+}
+},
+{
+"situatie": "Mit Gehaltseingang",
+"keus": "Konto mit Bedingungen",
+"feit": "20 weitere Konten sind kostenlos, solange zum Beispiel ein monatlicher Geldeingang erfüllt wird",
+"bron": {
+"t": "Stiftung Warentest: Girokonten im Vergleich",
+"u": "https://www.test.de/Girokonten-Dispozinsen-4586765-detail/340000021010!V0834/"
+}
+},
+{
+"situatie": "Günstig statt gratis",
+"keus": "Konto bis 60 Euro im Jahr",
+"feit": "63 Kontomodelle kosten höchstens 60 Euro Kontoführung im Jahr",
+"bron": {
+"t": "Stiftung Warentest: günstige Girokonten",
+"u": "https://www.test.de/Girokonto-im-Test-5069390-5069395/"
+}
+},
+{
+"situatie": "Niedriger Grundpreis",
+"keus": "Buchungen mitrechnen",
+"feit": "Ein Konto für 2,95 Euro im Monat kann über 100 Euro im Jahr kosten, wenn jede Buchung extra kostet",
+"bron": {
+"t": "Stiftung Warentest: worauf es ankommt",
+"u": "https://www.test.de/Girokonto-im-Test-5069390-5069691/"
+}
+}
+],
+"faq": [
+{
+"q": "Was kostet ein Girokonto im Schnitt?",
+"a": "Die Modellkundin der Stiftung Warentest zahlt für eine typische Kontonutzung knapp 130 Euro im Jahr. Die Spanne reicht von 0 bis 780 Euro."
+},
+{
+"q": "Sind Konten für junge Leute günstiger?",
+"a": "Ja, für junge Erwachsene ab 18 Jahren gelten oft günstigere Konditionen."
+},
+{
+"q": "Worauf achte ich beim Dispo?",
+"a": "Manche Konten erlauben gar keine Überziehung, bei anderen liegt der Zins weit über 10 Prozent. Wer einen Dispo braucht, sollte das mitvergleichen."
+},
+{
+"q": "Wie viele Konten vergleicht Finanztest?",
+"a": "Gut 750 Kontomodelle von 190 Banken, das deckt gut 70 Prozent des Marktes ab."
+}
+],
+"bronnen": [
+{
+"t": "Stiftung Warentest: Girokonten im Vergleich",
+"u": "https://test.de/girokonto"
+},
+{
+"t": "Stiftung Warentest: Girokonten und Dispozinsen",
+"u": "https://www.test.de/Girokonten-Dispozinsen-4586765-0/"
+},
+{
+"t": "Stiftung Warentest: kostenlose Konten",
+"u": "https://www.test.de/Girokonten-Dispozinsen-4586765-detail/340000021010!V0834/"
+},
+{
+"t": "Stiftung Warentest: günstige Girokonten",
+"u": "https://www.test.de/Girokonto-im-Test-5069390-5069395/"
+},
+{
+"t": "Stiftung Warentest: worauf es ankommt",
+"u": "https://www.test.de/Girokonto-im-Test-5069390-5069691/"
+}
+],
+"desc": "Kostenloses Girokonto 2026: nur noch 12 Konten sind laut Finanztest ohne Bedingungen gratis. Kosten von 0 bis 780 Euro im Jahr, Schnitt knapp 130 Euro.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: girokonto. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "DKB",
+"namen": [
+"DKB",
+"ING",
+"C24 Smart",
+"comdirect",
+"N26",
+"Trade Republic",
+"Sparkasse",
+"Volksbank"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 49500,
+"gat": false,
+"live": false
+},
+{
+"id": "DE:escooter",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "e-scooter-test-2026-bester-mit-strassenzulassung",
+"term": "E-Scooter",
+"vraag": "E-Scooter 2026: welcher ist der beste mit Straßenzulassung?",
+"kort": "Erste Wahl: der Segway Ninebot F3 Pro D, weil er im ADAC-Test 2026 mit der Note 2,0 Testsieger wurde, besonders bei Komfort, Sicherheit und Haltbarkeit, für 699 Euro UVP. Kleineres Budget: der Odys Alpha X5 Pro landete bei der Stiftung Warentest für rund 400 Euro knapp hinter dem Testsieger. Versicherungskennzeichen ist Pflicht.",
+"eerste": {
+"naam": "Segway Ninebot F3 Pro D",
+"url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/e-kleinstfahrzeuge/e-scooter-test-2026/"
+},
+"pillVraag": "Wofür brauchst du ihn?",
+"pills": [
+"Pendeln",
+"Lange Strecken",
+"Möglichst günstig"
+],
+"rows": [
+{
+"situatie": "Bester Allrounder",
+"keus": "Segway Ninebot F3 Pro D",
+"feit": "ADAC-Testsieger 2026 mit Note 2,0, UVP 699 Euro",
+"bron": {
+"t": "ADAC: E-Scooter-Test 2026",
+"u": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/e-kleinstfahrzeuge/e-scooter-test-2026/"
+}
+},
+{
+"situatie": "Viel Fahrkomfort, auch abseits der Straße",
+"keus": "Segway Ninebot Max G2 D",
+"feit": "Stiftung-Warentest-Sieger mit Gut (2,3), rund 800 Euro",
+"bron": {
+"t": "Auto Zeitung: E-Scooter im Test der Stiftung Warentest",
+"u": "https://www.autozeitung.de/e-scooter-test-stiftung-warentest-205684.html"
+}
+},
+{
+"situatie": "Wenig Budget",
+"keus": "Odys Alpha X5 Pro",
+"feit": "Preis-Leistungs-Tipp für etwa 400 Euro, knapp hinter dem Testsieger",
+"bron": {
+"t": "Auto Zeitung: E-Scooter im Test der Stiftung Warentest",
+"u": "https://www.autozeitung.de/e-scooter-test-stiftung-warentest-205684.html"
+}
+},
+{
+"situatie": "Preisrahmen",
+"keus": "ADAC-Testfeld",
+"feit": "Zehn Modelle mit Straßenzulassung zwischen 499 und 799 Euro, sieben davon gut",
+"bron": {
+"t": "Volksstimme: 10 E-Scooter im ADAC-Test",
+"u": "https://www.volksstimme.de/leben/auto/so-schneiden-10-e-scooter-im-adac-test-ab-4292676"
+}
+}
+],
+"faq": [
+{
+"q": "Brauche ich eine Versicherung?",
+"a": "Ja, ein Versicherungskennzeichen ist Pflicht, seit dem 1. März 2026 in Schwarz."
+},
+{
+"q": "Welche E-Scooter fielen durch?",
+"a": "Im ADAC-Test bekamen zwei Modelle nach einem Lenkerbruch im Haltbarkeitstest nur ausreichend, darunter ein Modell von Navee."
+},
+{
+"q": "Was, wenn der Akku kaputtgeht?",
+"a": "Seit Sommer 2026 gilt laut Stiftung Warentest ein Recht auf Reparatur für den Akku."
+},
+{
+"q": "Darf ich zu zweit fahren?",
+"a": "Nein. E-Scooter-Fahren ist nur alleine erlaubt, zu zweit droht ein Bußgeld."
+}
+],
+"bronnen": [
+{
+"t": "ADAC: E-Scooter-Test 2026",
+"u": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/e-kleinstfahrzeuge/e-scooter-test-2026/"
+},
+{
+"t": "Netzwelt: ADAC bestätigt E-Scooter-Testsieger",
+"u": "https://www.netzwelt.de/news/257238-adac-bestaetigt-netzwelt-ergebnis-e-scooter-strassenzulassung-gewinnt.html"
+},
+{
+"t": "Volksstimme: 10 E-Scooter im ADAC-Test",
+"u": "https://www.volksstimme.de/leben/auto/so-schneiden-10-e-scooter-im-adac-test-ab-4292676"
+},
+{
+"t": "Auto Zeitung: E-Scooter im Test der Stiftung Warentest",
+"u": "https://www.autozeitung.de/e-scooter-test-stiftung-warentest-205684.html"
+},
+{
+"t": "Stiftung Warentest: E-Scooter im Test",
+"u": "https://www.test.de/E-Scooter-Test-5591942-5591946/"
+},
+{
+"t": "Drohnen.de: E-Scooter im Test 2026",
+"u": "https://www.drohnen.de/88652/e-scooter-test-vergleich/"
+}
+],
+"desc": "E-Scooter 2026: ADAC-Testsieger Segway Ninebot F3 Pro D (2,0, 699 Euro), Preistipp Odys Alpha X5 Pro für 400 Euro. Versicherungskennzeichen ist Pflicht.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: escooter. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Segway-Ninebot Max G2",
+"namen": [
+"Segway-Ninebot Max G2",
+"Xiaomi Electric Scooter 4 Pro",
+"SoFlow",
+"Trittbrett",
+"Egret",
+"MediaMarkt",
+"Saturn",
+"Amazon"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 450000,
+"gat": false,
+"live": false
+},
+{
+"id": "NL:laadpaal thuis",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "laadpaal-thuis-kosten-2026-inclusief-installatie",
+"term": "laadpaal thuis",
+"vraag": "Laadpaal thuis: wat kost hij met installatie en welke kies je?",
+"kort": "Eerste keus: een slimme laadpaal met load balancing inclusief installatie, zoals die van Zonneplan voor 1.349 tot 1.899 euro all-in, omdat load balancing daar gratis is en je zonder abonnement op lage uurprijzen laadt. Gemiddeld kost een laadpaal thuis 1.000 tot 3.500 euro inclusief installatie. Een 3-fase paal met meterkastwerk kost 2.500 tot 5.000 euro.",
+"eerste": {
+"naam": "Zonneplan laadpaal, all-in",
+"url": "https://www.zonneplan.nl/laadpaal/laadpaal-thuis"
+},
+"pillVraag": "Wat heb je thuis?",
+"pills": [
+"Gewone aansluiting",
+"Zonnepanelen",
+"3-fase aansluiting"
+],
+"rows": [
+{
+"situatie": "All-in met load balancing",
+"keus": "Zonneplan laadpaal",
+"feit": "1.349 tot 1.899 euro inclusief installatie, dynamic load balancing gratis, graafwerk 200 euro",
+"bron": {
+"t": "Zonneplan: laadpaal thuis",
+"u": "https://www.zonneplan.nl/laadpaal/laadpaal-thuis"
+}
+},
+{
+"situatie": "Eenvoudige 1-fase paal",
+"keus": "Standaard laadpaal",
+"feit": "1.300 tot 1.800 euro inclusief installatie",
+"bron": {
+"t": "Homedeal: kosten laadpaal thuis 2026",
+"u": "https://www.homedeal.nl/?p=45973"
+}
+},
+{
+"situatie": "Sneller laden, 11 kW",
+"keus": "3-fase laadpaal",
+"feit": "2.500 tot 5.000 euro inclusief meterkastwerk",
+"bron": {
+"t": "Homedeal: kosten laadpaal thuis 2026",
+"u": "https://www.homedeal.nl/?p=45973"
+}
+},
+{
+"situatie": "Zelf een paal kopen",
+"keus": "Losse laadpaal",
+"feit": "NewMotion Home Standard rond 499 euro (3,7 kW), installatie 500 tot 1.500 euro",
+"bron": {
+"t": "Slimster: beste laadpaal 2026",
+"u": "https://slimster.nl/laadpaal/beste-laadpaal-kopen"
+}
+}
+],
+"faq": [
+{
+"q": "Wat kost alleen de laadpaal?",
+"a": "De laadpaal zelf wordt goedkoper en kost 500 tot 1.200 euro. Met installatie kost een laadpunt op eigen terrein al snel zo'n 2.000 euro, volgens de ANWB."
+},
+{
+"q": "Waarom een slimme laadpaal?",
+"a": "Met een slimme laadpaal en een dynamisch energiecontract betaal je per uur de actuele marktprijs, die bij veel zon en wind flink kan dalen."
+},
+{
+"q": "Vergoedt mijn werkgever het laden?",
+"a": "Rijd je een elektrische leaseauto, dan kan je werkgever het thuisladen vergoeden, vaak op basis van het verbruik dat een slimme laadpaal registreert."
+},
+{
+"q": "Mag ik een laadpaal zelf installeren?",
+"a": "Deels in theorie, maar voor een veilige aansluiting is een erkend installateur sterk aanbevolen."
+}
+],
+"bronnen": [
+{
+"t": "Zonneplan: laadpaal thuis",
+"u": "https://www.zonneplan.nl/laadpaal/laadpaal-thuis"
+},
+{
+"t": "Homedeal: kosten laadpaal thuis 2026",
+"u": "https://www.homedeal.nl/?p=45973"
+},
+{
+"t": "Homedeal: laadpaal installeren",
+"u": "https://www.homedeal.nl/laadpalen/laadpaal-installeren/"
+},
+{
+"t": "Slimster: beste laadpaal 2026",
+"u": "https://slimster.nl/laadpaal/beste-laadpaal-kopen"
+},
+{
+"t": "ANWB: wat kost een laadpaal",
+"u": "https://www.anwb.nl/auto/elektrisch-rijden/laadpalen/wat-kost-een-laadpaal"
+},
+{
+"t": "Autoblog: laadpaal voor thuis",
+"u": "https://www.autoblog.nl/brandstof/elektrisch/laadpaal-voor-thuis"
+},
+{
+"t": "Consumentenbond: thuis laden elektrische auto",
+"u": "https://www.consumentenbond.nl/energie-vergelijken/thuis-laden-elektrische-auto"
+}
+],
+"desc": "Laadpaal thuis: gemiddeld 1.000 tot 3.500 euro met installatie, slim met load balancing vanaf 1.349 euro all-in. Wanneer 3-fase loont en wat het scheelt.",
+"bijgewerkt": "2026-12-02",
+"meting": null,
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": false,
+"live": false
+},
+{
+"id": "NL:airco",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "airco-kopen-split-of-mobiel-kosten-en-zuinigste-keus",
+"term": "airco",
+"vraag": "Airco kopen: split of mobiel, en wat kost hij met installatie?",
+"kort": "Eerste keus: een split-airco met energieklasse A+++ en een zo hoog mogelijke SEER-waarde, omdat die het zuinigst koelt; reken op zo'n 1.500 euro inclusief installatie. De Consumentenbond raadt een mobiele airco af: die werkt op tropische dagen veel minder goed. Geen installateur mogelijk? Dan is de Midea PortaSplit een tussenvorm.",
+"eerste": {
+"naam": "Split-airco met energieklasse A+++",
+"url": "https://www.consumentenbond.nl/warmtepomp/airco-kopen"
+},
+"pillVraag": "Wat zoek je?",
+"pills": [
+"Eén kamer koelen",
+"Hele huis",
+"Zonder installateur"
+],
+"rows": [
+{
+"situatie": "Eén kamer, zuinig",
+"keus": "Single split-airco A+++",
+"feit": "Al snel zo'n 1.500 euro inclusief installatie",
+"bron": {
+"t": "Consumentenbond: airco kopen",
+"u": "https://www.consumentenbond.nl/warmtepomp/airco-kopen"
+}
+},
+{
+"situatie": "Meerdere kamers",
+"keus": "Multi-split",
+"feit": "Gemiddeld 2.500 tot 5.000 euro inclusief plaatsing",
+"bron": {
+"t": "Slimster: kosten airco plaatsen 2026",
+"u": "https://slimster.nl/airco/kosten-airco-plaatsen/"
+}
+},
+{
+"situatie": "Geen installateur",
+"keus": "Midea PortaSplit",
+"feit": "Gekozen als beste airco van 2026 door VolgensConsument, split zonder installateur",
+"bron": {
+"t": "VolgensConsument: beste airco's 2026",
+"u": "https://www.volgensconsument.nl/beste-airco/"
+}
+},
+{
+"situatie": "Alleen een paar hete dagen",
+"keus": "Mobiele airco",
+"feit": "300 tot 900 euro, maar werkt op tropische dagen veel minder goed",
+"bron": {
+"t": "Consumentenbond: airco kopen",
+"u": "https://www.consumentenbond.nl/warmtepomp/airco-kopen"
+}
+},
+{
+"situatie": "Installatie split",
+"keus": "Erkend installateur",
+"feit": "Installatie kost meestal 350 tot 400 euro",
+"bron": {
+"t": "Praxis: productadvies airco",
+"u": "https://www.praxis.nl/productadvies/airco"
+}
+}
+],
+"faq": [
+{
+"q": "Mag ik een split-airco zelf installeren?",
+"a": "Nee. Er zit koelvloeistof in, dus een erkend monteur met de juiste certificaten moet hem plaatsen."
+},
+{
+"q": "Hoe goed zijn mobiele airco's?",
+"a": "Testaankoop testte er meer dan 40 en zes haalden geen score hoger dan 50 van 100. Hun expert ziet ze als grote, verbeterde ventilatoren."
+},
+{
+"q": "Kan een split-airco ook verwarmen?",
+"a": "Ja, een split-airco kan koelen en verwarmen, en heeft vaak ook een ontvochtigingsfunctie."
+},
+{
+"q": "Waar let ik op bij het kopen?",
+"a": "Op de energieklasse (zo zuinig mogelijk, A+++) en een zo hoog mogelijke SEER-waarde."
+}
+],
+"bronnen": [
+{
+"t": "Consumentenbond: airco kopen",
+"u": "https://www.consumentenbond.nl/warmtepomp/airco-kopen"
+},
+{
+"t": "Consumentenbond: koopadvies airconditioner",
+"u": "https://www.consumentenbond.nl/airconditioner/koopadvies"
+},
+{
+"t": "Slimster: kosten airco plaatsen 2026",
+"u": "https://slimster.nl/airco/kosten-airco-plaatsen/"
+},
+{
+"t": "VolgensConsument: beste airco's 2026",
+"u": "https://www.volgensconsument.nl/beste-airco/"
+},
+{
+"t": "Praxis: productadvies airco",
+"u": "https://www.praxis.nl/productadvies/airco"
+},
+{
+"t": "Testaankoop: beste mobiele airco's 2026",
+"u": "https://www.test-aankoop.be/woning-energie/mobiele-airco/nieuws/beste-mobiele-airco"
+}
+],
+"desc": "Airco kopen? Split-airco A+++ rond 1.500 euro met installatie, mobiele airco afgeraden. Multi-split 2.500 tot 5.000 euro. Zo kies je de zuinigste.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: airco. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Daikin",
+"namen": [
+"Daikin",
+"Mitsubishi Electric",
+"LG",
+"Midea PortaSplit",
+"De'Longhi Pinguino",
+"Inventum",
+"Coolblue",
+"MediaMarkt"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 39200,
+"gat": false,
+"live": false
 }
 ]
 }
