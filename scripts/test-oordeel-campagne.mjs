@@ -1,0 +1,11 @@
+import { oordeelVan, campagneIdVan } from '../lib/output.js';
+let f = 0; const ok = (c, m) => { if (!c) { f++; console.error('FOUT', m); } };
+const it = { id: 'x', dag: '2026-11-20', oordeel: '2026-11-27', metriek: 'opbrengst', richting: 'omhoog', drempel: 0, intentie: 'meer kopers', wat: 'Bod aanpassen campagne-id C123' };
+const reeks = { '2026-11-19': { opbrengst: 10, kosten: 1, waarde: 0 }, '2026-11-27': { opbrengst: 50, kosten: 1, waarde: 0 } };
+const V = '2026-12-03';
+ok(campagneIdVan(it) === 'C123', 'id uit tekst');
+let o = oordeelVan(it, reeks, {}, V, []); ok(o.uitslag === 'open', 'geen campagnecijfers = open, was ' + o.uitslag);
+o = oordeelVan(it, reeks, {}, V, [{ id: 'C123', van: '2026-11-20', tot: '2026-11-27', kosten: 12, aankopen: 0, omzet: 0 }]); ok(o.uitslag === 'mis', 'geen kopers = mis');
+o = oordeelVan(it, reeks, {}, V, [{ id: 'C123', van: '2026-11-20', tot: '2026-11-27', kosten: 12, aankopen: 5, omzet: 40 }]); ok(o.uitslag === 'raak' && /project/.test(o.waarom), 'winstgevend = raak, project als tweede regel');
+o = oordeelVan({ ...it, wat: 'zonder campagne' }, reeks, {}, V, []); ok(o.uitslag === 'raak', 'zonder campagne-id oud gedrag, was ' + o.uitslag);
+console.log(f ? 'MISLUKT' : 'ok'); process.exit(f ? 1 : 0);
