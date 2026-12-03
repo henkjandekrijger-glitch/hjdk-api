@@ -1,5 +1,6 @@
 import { localSupplyCity } from '../lib/myway-localsupply-city.js';
 import { dialoogStand, balansHtml } from '../lib/sealed-dialoog.js';
+import { contactRegister, contactHtml, contactTekst } from '../lib/sealed-contactbewijs.js';
 import { anonymousService, CHANNELS } from '../lib/sealed-anonymous.js';
 // Sealed Intent (sealedintent.com). Alle verzoeken op die host komen via vercel.json hier binnen.
 // Pagina's: / (voordeur), /nl /de /en (hub), /<taal>/<slug> (landingspagina). Verder robots.txt, sitemap.xml, llms.txt, zicht.json,
@@ -112,6 +113,16 @@ export default async function handler(req, res) {
       if(q.get('vorm')==='json')return stuur(res,200,'application/json; charset=utf-8',JSON.stringify(b),'no-store');
       return stuur(res,200,'text/html; charset=utf-8',balansHtml(b),'no-store','nl','noindex, nofollow');
     }catch{return stuur(res,503,'text/plain; charset=utf-8','De dialoogmeting is tijdelijk niet beschikbaar.','no-store');}
+  }
+  if(op==='gwcontact'){
+    // Contactbewijs per intake-gesprek (taak 5gznwf): alleen op de beschermde host, want het toont kaarttitels.
+    if(String(req.headers.host||'').toLowerCase()!=='hjdk-api-henq.vercel.app')return stuur(res,404,'application/json','{}','no-store');
+    try{
+      const c=await contactRegister(kv,{dagen:Math.min(60,Math.max(1,+q.get('dagen')||14))});
+      if(q.get('vorm')==='json')return stuur(res,200,'application/json; charset=utf-8',JSON.stringify(c),'no-store');
+      if(q.get('vorm')==='tekst')return stuur(res,200,'text/plain; charset=utf-8',contactTekst(c),'no-store');
+      return stuur(res,200,'text/html; charset=utf-8',contactHtml(c),'no-store','nl','noindex, nofollow');
+    }catch{return stuur(res,503,'text/plain; charset=utf-8','Het contactbewijs is tijdelijk niet beschikbaar.','no-store');}
   }
   if(op==='gwagentpagina')return stuur(res,200,'text/html; charset=utf-8',agentPagina(),'private, no-store','en','noindex, nofollow');
   if(op==='gwagent'){
