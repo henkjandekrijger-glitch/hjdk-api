@@ -1581,6 +1581,12 @@ export default async function handler(req, res) {
       const f = openaiFeed(cat.items, gidsPerPid(GIDSEN)); res.setHeader('cache-control', 'public, max-age=900');
       if (url.searchParams.get('vorm') === 'stand') return res.status(200).json(Object.assign({ ok: true }, f.tel));
       res.setHeader('content-type', 'application/jsonl; charset=utf-8'); res.setHeader('content-disposition', 'inline; filename="kadoly-chatgpt.jsonl"'); return res.status(200).send(f.jsonl); }
+    if (op === 'pinfeed' || op === 'pinfeed.csv') { // 3 dec 2026: Pinterest-catalogus (lib/pinfeed.js), ?vorm=stand geeft alleen de telling
+      const cat = await catalog(true); if (cat.terugval) return res.status(503).json({ ok: false, fout: 'catalogus niet beschikbaar' });
+      const kaart = Object.assign({}, (await kv.get(K_KOST).catch(() => null)) || {});
+      const { pinFeedCsv } = await import('../lib/pinfeed.js'); const f = pinFeedCsv(cat.items, kaart); res.setHeader('cache-control', 'public, max-age=900');
+      if (url.searchParams.get('vorm') === 'stand') return res.status(200).json(Object.assign({ ok: true }, f.tel));
+      res.setHeader('content-type', 'text/csv; charset=utf-8'); res.setHeader('content-disposition', 'inline; filename="kadoly-pinterest.csv"'); return res.status(200).send(f.csv); }
     if (op === 'ttfeed' || op === 'ttfeed.csv') { // 17 nov: productcatalogus voor TikTok (CSV, dagelijks opgehaald); ?vorm=stand geeft alleen de telling
       const cat = await catalog(true), kaart = Object.assign({}, (await kv.get(K_KOST).catch(() => null)) || {});
       try { // 19 nov: Droppery-producten (dp_<id>) kenden geen inkoop in de kostenkaart en vielen als 'onbekend' buiten de productset marge15; inkoop (excl. btw), verzending en de verplichte fitting komen uit de Droppery-feed
