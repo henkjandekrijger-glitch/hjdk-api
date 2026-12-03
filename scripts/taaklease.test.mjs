@@ -215,3 +215,13 @@ live('claim and effect changes preserve empty arrays; API completion is idempote
   const first=await zetTaken(kv,done,'github',nu+4000);assert.equal(first.ok,true);assert.equal(first.status,'klaar');
   const again=await zetTaken(kv,done,'github',nu+5000);assert.equal(again.bestaand,true);
 });
+
+
+test('Todayin ontbrekende repository wordt aan bestaande canonieke code gekoppeld', () => {
+  const t = record('todayin', {project:'curacao',reden:'Vraagt andere repo, Redis-toegang of meting buiten deze checkout'});
+  assert.deepEqual(benodigdeCapabilities(t), ['repo:henkjandekrijger-glitch/todayin']);
+  const accounts={'worker|codex':workerMelding({}, {status:'ready',capabilities:['dashboard','repo:henkjandekrijger-glitch/todayin'],capacity:1},nu)};
+  assert.deepEqual(geschikteAccounts(t,accounts,[],nu).map(w=>w.id),['codex']);
+  accounts['worker|codex'].capabilities=['dashboard'];
+  assert.deepEqual(geschikteAccounts(t,accounts,[],nu),[]);
+});
