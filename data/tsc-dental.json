@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked_at": "2026-11-26",
+  "checked_at": "2026-12-03",
   "note": "Source inventory and published-price snapshots. No complete market, licence, suitability, outcome or guaranteed-savings claim. Provider groups can span locations. Brand availability is explicitly sourced and may vary by practice. Amounts retain currency, unit, treatment scope and known omissions; no synthetic FX or country averages.",
   "providers": [
     {
@@ -1213,6 +1213,118 @@
     }
   ],
   "prices": [
+    {
+      "provider": "lassus",
+      "topic": "dental-implants",
+      "from": 343.58,
+      "currency": "EUR",
+      "scope": "implant_placement_first_per_jaw",
+      "unit": "arch",
+      "source_code": "J040",
+      "source_url": "https://lassustandartsen.nl/wp-content/uploads/2025/12/Lassus-Amsterdam-Tarievenlijst-2026-NL-A4.pdf",
+      "source_as_of": "2026-01-01",
+      "checked_at": "2026-12-03",
+      "includes": [
+        "implant_placement"
+      ],
+      "unknown": [
+        "implant",
+        "abutment",
+        "crown",
+        "bone_graft",
+        "follow_up"
+      ]
+    },
+    {
+      "provider": "lassus",
+      "topic": "dental-implants",
+      "from": 424.64,
+      "currency": "EUR",
+      "scope": "implant_device_only",
+      "unit": "implant",
+      "source_code": "J057",
+      "source_url": "https://lassustandartsen.nl/wp-content/uploads/2025/12/Lassus-Amsterdam-Tarievenlijst-2026-NL-A4.pdf",
+      "source_as_of": "2026-01-01",
+      "checked_at": "2026-12-03",
+      "includes": [
+        "implant"
+      ],
+      "unknown": [
+        "placement",
+        "abutment",
+        "crown",
+        "bone_graft",
+        "follow_up"
+      ]
+    },
+    {
+      "provider": "lassus",
+      "topic": "dental-implants",
+      "from": 300.07,
+      "currency": "EUR",
+      "scope": "implant_crown_fee",
+      "unit": "tooth",
+      "source_code": "R34",
+      "source_url": "https://lassustandartsen.nl/wp-content/uploads/2025/12/Lassus-Amsterdam-Tarievenlijst-2026-NL-A4.pdf",
+      "source_as_of": "2026-01-01",
+      "checked_at": "2026-12-03",
+      "includes": [
+        "crown"
+      ],
+      "unknown": [
+        "implant",
+        "abutment",
+        "lab_and_material_costs",
+        "temporary_prosthesis",
+        "follow_up"
+      ]
+    },
+    {
+      "provider": "lassus",
+      "topic": "dental-implants",
+      "from": 390.09,
+      "currency": "EUR",
+      "scope": "temporary_crown_immediate_session",
+      "unit": "tooth",
+      "source_code": "J060",
+      "source_url": "https://lassustandartsen.nl/wp-content/uploads/2025/12/Lassus-Amsterdam-Tarievenlijst-2026-NL-A4.pdf",
+      "source_as_of": "2026-01-01",
+      "checked_at": "2026-12-03",
+      "includes": [
+        "temporary_crown"
+      ],
+      "unknown": [
+        "eligibility",
+        "implant",
+        "placement",
+        "abutment",
+        "final_prosthesis",
+        "follow_up"
+      ]
+    },
+    {
+      "provider": "dentgroup-kosuyolu",
+      "topic": "all-on-4",
+      "from": 62985,
+      "to": 94770,
+      "currency": "TRY",
+      "scope": "all_on_4_implants_prosthesis_excluded",
+      "unit": "treatment",
+      "source_url": "https://dentgroup.com.tr/all-on-four-implant-teknigi",
+      "checked_at": "2026-12-03",
+      "includes": [
+        "implant"
+      ],
+      "unknown": [
+        "temporary_prosthesis",
+        "final_prosthesis",
+        "bone_graft",
+        "follow_up",
+        "travel",
+        "accommodation",
+        "extra_visits"
+      ]
+    },
     {
       "provider": "smile-clinic-slovakia",
       "topic": "dental-implants",
