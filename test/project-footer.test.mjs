@@ -11,9 +11,9 @@ import home from '../fn/home.js';
 const count=(html,re)=>(html.match(re)||[]).length;
 const response=()=>({statusCode:200,headers:{},setHeader(k,v){this.headers[k.toLowerCase()]=v;},getHeader(k){return this.headers[k.toLowerCase()];},removeHeader(k){delete this.headers[k.toLowerCase()];},status(v){this.statusCode=v;return this;},send(body){this.body=body;return this;},json(body){this.body=body;return this;}});
 
-test('public whitelist has the 29 verified destinations and no private registry fields',()=>{
- assert.equal(PUBLIC_PROJECTS.length,29);
- const ids=new Set(PUBLIC_PROJECTS.map(p=>p.id));assert.equal(ids.size,29);
+test('public whitelist has the 28 verified destinations and no private registry fields',()=>{
+ assert.equal(PUBLIC_PROJECTS.length,28);
+ const ids=new Set(PUBLIC_PROJECTS.map(p=>p.id));assert.equal(ids.size,28);
  for(const p of PUBLIC_PROJECTS){assert.match(p.url,/^https:\/\//);assert.ok(p.related.length>=2&&p.related.length<=4,p.id);assert.ok(p.related.every(id=>ids.has(id)&&id!==p.id),p.id);}
  const json=JSON.stringify(publicProjectCatalog());assert.doesNotMatch(json,/vercelProject|deploymentId|repo|cost|dashboard|chirurgie|surgery|sharedby|goonfree/i);
  assert.equal(projectForUrl('https://todayin.email/e/redactie/nederland/a').id,'nederland');
@@ -21,6 +21,10 @@ test('public whitelist has the 29 verified destinations and no private registry 
  assert.equal(projectForUrl('https://keuzehulp.best/chirurgie/nl'),null);
  assert.equal(projectForUrl('https://todayin.email/surgery'),null);
  assert.equal(projectForUrl('https://hnkjn.me/dashboard'),null);
+ assert.equal(PUBLIC_PROJECTS.find(p=>p.id==='amsterdam').name,'Todayin Amsterdam');
+ assert.doesNotMatch(renderProjectFooter({projectId:'todayin',lang:'en'}),/Amsterdam Today/);
+ assert.doesNotMatch(json,/benchmarked|peermark/i);
+ assert.equal(projectForUrl('https://benchmarked.today/'),null);
 });
 
 test('all projects render the same SSR footer with honest empty-content exceptions',()=>{
@@ -28,7 +32,7 @@ test('all projects render the same SSR footer with honest empty-content exceptio
   const html=renderProjectFooter({projectId:p.id,lang:p.languages[0]});
   assert.equal(count(html,/<footer\b/g),1,p.id);assert.match(html,new RegExp(`data-project-footer="${p.id}"`));
   assert.match(html,new RegExp(`data-footer-version="${FOOTER_VERSION}"`));
-  assert.match(html,/data-cm-zicht="footer_view"/);assert.match(html,/https:\/\/hnkjn\.me\/projecten/);
+  assert.match(html,/data-cm-zicht="footer_view"/);assert.match(html,/https:\/\/adsfair\.xyz\/projecten/);
   assert.match(html,/© \d{4}/);assert.doesNotMatch(html,/<script\b|localStorage|document\.cookie|empty|fallback|chirurgie|surgery/i);
   if(p.ownLinksGap)assert.doesNotMatch(html,/data-footer-own/);else assert.match(html,/data-footer-own/);
  }
@@ -81,9 +85,9 @@ test('response adapter changes public HTML only and clears obsolete body metadat
 });
 
 test('public projects page and JSON routes stay in the existing home handler',async()=>{
- for(const lang of ['nl','en','de','fr','it','es','pt']){const html=renderProjectsPage({lang});assert.match(html,new RegExp(`<html lang="${lang}"`));assert.equal(count(html,/data-public-project=/g),29);assert.doesNotMatch(html,/<script\b|surgery|chirurgie|dashboard/i);}
+ for(const lang of ['nl','en','de','fr','it','es','pt']){const html=renderProjectsPage({lang});assert.match(html,new RegExp(`<html lang="${lang}"`));assert.equal(count(html,/data-public-project=/g),28);assert.doesNotMatch(html,/<script\b|surgery|chirurgie|dashboard/i);}
  const html=response();await home({url:'/api/home?op=projecten&lang=de',headers:{host:'hnkjn.me'}},html);assert.equal(html.statusCode,200);assert.match(html.body,/Unsere öffentlichen Projekte/);
- const json=response();await home({url:'/api/home?op=projectcatalogus',headers:{host:'hnkjn.me'}},json);assert.equal(json.body.projects.length,29);assert.equal(json.body.footerVersion,FOOTER_VERSION);
+ const json=response();await home({url:'/api/home?op=projectcatalogus',headers:{host:'hnkjn.me'}},json);assert.equal(json.body.projects.length,28);assert.equal(json.body.footerVersion,FOOTER_VERSION);
 });
 
 test('router generator matches generated router with the complete existing handler list',()=>{

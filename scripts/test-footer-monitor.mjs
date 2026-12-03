@@ -25,6 +25,7 @@ const fetcher = async (url, options) => {
   assert.equal(options.redirect, 'manual'); assert.equal(options.method, undefined); requests.push(url);
   if (url === a.url) return new Response(footer(a), { status: 200, headers: { 'content-type': 'text/html' } });
   if (url === b.url) return new Response('unavailable', { status: 503, headers: { 'content-type': 'text/html' } });
+  if (url === ALL_PROJECTS_URL) return new Response('<html><body>Public project overview</body></html>', { status: 200, headers: { 'content-type': 'text/html' } });
   throw Error('Unexpected public request: ' + url);
 };
 let report = await inspectPublicFooters({ projects: catalog, fetcher, now });
@@ -34,12 +35,12 @@ assert.equal(report.projects[0].state, 'failed'); // Its related destination is 
 assert.equal(report.projects[1].state, 'blocked');
 assert.equal(report.outcome.actual, null); assert.equal(report.outcome.baseline, null); assert.equal(report.outcome.fulfilled, null);
 assert.equal(report.limits.visual, 'not-tested'); assert.ok(report.lessons.every(x => x.measuredOutcome === null));
-assert.deepEqual(requests.sort(), [a.url, b.url]);
+assert.deepEqual(requests.sort(), [a.url, b.url, ALL_PROJECTS_URL].sort());
 
 const poisoned = footer(a).replace('href="' + a.url + '"', 'href="https://169.254.169.254/latest/meta-data/"');
 const seen = [];
 report = await inspectPublicFooters({ projects: [a], now, fetcher: async url => { seen.push(url); return new Response(poisoned, { headers: { 'content-type': 'text/html' } }); } });
-assert.deepEqual(seen, [a.url]); assert.equal(report.projects[0].state, 'failed');
+assert.deepEqual(seen.sort(), [a.url, ALL_PROJECTS_URL].sort()); assert.equal(report.projects[0].state, 'failed');
 const redirected = await inspectPublicFooters({ projects: [a], now, fetcher: async url => new Response('', { status: 302, headers: { location: 'https://auth.example/login' } }) });
 assert.equal(redirected.projects[0].state, 'blocked'); assert.equal(redirected.projects[0].reason, 'redirect-outside-public-project');
 const bounded = await inspectPublicFooters({ projects: [a], now, limits: { bytes: 10 }, fetcher: async () => new Response(footer(a), { headers: { 'content-type': 'text/html' } }) });
