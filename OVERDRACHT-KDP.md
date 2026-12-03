@@ -1,5 +1,11 @@
 # Overdracht KDP-boeken van Henkjan (Amazon KDP + Amazon Ads)
 
+## Laatste afspraak: controles alleen via hnkjn.me (3 december 2026)
+
+Henkjan: "Controles alleen via hnkjn.me mag niet afh zijn van chat accounts." Dit gaat vóór de oudere account-/Chrome-rondes hieronder. KDP-rondes A/B maken geen accounttaken meer, oude A/B- en kasboekwacht-controles zijn niet claimbaar en een lopende accountcontrole krijgt bij de volgende statusmelding een stop. De radar bewaart KDP-kasboek-/doelmeetgaten met bewijs en hersteladvies, zonder een account-ophaaltaak aan te maken of een oude meettaak opnieuw te claimen. De oude rondepagina's tonen alleen deze serverafspraak. Andere KDP-content-, bouw- en koppelinghersteltaken en andere projecten blijven behouden. De oorspronkelijke opdrachten blijven hier als historie.
+
+De bestaande Vercel-rekenronde om 08:00 Curaçao, uurcontrole op :05 en centrale bronbewaking blijven staan. Zij rekenen met opgeslagen, gedateerde bronnen; dit haalt geen nieuwe Amazon-accountcijfers op. De Amazon Ads-koppeling is nog niet operationeel: nieuwe royalties, advertentieperformance en automatische campagne-ingrepen zijn geen geleverde serverfunctie. Omzet/Health blijven ontbrekende of oude bronnen melden. Bestaande herstelroute voor de koppeling hergebruiken; geen vervangende chat- of lokale controleautomatisering starten. Geen extra budget of hogere uitgaven uit een voorspelling.
+
 Live: https://hjdk-api-henq.vercel.app/api/wtb?op=kdpoverdracht (Vercel-inlog; in een Claude-chat met de Vercel-tool web_fetch_vercel_url). Bovenaan staan de laatste KDP-regels uit het werklog, daarna dit bestand, het draaiboek (kdp/rapport.md), de wachtrij en de boekwedstrijd. Bron: OVERDRACHT-KDP.md in repo henkjandekrijger-glitch/hjdk-api. Bijgewerkt: 26 nov 2026 (sectie 0: stap 1a gedaan, 1b GESTART, 1c uitkomst, 1d gedaan).
 
 Werk je verder (ander account, andere chat)? Lees dit hele document, schrijf na elke stap een regel in het werklog (`/api/mm/handover?log=<tekst>&wie=kdp-<jouw chat>`) en zet nieuwe kennis in kdp/rapport.md (draaiboek) en zo nodig hier. Commit met expliciete bestandsnamen, eerst `git pull --rebase`, push naar main.

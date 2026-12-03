@@ -1,5 +1,11 @@
 # KDP-rondes: draaiboek (4x per dag)
 
+## Actueel: uitsluitend servercontroles (3 december 2026)
+
+Henkjan wil KDP-controles alleen via hnkjn.me, onafhankelijk van chataccounts. De accountuitvoering van A/B en automatische Chrome-ophaaltaken voor het kasboek staan daarom uit. Ook oude A/B-/kasboekwacht-taken worden niet opnieuw geclaimd; een lopende controle stopt bij de volgende statusmelding. Bestaande onzekere externe handelingen blijven controleerbaar zonder een nieuwe ingreep te starten. KDP-meetgaten in de radar blijven zichtbaar met bewijs en hersteladvies; ze maken geen account-ophaaltaak meer en oude meettaken worden niet geclaimd. Overige content, bouw en herstel van de koppeling blijven mogelijk.
+
+De bestaande serverrekenronde 08:00 Curaçao en uurcontrole op :05 blijven ongewijzigd. Ze gebruiken uitsluitend de opgeslagen bronnen. De Amazon Ads-koppeling is nog niet operationeel, dus geen verse data of automatische campagnewijzigingen claimen. Bronouderdom en meetgaten blijven zichtbaar in Omzet/Health. De oudere rondeteksten hieronder zijn historie, geen opdracht om via een chataccount verder te controleren. Geen extra rondes, uitgaven of budget door deze wijziging.
+
 Bron voor alle geplande KDP-rondes. De geplande berichten zelf zijn kort en verwijzen hiernaar; nieuwe kennis zet je HIER (en in lib/werking.js), niet in de prompts.
 
 ## Dagelijks voorspellen en leren (Henkjan, 28 november 2026)

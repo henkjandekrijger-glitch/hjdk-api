@@ -1,3 +1,7 @@
+## KDP-controles alleen op de server (Henkjan, 3 december 2026)
+
+"Controles alleen via hnkjn.me mag niet afh zijn van chat accounts." Deze afspraak gaat voor de oudere KDP-account-/Chrome-rondes hieronder. lib/rondes.js markeert kdp-a/b als alleenServer; lib/taken.js maakt of claimt deze en kasboekwacht-controles niet; de radar bewaart KDP-kasboek-/doelmeetgaten zonder accounttaak en stopt oude lopende uitvoering bij de volgende statusmelding. Andere KDP-content/bouw/koppelinghersteltaken blijven beschikbaar. Bestaande Vercel-rekenronde 08:00 Curaçao, uurcontrole :05 en bronbewaking behouden. Amazon Ads-koppeling is nog niet operationeel: opgeslagen bronnen zijn geen verse accountdata, geen autonome advertentie-ingreep claimen. Geen nieuwe chat- of lokale controleautomatisering. Tests: scripts/test-kdp-server-only.mjs (claimintegratie met REDIS_TEST_SERVER naar een geïsoleerde lokale Redis).
+
 # Werkafspraak voor elke chat in deze repo
 
 ## Centrale dispatcher (3 december 2026)
