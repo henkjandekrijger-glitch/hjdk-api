@@ -140,7 +140,7 @@ test('doel opslaan kan na een projectwissel geen tweede oude succesmelding plaat
 });
 
 test('voorstelknop kan na een projectwissel geen tweede oude foutmelding plaatsen',async()=>{
- const f=client();const button=f.button(/^Gat dichten:/);assert.ok(button);button.onclick();
+ const f=client();const button=f.button('Plan voor 100% maken');assert.ok(button);button.onclick(); // Henkjan 3 dec 2026: richtingpills weg, één knop in Stand
  assert.equal(f.requests.find(r=>r.action?.coach?.actie==='voorstellen').action.coach.project,'kdp');
  f.pills.kadoly.onclick();f.pending.shift()({ok:false,fout:'Boeken-voorstellen mislukten.'});await tick();
  assertKadoly(f);assert.equal(f.nodes.status.textContent,'');

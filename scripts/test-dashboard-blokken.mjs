@@ -84,96 +84,70 @@ function client({search='?project=kdp',prepare=()=>{},delayInstructions=false}={
  return{nodes,pills,regie,requests,pending,instructionRequests,render:scope.clientTest.render,getState:scope.clientTest.getState,getSelected:scope.clientTest.getSelected,act:scope.clientTest.act,say:scope.clientTest.say,button:label=>nodes.conversation.querySelectorAll('button').find(n=>typeof label==='string'?n.textContent===label:label.test(n.textContent))};
 }
 
-const phases=['Voorstel','Bezig','Ligt stil','Geleverd','Gemeten','Geleerd']; // Henkjan 3 dec 2026: wat op jou wacht of vastzit is Ligt stil, niet Bezig // Henkjan 3 dec 2026: Gestart vervalt, een startsein is meteen Bezig
+// Henkjan 3 dec 2026 ("schoon het op", ontwerp https://claude.ai/artifact/214jcPjvGA1xo93ciGou3h, "Alles doorvoeren"):
+// elk scherm heeft de vaste blokken Stand, Jij, Loopt, Klaar; elk item heeft Bouwt op, Voorspelling en Stand, na de meting ook Uitkomst en Geleerd.
 const now=new Date().toISOString();
 const output=(project,id,status,extra={})=>({project,ref:'output:'+id,titel:'Actie '+id,wat:'Controleer en lever '+id,status,werkMinuten:10,facilitair:['clickmind'],verwachting:{waarde:2,eenheid:project==='kdp'?'USD nettowinst':'verkopen',meetmoment:'2026-12-20T12:00:00Z'},...extra});
 function data(s){
  const book=s.sturing.rijen.find(r=>r.id==='kdp');
  book.output.inzet=[
-  output('kdp','voorstel','voorstel'),
+  output('kdp','voorstel','voorstel',{jaNodig:'geld boven de grenzen',les:{tekst:'Kerstads verdienden 3 dollar per dollar bij een laag bod',van:'kdp/abc123'}}),
   output('kdp','gestart','gepland'),
   output('kdp','bezig','bezig'),
-  output('kdp','geleverd','klaar'),
   output('kdp','gemeten','klaar',{evaluatie:{waarde:null,gezien:now}}),
   output('kdp','geleerd','klaar',{evaluatie:{waarde:0,gezien:now,les:'Geen extra verkoop, dit is een getoetst nuleffect.'}}),
   output('kdp','verborgen','bezig',{afgedaan:{reden:'test'}}),
   ...['verwijder','opruimen','niet-doen'].map((w,i)=>output('kdp','verborgen-'+i,'voorstel',{sturing:{wens:w}})),
  ];
- s.sturing.rijen.push({id:'content',naam:'LastingChange',rol:'project',output:{inzet:[output('content','deelvoorstel','voorstel'),output('content','deelgestart','gepland')]}});
- const other=s.sturing.rijen.find(r=>r.id==='kadoly');other.output.inzet=[output('kadoly','ander-voorstel','voorstel'),output('kadoly','ander-bezig','bezig')];
+ s.sturing.rijen.push({id:'content',naam:'LastingChange',rol:'project',output:{inzet:[output('content','deelgestart','gepland')]}});
+ const other=s.sturing.rijen.find(r=>r.id==='kadoly');other.output.inzet=[output('kadoly','ander-bezig','bezig')];
 }
 const fixture=()=>client({prepare:data});
-const phase=(f,name)=>f.nodes.conversation.querySelectorAll('[data-fase-pill]').find(n=>n.dataset.fasePill===name);
-function count(f,name){const b=phase(f,name);assert.ok(b,'ontbrekende fase '+name);const span=b.querySelector('[data-fase-count]')||b.querySelector('span');return Number((span?.textContent||b.textContent).match(/\d+/)?.[0]);}
-function visibleTitles(f){return f.nodes.conversation.querySelectorAll('[data-ref]').map(n=>n.querySelector('.titel')?.textContent||n.textContent).filter(Boolean);}
+const koppen=f=>f.nodes.conversation.querySelectorAll('h2.blokkop').map(n=>n.textContent.split(' · ')[0]);
+const items=f=>f.nodes.conversation.querySelectorAll('div.actie').filter(n=>n.getAttribute('data-ref'));
+const labels=n=>n.querySelector('.actie-rijen').children.filter(c=>c.tag==='strong').map(c=>c.textContent);
 
-test('all five phases mount within the selected project card directly below its title',()=>{
- const f=fixture(),nav=f.nodes.conversation.querySelector('nav[aria-label="Werkfases"]');assert.ok(nav,'Werkfases must be mounted dynamically');
- const card=nav.parentNode;assert.ok(card.classList.contains('project-stand'));assert.equal(card.children[0].tag,'strong');assert.equal(card.children[1],nav);
- assert.deepEqual(nav.querySelectorAll('[data-fase-pill]').map(n=>n.dataset.fasePill),phases);
- for(const name of phases){const b=phase(f,name);assert.equal(b.getAttribute('aria-pressed'),'false');assert.notEqual(b.disabled,true);}
- assert.equal(f.nodes['kieslijst']?.querySelectorAll('[data-fase-pill]').length||0,0,'no duplicate global phase row');
+test('een project toont de vaste blokken in vaste volgorde, zonder faseknoppen',()=>{
+ const f=fixture();assert.deepEqual(koppen(f),['Stand','Jij','Loopt','Klaar']);
+ assert.equal(f.nodes.conversation.querySelectorAll('[data-fase-pill]').length,0);
+ assert.ok(!f.nodes.conversation.textContent.includes('verborgen'));assert.ok(!f.nodes.conversation.textContent.includes('ander-'));
 });
 
-test('counts use exactly the visible grouped-project inventory, excluding deleted or hidden work',()=>{
- const f=fixture();assert.deepEqual(phases.map(name=>count(f,name)),[2,0,3,1,1,1]);
- for(const name of phases){phase(f,name).click();const wanted=count(f,name);const titles=visibleTitles(f);
-  assert.equal(phase(f,name).getAttribute('aria-pressed'),'true');
-  assert.equal(titles.length,wanted,'count must match rendered phase rows for '+name);
-  assert.ok(titles.every(t=>!t.includes('verborgen')&&!t.includes('ander-')));
- }
+test('elk item heeft Bouwt op meteen vooraan, dan Voorspelling en Stand; na de meting Uitkomst en Geleerd',()=>{
+ const f=fixture(),l=items(f);assert.ok(l.length>=5);
+ for(const n of l)assert.deepEqual(labels(n).slice(0,3),['Bouwt op','Voorspelling','Stand']);
+ const geleerd=l.find(n=>n.getAttribute('data-ref')==='output:geleerd');assert.deepEqual(labels(geleerd),['Bouwt op','Voorspelling','Stand','Uitkomst','Geleerd']);
+ assert.match(geleerd.textContent,/getoetst nuleffect/);assert.match(geleerd.textContent,/Gemeten/);
+ const voorstel=l.find(n=>n.getAttribute('data-ref')==='output:voorstel');assert.match(voorstel.textContent,/Kerstads verdienden/);assert.match(voorstel.textContent,/Wacht op jou/);
 });
 
-test('phase selection is single-select and clicking its selected button returns to the project overview',()=>{
- const f=fixture();phase(f,'Bezig').click();assert.equal(phase(f,'Bezig').getAttribute('aria-pressed'),'true');
- phase(f,'Geleverd').click();assert.equal(phase(f,'Geleverd').getAttribute('aria-pressed'),'true');assert.equal(phase(f,'Bezig').getAttribute('aria-pressed'),'false');
- phase(f,'Geleverd').click();for(const name of phases)assert.equal(phase(f,name).getAttribute('aria-pressed'),'false');
- assert.equal(f.getSelected(),'kdp');assert.match(f.nodes.conversation.textContent,/Boeken/);
+test('een voorstel dat jouw ja vraagt staat onder Jij met Start, Niet doen en Aanpassen; Start stuurt het startsein',()=>{
+ const f=fixture(),kaart=items(f).find(n=>n.getAttribute('data-ref')==='output:voorstel');
+ assert.ok(kaart.classList.contains('kaart'));
+ const knoppen=kaart.querySelectorAll('button').map(b=>b.textContent);assert.deepEqual(knoppen,['Start','Niet doen','Aanpassen']);
+ kaart.querySelectorAll('button')[0].click();
+ assert.ok(f.requests.some(r=>r.action?.coach?.actie==='start'&&r.action.coach.ref==='output:voorstel'));
 });
 
-test('switching project while a phase is active changes project rather than entering the former multi-project filter',()=>{
- const f=fixture();phase(f,'Bezig').click();f.pills.kadoly.click();assert.equal(f.getSelected(),'kadoly');
- assert.equal(f.pills.kadoly.getAttribute('aria-pressed'),'true');assert.equal(f.pills.kdp.getAttribute('aria-pressed'),'false');
- assert.deepEqual(phases.map(name=>count(f,name)),[1,0,1,0,0,0]);
- const selected=phases.filter(name=>phase(f,name).getAttribute('aria-pressed')==='true');assert.ok(selected.length<=1);
- phase(f,'Geleverd').click();assert.equal(count(f,'Geleverd'),0);assert.notEqual(phase(f,'Geleverd').disabled,true);
- assert.match(f.nodes.conversation.textContent,/geen|niets/i);assert.equal(phase(f,'Geleverd').getAttribute('aria-pressed'),'true');
- assert.ok(!visibleTitles(f).length);for(const name of phases)assert.ok(phase(f,name),'empty state keeps '+name+' available');
- phase(f,'Geleverd').click();assert.equal(phase(f,'Geleverd').getAttribute('aria-pressed'),'false');
+test('de stand gebruikt alleen de vaste woorden',()=>{
+ const f=fixture(),vast=/^(Wacht op jou|Werkt nu|Wacht op een uitvoerder|Vast|Live|Gemeten|Klaar)/;
+ for(const n of items(f)){const r=n.querySelector('.actie-rijen').children,i=r.findIndex(c=>c.textContent==='Stand');assert.match(r[i+1].textContent,vast);}
 });
 
-test('count refresh reflects new phase status, including a measured zero as learned',()=>{
- const f=fixture();phase(f,'Ligt stil').click();const row=f.getState().sturing.rijen.find(r=>r.id==='kdp');
- const act=row.output.inzet.find(x=>x.ref==='output:bezig');act.status='klaar';act.evaluatie={waarde:0,gezien:now};f.render();
- assert.equal(count(f,'Ligt stil'),2);assert.equal(count(f,'Bezig'),0);assert.equal(count(f,'Geleerd'),2);assert.equal(phase(f,'Ligt stil').getAttribute('aria-pressed'),'true');
- assert.equal(visibleTitles(f).length,2); // gestarte acties zonder werkende taak staan onder Ligt stil, niet onder Bezig (Henkjan 3 dec 2026: "Dit staat onder bezig maar is niet bezig")
- phase(f,'Gemeten').click();assert.equal(visibleTitles(f).length,count(f,'Gemeten'));
+test('Alles heeft dezelfde blokken, met de doelentabel als Stand',()=>{
+ const f=client({search:'',prepare:data});const k=koppen(f);assert.equal(k[0],'Stand');assert.ok(k.includes('Loopt'));
+ assert.ok(f.nodes.conversation.querySelector('table.doelentabel'));
 });
 
-for(const sub of ['health','instructies','opgeruimd'])test('Regie → '+sub+' shows its own content without a work-phase filter',()=>{
- const f=fixture();phase(f,'Bezig').click();f.pills.dashboard.click();f.regie[sub].click();
+for(const sub of ['health','instructies','opgeruimd'])test('Regie → '+sub+' toont zijn eigen inhoud',()=>{
+ const f=fixture();f.pills.dashboard.click();f.regie[sub].click();
  assert.equal(f.nodes.conversation.querySelectorAll('[data-fase-pill]').length,0);
  if(sub==='instructies')assert.ok(f.requests.some(r=>String(r.url).includes('vorm=instructies')));
 });
 
-test('duplicate copies of the same project/ref count once, while an equal ref in another project stays distinct',()=>{
- const f=client({prepare:s=>{data(s);const kdp=s.sturing.rijen.find(r=>r.id==='kdp'),part=s.sturing.rijen.find(r=>r.id==='content'),original=kdp.output.inzet[0];
-  kdp.output.inzet.push({...original});part.output.inzet.push({...original},{...original,project:'content'});
- }});
- assert.equal(count(f,'Voorstel'),3);phase(f,'Voorstel').click();
- const shown=f.nodes.conversation.querySelectorAll('[data-ref]');assert.equal(shown.length,3);
- const keys=shown.map(n=>n.getAttribute('data-project')+'|'+n.getAttribute('data-ref'));assert.equal(new Set(keys).size,3);
-});
-
-test('project picker, phase, Regie, and service cards never carry a stale phase filter across views',()=>{
- const f=fixture();phase(f,'Bezig').click();
- f.nodes['project-list'].querySelectorAll('button').find(n=>n.dataset.project==='kadoly').click();
- assert.equal(f.getSelected(),'kadoly');for(const name of phases)assert.equal(phase(f,name).getAttribute('aria-pressed'),'false');
- phase(f,'Geleverd').click();f.pills.dashboard.click();f.regie.instructies.click();
- assert.equal(f.nodes.conversation.querySelectorAll('[data-fase-pill]').length,0);
- f.pills.omzet.click();assert.equal(f.getSelected(),'omzet');assert.equal(f.nodes.conversation.querySelectorAll('[data-fase-pill]').length,0);
- f.pills.dashboard.click();assert.equal(f.getSelected(),'dashboard');assert.equal(f.nodes.conversation.querySelectorAll('[data-fase-pill]').length,0);
- f.pills.kadoly.click();assert.equal(f.getSelected(),'kadoly');for(const name of phases)assert.equal(phase(f,name).getAttribute('aria-pressed'),'false');
+test('dubbele kopieën van dezelfde actie staan één keer',()=>{
+ const f=client({prepare:s=>{data(s);const kdp=s.sturing.rijen.find(r=>r.id==='kdp');kdp.output.inzet.push({...kdp.output.inzet[2]});}});
+ const refs=items(f).map(n=>n.getAttribute('data-project')+'|'+n.getAttribute('data-ref'));assert.equal(new Set(refs).size,refs.length);
 });
 
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
