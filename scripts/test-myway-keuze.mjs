@@ -19,8 +19,9 @@ assert.equal(boomVoor('nl', tel).k[0].id, 'werk');
 const werk = boomVoor('nl', tel).k[0]; assert.equal(werk.k[werk.k.length - 1].id, 'personeel');
 // bestaande routes blijven bereikbaar als eindpunt
 const urls = eindpunten().flatMap(e => [e.u.nl, e.u.en]).filter(Boolean);
-for (const r of ['https://myway.chat/nl/bedrijf-verkopen', 'https://myway.chat/en/sell-my-business', 'https://myway.chat/nl/headhunter', 'https://myway.chat/nl/start', 'https://named.now/'])
+for (const r of ['https://myway.chat/nl/bedrijf-verkopen', 'https://myway.chat/en/sell-my-business', 'https://myway.chat/nl/start', 'https://named.now/'])
   assert.ok(urls.includes(r), 'route ontbreekt: ' + r);
+for (const u of urls) assert.ok(!/headhunter|outplacement|commissaris|open-to-work|non-executive/.test(u), 'loopbaanpagina stuurt door: ' + u);
 // taal
 const req = al => ({ headers: { 'accept-language': al } }), q = new URLSearchParams();
 assert.equal(taalVan(req('nl-NL,nl;q=0.9,en;q=0.8'), q), 'nl'); assert.equal(taalVan(req('en-US,en;q=0.9,nl;q=0.5'), q), 'en'); assert.equal(taalVan(req('de-DE'), q), 'en'); assert.equal(taalVan(req('en'), new URLSearchParams('taal=nl')), 'nl');
