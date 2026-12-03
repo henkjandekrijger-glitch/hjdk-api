@@ -10114,6 +10114,2172 @@
 "volume": 39200,
 "gat": false,
 "live": false
+},
+{
+"id": "US:barbershops near me",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "barbershop-near-me-haircut-price-and-best-pick",
+"term": "barbershops near me",
+"vraag": "Barbershop near me: what should a men's haircut cost, and how do you pick a good barber?",
+"kort": "Best first move: book through Booksy, where barbers show prices and verified reviews before you sit down. A standard men's cut runs about $30 to $65 there, a cut plus beard trim $50 to $90. National averages land between $28 and $43, so a big-city shop above $60 is normal and a suburban one is not. Tip 15 to 20 percent.",
+"eerste": {
+"naam": "Booksy (prices and verified reviews per barber)",
+"url": "https://booksy.com/en-us/s/barber-shop/9_new-york"
+},
+"pillVraag": "What do you need?",
+"pills": [
+"Quick cheap cut",
+"Fade plus beard",
+"Price check"
+],
+"rows": [
+{
+"situatie": "Want the price before you go",
+"keus": "Booksy",
+"feit": "Men's haircut $30 to $65, haircut plus beard combo $50 to $90 on Booksy",
+"bron": {
+"t": "Booksy: barbershop prices",
+"u": "https://booksy.com/en-us/s/barber-shop/9_new-york"
+}
+},
+{
+"situatie": "Cheapest decent cut",
+"keus": "Chain like Sport Clips or Supercuts",
+"feit": "Average men's cut about $23 at Sport Clips and $30 at Supercuts",
+"bron": {
+"t": "Beardoholic: haircut prices at chains",
+"u": "https://beardoholic.com/?p=30508"
+}
+},
+{
+"situatie": "Is my local price fair?",
+"keus": "Check your state average",
+"feit": "StyleSeat average men's cut about $29 nationally, $40 in California and Illinois, $20 in Iowa",
+"bron": {
+"t": "StyleSeat: men's haircut prices by state",
+"u": "https://styleseat.com/blog/?p=12206"
+}
+},
+{
+"situatie": "How much to tip",
+"keus": "15 to 20 percent",
+"feit": "On a $40 cut that is $6 to $8 on top of the listed price",
+"bron": {
+"t": "UseCalcPro: haircut cost",
+"u": "https://usecalcpro.com/health/haircut-cost-calculator"
+}
+}
+],
+"faq": [
+{
+"q": "How much is a men's haircut in 2026?",
+"a": "Sources put the US average between about $28 and $43; on Booksy a standard cut runs $30 to $65 depending on city and barber experience."
+},
+{
+"q": "Why do prices differ so much?",
+"a": "Mostly location. StyleSeat data shows about $20 in Iowa against $40 in California, and far more in New York."
+},
+{
+"q": "Is a beard trim extra?",
+"a": "Usually yes. Booksy lists a beard trim at $20 to $40, or a haircut plus beard combo at $50 to $90."
+},
+{
+"q": "How much do people tip a barber?",
+"a": "15 to 20 percent of the pre-tax price is customary; one industry report puts the average at 18 percent."
+}
+],
+"bronnen": [
+{
+"t": "Booksy: barbershop prices",
+"u": "https://booksy.com/en-us/s/barber-shop/9_new-york"
+},
+{
+"t": "StyleSeat: men's haircut prices",
+"u": "https://styleseat.com/blog/?p=12206"
+},
+{
+"t": "UseCalcPro: haircut cost 2026",
+"u": "https://usecalcpro.com/health/haircut-cost-calculator"
+},
+{
+"t": "Beardoholic: average haircut price",
+"u": "https://beardoholic.com/?p=30508"
+},
+{
+"t": "WifiTalents: barber shop statistics",
+"u": "https://wifitalents.com/barber-shop-industry-statistics/"
+}
+],
+"desc": "Barbershop near me: a men's cut costs $30 to $65 on Booksy, $23 to $30 at chains. State averages, beard combo prices and how much to tip.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: barbershops near me. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Google Maps",
+"Yelp",
+"Booksy",
+"Squire",
+"Sport Clips",
+"Floyd's 99 Barbershop",
+"Great Clips",
+"Supercuts"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 2740000,
+"gat": true,
+"live": false
+},
+{
+"id": "NL:nederland weekendje weg",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "weekendje-weg-nederland-voordelig-boeken",
+"term": "nederland weekendje weg",
+"vraag": "Weekendje weg in Nederland: waar boek je het voordeligst?",
+"kort": "Eerste keus: een ANWB-hotelarrangement als je alles in één prijs wilt, vanaf ongeveer 168 euro per persoon voor een paar dagen met ontbijt. Wil je alleen een kamer, vergelijk dan op KAYAK: daar vonden gebruikers 3-sterrenkamers vanaf 22 euro. Boek minstens 7 dagen vooruit en ga in januari of maart voor de laagste prijs.",
+"eerste": {
+"naam": "ANWB hotelarrangementen in Nederland",
+"url": "https://www.anwb.nl/vakantie/nederland/hotelarrangementen"
+},
+"pillVraag": "Wat zoek je?",
+"pills": [
+"Alles in één prijs",
+"Alleen een kamer",
+"Waddeneiland"
+],
+"rows": [
+{
+"situatie": "Alles geregeld",
+"keus": "ANWB-arrangement",
+"feit": "Texel, De Koog: viersterrenhotel met zwembad en ontbijt vanaf €168 p.p.",
+"bron": {
+"t": "ANWB: weekendje weg",
+"u": "https://www.anwb.nl/vakantie/zoeken/reistype=Korte%2520vakanties--Weekendje%2520weg"
+}
+},
+{
+"situatie": "Alleen een kamer",
+"keus": "Vergelijken op KAYAK",
+"feit": "Goedkoopste 3-sterrenkamer die gebruikers vonden: €22, 4-sterren vanaf €62",
+"bron": {
+"t": "KAYAK: hotels in Nederland",
+"u": "https://www.be.kayak.com/Pays-Bas-H%C3%B4tels.174.dc.fr.html"
+}
+},
+{
+"situatie": "Waddeneiland",
+"keus": "Arrangement op Ameland",
+"feit": "Hotel in het hart van Ameland vanaf €189 p.p., vertrek onder meer 1 december",
+"bron": {
+"t": "ANWB: hotelarrangementen Nederland",
+"u": "https://www.anwb.nl/vakantie/nederland/hotelarrangementen"
+}
+},
+{
+"situatie": "Dit weekend nog",
+"keus": "Last minute vergelijken",
+"feit": "Goedkoopste kamer voor het komende weekend op KAYAK: €42 per nacht",
+"bron": {
+"t": "KAYAK: hotels in Nederland",
+"u": "https://www.be.kayak.com/Pays-Bas-H%C3%B4tels.174.dc.fr.html"
+}
+}
+],
+"faq": [
+{
+"q": "Wanneer is een weekendje weg het goedkoopst?",
+"a": "In het laagseizoen: in januari en maart vind je voordeligere kamers."
+},
+{
+"q": "Hoe ver van tevoren boeken?",
+"a": "Minstens 7 dagen voor je verblijf geeft volgens KAYAK de beste prijs."
+},
+{
+"q": "Maakt de boekingssite uit?",
+"a": "Ja, niet elke site rekent hetzelfde tarief voor hetzelfde hotel. Vergelijk altijd een paar platforms."
+}
+],
+"bronnen": [
+{
+"t": "ANWB: hotelarrangementen Nederland",
+"u": "https://www.anwb.nl/vakantie/nederland/hotelarrangementen"
+},
+{
+"t": "ANWB: weekendje weg",
+"u": "https://www.anwb.nl/vakantie/zoeken/reistype=Korte%2520vakanties--Weekendje%2520weg"
+},
+{
+"t": "KAYAK: hotels in Nederland",
+"u": "https://www.be.kayak.com/Pays-Bas-H%C3%B4tels.174.dc.fr.html"
+},
+{
+"t": "Avygeo: beste hotelboekingssites",
+"u": "https://www.avygeo.com/nl/reisideeen/beste-hotelboekingssites"
+}
+],
+"desc": "Weekendje weg in Nederland: ANWB-arrangement vanaf €168 p.p., kale kamer vanaf €22 op KAYAK. Wanneer en hoe vroeg je het voordeligst boekt.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: nederland weekendje weg. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Booking.com",
+"Fletcher Hotels",
+"Van der Valk",
+"Landal GreenParks",
+"Center Parcs",
+"Roompot",
+"Weekendjeweg.nl",
+"ANWB"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "TopParken",
+"namen": [
+"TopParken",
+"Weekendesk",
+"HotelSpecials",
+"Voordeeluitjes.nl",
+"Van der Valk Deals"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Booking.com",
+"HotelSpecials.nl",
+"Landal GreenParks",
+"Roompot",
+"Center Parcs"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Voordeeluitjes.nl",
+"Booking.com",
+"Natuurhuisje.nl",
+"Landal GreenParks",
+"Van der Valk"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 18100,
+"gat": true,
+"live": false
+},
+{
+"id": "DE:kreuzfahrtschiffe",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "kreuzfahrt-aida-oder-mein-schiff-vergleich-2026",
+"term": "Kreuzfahrtschiffe",
+"vraag": "AIDA oder Mein Schiff: welche Kreuzfahrt passt 2026 zu wem?",
+"kort": "Erste Wahl für Paare und Genießer: Mein Schiff von TUI Cruises, weil Vollpension, eine große Getränkeauswahl, Sauna und Fitness im Preis stecken. AIDA ist lockerer und familienfreundlicher, fährt rund 350 statt 250 Häfen an und bietet als einzige auch Weltreisen. Auf beiden wird Deutsch gesprochen, das Trinkgeld ist meist eingerechnet.",
+"eerste": {
+"naam": "Mein Schiff (TUI Cruises)",
+"url": "https://www.tuicruises.com"
+},
+"pillVraag": "Wer fährt mit?",
+"pills": [
+"Zu zweit",
+"Mit Kindern",
+"Möglichst günstig"
+],
+"rows": [
+{
+"situatie": "Paare, Genießer",
+"keus": "Mein Schiff",
+"feit": "Vollpension, große Getränkeauswahl, Sauna und Fitness sind im Reisepreis enthalten",
+"bron": {
+"t": "t-online: AIDA oder Mein Schiff",
+"u": "https://www.t-online.de/leben/reisen/id_101299144/kreuzfahrt-urlaub-aida-oder-mein-schiff-tarife-und-extras-im-vergleich.html"
+}
+},
+{
+"situatie": "Familie, viele Häfen",
+"keus": "AIDA",
+"feit": "Rund 350 Häfen in 60 Ländern, TUI Cruises nennt rund 250",
+"bron": {
+"t": "t-online: AIDA oder Mein Schiff",
+"u": "https://www.t-online.de/leben/reisen/id_101299144/kreuzfahrt-urlaub-aida-oder-mein-schiff-tarife-und-extras-im-vergleich.html"
+}
+},
+{
+"situatie": "Möglichst günstig",
+"keus": "Transreise in der Nebensaison",
+"feit": "Transreisen im Frühjahr und Herbst sind pro Nacht deutlich günstiger",
+"bron": {
+"t": "reisetopia: Kreuzfahrten",
+"u": "https://reisetopia.de/kreuzfahrten/"
+}
+},
+{
+"situatie": "Internationale Reederei",
+"keus": "Trinkgeld einrechnen",
+"feit": "Norwegian berechnet 20 US-Dollar pro Person und Tag, in Suiten 25",
+"bron": {
+"t": "MonsterDealz: Reedereien im Vergleich",
+"u": "https://www.monsterdealz.de/magazin/kreuzfahrt-reederei-vergleich"
+}
+},
+{
+"situatie": "Umwelt zählt",
+"keus": "Hurtigruten",
+"feit": "Im NABU-Ranking liegt Hurtigruten auf Platz 2, Mein Schiff auf 4, AIDA auf 5",
+"bron": {
+"t": "t-online: NABU-Umweltranking",
+"u": "https://www.t-online.de/finanzen/aktuelles/id_101377414/havila-und-hurtigruten-fuehren-nabu-umweltranking-an.html"
+}
+}
+],
+"faq": [
+{
+"q": "Wie viele Deutsche machen Kreuzfahrt?",
+"a": "2025 waren es rund 4,2 Millionen."
+},
+{
+"q": "Wie viel WLAN ist bei Mein Schiff dabei?",
+"a": "Im Pro-Tarif 350 MB pro Person für die ganze Reise, im Plus-Tarif 100 MB, im Pur-Tarif keins."
+},
+{
+"q": "Welches neue Schiff kommt 2026?",
+"a": "Im Juli 2026 startet die Mein Schiff Flow mit Platz für knapp 4.000 Gäste und LNG-Antrieb."
+}
+],
+"bronnen": [
+{
+"t": "t-online: AIDA oder Mein Schiff im Vergleich",
+"u": "https://www.t-online.de/leben/reisen/id_101299144/kreuzfahrt-urlaub-aida-oder-mein-schiff-tarife-und-extras-im-vergleich.html"
+},
+{
+"t": "MonsterDealz: Kreuzfahrt-Reedereien 2026",
+"u": "https://www.monsterdealz.de/magazin/kreuzfahrt-reederei-vergleich"
+},
+{
+"t": "reisetopia: Kreuzfahrten",
+"u": "https://reisetopia.de/kreuzfahrten/"
+},
+{
+"t": "Berliner Kurier: Zusatzkosten an Bord",
+"u": "https://www.berliner-kurier.de/article/kreuzfahrt-versteckte-kosten-getraenke-internet-10345415"
+},
+{
+"t": "Der Standard: neue Schiffe 2026",
+"u": "https://www.derstandard.at/story/3000000303733/diese-neuen-kreuzfahrtschiffe-bringt-2026"
+}
+],
+"desc": "AIDA oder Mein Schiff 2026: was im Preis steckt, wie viele Häfen, Trinkgeld, WLAN und wann eine Kreuzfahrt pro Nacht am günstigsten ist.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: kreuzfahrtschiffe. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Mein Schiff",
+"namen": [
+"Mein Schiff",
+"TUI Cruises",
+"AIDA",
+"MSC",
+"MSC World Europa",
+"Costa",
+"Royal Caribbean",
+"Icon of the Seas"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 550000,
+"gat": false,
+"live": false
+},
+{
+"id": "DE:verkaufe bücher",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "buecher-verkaufen-momox-rebuy-booklooker-vergleich",
+"term": "verkaufe Bücher",
+"vraag": "Bücher verkaufen 2026: wo bekommst du am meisten pro Buch?",
+"kort": "Erste Wahl für einen ganzen Stapel: momox, im trusted-Vergleich Testsieger mit im Schnitt 4,28 Euro pro Buch und Gratisversand ab 10 Euro Ankaufswert. Für einzelne gefragte Titel bringt ein Marktplatz wie booklooker oder Kleinanzeigen oft das Zwei- bis Dreifache, kostet aber Zeit. Prüfe vorher den Preis per Barcode-Scan in der App.",
+"eerste": {
+"naam": "momox",
+"url": "https://www.momox.de/"
+},
+"pillVraag": "Was willst du verkaufen?",
+"pills": [
+"Ganzer Stapel",
+"Einzelne Titel",
+"Alte Bücher"
+],
+"rows": [
+{
+"situatie": "Ganzer Stapel, schnell",
+"keus": "momox",
+"feit": "Im Schnitt 4,28 Euro pro Buch, Mindestankaufswert 10 Euro, Versand gratis",
+"bron": {
+"t": "trusted: Bücher verkaufen im Vergleich",
+"u": "https://trusted.de/buecher-verkaufen"
+}
+},
+{
+"situatie": "Gefragte Einzeltitel",
+"keus": "booklooker oder Kleinanzeigen",
+"feit": "Marktplätze bringen oft das Zwei- bis Dreifache, du versendest aber selbst",
+"bron": {
+"t": "MonsterDealz: Ankaufportal oder Marktplatz",
+"u": "https://www.monsterdealz.de/magazin/buecher-verkaufen"
+}
+},
+{
+"situatie": "Gebundene Ausgaben",
+"keus": "Ankaufpreis prüfen",
+"feit": "Gebundene Bücher bringen oft 6 bis 7 Euro, Taschenbücher um die 3 Euro",
+"bron": {
+"t": "trusted: Bücher verkaufen im Vergleich",
+"u": "https://trusted.de/buecher-verkaufen"
+}
+},
+{
+"situatie": "Preis vorab wissen",
+"keus": "Barcode in der App scannen",
+"feit": "rebuy und momox zeigen den Preis direkt nach dem Scan",
+"bron": {
+"t": "heise: Bücher verkaufen",
+"u": "https://www.heise.de/tipps-tricks/Buecher-verkaufen-Die-besten-Online-Plattformen-7135798.html"
+}
+},
+{
+"situatie": "Ältere Bücher",
+"keus": "Online-Antiquariat",
+"feit": "Bei älteren Büchern lohnt sich ein Online-Antiquariat wie Catawiki",
+"bron": {
+"t": "Oberlo: Bücher online verkaufen",
+"u": "https://www.oberlo.com/de/blog/buecher-online-verkaufen"
+}
+}
+],
+"faq": [
+{
+"q": "Warum bieten Ankaufportale oft so wenig?",
+"a": "Bei Massenware wie Krimis sind oft nur Cent-Beträge pro Buch drin. Gefragte Fachbücher und neuere Titel bringen mehr."
+},
+{
+"q": "Wie groß ist booklooker?",
+"a": "Mit über 3 Millionen registrierten Nutzern einer der größten Bücher-Marktplätze in Deutschland."
+},
+{
+"q": "Kann ich Preise aller Portale auf einmal sehen?",
+"a": "Ja, Vergleichsseiten zeigen per ISBN die Ankaufpreise von momox, rebuy und anderen nebeneinander."
+}
+],
+"bronnen": [
+{
+"t": "trusted: 14 Ankaufportale im Vergleich",
+"u": "https://trusted.de/buecher-verkaufen"
+},
+{
+"t": "MonsterDealz: Bücher verkaufen 2026",
+"u": "https://www.monsterdealz.de/magazin/buecher-verkaufen"
+},
+{
+"t": "heise: die besten Online-Plattformen",
+"u": "https://www.heise.de/tipps-tricks/Buecher-verkaufen-Die-besten-Online-Plattformen-7135798.html"
+},
+{
+"t": "GameStar: Bücher und Medien verkaufen",
+"u": "https://www.gamestar.de/artikel/buecher-dvds-bluray-medien-verkaufen-momox-rebuy-sell4more,3440481.html"
+},
+{
+"t": "Utopia: gebrauchte Bücher verkaufen",
+"u": "https://utopia.de/ratgeber/gebrauchte-buecher-verkaufen/"
+}
+],
+"desc": "Bücher verkaufen 2026: momox zahlt im Schnitt 4,28 Euro pro Buch, Marktplätze oft das Zwei- bis Dreifache. Wann welcher Weg mehr bringt.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: verkaufe bücher. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Momox",
+"namen": [
+"Momox",
+"Rebuy",
+"Booklooker",
+"eBay",
+"Kleinanzeigen",
+"Amazon Marketplace",
+"Oxfam"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 67600,
+"gat": false,
+"live": false
+},
+{
+"id": "DE:tagesgeld konto",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "tagesgeldkonto-dauerhaft-guter-zins-statt-lockangebot",
+"term": "Tagesgeld Konto",
+"vraag": "Tagesgeldkonto Ende 2026: welches zahlt dauerhaft gute Zinsen und ist sicher?",
+"kort": "Erste Wahl: ein Tagesgeldkonto mit dauerhaft gutem Zins statt eines Lockangebots, zu finden im täglich aktualisierten Tagesgeld-Vergleich von Finanztest. Sieben Anbieter werben mit 4 Prozent oder mehr, fast alle nur für Neukunden und für ein paar Monate. Achte auf deutsche Einlagensicherung bis 100.000 Euro. Trade Republic und Scalable sind im Finanztest-Vergleich nicht dabei.",
+"eerste": {
+"naam": "Finanztest: Tagesgeld mit dauerhaft guten Zinsen",
+"url": "https://www.test.de/Tagesgeldvergleich-Die-besten-Zinsen-4196794-tabelle/profildauerhaftGut/"
+},
+"pillVraag": "Was ist dir wichtig?",
+"pills": [
+"Dauerhaft guter Zins",
+"Höchster Neukundenzins",
+"Maximale Sicherheit"
+],
+"rows": [
+{
+"situatie": "Zins soll bleiben",
+"keus": "Profil dauerhaft gut bei Finanztest",
+"feit": "Finanztest vergleicht täglich rund 120 bis 133 Tagesgelder",
+"bron": {
+"t": "Stiftung Warentest: Tagesgeld-Vergleich",
+"u": "https://www.test.de/Tagesgeldvergleich-Die-besten-Zinsen-4196794-tabelle/profildauerhaftGut/"
+}
+},
+{
+"situatie": "Neukunde, kurzfristig",
+"keus": "Aktionszins mit Ablaufdatum",
+"feit": "Sieben Anbieter werben mit 4 Prozent oder mehr, fast alle befristet und nur für Neukunden",
+"bron": {
+"t": "inside digital: Tagesgeld-Vergleich",
+"u": "https://www.inside-digital.de/news/tagesgeld-ing-holt-den-zinshammer-raus"
+}
+},
+{
+"situatie": "Bekannte deutsche Bank",
+"keus": "1822direkt",
+"feit": "3,5 Prozent effektiv, monatliche Zinsgutschrift (CHECK24, Stand Mai 2026)",
+"bron": {
+"t": "CHECK24: Tagesgeld-Vergleich",
+"u": "https://www.check24.de/tagesgeld/banken/vvrb"
+}
+},
+{
+"situatie": "Sicherheit vor allem",
+"keus": "Deutsche Einlagensicherung",
+"feit": "100.000 Euro gesetzlich geschützt, bei manchen Banken freiwillig bis 437.500 Euro",
+"bron": {
+"t": "CHECK24: Tagesgeld-Vergleich",
+"u": "https://www.check24.de/tagesgeld/banken/vvrb"
+}
+},
+{
+"situatie": "Zinsumfeld",
+"keus": "Steigende Leitzinsen",
+"feit": "Die EZB hob den Einlagensatz am 16. September 2026 von 2,25 auf 2,50 Prozent",
+"bron": {
+"t": "inside digital: EZB-Entscheidung",
+"u": "https://www.inside-digital.de/news/tagesgeld-bei-der-naechste-bank-gibt-es-3-prozent-zinsen"
+}
+}
+],
+"faq": [
+{
+"q": "Sind Geldmarktfonds so sicher wie Tagesgeld?",
+"a": "Nein. Geldmarktfonds fallen nicht unter die gesetzliche Einlagensicherung; der genaue Wert im Insolvenzfall ist nicht garantiert."
+},
+{
+"q": "Kostet ein Tagesgeldkonto etwas?",
+"a": "In den meisten Fällen nicht: Tagesgeldkonten sind meist kostenlos und ohne Mindestanlage."
+},
+{
+"q": "Warum fehlen Trade Republic und Scalable bei Finanztest?",
+"a": "Finanztest nimmt die Angebote der Neobroker nicht in seinen Tagesgeld-Vergleich auf."
+}
+],
+"bronnen": [
+{
+"t": "Stiftung Warentest: Tagesgeld-Vergleich",
+"u": "https://www.test.de/Tagesgeldvergleich-Die-besten-Zinsen-4196794-tabelle/profildauerhaftGut/"
+},
+{
+"t": "Stiftung Warentest: Einlagensicherung",
+"u": "https://www.test.de/Einlagensicherung-Sparer-bislang-stets-entschaedigt-4656273-4656281/"
+},
+{
+"t": "inside digital: wo es die meisten Zinsen gibt",
+"u": "https://www.inside-digital.de/news/tagesgeld-ing-holt-den-zinshammer-raus"
+},
+{
+"t": "CHECK24: Tagesgeld-Vergleich",
+"u": "https://www.check24.de/tagesgeld/banken/vvrb"
+},
+{
+"t": "Finanztip: Tagesgeld-Zinsen im Check",
+"u": "https://www.finanztip.de/daily/web/tagesgeld-zinsen-bis-zu-41-mit-aktionszins-sichern/"
+}
+],
+"desc": "Tagesgeld Ende 2026: dauerhaft guter Zins statt Lockangebot, 4 Prozent meist nur für Neukunden, Einlagensicherung bis 100.000 Euro.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: tagesgeld konto. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Sonnet)",
+"pick": null,
+"namen": [
+"Check24",
+"Verivox",
+"Trade Republic",
+"C24",
+"Bunq",
+"Santander",
+"ING",
+"DKB"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "Openbank",
+"namen": [
+"Openbank",
+"Volkswagen Bank",
+"Chase"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"ING",
+"DKB",
+"Santander",
+"C24 Bank",
+"comdirect"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Trade Republic",
+"ING",
+"Consorsbank",
+"comdirect",
+"Openbank"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 301000,
+"gat": true,
+"live": false
+},
+{
+"id": "DE:führerschein",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "fuehrerschein-kosten-2026-klasse-b-und-reform",
+"term": "Führerschein",
+"vraag": "Führerschein Klasse B 2026: was kostet er wirklich und lohnt sich Warten auf die Reform?",
+"kort": "Rechne mit rund 3.400 Euro für den Pkw-Führerschein Klasse B, die Spanne liegt zwischen 2.500 und 4.500 Euro. Erste Wahl: zwei oder drei Fahrschulen nach Grundgebühr, Preis pro Fahrstunde und Sonderfahrten vergleichen. Die Reform soll den Führerschein ab 2027 billiger machen, unter anderem mit drei statt zwölf Pflicht-Sonderfahrten.",
+"eerste": {
+"naam": "ACE: Führerscheinkosten 2026 im Überblick",
+"url": "https://www.ace.de/ratgeber/verkehrsrecht/fuehrerschein/fuehrerscheinkosten/"
+},
+"pillVraag": "Wie eilig ist es?",
+"pills": [
+"Sofort fahren",
+"Kann bis 2027 warten",
+"Möglichst billig"
+],
+"rows": [
+{
+"situatie": "Durchschnitt",
+"keus": "Rund 3.400 Euro",
+"feit": "Durchschnittspreis Klasse B laut Bundesverkehrsministerium",
+"bron": {
+"t": "BMV: Reform der Fahrausbildung",
+"u": "https://www.bmv.de/SharedDocs/DE/Pressemitteilungen/2025/050-schnieder-reformvorschlaege-fahrausbildung"
+}
+},
+{
+"situatie": "Stadt oder Land",
+"keus": "2.500 bis 4.500 Euro",
+"feit": "So groß ist die Spanne je nach Region und Übungsbedarf",
+"bron": {
+"t": "ACE: Führerscheinkosten",
+"u": "https://www.ace.de/ratgeber/verkehrsrecht/fuehrerschein/fuehrerscheinkosten/"
+}
+},
+{
+"situatie": "Sonderfahrten heute",
+"keus": "12 Pflichtfahrten",
+"feit": "5 Überland, 4 Autobahn, 3 Dunkelheit, je 45 Minuten",
+"bron": {
+"t": "VR: Führerscheinkosten",
+"u": "https://www.vr.de/junge-kunden/ihre-ziele/fuehrerschein-machen/fuehrerschein-kosten.html"
+}
+},
+{
+"situatie": "Prüfungsgebühren",
+"keus": "TÜV oder Dekra",
+"feit": "Theorie 24,99 Euro, Praxis 129,83 Euro, plus Vorstellungsentgelt der Fahrschule",
+"bron": {
+"t": "VR: Führerscheinkosten",
+"u": "https://www.vr.de/junge-kunden/ihre-ziele/fuehrerschein-machen/fuehrerschein-kosten.html"
+}
+},
+{
+"situatie": "Warten auf die Reform",
+"keus": "Nur wenn es nicht eilt",
+"feit": "Kabinett beschloss am 20. Mai 2026 die Reform, günstiger werden soll es 2027",
+"bron": {
+"t": "motorradonline: Kabinett beschließt Reform",
+"u": "https://www.motorradonline.de/ratgeber/fuehrerschein-soll-2027-guenstiger-werden-kabinett-beschliesst-reform/"
+}
+}
+],
+"faq": [
+{
+"q": "Was ändert die Reform an den Sonderfahrten?",
+"a": "Vorgesehen ist nur noch je eine Sonderfahrt Autobahn, Nacht und Überland statt bisher zwölf."
+},
+{
+"q": "Wann greift die Reform?",
+"a": "Der Bundestag hat sie beschlossen, der Bundesrat muss noch zustimmen. Laut ACE greift sie frühestens Anfang 2027."
+},
+{
+"q": "Wird die Theorie leichter?",
+"a": "Der Fragenkatalog für Klasse B soll um fast 30 Prozent auf etwa 840 Fragen schrumpfen."
+},
+{
+"q": "Was kostet der Antrag beim Amt?",
+"a": "Für den Antrag beim Straßenverkehrsamt kommen etwa 40 bis 70 Euro dazu."
+}
+],
+"bronnen": [
+{
+"t": "ACE: Führerscheinkosten 2026",
+"u": "https://www.ace.de/ratgeber/verkehrsrecht/fuehrerschein/fuehrerscheinkosten/"
+},
+{
+"t": "auto motor und sport: Reform nachgerechnet",
+"u": "https://www.auto-motor-und-sport.de/verkehr/nachgerechnet-so-viel-billiger-wird-der-fuehrerschein-nach-der-reform/"
+},
+{
+"t": "VR: Führerscheinkosten",
+"u": "https://www.vr.de/junge-kunden/ihre-ziele/fuehrerschein-machen/fuehrerschein-kosten.html"
+},
+{
+"t": "TECHBOOK: Bundestag beschließt Reform",
+"u": "https://www.techbook.de/mobile-lifestyle/e-mobility/fahrschulreform-fuehrerschein-guenstiger"
+},
+{
+"t": "R+V: Führerschein Kosten",
+"u": "https://www.ruv.de/kfz-versicherung/magazin/rund-ums-fahren/fahrschule-finden"
+},
+{
+"t": "Commerzbank: was kostet ein Führerschein",
+"u": "https://www.commerzbank.de/privatkunden/wissen/ratgeber/finanzierung/fahrzeuge/was-kostet-ein-fuehrerschein/"
+}
+],
+"desc": "Führerschein Klasse B 2026: im Schnitt 3.400 Euro, Spanne 2.500 bis 4.500. Was Sonderfahrten und Prüfungen kosten und was die Reform 2027 ändert.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: führerschein. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"fahrschulen.de",
+"Fahren Lernen",
+"Degener",
+"ClickClickDrive",
+"Fielmann",
+"Apollo",
+"DRK",
+"Johanniter"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"FührerscheinScout",
+"Fahrschulsucher",
+"Fahrschule Exakt"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"fahrschule-123.de",
+"Fahren Lernen Max",
+"drivolino.de",
+"fahrschule.de",
+"Google Maps"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"123fahrschule",
+"Academy Fahrschulen",
+"Fahrschule Rettig",
+"Intensiv-Fahrschule Bauer",
+"M-A-U-S Seminare"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 538300,
+"gat": true,
+"live": false
+},
+{
+"id": "NL:schoonmaakbedrijven",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "schoonmaakbedrijf-kosten-per-uur-2026",
+"term": "schoonmaakbedrijven",
+"vraag": "Schoonmaakbedrijf inhuren in 2026: wat kost het per uur en hoe kies je?",
+"kort": "Reken voor een schoonmaakbedrijf op 20 tot 35 euro per uur per schoonmaker; een kantoor van 100 tot 200 m2 kost per beurt ongeveer 30 tot 70 euro. Eerste keus: vraag drie offertes aan via Slimster en vergelijk het uurtarief inclusief materiaal en voorrijkosten. Eenmalige grote schoonmaak is duurder, 25 tot 40 euro per uur.",
+"eerste": {
+"naam": "Slimster: offertes van schoonmaakbedrijven vergelijken",
+"url": "https://slimster.nl/schoonmaak/schoonmaakbedrijf-kosten/"
+},
+"pillVraag": "Wat moet schoon?",
+"pills": [
+"Kantoor",
+"Huis",
+"Eenmalig grote beurt"
+],
+"rows": [
+{
+"situatie": "Kantoor, vast schema",
+"keus": "Schoonmaakbedrijf",
+"feit": "€20 tot €35 per uur per schoonmaker, ongeveer 1 uur per 100 m2",
+"bron": {
+"t": "Trustoo: wat kost een schoonmaker",
+"u": "https://trustoo.nl/kosten/schoonmaakbedrijf-kosten/"
+}
+},
+{
+"situatie": "Eenmalig grondig",
+"keus": "Eenmalige schoonmaak",
+"feit": "Meestal €25 tot €40 per uur per schoonmaker, intensiever werk",
+"bron": {
+"t": "Trustoo: wat kost een schoonmaker",
+"u": "https://trustoo.nl/kosten/schoonmaakbedrijf-kosten/"
+}
+},
+{
+"situatie": "Zelfstandige schoonmaker",
+"keus": "Zzp'er",
+"feit": "Een zzp-schoonmaker vraagt in 2026 gemiddeld €29 per uur",
+"bron": {
+"t": "Knab: uurtarief zzp-schoonmaker 2026",
+"u": "https://bieb.knab.nl/ondernemen/wat-verdient-een-schoonmaker-zzp-bekijk-uurtarief-en-winst?hsLang=nl"
+}
+},
+{
+"situatie": "Thuis",
+"keus": "Huishoudelijke hulp",
+"feit": "Gemiddeld €17 tot €25 per uur, ongeveer €200 tot €300 per maand",
+"bron": {
+"t": "Trustoo: huishoudelijke hulp",
+"u": "https://trustoo.nl/kosten/schoonmaakbedrijf-kosten/"
+}
+},
+{
+"situatie": "Btw",
+"keus": "9 of 21 procent",
+"feit": "Schoonmaak binnen de woning valt onder 9 procent btw",
+"bron": {
+"t": "Slimster: schoonmaakonderhoud",
+"u": "https://slimster.nl/schoonmaken/schoonmaakonderhoud"
+}
+}
+],
+"faq": [
+{
+"q": "Is een heel laag uurtarief verdacht?",
+"a": "Vaak wel. Het minimumloon is per 1 juli 2026 €14,99 per uur; daar komen werkgeverslasten, materiaal en reistijd nog bij."
+},
+{
+"q": "Hoe vaak moet een kantoor schoongemaakt?",
+"a": "Meestal 1 tot 4 keer per week; per beurt ligt de prijs op €10 tot €35 per uur, afhankelijk van frequentie en bedrijf."
+},
+{
+"q": "Wat kost een glazenwasser?",
+"a": "Ongeveer €20 tot €60 per uur."
+}
+],
+"bronnen": [
+{
+"t": "Trustoo: kosten schoonmaakbedrijf",
+"u": "https://trustoo.nl/kosten/schoonmaakbedrijf-kosten/"
+},
+{
+"t": "Slimster: wat kost een schoonmaakbedrijf",
+"u": "https://slimster.nl/schoonmaak/schoonmaakbedrijf-kosten/"
+},
+{
+"t": "Slimster: kantoren schoonmaken",
+"u": "https://slimster.nl/schoonmaak/branches/kantoren-schoonmaken/"
+},
+{
+"t": "Knab: zzp-schoonmaker 2026",
+"u": "https://bieb.knab.nl/ondernemen/wat-verdient-een-schoonmaker-zzp-bekijk-uurtarief-en-winst?hsLang=nl"
+},
+{
+"t": "Werkspot: kosten schoonmaker",
+"u": "https://www.werkspot.nl/schoonmaak"
+},
+{
+"t": "Ondernemen met personeel: minimumloon 2026",
+"u": "https://www.ondernemenmetpersoneel.nl/mijn-branche/zakelijke-dienstverlening/uurloon-de-zakelijke-dienstverlening-5-tips"
+}
+],
+"desc": "Schoonmaakbedrijf 2026: €20 tot €35 per uur, kantoor van 100 tot 200 m2 €30 tot €70 per beurt. Eenmalig, zzp, thuis en btw vergeleken.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: schoonmaakbedrijven. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Helpling",
+"Homeaid",
+"Werkspot",
+"CSU",
+"ISS",
+"Asito",
+"Facilicom",
+"Hago"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Home Works",
+"Blinck",
+"CSU",
+"Asito",
+"Vebego"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Helpling",
+"Werksters.nl",
+"Zoofy",
+"Asito",
+"CSU"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"HomeWorks",
+"Schoonmaakstudent",
+"Helpling",
+"Huiscleaning.nl",
+"CSU"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 18100,
+"gat": true,
+"live": false
+},
+{
+"id": "US:bootcamp coding",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "coding-bootcamp-2026-cost-and-verified-job-rates",
+"term": "bootcamp coding",
+"vraag": "Best coding bootcamp in 2026: which ones actually get people hired, and what do they cost?",
+"kort": "Best pick for most career changers: a bootcamp with a CIRR-audited outcomes report, such as Flatiron School, not one that only self-reports. Average tuition is about $13,600 to $14,100 for roughly 14 weeks. Expect a job search of 3 to 6 months; audited in-field placement within 180 days runs 64 to 78 percent.",
+"eerste": {
+"naam": "Flatiron School",
+"url": "https://flatironschool.com"
+},
+"pillVraag": "What fits you?",
+"pills": [
+"Job guarantee",
+"Free or cheap",
+"Pay after a job"
+],
+"rows": [
+{
+"situatie": "Want audited results",
+"keus": "Flatiron School",
+"feit": "86% placement within 180 days, CIRR-audited, with a tuition refund if you meet the job-search terms",
+"bron": {
+"t": "Daily Vanguard: bootcamps for career changers",
+"u": "https://www.dailyvanguard.com/?p=23654"
+}
+},
+{
+"situatie": "No money for tuition",
+"keus": "Per Scholas",
+"feit": "Tuition $0, best free option for career changers",
+"bron": {
+"t": "Scrimba: bootcamps under $5,000",
+"u": "https://scrimba.com/articles/best-affordable-coding-bootcamps-under-5-000-in-2026/"
+}
+},
+{
+"situatie": "Keep your job",
+"keus": "Nucamp",
+"feit": "$458 to $2,600, evenings and weekends",
+"bron": {
+"t": "OnlineCourseing: best coding bootcamps",
+"u": "https://onlinecourseing.com/best-coding-bootcamps/"
+}
+},
+{
+"situatie": "Pay once hired",
+"keus": "App Academy",
+"feit": "Deferred tuition and an 85%+ placement rate",
+"bron": {
+"t": "Hakia: 25 best coding bootcamps",
+"u": "https://hakia.com/bootcamps/best-coding-bootcamps/"
+}
+},
+{
+"situatie": "Before you pay anything",
+"keus": "Ask for the CIRR report",
+"feit": "Audited in-field placement within 180 days runs 64% to 78%",
+"bron": {
+"t": "Metana: ROI of coding bootcamps",
+"u": "https://metana.io/blog/roi-of-coding-bootcamps-2026/"
+}
+}
+],
+"faq": [
+{
+"q": "How much does a coding bootcamp cost?",
+"a": "Course Report puts the average at $14,142 for about 14 weeks, with programs from free to over $20,000."
+},
+{
+"q": "How long until the first job?",
+"a": "3 to 6 months after graduating is now normal, longer than before 2020."
+},
+{
+"q": "What do graduates earn?",
+"a": "Course Report 2026 reports an average first salary of $70,698."
+},
+{
+"q": "Do employers take bootcamp grads seriously?",
+"a": "72% of employers rate bootcamp grads as prepared on par with computer science degree holders."
+}
+],
+"bronnen": [
+{
+"t": "Scrimba: best coding bootcamps 2026",
+"u": "https://scrimba.com/articles/best-coding-bootcamps-in-2026-costs-job-rates-and-how-to-choose/"
+},
+{
+"t": "Hakia: 25 best coding bootcamps",
+"u": "https://hakia.com/bootcamps/best-coding-bootcamps/"
+},
+{
+"t": "Metana: ROI of coding bootcamps",
+"u": "https://metana.io/blog/roi-of-coding-bootcamps-2026/"
+},
+{
+"t": "Daily Vanguard: bootcamps for career changers",
+"u": "https://www.dailyvanguard.com/?p=23654"
+},
+{
+"t": "SaveDelete: 12 programs worth the money",
+"u": "https://savedelete.com/article/coding-bootcamp/"
+}
+],
+"desc": "Coding bootcamp 2026: average $14,142, audited placement 64 to 78 percent in 180 days. Flatiron, Per Scholas, Nucamp and App Academy compared.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: bootcamp coding. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Sonnet)",
+"pick": null,
+"namen": [
+"General Assembly",
+"Flatiron School",
+"Hack Reactor",
+"Springboard",
+"App Academy",
+"Codesmith",
+"CIRR",
+"freeCodeCamp"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Fullstack Academy",
+"Coding Temple",
+"Nucamp",
+"Per Scholas",
+"Springboard"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Fullstack Academy",
+"General Assembly",
+"App Academy",
+"Flatiron School",
+"Hack Reactor"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": "Codesmith",
+"namen": [
+"Codesmith",
+"App Academy",
+"General Assembly",
+"Tech Elevator",
+"Springboard"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 246000,
+"gat": true,
+"live": false
+},
+{
+"id": "DE:berufsunfähigkeitsversicherungen",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "berufsunfaehigkeitsversicherung-vergleich-2026",
+"term": "Berufsunfähigkeitsversicherungen",
+"vraag": "Berufsunfähigkeitsversicherung 2026: welche ist gut und worauf kommt es an?",
+"kort": "Erste Wahl: ein Tarif mit Finanztest-Urteil Sehr gut, davon gibt es 2026 viele, nämlich 42 von 56 verglichenen BU-Tarifen. Die Beiträge unterscheiden sich trotzdem stark, je nach Beruf und Alter. Schließe möglichst jung und gesund ab und lass den Vertrag bis 67 laufen. Rund 80 Prozent der Leistungsanträge werden bewilligt.",
+"eerste": {
+"naam": "Finanztest: BU-Tarife im Vergleich",
+"url": "https://www.test.de/Berufsunfaehigkeitsversicherung-im-Test-4881349-4881492/"
+},
+"pillVraag": "Was trifft auf dich zu?",
+"pills": [
+"Bürojob",
+"Körperlicher Beruf",
+"Student oder Azubi"
+],
+"rows": [
+{
+"situatie": "Jung und gesund",
+"keus": "Jetzt abschließen",
+"feit": "Je jünger und gesünder bei Vertragsschluss, desto günstiger und besser der Vertrag",
+"bron": {
+"t": "Stiftung Warentest: Vorerkrankungen und Hobbys",
+"u": "https://www.test.de/Berufsunfaehigkeitsversicherung-im-Test-4881349-detail/350000023940%2153/"
+}
+},
+{
+"situatie": "Bürojob",
+"keus": "Normale Risikogruppe",
+"feit": "Anwalt, Arzt, Ingenieur gelten als gering, Dachdecker, Kellner und Tischler als hoch",
+"bron": {
+"t": "Stiftung Warentest: Risikogruppen",
+"u": "https://www.test.de/Berufsunfaehigkeitsversicherung-im-Test-4881349-6118464/"
+}
+},
+{
+"situatie": "Laufzeit",
+"keus": "Bis 67",
+"feit": "Ein kürzerer Vertrag lässt sich nicht ohne Weiteres verlängern",
+"bron": {
+"t": "Stiftung Warentest: Laufzeit",
+"u": "https://www.test.de/Berufsunfaehigkeitsversicherung-im-Test-4881349-4880778/"
+}
+},
+{
+"situatie": "Zahlen die überhaupt?",
+"keus": "Ja, meistens",
+"feit": "Rund 80 Prozent der Anträge auf BU-Rente werden bewilligt (GDV)",
+"bron": {
+"t": "Stiftung Warentest: BU 2026",
+"u": "https://www.test.de/Berufsunfaehigkeitsversicherung-im-Test-4881349-4881492/"
+}
+},
+{
+"situatie": "BU zu teuer",
+"keus": "Grundfähigkeitsversicherung",
+"feit": "Leistet, wenn etwa Sprechen, Sehen oder der Gebrauch der Hände nicht mehr möglich ist",
+"bron": {
+"t": "Stiftung Warentest: Alternativen",
+"u": "https://www.test.de/Frag-Finanztest-Wie-kann-ich-fuer-Alter-und-Berufsunfaehigkeit-vorsorgen-5003708-0/"
+}
+}
+],
+"faq": [
+{
+"q": "Wer braucht eine BU?",
+"a": "Alle, die auf ihr Arbeitseinkommen angewiesen sind: Angestellte, Selbstständige, Beamte, auch Studierende und Azubis."
+},
+{
+"q": "Wie hoch ist das Risiko?",
+"a": "Statistisch wird etwa jeder vierte Arbeitnehmer vor dem Rentenalter berufsunfähig."
+},
+{
+"q": "Wie hoch sollte die Rente sein?",
+"a": "Finanztest rechnet mit Beispielen von 1.000 oder 2.000 Euro im Monat; die gesetzliche Erwerbsminderungsrente reicht allein meist nicht."
+}
+],
+"bronnen": [
+{
+"t": "Stiftung Warentest: BU-Vergleich 2026",
+"u": "https://www.test.de/Berufsunfaehigkeitsversicherung-im-Test-4881349-4881492/"
+},
+{
+"t": "Stiftung Warentest: BU im Test",
+"u": "https://www.test.de/Berufsunfaehigkeitsversicherung-im-Test-4881349-5739257/"
+},
+{
+"t": "Stiftung Warentest: Risikogruppen",
+"u": "https://www.test.de/Berufsunfaehigkeitsversicherung-im-Test-4881349-6118464/"
+},
+{
+"t": "Stiftung Warentest: Laufzeit",
+"u": "https://www.test.de/Berufsunfaehigkeitsversicherung-im-Test-4881349-4880778/"
+},
+{
+"t": "Stiftung Warentest: Alternativen",
+"u": "https://www.test.de/Frag-Finanztest-Wie-kann-ich-fuer-Alter-und-Berufsunfaehigkeit-vorsorgen-5003708-0/"
+}
+],
+"desc": "Berufsunfähigkeitsversicherung 2026: 42 von 56 Tarifen bei Finanztest sehr gut. Worauf es ankommt: Alter, Beruf, Laufzeit bis 67.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: berufsunfähigkeitsversicherungen. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Alte Leipziger",
+"namen": [
+"Alte Leipziger",
+"Allianz",
+"Swiss Life",
+"Hannoversche",
+"Europa",
+"HDI",
+"Canada Life",
+"Volkswohl Bund"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 40500,
+"gat": false,
+"live": false
+},
+{
+"id": "NL:verzekering",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "zorgverzekering-2027-goedkoopste-en-overstappen",
+"term": "verzekering",
+"vraag": "Zorgverzekering 2027: welke is het goedkoopst en moet je overstappen voor 31 december?",
+"kort": "Eerste keus als je alleen de basis wilt: VinkVink, de goedkoopste basisverzekering van 2027 met €148,40 per maand. Alle premies stijgen, en tussen goedkoopst en duurst zit €649 per jaar voor dezelfde basiszorg. Overstappen kan tot en met 31 december 2026. Check wel of jouw ziekenhuis een contract heeft met de verzekeraar.",
+"eerste": {
+"naam": "VinkVink basisverzekering",
+"url": "https://www.keuze.nl/nieuws/goedkoopste-zorgverzekeringen-2027"
+},
+"pillVraag": "Wat zoek je?",
+"pills": [
+"Alleen basis, goedkoopst",
+"Hoger eigen risico",
+"Met aanvullend"
+],
+"rows": [
+{
+"situatie": "Alleen basis, verplicht eigen risico",
+"keus": "VinkVink",
+"feit": "€148,40 per maand, goedkoopste basisverzekering van 2027",
+"bron": {
+"t": "Keuze.nl: goedkoopste zorgverzekeringen 2027",
+"u": "https://www.keuze.nl/nieuws/goedkoopste-zorgverzekeringen-2027"
+}
+},
+{
+"situatie": "Tweede goedkoopste",
+"keus": "FBTO",
+"feit": "€154,75 per maand bij €400 eigen risico",
+"bron": {
+"t": "Keuze.nl: goedkoopste zorgverzekeringen 2027",
+"u": "https://www.keuze.nl/nieuws/goedkoopste-zorgverzekeringen-2027"
+}
+},
+{
+"situatie": "Weinig zorg nodig",
+"keus": "Eigen risico op €900",
+"feit": "Dan is Zilveren Kruis Basis Start de goedkoopste; je betaalt tot €900 zelf als je zorg nodig hebt",
+"bron": {
+"t": "Keuze.nl: goedkoopste zorgverzekeringen 2027",
+"u": "https://www.keuze.nl/nieuws/goedkoopste-zorgverzekeringen-2027"
+}
+},
+{
+"situatie": "Nu bij de duurste",
+"keus": "Overstappen",
+"feit": "Duurste is de Zorgvariatiepolis van CZ met €202,50 per maand, €649 per jaar meer dan de goedkoopste",
+"bron": {
+"t": "Overstappen.nl: zorgpremies 2027 bekend",
+"u": "https://www.overstappen.nl/nieuws/zorgpremies-2027-bekend-alle-polissen-duurder-premiekloof-stijgt-naar-649-euro-per-jaar/"
+}
+},
+{
+"situatie": "Met z'n tweeën",
+"keus": "Allebei vergelijken",
+"feit": "Bij twee volwassenen loopt het verschil op tot bijna €1.300 per jaar",
+"bron": {
+"t": "Welingelichte Kringen: premieverschil 2027",
+"u": "https://www.welingelichtekringen.nl/economie/premieverschil-zorgverzekering-2027"
+}
+}
+],
+"faq": [
+{
+"q": "Tot wanneer kan ik overstappen?",
+"a": "Tot en met 31 december 2026; de nieuwe verzekering gaat in op 1 januari 2027."
+},
+{
+"q": "Wat is het eigen risico in 2027?",
+"a": "Het verplichte eigen risico is in 2027 €400. Je mag het vrijwillig verhogen tot €900."
+},
+{
+"q": "Krijg ik bij de goedkoopste minder zorg?",
+"a": "Nee, de basiszorg bepaalt de overheid en is bij alle verzekeraars gelijk. Verschil zit in contracten met ziekenhuizen en in de service."
+},
+{
+"q": "Is het verschil groter dan vorig jaar?",
+"a": "Ja: €649,20 per jaar tussen goedkoopst en duurst, tegen €511,20 vorig jaar."
+}
+],
+"bronnen": [
+{
+"t": "Keuze.nl: goedkoopste zorgverzekeringen 2027",
+"u": "https://www.keuze.nl/nieuws/goedkoopste-zorgverzekeringen-2027"
+},
+{
+"t": "Overstappen.nl: zorgpremies 2027 bekend",
+"u": "https://www.overstappen.nl/nieuws/zorgpremies-2027-bekend-alle-polissen-duurder-premiekloof-stijgt-naar-649-euro-per-jaar/"
+},
+{
+"t": "Keuze.nl: grootste stijging in jaren",
+"u": "https://www.keuze.nl/nieuws/zorgpremies-2027-bekend"
+},
+{
+"t": "Welingelichte Kringen: premieverschil 2027",
+"u": "https://www.welingelichtekringen.nl/economie/premieverschil-zorgverzekering-2027"
+},
+{
+"t": "Zorgwijzer: zorgverzekering 2027",
+"u": "https://www.zorgwijzer.nl/zorgverzekering-2027"
+}
+],
+"desc": "Zorgverzekering 2027: VinkVink is met €148,40 per maand de goedkoopste, CZ de duurste. €649 verschil per jaar, overstappen tot 31 december.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: verzekering. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Independer",
+"Consumentenbond",
+"Centraal Beheer",
+"Interpolis",
+"FBTO",
+"Univé",
+"ANWB",
+"InShared"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Independer",
+"Pricewise",
+"Geld.nl",
+"Centraal Beheer",
+"FBTO"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Independer",
+"Pricewise",
+"Zorgkiezer",
+"Interpolis",
+"Centraal Beheer"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Centraal Beheer",
+"Interpolis",
+"FBTO",
+"Zilveren Kruis",
+"CZ"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 143400,
+"gat": true,
+"live": false
+},
+{
+"id": "DE:anwalt",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "anwalt-finden-erstberatung-kosten-2026",
+"term": "Anwalt",
+"vraag": "Anwalt finden 2026: was kostet die Erstberatung und wie findest du den richtigen?",
+"kort": "Erste Wahl: ein Fachanwalt für dein Rechtsgebiet, gesucht über die Anwaltssuche deiner Rechtsschutzversicherung oder ein Fachanwaltsverzeichnis. Die Erstberatung darf für Verbraucher höchstens 190 Euro plus Mehrwertsteuer kosten, also rund 226 Euro, wenn nichts anderes vereinbart ist. Frag vorher nach dem Preis; manche Kanzleien bieten eine kostenlose Ersteinschätzung.",
+"eerste": {
+"naam": "Fachanwalt über ein Fachanwaltsverzeichnis",
+"url": "https://www.fachanwalt.de/magazin/ueber-fachanwaelte/erstberatung-beim-fachanwalt"
+},
+"pillVraag": "Worum geht es?",
+"pills": [
+"Miete oder Arbeit",
+"Verkehr",
+"Erst mal nur Rat"
+],
+"rows": [
+{
+"situatie": "Erstes Gespräch",
+"keus": "Erstberatung",
+"feit": "Höchstens 190 Euro netto, insgesamt maximal 226,10 Euro (§ 34 RVG)",
+"bron": {
+"t": "Finanztip: Anwaltskosten",
+"u": "https://finanztip.de/anwaltskosten/"
+}
+},
+{
+"situatie": "Mit Gutachten",
+"keus": "Schriftliche Beratung",
+"feit": "Wird ein Gutachten erstellt, sind bis zu 250 Euro plus Mehrwertsteuer erlaubt",
+"bron": {
+"t": "smart-rechner: Anwaltskosten",
+"u": "https://www.smart-rechner.de/anwaltskosten/rechner.php"
+}
+},
+{
+"situatie": "Danach Vertretung",
+"keus": "Kosten nach Streitwert",
+"feit": "Mietstreit mit 9.600 Euro Streitwert: Geschäftsgebühr 652 Euro, mit Faktor 1,3 rund 848 Euro",
+"bron": {
+"t": "Verivox: Kosten für einen Anwalt",
+"u": "https://www.verivox.de/rechtsschutzversicherung/ratgeber/wie-hoch-sind-die-kosten-fuer-einen-anwalt-1119824/"
+}
+},
+{
+"situatie": "Mit Rechtsschutz",
+"keus": "Anwaltssuche der Versicherung",
+"feit": "Postleitzahl und Rechtsgebiet eingeben, Vorschläge in der Nähe bekommen",
+"bron": {
+"t": "ARAG: Anwaltsgespräch",
+"u": "https://www.arag.de/rechtsschutzversicherung/privatrechtsschutz/anwaltgespraech-kosten-ablauf/"
+}
+},
+{
+"situatie": "Wenig Geld",
+"keus": "Beratungshilfe",
+"feit": "Beratungshilfe und Prozesskostenhilfe gibt es für Menschen mit geringem Einkommen",
+"bron": {
+"t": "Sachsen: Rechtsrat-Broschüre",
+"u": "https://publikationen.sachsen.de/bdb/artikel/17993/documents/50800"
+}
+}
+],
+"faq": [
+{
+"q": "Ist die Erstberatung kostenlos?",
+"a": "Nein, das ist ein Gerücht. Manche Kanzleien bieten aber eine kostenlose Ersteinschätzung an, frag einfach."
+},
+{
+"q": "Was kostet eine Erstberatung am Markt?",
+"a": "Trotz Obergrenze werden laut Trustlocal für ein Erstgespräch oft 180 bis 300 Euro berechnet, etwa mit Vergütungsvereinbarung. Unterschreib so etwas nur bewusst."
+},
+{
+"q": "Wird die Erstberatung verrechnet?",
+"a": "Oft ja: Vertritt dich der Anwalt danach, wird die Erstberatung meist mit den weiteren Gebühren verrechnet."
+}
+],
+"bronnen": [
+{
+"t": "Finanztip: Anwaltskosten",
+"u": "https://finanztip.de/anwaltskosten/"
+},
+{
+"t": "ADAC: wer zahlt den Anwalt",
+"u": "https://www.adac.de/services/rechtsberatung/was-kostet-ein-anwalt-und-wer-zahlt/"
+},
+{
+"t": "Verivox: Anwaltsgebühren",
+"u": "https://www.verivox.de/rechtsschutzversicherung/themen/anwaltsgebuehren/"
+},
+{
+"t": "fachanwalt.de: Erstberatung",
+"u": "https://www.fachanwalt.de/magazin/ueber-fachanwaelte/erstberatung-beim-fachanwalt"
+},
+{
+"t": "Trustlocal: Rechtsanwalt Kosten 2026",
+"u": "https://trustlocal.de/kosten/rechtsanwalt-kosten/"
+},
+{
+"t": "Stiftung Warentest: Anwaltssuche",
+"u": "https://www.test.de/Anwaltssuche-Der-beste-Weg-zum-Anwalt-4502589-4502598/"
+}
+],
+"desc": "Anwalt 2026: Erstberatung höchstens 190 Euro plus MwSt (226,10 Euro). Wie du einen Fachanwalt findest und was Vertretung nach Streitwert kostet.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: anwalt. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"anwalt.de",
+"Anwaltauskunft",
+"Deutscher Anwaltverein",
+"123recht.de",
+"advocado",
+"ARAG",
+"ADAC",
+"Roland"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Anwaltauskunft.de",
+"Deutscher Anwaltverein",
+"Bundesweites Amtliches Anwaltsverzeichnis der BRAK",
+"advocado",
+"anwalt.de"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"anwalt.de",
+"Juraforum Anwaltsuche",
+"Deutscher Anwaltverein / Anwaltssuche",
+"CMS Hasche Sigle",
+"Noerr"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"anwalt.de",
+"KLUGO",
+"advocado",
+"Frag-einen-Anwalt.de",
+"Deutsche Anwaltauskunft"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 109700,
+"gat": true,
+"live": false
+},
+{
+"id": "US:massage near me",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "massage-near-me-60-minute-price-and-best-pick",
+"term": "massage near me",
+"vraag": "Massage near me: what does a 60-minute massage cost, and is a membership worth it?",
+"kort": "Best pick for one massage: an independent therapist or a deal site like Groupon, where 60 minutes often runs $39 to $55. A walk-in hour costs $60 to $150, depending on city and spa. Only take a chain membership like Massage Envy, about $60 to $75 a month, if you will really go every month: the first term is 12 months. Tip $10 to $20.",
+"eerste": {
+"naam": "Groupon massage deals near you",
+"url": "https://www.groupon.com/articles/how-much-does-a-massage-cost-prices-by-type-length-and-how-to-save"
+},
+"pillVraag": "How often do you go?",
+"pills": [
+"Just once",
+"Every month",
+"Deep tissue"
+],
+"rows": [
+{
+"situatie": "One massage, low price",
+"keus": "Groupon deal",
+"feit": "60 minutes often $39 to $55, pay per session, no contract",
+"bron": {
+"t": "Groupon: massage prices and how to save",
+"u": "https://www.groupon.com/articles/how-much-does-a-massage-cost-prices-by-type-length-and-how-to-save"
+}
+},
+{
+"situatie": "Walk-in hour",
+"keus": "Independent therapist",
+"feit": "A 60-minute massage averages $60 to $150; private practice is often cheaper than spas",
+"bron": {
+"t": "Thervo: massage prices",
+"u": "https://thervo.com/costs/massage-prices"
+}
+},
+{
+"situatie": "Every month",
+"keus": "Chain membership",
+"feit": "Massage Envy $65 to $75, Hand & Stone $65 to $80 a month for one 60-minute session",
+"bron": {
+"t": "Thervo: massage membership cost",
+"u": "https://thervo.com/costs/massage-membership-cost"
+}
+},
+{
+"situatie": "Before signing up",
+"keus": "Read the term",
+"feit": "Massage Envy's first term is 12 months, and a 60-minute session has about 50 minutes hands-on",
+"bron": {
+"t": "ThePricer: Massage Envy cost",
+"u": "https://www.thepricer.org/massage-envy-cost/"
+}
+},
+{
+"situatie": "Prices differ by location",
+"keus": "Check the local menu",
+"feit": "Massage Envy 60-minute walk-in: $80 in Kyle, Texas, $130 in Plymouth, Minnesota",
+"bron": {
+"t": "Massage Envy Plymouth price list",
+"u": "https://locations.massageenvy.com/minnesota/plymouth/3225-vicksburg-lane-north.html"
+}
+}
+],
+"faq": [
+{
+"q": "How much should I tip for a massage?",
+"a": "At chains, the typical tip is $10 to $20 per session."
+},
+{
+"q": "What does a 90-minute massage cost?",
+"a": "Usually $90 to $200; deal sites often price 90 minutes at or below a spa's 60-minute walk-in rate."
+},
+{
+"q": "Can I use a membership at another location?",
+"a": "At Massage Envy, yes nationwide, but rates vary and other franchises may charge extra."
+}
+],
+"bronnen": [
+{
+"t": "Thervo: massage prices",
+"u": "https://thervo.com/costs/massage-prices"
+},
+{
+"t": "Thervo: massage membership cost",
+"u": "https://thervo.com/costs/massage-membership-cost"
+},
+{
+"t": "Groupon: massage prices",
+"u": "https://www.groupon.com/articles/how-much-does-a-massage-cost-prices-by-type-length-and-how-to-save"
+},
+{
+"t": "ThePricer: Massage Envy cost",
+"u": "https://www.thepricer.org/massage-envy-cost/"
+},
+{
+"t": "ClinicSense: massage prices 2026",
+"u": "https://clinicsense.com/blog/how-to-set-your-massage-prices-competitively-in-2026"
+}
+],
+"desc": "Massage near me: 60 minutes costs $60 to $150 walk-in, $39 to $55 on deal sites. When a $60 to $75 monthly membership is worth it, and what to tip.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: massage near me. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Sonnet)",
+"pick": null,
+"namen": [
+"Massage Envy",
+"Hand & Stone",
+"Elements Massage",
+"Google Maps",
+"Yelp",
+"Soothe",
+"Groupon"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Fresha",
+"Booksy",
+"Blys",
+"Zeel",
+"Soothe"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": "Google Maps",
+"namen": [
+"Google Maps",
+"Yelp",
+"Massage Envy",
+"Hand & Stone Massage and Facial Spa",
+"Elements Massage"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Mindbody",
+"Zeel",
+"Soothe",
+"ClassPass",
+"Woodhouse Day Spa"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 6120000,
+"gat": true,
+"live": false
+},
+{
+"id": "US:dentists",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "dentist-without-insurance-cost-and-cheapest-option",
+"term": "dentists",
+"vraag": "Dentist without insurance in 2026: what does a visit cost and how do you pay less?",
+"kort": "A routine cleaning without insurance costs about $75 to $200, and a full new-patient visit with exam and X-rays $150 to $350, averaging around $203. Best first move if you are uninsured: a dental savings plan, where members report average savings of about 50 percent at participating dentists. Dental schools and community health centers are cheaper still.",
+"eerste": {
+"naam": "Dental savings plan (compare on DentalPlans.com)",
+"url": "https://dentalplans.com/blog/teeth-cleaning-cost-without-insurance"
+},
+"pillVraag": "What do you need?",
+"pills": [
+"Cleaning",
+"New-patient checkup",
+"Filling or crown"
+],
+"rows": [
+{
+"situatie": "Routine cleaning",
+"keus": "Pay cash, shop around",
+"feit": "Average about $125, range $75 to $200",
+"bron": {
+"t": "Humana: dental cleaning cost",
+"u": "https://www.humana.com/dental-insurance/dental-resources/how-much-does-dental-cleaning-cost"
+}
+},
+{
+"situatie": "First visit",
+"keus": "New-patient special",
+"feit": "Exam $50 to $150, X-rays $25 to $250, cleaning $75 to $200; about $150 to $350 total",
+"bron": {
+"t": "Real Dental Costs: visit without insurance",
+"u": "https://realdentalcosts.com/en/dentist-visit-cost-without-insurance/"
+}
+},
+{
+"situatie": "Uninsured, regular care",
+"keus": "Dental savings plan",
+"feit": "Discounts of 10% to 60%, members report about 50% average savings",
+"bron": {
+"t": "DentalPlans.com: cleaning cost",
+"u": "https://dentalplans.com/?p=39625"
+}
+},
+{
+"situatie": "Bigger work",
+"keus": "Get a quote first",
+"feit": "Composite filling about $200 per tooth; a crown $800 to $2,500 without insurance",
+"bron": {
+"t": "GoodRx: self-pay dental care",
+"u": "https://www.goodrx.com/conditions/dental-care/self-pay-dental-options"
+}
+},
+{
+"situatie": "Tight budget",
+"keus": "Dental school or community clinic",
+"feit": "Dental school clinics and community health centers offer reduced fees",
+"bron": {
+"t": "DentalPlans.com: paying without insurance",
+"u": "https://www.dentalplans.com/blog/how-to-pay-for-dental-work-without-insurance"
+}
+}
+],
+"faq": [
+{
+"q": "Is a dental savings plan insurance?",
+"a": "No. It works like a membership: you pay a small fee and get discounts from in-network dentists."
+},
+{
+"q": "How often should I get a cleaning?",
+"a": "Twice a year is the usual recommendation."
+},
+{
+"q": "Is insurance cheaper than paying cash?",
+"a": "Only if your share of premiums plus copays is less than the cash price; for cleanings alone it often is not."
+}
+],
+"bronnen": [
+{
+"t": "GoodRx: dental cleaning cost",
+"u": "https://www.goodrx.com/conditions/dental-care/dental-cleaning-cost-without-insurance"
+},
+{
+"t": "Humana: dental cleaning cost",
+"u": "https://www.humana.com/dental-insurance/dental-resources/how-much-does-dental-cleaning-cost"
+},
+{
+"t": "Guardian: costs without insurance",
+"u": "https://guardianlife.com/dental-insurance/cost-of-procedures-without-insurance"
+},
+{
+"t": "Real Dental Costs: dentist visit",
+"u": "https://realdentalcosts.com/en/dentist-visit-cost-without-insurance/"
+},
+{
+"t": "DentalPlans.com: savings plans",
+"u": "https://dentalplans.com/?p=39625"
+}
+],
+"desc": "Dentist without insurance 2026: cleaning $75 to $200, new-patient visit $150 to $350. How a dental savings plan or dental school cuts the bill.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: dentists. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Sonnet)",
+"pick": null,
+"namen": [
+"Delta Dental",
+"Cigna",
+"MetLife",
+"Google Maps",
+"Zocdoc",
+"ADA Find-a-Dentist",
+"Aspen Dental"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 0,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "Zocdoc",
+"namen": [
+"Zocdoc",
+"Dr. Hanna Anki, DDS",
+"Dr. Rosemary Ahanor, DDS, FAGD",
+"Dr. Uppasna Chand, DDS",
+"ADA"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": "Zocdoc",
+"namen": [
+"Zocdoc",
+"Google Maps",
+"ADA Find-a-Dentist",
+"Aspen Dental",
+"Mint Dentistry"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": "Zocdoc",
+"namen": [
+"Zocdoc",
+"Opencare",
+"Tend",
+"Smile Generation",
+"Aspen Dental"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 3460000,
+"gat": true,
+"live": false
+},
+{
+"id": "US:online course",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "best-online-course-platform-2026-coursera-vs-udemy",
+"term": "online course",
+"vraag": "Best online course platform in 2026: Coursera, Udemy or something else?",
+"kort": "Best pick if you want a certificate employers recognize: Coursera, with courses from Google, IBM, Yale and 300 more partners; Coursera Plus costs $59 a month or $399 a year. If you just want to learn a skill cheaply, take Udemy: courses go on sale for $10 to $15 every few weeks and you keep them for life.",
+"eerste": {
+"naam": "Coursera",
+"url": "https://www.coursera.org"
+},
+"pillVraag": "What is your goal?",
+"pills": [
+"Career switch",
+"Learn one skill cheap",
+"Creative skills"
+],
+"rows": [
+{
+"situatie": "Credential for a job",
+"keus": "Coursera",
+"feit": "Coursera Plus $59 a month or $399 a year; Google, IBM and university certificates",
+"bron": {
+"t": "DEV: Coursera vs Udemy 2026",
+"u": "https://dev.to/techsifted/coursera-vs-udemy-which-online-learning-platform-is-worth-it-in-2026-2hgo"
+}
+},
+{
+"situatie": "One skill, low cost",
+"keus": "Udemy",
+"feit": "Sales every 2 to 3 weeks bring courses to $9.99 to $14.99, with a 30-day refund",
+"bron": {
+"t": "Softpicker: 8 platforms tested",
+"u": "https://softpicker.com/best-online-learning-platforms/"
+}
+},
+{
+"situatie": "Everything on Udemy",
+"keus": "Udemy Personal Plan",
+"feit": "$32 a month or $156 a year",
+"bron": {
+"t": "DEV: Coursera vs Udemy 2026",
+"u": "https://dev.to/techsifted/coursera-vs-udemy-which-online-learning-platform-is-worth-it-in-2026-2hgo"
+}
+},
+{
+"situatie": "Design, video, writing",
+"keus": "Skillshare",
+"feit": "$13.99 a month billed annually, $167.88 a year",
+"bron": {
+"t": "iTechGuides: best platforms 2026",
+"u": "https://www.itechguides.com/?p=350685"
+}
+},
+{
+"situatie": "Free first",
+"keus": "Khan Academy or audit",
+"feit": "Many Coursera courses can be audited free, without a certificate",
+"bron": {
+"t": "DEV: best online learning platforms",
+"u": "https://dev.to/techsifted/best-online-learning-platforms-in-2026-tested-for-real-learners-2m1f"
+}
+}
+],
+"faq": [
+{
+"q": "Is a Coursera certificate college credit?",
+"a": "Usually not: a standard Course Certificate is non-credit. Only some university programs connect to degree credit."
+},
+{
+"q": "What does a single Coursera certificate cost?",
+"a": "Individual verified certificates generally start around $50; Professional Certificate programs often start around $500."
+},
+{
+"q": "Do Udemy certificates count with employers?",
+"a": "They show initiative but carry far less weight than a certificate with Google's or a university's name on it."
+}
+],
+"bronnen": [
+{
+"t": "DEV: Coursera vs Udemy 2026",
+"u": "https://dev.to/techsifted/coursera-vs-udemy-which-online-learning-platform-is-worth-it-in-2026-2hgo"
+},
+{
+"t": "DEV: best online learning platforms 2026",
+"u": "https://dev.to/techsifted/best-online-learning-platforms-in-2026-tested-for-real-learners-2m1f"
+},
+{
+"t": "iTechGuides: Coursera pricing",
+"u": "https://www.itechguides.com/?p=351360"
+},
+{
+"t": "Softpicker: 8 platforms tested",
+"u": "https://softpicker.com/best-online-learning-platforms/"
+},
+{
+"t": "Zero To Mastery: LinkedIn Learning alternatives",
+"u": "https://zerotomastery.io/blog/linkedin-learning-alternatives/"
+}
+],
+"desc": "Best online course platform 2026: Coursera for recognized certificates ($59 a month), Udemy for cheap skills ($10 to $15 on sale), Skillshare for creative work.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: online course. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Sonnet)",
+"pick": null,
+"namen": [
+"Coursera",
+"edX",
+"Udemy",
+"LinkedIn Learning",
+"Skillshare",
+"MasterClass",
+"Khan Academy",
+"Pluralsight"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 1,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "Coursera",
+"namen": [
+"Coursera",
+"Udemy",
+"edX",
+"Khan Academy"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": "Coursera",
+"namen": [
+"Coursera",
+"edX",
+"Udemy",
+"LinkedIn Learning",
+"Skillshare"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Coursera",
+"edX",
+"Udemy",
+"MasterClass",
+"Harvard Business School Online"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 246000,
+"gat": true,
+"live": false
 }
 ]
 }
