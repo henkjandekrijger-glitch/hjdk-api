@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { EXECUTIVE_SCRIPT } from '../lib/executive-client.js';
+import { capaciteit } from '../lib/capaciteit.js';
 
 const booksNotice='Voorstellen worden gemaakt: Gat dichten: +$7.665. Ze verschijnen hier onder Voorstellen.';
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
@@ -64,7 +65,7 @@ function client({search='?project=kdp',prepare=()=>{}}={}){
  const projects=[{id:'kdp',naam:'Boeken',rol:'project',onderdelen:[{id:'kdp',naam:'KDP'},{id:'content',naam:'LastingChange'}]},{id:'kadoly',naam:'Kadoly',rol:'project'},{id:'distributie',naam:'Distributie',rol:'facilitair'},{id:'omzet',naam:'Omzet',rol:'facilitair'},{id:'dashboard',naam:'Regie',rol:'facilitair'}];
  const pills={};for(const p of [...projects,{id:'__archief',naam:'Archief'}]){const n=new Element('button');n.textContent=p.naam;n.setAttribute('data-project-pill',p.id);pills[p.id]=n;doc.body.appendChild(n);}
  const phases={};for(const f of ['Voorstel','Gestart','Bezig','Geleverd','Gemeten','Geleerd']){const n=new Element('button');n.textContent=f;n.setAttribute('data-fase-pill',f);phases[f]=n;doc.body.appendChild(n);}
- const regie={};for(const f of ['health','opgeruimd']){const n=new Element('button');n.textContent=f;n.setAttribute('data-regie-pill',f);regie[f]=n;nodes.regiepills.appendChild(n);}
+ const regie={};for(const f of ['health','opgeruimd','kosten']){const n=new Element('button');n.textContent=f;n.setAttribute('data-regie-pill',f);regie[f]=n;nodes.regiepills.appendChild(n);}
  for(const p of [{id:'',naam:'Alles'},...projects]){const n=new Element('button');n.textContent=p.naam;n.setAttribute('data-project',p.id);nodes['project-list'].appendChild(n);}
  const row=(id,naam,waarde,eenheid,nu)=>({id,naam,rol:'project',doel:{waarde,eenheid,datum:'2026-12-31',tekst:`${waarde} ${eenheid}`,versie:'fixture'},nu:{waarde:nu,kwaliteit:'gemeten'},verwacht:{waarde:nu,onderbouwd:true},output:{inzet:[]}});
  const initial={csrf:'test-csrf',gemaakt:new Date().toISOString(),geheugen:{focus:'',detail:'kort',schoonNa:3,keuzes:0,patronen:[]},projecten:projects,vragen:[],schoon:[],geparkeerd:[],feedback:[],berichten:[],klaar:[],lopend:[],opdrachten:{},werk:{bezig:0,wacht:0},sturing:{rijen:[row('kdp','Boeken',10000,'USD nettowinst',2335),row('kadoly','Kadoly',15,'bevestigde organische aankopen per 7 dagen',0)]}};
@@ -181,4 +182,38 @@ test('een doelrij op Alles opent het bijbehorende project en behoudt het eigen d
  assertKadoly(f);
  assert.equal(f.pills.kdp.getAttribute('aria-pressed'),'false');
  assert.equal(f.nodes.conversation.querySelector('table.doelentabel'),null);
+});
+
+
+function metAccountstatus(s){
+ const now=Date.now(),iso=new Date(now).toISOString();
+ s.capaciteit=capaciteit({accounts:{
+  'worker|claude-1':{t:iso,status:'quota',cooldownTot:new Date(now+3600000).toISOString(),laatsteFout:'Gebruiksquotum bereikt',capabilities:['dashboard'],capacity:1},
+  'worker|chatgpt':{t:iso,status:'ready',capabilities:['dashboard'],capacity:1}
+ },taken:[{id:'status-fixture',project:'dashboard',tekst:'Herstel dezelfde centrale opdracht',status:'bezig',door:'chatgpt',overgenomen:'claude-1',leaseTot:new Date(now+900000).toISOString(),laatsteFout:'Gebruiksquotum bereikt'}]},now);
+}
+const gerenderdeHtml=f=>f.nodes.conversation.querySelectorAll('div').map(n=>n.innerHTML).join('');
+
+test('Regie Kosten toont de echte accountstatus, oorzaak en toegewezen failover',()=>{
+ const f=client({search:'?project=dashboard&regie=kosten',prepare:metAccountstatus});
+ const html=gerenderdeHtml(f);
+ assert.equal(f.regie.kosten.getAttribute('aria-pressed'),'true');
+ assert.match(html,/Uitvoering · wie doet het werk/);
+ assert.match(html,/Quota bereikt/);
+ assert.match(html,/Laatste fout: Gebruiksquotum bereikt/);
+ assert.match(html,/Toegewezen aan chatgpt/);
+ assert.match(html,/overgenomen van claude-1/);
+ assert.match(html,/claim geldig tot/);
+ f.pills.kadoly.onclick();
+ assertKadoly(f);
+ assert.doesNotMatch(gerenderdeHtml(f),/Uitvoering · wie doet het werk|Gebruiksquotum bereikt/);
+});
+
+test('Accountstatus verschijnt alleen onder Regie Kosten en kan via de bestaande subpill worden geopend',()=>{
+ const f=client({search:'?project=dashboard&regie=health',prepare:metAccountstatus});
+ assert.doesNotMatch(gerenderdeHtml(f),/Uitvoering · wie doet het werk/);
+ f.regie.kosten.onclick();
+ assert.match(gerenderdeHtml(f),/Uitvoering · wie doet het werk/);
+ f.regie.health.onclick();
+ assert.doesNotMatch(gerenderdeHtml(f),/Uitvoering · wie doet het werk/);
 });

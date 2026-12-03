@@ -130,9 +130,15 @@ jobs:
             }
             throw new Error('unknown_mode');
           }
-          main().catch(() => {
-            // Geen providerrespons, taakinhoud, URL met payload of geheim in de logs.
-            console.error('Workercontrole mislukt; geen uitvoering zonder geldige lease.');
+          main().catch(async error => {
+            // Alleen onze vaste foutcodes; nooit een providerrespons, taakinhoud of geheim.
+            const allowed = new Set(['claim_failed', 'worker_registration_failed', 'dashboard_unreachable', 'lease_lost', 'fenced_claim_required', 'unknown_mode']);
+            const code = allowed.has(error?.code) ? error.code : allowed.has(error?.message) ? error.message : 'worker_control_failed';
+            console.error('Workercontrole mislukt: ' + code + '. Geen uitvoering zonder geldige lease.');
+            if (process.argv[2] === 'prepare' && fs.existsSync(file('config.json'))) {
+              // Eén begrensde poging; ook een fout vóór Claude-start wordt centraal zichtbaar.
+              try { await worker('offline', code); } catch {}
+            }
             process.exitCode = 1;
           });
           NODE
