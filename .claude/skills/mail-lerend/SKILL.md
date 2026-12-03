@@ -94,3 +94,7 @@ Ochtendmails, updates en bevestigingen van alle projecten staan in de stand onde
 - Een eerste mail vraagt niet om een link of citaat, maar of de ontvanger opmerkingen heeft (Henkjan 18 nov 2026).
 - Professioneel en recht voor z'n raap. Geen gedachtestreepjes, geen reclametaal.
 - Adressen van ontvangers nooit in code, pagina's of het werklog.
+
+## Tikfouten in adressen (Henkjan 3 dec 2026)
+
+Geen mail naar een adres met een tikfout (gmail..com, gemil.com, gmail.come, hotmial.com). Gebruik `lib/adres.js` (`tikfout`, `zeker`) of laat het via Mailmind lopen: die controleert bij vullen, bij elke verzending en in `poort`. Zeker te verbeteren (alleen leestekens, of een domein zonder mail dat op een groot maildomein lijkt) gaat met het verbeterde adres; de rest staat geparkeerd met voorstel op `/api/post?op=mailmind&tikfout=1`. Een aanmeldformulier vraagt bij een tikfout eerst "Klopt je adres? Bedoel je …?".
