@@ -20,7 +20,7 @@ import * as MAIL from '../lib/sealed-mail.js';
 import { prijsTekst } from '../lib/sealed-prijs.js';
 import { chatStart, chatEv, chatVrij, chatVraag, chatStand, chatStandTekst, chatLeer } from '../lib/sealed-chat.js';
 import { berichten, HAIKU, SONNET } from '../lib/ai.js';
-import { gwStap, gwStand, gwProef, gwPagina, gwVoorstelProef, gwDeelvoorstelProef, gwStatusPagina, gwKaart, gwTrek, gwBewaking, openPills, geoUit, TALEN as GW_TALEN } from '../lib/sealed-gw.js';
+import { gwStap, gwStand, gwProef, gwPagina, gwVoorstelProef, gwDeelvoorstelProef, gwStatusPagina, gwKaart, gwTrek, gwBewaking, openPills, mwPills, mwPilWaarde, geoUit, TALEN as GW_TALEN } from '../lib/sealed-gw.js';
 import { helperStand, helperActie, helperPagina, ontwerpPagina } from '../lib/sealed-helper.js';
 import { agentActie, agentPagina, AGENT_PROTOCOL, lokaleAntwoordlink } from '../lib/sealed-agent.js';
 import { GROWTH_SCRIPT } from '../lib/sealed.js';
@@ -131,12 +131,20 @@ export default async function handler(req, res) {
     if(req.method!=='POST')return stuur(res,405,'application/json','{"ok":false}','no-store');
     try{const b=await leesBody(req);if(JSON.stringify(b).length>12000)return stuur(res,400,'application/json','{"ok":false,"fout":"te groot"}','no-store');const r=await agentActie(kv,b);return stuur(res,r.ok?200:400,'application/json; charset=utf-8',JSON.stringify(r),'private, no-store');}catch{return stuur(res,400,'application/json','{"ok":false,"fout":"ongeldige aanvraag"}','no-store');}
   }
-  // MyWay keuzechat (lib/myway-keuze.js, taak kkt46y): preview tot Henkjans ja; tellers per keuze in kv mw:kies bepalen de volgorde.
+  // MyWay schone chat (Henkjan 3 dec 2026: "hele cleane interface chatveld met daaronder aantal placeholder lerende pills", hnkjn.me-looks):
+  // dezelfde lerende intake als /<taal>/start (op=gw), alleen chatveld en lerende startpills (mwPills, waarde via op=mwpil). Preview tot Henkjans ja.
+  // De oude knoppenboom (MW.mywayPagina) blijft alleen bron voor de keuzehulp-links in de chat en het blok op de gap-pagina's.
   if (op === 'myway') {
-    let tel = {}; try { const r = await kv.raw(['HGETALL', 'mw:kies']); for (let i = 0; i + 1 < (r || []).length; i += 2) tel[r[i]] = +r[i + 1] || 0; } catch {}
-    const t = MW.taalVan(req, q), api = u.pathname.startsWith('/api/sealed') ? '/api/sealed?op=mwtik' : '/?op=mwtik';
+    const t = MW.taalVan(req, q), bot = /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''));
+    let open; try { open = await mwPills(kv, t, 5, { tel: !bot && q.get('proef') !== '1' }); } catch { open = await openPills(kv, t); }
     res.setHeader('Vary', 'Accept-Language');
-    return stuur(res, 200, 'text/html; charset=utf-8', MW.mywayPagina(t, tel, { api, noindex: !MW.MYWAY_LIVE }), 'private, no-store', t, MW.MYWAY_LIVE ? 'index, follow' : 'noindex, nofollow');
+    const robots = MW.MYWAY_LIVE ? 'index, follow' : 'noindex, nofollow';
+    return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(t, { zoek: q, open, schoon: true, gidsen: MW.gidsen(t), robots }), 'private, no-store', t, robots);
+  }
+  if (op === 'mwpil') {
+    if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
+    try { const b = await leesBody(req); if (!/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) await mwPilWaarde(kv, String(b.taal || ''), String(b.l || '').slice(0, 60), b.w, b.oud); } catch {}
+    return stuur(res, 200, 'application/json', '{"ok":true}', 'no-store', '', 'noindex, nofollow');
   }
   if (op === 'mwtik') {
     if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
