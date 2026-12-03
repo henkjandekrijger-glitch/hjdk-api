@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     try {
       const buf = await maakVideo(v, ffmpeg);
       const b = await put('kadoly/video/' + v.id + '.mp4', buf, { access: 'public', contentType: 'video/mp4', addRandomSuffix: false, allowOverwrite: true });
-      const rij = { id: v.id, soort: v.soort, url: b.url, pids: v.pids, tekst: v.tekst, tiktok_tekst: v.tiktok_tekst, gemaakt: new Date().toISOString(), bytes: buf.length };
+      const rij = { id: v.id, soort: v.soort, haak: v.haak || v.soort, variantVan: v.variantVan || undefined, onderwerp: v.onderwerp || undefined, url: b.url, pids: v.pids, tekst: v.tekst, tiktok_tekst: v.tiktok_tekst, gemaakt: new Date().toISOString(), bytes: buf.length };
       lijst.push(rij); al.add(v.id); gedaan.push({ id: v.id, url: b.url, seconden: Math.round((Date.now() - t0) / 1000) });
       await put(LIJST, JSON.stringify(lijst.slice(-200), null, 1), { access: 'public', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60 });
     } catch (e) { fout.push({ id: v.id, fout: String(e.message || e).slice(0, 400) }); }

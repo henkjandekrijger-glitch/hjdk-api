@@ -37,7 +37,7 @@ export async function maakVideo(spec, ffmpeg) {
       if (typeof b === 'string') { const r = await fetch(b, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error('foto ' + r.status + ' ' + b); b = Buffer.from(await r.arrayBuffer()); }
       const f = join(map, 'f' + i + '.jpg'); await writeFile(f, b); fotos.push(f);
     }
-    const regels = spec.regels.slice(0, fotos.length), lagen = [];
+    const regels = spec.regels.slice(0, Math.max(fotos.length, Math.min(4, spec.regels.length))), lagen = []; // 3 dec 2026: een sieraad van dichtbij heeft 1 foto maar 3 regels
     for (let j = 0; j < regels.length; j++) { const f = join(map, 'l' + j + '.png'); await writeFile(f, await laag(regels[j], j === 0)); lagen.push(f); }
     const n = fotos.length, per = DUUR / n, args = ['-loglevel', 'error', '-y'], filt = [];
     for (const f of fotos) args.push('-loop', '1', '-t', (per + 0.6).toFixed(2), '-i', f);

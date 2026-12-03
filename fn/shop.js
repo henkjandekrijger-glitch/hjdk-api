@@ -50,7 +50,8 @@ import { testRonde, testLabels, testTekst, TT_TEST } from '../lib/tttest.js';
 import { kiesBundel, bundelOpenbaar, bundelTekst, bundelCode, BUNDEL_REGEL, bundelKandidaten, geldigeSets } from '../lib/bundel.js';
 import { kiesPakketten, pakketTekst, PAKKET_SOORTEN, pakketOpenbaar, soortVan } from '../lib/pakket.js';
 import { htmlStrip, htmlLijst, htmlDetail, htmlProduct, htmlMand, metaVan } from '../lib/pakketux.js';
-import { videoPlan, VIDEO_REGEL } from '../lib/kadolyvideoplan.js';
+import { videoPlan, vormPlan, vormVerdeling, uitschieters, VIDEO_REGEL } from '../lib/kadolyvideoplan.js';
+import zoektermenKadoly from '../kadoly/zoektermen.json' with { type: 'json' };
 import reels from '../kadoly/reels.json' with { type: 'json' };
 import trendKadoly from '../kadoly/trend.json' with { type: 'json' };
 import bewezenKadoly from '../kadoly/bewezen.json' with { type: 'json' };
@@ -2014,7 +2015,13 @@ export default async function handler(req, res) {
       if (!plan || url.searchParams.get('opnieuw') === '1' && /\.vercel\.app$/i.test(String(req.headers['x-forwarded-host'] || req.headers.host || ''))) {
         const cat = await catalog(true), gebruikt = (await kv.get('hjdk:kadoly:videopids').catch(() => null)) || {};
         for (const v of (reels.videos || [])) for (const p of (v.pids || [])) if (!gebruikt[p]) gebruikt[p] = '2026-11-17';
-        plan = videoPlan(cat.items, gebruikt, reels.lerend, Math.min(4, Number(url.searchParams.get('n')) || VIDEO_REGEL.PER_NACHT), dag, [...(trendKadoly.pids || []), ...(bewezenKadoly.producten || []).flatMap(p => p.pids || []), ...(bewezenWhop.producten || []).flatMap(p => p.kandidaten || [])]); // voorrang: trend op TikTok en bewezen door lang lopende advertenties (Henkjan 17 nov)
+        // 3 dec 2026 (OnO b597ld): 6 video's per dag in 4 vormen (sieraad, onder30, zoekvraag, trend), plekken per vorm herverdeeld op Videomind (winnaar +2, zwakste -1), varianten van een uitschieter (> 5.000 weergaven)
+        let rijen = [], vorige = null, gedaan = []; try { rijen = ((await (await import('../lib/videomind.js')).stand({ project: 'kadoly' })).videos) || []; } catch (e) {}
+        try { vorige = (await kv.get('hjdk:kadoly:vormverdeling')) || null; gedaan = (await kv.get('hjdk:kadoly:uitschieters')) || []; } catch (e) {}
+        const zelfdeDag = vorige && vorige.dag === dag; // opnieuw maken op dezelfde dag verschuift niets nog een keer
+        const vd = zelfdeDag ? vorige : vormVerdeling(rijen, vorige && vorige.verdeling), us = zelfdeDag ? (vorige.uitschieter ? [vorige.uitschieter] : []) : uitschieters(rijen, gedaan);
+        plan = vormPlan(cat.items, gebruikt, { dag, verdeling: vd.verdeling, winnaar: vd.winnaar, vragen: zoektermenKadoly.vragen, uitschieters: us, trendPids: [...(trendKadoly.pids || []), ...(bewezenKadoly.producten || []).flatMap(p => p.pids || [])] }); // trend: kadoly/trend.json en bewezen door lang lopende advertenties
+        try { await kv.set('hjdk:kadoly:vormverdeling', { dag, verdeling: vd.verdeling, winnaar: vd.winnaar, zwakste: vd.zwakste, reden: vd.reden, maat: vd.maat, uitschieter: us[0] ? { id: us[0].id, haak: us[0].haak, onderwerp: us[0].onderwerp || '' } : null }, { ex: 30 * 86400 }); if (us[0] && !zelfdeDag) await kv.set('hjdk:kadoly:uitschieters', [...gedaan, us[0].id].slice(-50), { ex: 30 * 86400 }); } catch (e) {}
         for (const v of plan) for (const p of v.pids) gebruikt[p] = dag;
         await kv.set('hjdk:kadoly:videopids', gebruikt); await kv.set(kp, plan, { ex: 3 * 86400 });
       }
