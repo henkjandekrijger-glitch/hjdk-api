@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {browserPlan,cleanUrl,mergeObservation} from '../lib/sensebrowser.js';
+const p=browserPlan([{id:'kadoly',site:'https://gids.kadoly.com/?token=do-not-copy'},{id:'nieuw',site:'https://example.com'},{id:'oud',site:'https://example.org',archief:true}]);
+assert.equal(p.length,2);
+assert.equal(p[0].targets.length,3);
+assert.equal(p[0].targets[0].url,'https://gids.kadoly.com/');
+assert.equal(p[1].targets[0].url,'https://example.com/');
+assert.equal(cleanUrl('https://localhost/a'),'');
+assert.equal(cleanUrl('https://127.0.0.1/a'),'');
+assert.equal(cleanUrl('https://example.com/checkout'),'');
+const t1='2026-12-03T10:00:00Z',t2='2026-12-03T10:20:00Z',t3='2026-12-03T10:30:00Z';
+const old=mergeObservation(null,{url:'https://example.com/',device:'mobiel',tests:{layout:{status:'fout',bewijs:'overflow'}}},t1);
+let row=mergeObservation(old,{url:old.url,device:old.device,tests:{layout:{status:'niet-getest',bewijs:'timeout'}}},t2);
+assert.equal(row.tests.layout.status,'fout');assert.equal(row.tests.layout.eerste,t1);assert.equal(row.tests.layout.hercontrole,'timeout');
+row=mergeObservation(row,{url:old.url,device:old.device,tests:{layout:{status:'ok',bewijs:'no overflow'}}},t3);
+assert.equal(row.tests.layout.status,'ok');assert.equal(row.gesloten[0].ms,1800000);assert.equal(row.gesloten[0].eerste,t1);
+console.log('SenseBrowser: inventory, safe URL and durable regression checks OK');

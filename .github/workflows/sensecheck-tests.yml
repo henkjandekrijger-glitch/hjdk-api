@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - 'lib/sensecheck.js'
+      - 'lib/sensebrowser.js'
+      - 'scripts/sensebrowser-live.mjs'
+      - 'scripts/test-sensebrowser.mjs'
       - 'lib/radar.js'
       - 'lib/dashboard.js'
       - 'lib/executive.js'
@@ -16,6 +19,9 @@ on:
   pull_request:
     paths:
       - 'lib/sensecheck.js'
+      - 'lib/sensebrowser.js'
+      - 'scripts/sensebrowser-live.mjs'
+      - 'scripts/test-sensebrowser.mjs'
       - 'lib/radar.js'
       - 'lib/dashboard.js'
       - 'lib/executive.js'
@@ -35,5 +41,7 @@ jobs:
       - name: Syntax and SenseCheck regression tests
         run: |
           node --version
-          for f in lib/sensecheck.js lib/radar.js lib/dashboard.js lib/executive.js lib/rondes.js lib/executive-client.js; do node --check "$f"; done
+          for f in lib/sensebrowser.js fn/mm.js lib/sensecheck.js lib/radar.js lib/dashboard.js lib/executive.js lib/rondes.js lib/executive-client.js; do node --check "$f"; done
           node scripts/test-sensecheck.mjs
+          node --check scripts/sensebrowser-live.mjs
+          node scripts/test-sensebrowser.mjs

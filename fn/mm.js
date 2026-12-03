@@ -586,6 +586,10 @@ export default async function handler(req, res) {
       res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(V.verderHtml(d)); }
     if (op === 'adsfair') { const A = await import('../lib/adsfair.js'); return A.adsfairHandler(req, res, kv, { beschermd, q, leesJson }); } // adsfair.xyz: pagina, weekupdate en goedkeuring (27 nov 2026, lib/adsfair.js)
     if (op === 'dashboard') { // dashboard voor alle projecten (Henkjan 25 nov 2026): doel, voortgang, planning, overdracht en logboek per project; ?zet=<JSON> werkt bij, ?vorm=json|tekst, ?project=<id>
+      if (q('sensebrowser')) {
+        if (!beschermd(req) || String(req.headers.host||'').split(':')[0] !== 'hjdk-api-henq.vercel.app') return res.status(403).end();
+        const B=await import('../lib/sensebrowser.js');return B.browserRoute(req,res,kv,q('sensebrowser'),q,leesJson);
+      }
       if (q('scherm')) {
         const { schermRoute } = await import('../lib/schermtaak.js');
         return schermRoute(req, res, kv, q('scherm'), url);
