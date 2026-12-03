@@ -19,6 +19,7 @@ Dit vervangt de oude regel "week 1 en 2 hooguit 3 pins per dag" uit OVERDRACHT-K
 - 12 productpins (sieraden, wonen, cadeau), elk een ander product.
 - 6 gidspins naar gids.kadoly.com (vergelijkingen: bijzettafel, lantaarn, parelketting, tafellamp, enz.).
 - 2 seizoenspins (kerstcadeau voor haar, hem, collega; laatste besteldag).
+- Kerstgidsen sieraden en cadeaus voor haar (taak ydrbm3, OnO bw842b, live 3 dec): van 4 tot en met 20 december gaan minstens 3 van de 6 gidspins naar deze 10 pagina's, elke dag andere, bord Sieraden of Cadeau-ideeën, met de laatste besteldag in de beschrijving: /kerstcadeau-vrouw-onder-30, /moissanite-sieraden, /ketting-met-hartje, /sieraad-met-edelsteen, /kerstsieraden, /parel-oorbellen, /creolen, /oorknopjes, /haarclip-cadeau, /enkelbandje. Beeld: het eigen gidsbeeld `https://gids.kadoly.com/beeld/<slug>.jpg` of de eerste keus van de pagina. Een pagina die 410 geeft (minder dan 4 producten) of noindex heeft, sla je over.
 
 ## Elke ochtend
 
