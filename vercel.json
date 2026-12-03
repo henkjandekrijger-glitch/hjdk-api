@@ -3252,6 +3252,28 @@
       "has": [
         {
           "type": "host",
+          "value": "sealedintent\\.com"
+        }
+      ],
+      "destination": "https://myway.chat/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "sealedintent\\.com"
+        }
+      ],
+      "destination": "https://myway.chat/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
           "value": "(www\\.)?lastingchange\\.works"
         }
       ],
