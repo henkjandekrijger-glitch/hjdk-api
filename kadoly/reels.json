@@ -1448,6 +1448,104 @@
           "bord": "Cadeau-ideeën"
         }
       }
+    },
+    {
+      "id": "u261203kerst",
+      "soort": "uitleg",
+      "titel": "Komt je kerstcadeau op tijd? 3 data om te kennen, 1 om op te mikken",
+      "gids": "redactie/laatste-besteldag-kerst-2026-op-tijd-onder-de-boom",
+      "url": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/kadoly-u261203kerst-bio.mp4",
+      "url_link": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/kadoly-u261203kerst-link.mp4",
+      "url_pin": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/kadoly-u261203kerst-pin.mp4",
+      "pids": [
+        "oc_4174005873213441",
+        "oc_4174004746747905",
+        "oc_4174003740033026"
+      ],
+      "bron": "chat (uitlegvideo native, VO eleven-v3, 55 s, productscene met bezorgdag als schatting); gepland 4 dec omdat de slots van 3 dec voorbij waren; Videomind kadoly-kerst-besteldag-*; paar u261203zoek",
+      "gepost": "2026-12-04",
+      "variant": "native",
+      "paar": "u261203zoek",
+      "platforms": {
+        "tiktok": {
+          "zernio_id": "6b11ee07d1cd3fc0ef001ea2",
+          "tijdvak": "21:00",
+          "status": "gepland"
+        },
+        "instagram": {
+          "zernio_id": "6b11ee07d1cd3fc0ef001ea2",
+          "tijdvak": "20:30",
+          "status": "gepland",
+          "trial": true
+        },
+        "facebook": {
+          "zernio_id": "6b11ee07d1cd3fc0ef001ea2",
+          "tijdvak": "20:30",
+          "status": "gepland",
+          "link": "https://go.kadoly.com/o/4d5vh"
+        },
+        "youtube": {
+          "zernio_id": "6b11ee07d1cd3fc0ef001ea2",
+          "tijdvak": "18:00",
+          "status": "gepland",
+          "link": "https://go.kadoly.com/o/3xfp6"
+        },
+        "pinterest": {
+          "zernio_id": "6b11ee07d1cd3fc0ef001ea2",
+          "tijdvak": "21:30",
+          "status": "gepland",
+          "bord": "Cadeau-ideeën"
+        }
+      }
+    },
+    {
+      "id": "u261203zoek",
+      "soort": "uitleg",
+      "titel": "Kerstcadeau voor vrouwen? 3 ideeën met prijs en levertijd",
+      "gids": "kerstcadeau-voor-haar",
+      "url": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/kadoly-u261203zoek-bio.mp4",
+      "url_link": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/kadoly-u261203zoek-link.mp4",
+      "url_pin": "https://raw.githubusercontent.com/henkjandekrijger-glitch/hjdk-api/media/kadoly-u261203zoek-pin.mp4",
+      "pids": [
+        "oc_4173958863880193",
+        "oc_4173958884671489",
+        "oc_4173959376158721"
+      ],
+      "bron": "chat (zoekvraagvideo trend, VO eleven-v3, 44 s); zoekvraag 'kerstcadeau voor vrouwen' uit Demand Radar kadoly-cadeau 2026-11-26; trend TikTok NL #interieur/wooninspiratie (nagekeken 2026-12-01); prijs en levertijd (4 werkdagen) per 3 dec, geen garantie; Videomind kadoly-kerstcadeau-vrouwen-*; paar u261203kerst",
+      "gepost": "2026-12-04",
+      "variant": "trend",
+      "paar": "u261203kerst",
+      "platforms": {
+        "tiktok": {
+          "zernio_id": "6b11f00e70e38967e6147afa",
+          "tijdvak": "22:30",
+          "status": "gepland"
+        },
+        "instagram": {
+          "zernio_id": "6b11f00e70e38967e6147afa",
+          "tijdvak": "22:30",
+          "status": "gepland",
+          "trial": true
+        },
+        "facebook": {
+          "zernio_id": "6b11f00e70e38967e6147afa",
+          "tijdvak": "12:30",
+          "status": "gepland",
+          "link": "https://go.kadoly.com/o/j9v6h"
+        },
+        "youtube": {
+          "zernio_id": "6b11f00e70e38967e6147afa",
+          "tijdvak": "12:00",
+          "status": "gepland",
+          "link": "https://go.kadoly.com/o/7k6xf"
+        },
+        "pinterest": {
+          "zernio_id": "6b11f00e70e38967e6147afa",
+          "tijdvak": "23:00",
+          "status": "gepland",
+          "bord": "Cadeau-ideeën"
+        }
+      }
     }
   ],
   "lerend": {
