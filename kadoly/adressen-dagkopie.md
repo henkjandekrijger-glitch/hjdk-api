@@ -2,21 +2,23 @@
 
 Henkjan, 28 nov 2026: "adressen campagne die start iedere dag opnieuw vers met geleerde en 8 ads met verbeterde creatives tot we op max 5 cent per adres zitten . Zet in dboard."
 
-De geplande taak "Kadoly adressen dagkopie" voert dit elke dag om 07:17 Nederlandse tijd uit (voor het dagvenster van 08:00). Verander de werkwijze hier, niet in de geplande taak. Chatnaam op het dashboard: `kadoly-adressen`.
+De dagronde `kadoly-adressen` (lib/rondes.js) voert dit elke dag om 07:17 Nederlandse tijd uit (voor het dagvenster van 08:00). Verander de werkwijze hier, niet in de geplande taak. Chatnaam op het dashboard: `kadoly-adressen`.
 
-## Stop oude serie en creatieve opdracht voor maandag 30 november 2026
+## Opdracht van 2 december 2026 (gaat voor alles hieronder dat ermee botst)
 
-Henkjan heeft de bestaande betaalde Kadoly-serie stopgezet. Pauzeer bij het begin van de bestaande ronde eerst alle oude Kadoly-advertentiecampagnes. Controleer de netwerkstatus per campagne, ook bij nul spend. Oude advertenties, kopieën en geplande herstarts blijven uit. De regel verderop om een voorganger te laten lopen tot de opvolger is goedgekeurd is voor deze overgang vervallen. Voor maandag maken we een nieuwe serie met eigen beelden, teksten en afzonderlijke variant-ID’s. Publiceer pas na de inhoudscheck en de controle dat de juiste bestemming werkt. Gebruik de bestaande rechten, kanalen en bestedingsgrenzen. Geen nieuwe Pinterest Ads.
+Henkjan, 2 dec 2026: "Zorg dat prop ads campagne lerend gaat draaien iedere dag weer met als doel max 0.05 per adres . En bevestigen hooeft niet mailmind moet zorgen dat ze vet veel adressen op haalt en dat ze belooft iets cools te sturen zodat ze in mail kijken ." en "Mailmind moet alles doen mbt de adressen ."
 
-De uitkomst voor 31 december is minstens 1.000 unieke, actieve mensen die zelf aangeven Kadoly-mail te willen ontvangen. Eén duidelijke aanmeldactie volstaat. Toon vooraf concreet welke mail er komt en hoe vaak. Leg de gekozen belofte, versie, tijdstip en bron vast. Ontdubbel, verwerk afmeldingen, sluit tests uit en houd losse winactiedeelnemers of spaarleden zonder mailkeuze apart. Een extra bevestigingsklik is geen campagnedoel. De bestaande teller van 6 actieve mailadressen is de laatste gecontroleerde lijststand. Houd nieuwe expliciete inschrijvingen, daadwerkelijk actieve abonnees en afmeldingen apart zolang de technische route afwijkt. Herlabel oude adressen niet. Bewaar alleen aantallen in de rapportage.
+- Deze werkwijze is de vaste dagronde `kadoly-adressen` in lib/rondes.js (02:17 Curaçao = 07:17 NL, vóór het dagvenster). Geen losse geplande taak meer.
+- Aanmelden gaat zonder bevestigingsstap (sinds 1 dec). Mailmind (lib/mailmind-adressen.js) doet alles met de adressen: de pagina belooft een cadeautip in de mail (zegels: uitleg `mail`, winactie: zeker `c`), de welkomstmail levert die tip altijd, en Mailmind kiest en leert het onderwerp (klik telt). Stand: https://hjdk-api-henq.vercel.app/api/post?op=mailmind&adressen=kadoly
+- De stop van 30 november (oude serie, tafellamp-weekbrief) is hiermee vervangen voor lijn Z. Lijn W (winactie) blijft uit tot lijn Z twee dagen op rij $0,05 per adres haalt; dan W opnieuw vanaf A2 12201178 op stap $0,35.
 
-Operationele output: controleer stopstatus, bronbehoud, aanmeldknop, lijstinschrijving en afmeldroute. Creatieve output: maak één echte voorbeeldeditie en twee nieuwe koppen met dezelfde mailbelofte. Voorbeeld van de editie: twee getoonde tafellampen voor een etentje zonder stopcontact, met echte foto's en gecontroleerde verschillen. Kop A ‘Welke lamp past op jouw tafel?’; kop B ‘Vanavond eten zonder stopcontact?’ Dezelfde afbeelding, voorbeeldeditie, landingspagina en knop ‘Mail me het volgende cadeau-idee’. Zegels zijn pas onderdeel van de publieke belofte zodra Henkjan de uitrol op dinsdag 1 december heeft afgerond en toekenning en inwisseling zijn gecontroleerd.
+Wat we weten (28 nov tot 2 dec, PropellerAds `conversions` en eigen telling):
+- Zegel B 12199133 (CPA-doel $0,15) is de goedkoopste lijn: 30 nov $0,82 voor 5 adressen ($0,16), 1 dec $0,36 voor 3 ($0,12). Zegel C 12201180 op $0,05 krijgt bijna geen verkeer (win rate 4,8%, 1 dec 784 vertoningen): een lager CPA-doel alleen is geen route naar $0,05.
+- Bijna alle adressen komen van twee plekken: 9357307 (zegel 7 van 94 bezoeken, winactie 9 van 227) en 11808959 (zegel 6 van 38, winactie 8 van 42). Ruim 900 andere plekken gaven samen bijna niets.
+- Op de zegelpagina wint kop d "Pak je 3 gratis spaarzegels" (4,4%) en knop b "Pak mijn 3 zegels" (4,1%); stap "eerst knop, dan veld" (2,4%) en de korte uitleg blijven.
+- Rekensom naar $0,05: bij $0,007 per klik is $0,05 per adres 14% aanmelding per bezoek. Dat haalt alleen een plek als 11808959 (15,8%). De route is dus: geld naar de bewezen plekken, de rest eruit, en de pagina beter (de Mailmind-belofte is de nieuwe proef).
 
-Kies vóór de proef één factor (kop). Vergelijk nieuwe toegeschreven opt-ins per 100 externe landingen en werkelijke mediakosten per nieuwe opt-in. Meet daarna binnen 7 dagen hoeveel ontvangers op een inhoudelijke link klikken of antwoorden, en hoeveel zich afmelden. Noteer teller, noemer, leeftijd en kosten per variant. Een hoger opt-inpercentage met meer afmeldingen of minder inhoudelijke reacties is tegenbewijs voor de belofte. Geen bodverhoging bij ontbrekende toerekening. De bestaande grens per adres en het bestaande SHOP-LUS-budget blijven gelden. Gebruik nieuwe aanmeldingen met expliciete mailkeuze als primaire uitkomst in de bestaande ronde. De oudere instructie ‘6 beste + 2 nieuw’ is voor deze nieuwe serie geen toestemming om oude advertenties opnieuw te activeren.
-
-## Definitieve advertentieteksten voor 30 november
-
-Beide advertenties tonen dezelfde donkerbruine Tavellio (oc_4173959218839553) en beloven dezelfde editie. Gebruik de bestaande Kadoly-productfoto. Titel A: **Een tafellamp cadeau?** Titel B: **Wie zit er in het donker?** Omschrijving voor beide: **Ontdek een lichtje voor de eettafel.** Beeld: https://keuzehulp.best/api/shop/img?p=oc_4173959218839553&t=ig . Bestemming A: https://gids.kadoly.com/nieuws?editie=tafellamp&variant=a . Bestemming B: https://gids.kadoly.com/nieuws?editie=tafellamp&variant=b . Het verschil in de URL dient alleen voor de telling. De pagina en eerste e-mail bevatten dezelfde redactionele tip. Bezoekers kunnen met hun gewone e-mailadres of met Google kiezen voor de weekbrief. Beide keuzes op deze editie werken zonder bevestigingsmail. De mailkeuze met een getypt adres geldt alleen voor de nieuwsbrief. Tel nieuwe inschrijvingen van beide routes per variant. In de gidsstand staan onder _home de pagina-events cadeauland-a/b en de nieuwe lijstactiveringen cadeaulid-a/b. Rapporteer werkelijke mediakosten uit het netwerk. Testlinks met utm_source=codex_check blijven buiten de variantlandingen. Vóór uitlevering blijft de stop van de vorige campagnes vereist.
+Lijn Z+ (goede plekken, vanaf 3 dec): elke dag naast de Z-kopie een kopie met een witte lijst van alleen de plekken die in de eigen telling (winstand `zegelProef.gezien.plek` en `proef.gezien.plek`, veld mail) minstens 1 adres gaven, met `set_campaign_zones` (witte lijst), CPA-doel $0,15, dagbudget $5. Een plek gaat van de witte lijst af zodra hij $0,15 kostte zonder adres. Een plek uit de gewone Z-kopie die een adres geeft, gaat de volgende dag erbij.
 
 ## Lijnen
 
@@ -26,9 +28,10 @@ Een lijn is een soort adrescampagne op PropellerAds (NL, iPhone, In-Page). Elke 
 |---|---|---|---|
 | W, winactie Bureau set | winactiepagina | `[In-Page] KADOLYWIN PAKKET Bureau set winactie` | A2 12201178, CPA-doel $0,75, 08-23 NL; ook 12195955 (SHOP-LUS ... winactie C, $0,10) hoort hierbij |
 | T, winactie tafelhaard | winactiepagina met tafelhaard | `[In-Page] SHOP-LUS WONEN Tafelhaard Zand winactie` | 12190717, CPA $0,01 sinds 26 nov |
-| Z, spaarzegels | zegelpagina | `[In-Page] KADOLYWIN ZEGEL` | B 12199133 ($0,15) en C 12201180 ($0,05) |
+| Z, spaarzegels | zegelpagina | `[In-Page] KADOLYWIN ZEGEL` | B 12199133 ($0,15) loopt; C 12201180 ($0,05) zonder volume: stoppen zodra de eerste Z-dagkopie loopt |
+| Z+, goede plekken | zegelpagina | `[In-Page] KADOLYWIN ZEGEL PLUS goede plekken` | nieuw vanaf 3 dec, witte lijst |
 
-Dagbudget per kopie: W $10, T $5, Z $5. Samen nooit meer dan het testbudget SHOP-LUS ($20 per dag per saldo, tool `budget_stand`). Harde grenzen uit CLAUDE.md gelden altijd.
+Dagbudget per kopie: Z $5, Z+ $5 (W $10 en T $5 alleen als ze weer aan mogen, zie boven). Samen nooit meer dan het testbudget SHOP-LUS ($20 per dag per saldo, tool `budget_stand`). Harde grenzen uit CLAUDE.md gelden altijd.
 
 ## Bodtrap
 
@@ -75,6 +78,8 @@ Les van 25 tot 28 november: $11,84 voor 20 adressen ($0,59 per adres). Alle 20 a
 9. Zet de 8 advertenties van elke kopie (6 oud, 2 nieuw) op een voorstel voor Henkjan: `/api/mm?op=voorstel&j=<JSON>` geeft `/voorstel?id=<id>`. Henkjan vroeg op 28 nov zelf om elke dag 8 ads met verbeterde creatives, dus de 2 nieuwe gaan meteen mee; zegt hij "eerst zien", dan wacht de kopie voortaan op zijn ja op het voorstel.
 
 ## Melden
+
+- Elke dag ook de Mailmind-stand lezen (`/api/post?op=mailmind&adressen=kadoly`) en in het werklog zetten: aanmeldingen per bron, geopend, klik en welk onderwerp wint.
 
 - Dashboard, stand van chat `kadoly-adressen`: per lijn gisteren kosten, adressen, kosten per adres, het nieuwe CPA-doel, en de afstand tot $0,05. `wacht: []` tenzij er iets op Henkjans ja wacht. `toon`: de voorstellink van stap 9.
 - Output per kopie: `zet={"project":"kadoly","output":{"wat":"...","intentie":"kosten per adres naar $0,05","metriek":"kosten","richting":"omlaag","drempel":0.05,"verwacht":"...","oordeel":"<morgen>","link":"https://hjdk-api-henq.vercel.app/api/shop?op=winstand"}}`.
