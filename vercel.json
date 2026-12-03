@@ -2109,6 +2109,16 @@
       "destination": "/api/gids?op=kies"
     },
     {
+      "source": "/op-tijd-voor-kerst",
+      "has": [
+        {
+          "type": "host",
+          "value": "gids\\.kadoly\\.com"
+        }
+      ],
+      "destination": "/api/gids?optijd=1"
+    },
+    {
       "source": "/categorie/:c([a-z0-9-]+)",
       "has": [
         {
