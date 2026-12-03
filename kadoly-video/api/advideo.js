@@ -6,10 +6,16 @@
 import ffmpeg from 'ffmpeg-static';
 import { put } from '@vercel/blob';
 import { maakVideo } from '../lib/render.js';
+import { leesPost } from '../lib/verzoek.js';
 
 const foto = id => 'https://keuzehulp.best/api/shop?op=img&t=ig&p=' + id;
 
-export default async function handler(req, res) {
+export function maakHandler(overrides = {}) {
+ const deps = { ffmpeg, upload: put, maakVideo, ...overrides };
+ return async function handler(req, res) {
+  try {
+  if (!['GET', 'POST'].includes(req.method || 'GET')) return res.status(405).json({ ok: false, fout: 'Gebruik GET of POST' });
+  const body = req.method === 'POST' ? leesPost(req) : null;
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0];
   if (/^kadoly-video(-henq)?\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
   const url = new URL(req.url, 'https://x');
@@ -20,8 +26,11 @@ export default async function handler(req, res) {
   while (regels.length < pids.length) regels.push(regels[regels.length - 1]);
   const t0 = Date.now();
   try {
-    const buf = await maakVideo({ fotos: pids.map(foto), regels: regels.slice(0, pids.length) }, ffmpeg);
-    const b = await put('kadoly/ad/' + id + '.mp4', buf, { access: 'public', contentType: 'video/mp4', addRandomSuffix: false, allowOverwrite: true });
-    return res.status(200).json({ ok: true, id, url: b.url, bytes: buf.length, seconden: Math.round((Date.now() - t0) / 1000) });
-  } catch (e) { return res.status(500).json({ ok: false, id, fout: String(e.message || e).slice(0, 500) }); }
+    const { buffer: buf, audio } = await deps.maakVideo({ fotos: pids.map(foto), regels: regels.slice(0, pids.length), audio: body?.audio }, deps.ffmpeg);
+    const b = await deps.upload('kadoly/ad/' + id + '.mp4', buf, { access: 'public', contentType: 'video/mp4', addRandomSuffix: false, allowOverwrite: false });
+    return res.status(200).json({ ok: true, id, url: b.url, bytes: buf.length, audio, seconden: Math.round((Date.now() - t0) / 1000) });
+  } catch (e) { return res.status(422).json({ ok: false, id, fout: String(e.message || e).slice(0, 500) }); }
+  } catch (e) { return res.status(e.status || 422).json({ ok: false, fout: String(e.message || e).slice(0, 400) }); }
+ };
 }
+export default maakHandler();
