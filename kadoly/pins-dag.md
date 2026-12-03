@@ -29,6 +29,19 @@ Bewaar post-ID, SKU, controlemoment, bron en uitkomst bij de bestaande plaatsing
 
 Voor gidsen blijft de controle op eigen URL200, canonical en indexeerbaarheid gelden. Exact productformulier is uitsluitend voor productpins. Daarna blijven voorraad, marge, materiaal, levertijd en beeldcontrole nodig; serverbewijs is geen mobiele zichtbaarheid of werkende betaling. Geen echte trackinglink openen, geen mandje of aankoop nabootsen. Aantallen, ritme, campagnes en bestaande20slots ongewijzigd.
 
+## Briefing aansluiten op bestaand werk (groei-account, 3 december middag)
+
+Lees eerst de actuele centrale afspraken via `https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=leerprompt`. De centrale bron bevat Content compounding en Never work twice; onderstaande stap voegt uitsluitend de ontbrekende Kadoly-uitvoering toe, geen tweede beleid of extra ronde.
+
+Vóór nieuwe content in stap4/5: zoek dezelfde vraag, landingspagina en familie in de bestaande pinactie, social-log, Clickmind en gids/redactie-overdracht. Zelfde onderwerp al in productie: sluit aan bij die eigenaar en gebruik zijn bronversie. Actueel afgerond werk hergebruiken; alleen aantoonbaar ontbrekende delta maken. De20slots blijven samen20, een variant is geen extra publicatie boven de goedgekeurde planning.
+
+- Lees de bestaande Clickmind-briefing `https://hjdk-api-henq.vercel.app/api/mm?op=briefing&medium=pinterest&project=kadoly&doel=koop&vorm=json`, met `familie=<bestaande familie-id>` zodra bekend. Gebruik de eigen bron- en meetvensters; voorlopige kliklessen zijn geen verkoopbewijs. Kies maximaal3relevante lessen, niet opnieuw volledige research doen.
+- Hergebruik actuele SEO- én LLM-dekking uit ZICHT/DemandRadar en de bestaande gidsbron. De gidsronde heeft deze al opgehaald: lees de bron/verwijzing voordat je opnieuw meet of koopt. `https://hjdk-api-henq.vercel.app/api/gids?op=groei&f=json` geeft Google-vensters en AI-dekking apart. Een algemene zoekvraag of oude maandvolume is geen gemeten AI-gat. Ontbrekend of402betekent onbekend; bestaande gidsuitvoerder volgt herstel binnen zijn rechten, geen nieuwe betaalde scan.
+- Bewaar bij de oorspronkelijke dagactie, in bestaande situatie/les en de gekoppelde Clickmind-stukken: letterlijke vraag, NL/markt, bron-URL en datum, concreet SEO-gat, LLM-antwoordgat of gemotiveerde niet-toepasbaarheid, eerdere les plus tegenbewijs, gekozen verbetering en bronversie. Verwijs met dezelfde familie-id naar gids/artikel; elke pin houdt zijn eigen post-ID, variant en bestemming. Gebruik het bestaande paspoortveld `familie`; maak geen parallel register en herschrijf oudere registraties niet alsof die bronnen toen bekend waren.
+- Registreer vooraf de bestaande dag-/weekraming en meetvensters. Na plaatsing: eigen platform-ID, werkelijke bestemming waar zichtbaar, bronlanding en koop apart; 24u/72u/D7alleen op gelijke leeftijd. Rapporteer per familie wat werkelijk verbeterde, wat onbekend bleef, en wat de volgende bestaande ronde anders doet. Een aangereikte bron is geen bewezen toepassing en een instructie is geen geleverde pin.
+
+Nulmeting bij deze verduidelijking: Clickmind3dec17:45UTC94stukken/91families, voorlopige basis21kliks uit61stukken; dit is een importset, geen totaal van alle platformkliks of aankopen. Vraagopening10stukken/4kliks is een te toetsen aanwijzing, geen winnaar. Google17–23nov7vertoningen tegenover24–30nov3, beide zonder klik. Actuele AI-panelmeting3dec ontbreekt door402; dus geen bewezen nieuw AI-gat. Volgende bestaande pinronde rapporteert één echte bronfamilie met bovenstaande velden en een controleerbare verbetering bij de bestaande dagactie; deze middag maakt geen nieuwe pins.
+
 ## Elke ochtend
 
 1. Lees de 3 lessen: `/api/mm/dashboard?vorm=onolessen&project=kadoly&onderwerp=pinterest%20pins`.

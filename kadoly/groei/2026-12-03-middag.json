@@ -1,0 +1,129 @@
+{
+  "datum": "2026-12-03",
+  "ronde": "middag",
+  "ref": "plan:2026-12-03:pin-compounding",
+  "gemeten": "2026-12-03T17:45:55Z",
+  "verwachting": {
+    "dag": 0,
+    "week": 0,
+    "hoog": null,
+    "eenheid": "extra bevestigde organische aankopen",
+    "meetmoment": "2026-12-10T17:43:00Z",
+    "technisch": "1bestaande opdrachtverduidelijking, geen extra productie"
+  },
+  "hergebruik": {
+    "ochtend": "980def1,12passend+1afwijkend",
+    "specialist": "16:01UTC7gepubliceerd13gepland; niet herhaald",
+    "nieuweDelta": {
+      "positief": {
+        "gevraagdSku": "oc_4174003419430913",
+        "status": "passend",
+        "eindpad": "/product/lantern-modern-black-metal-frame-for-candles-mica-decorations",
+        "exactCheckoutFormulier": true,
+        "beperking": "Alleen exacte SKU-route en formulier in server-HTML. Geen bewijs van voorraad, zichtbaarheid, werkende betaling of echte Pinterest-bestemming."
+      },
+      "negatief": {
+        "gevraagdSku": "oc_4251973869322241",
+        "status": "afwijkend",
+        "eindpad": "/shop/sieraden",
+        "exactCheckoutFormulier": false,
+        "beperking": "Alleen exacte SKU-route en formulier in server-HTML. Geen bewijs van voorraad, zichtbaarheid, werkende betaling of echte Pinterest-bestemming."
+      }
+    }
+  },
+  "browser": {
+    "bron": "https://www.pinterest.com/pin/271060471319925453/",
+    "domein": "kadoly.com",
+    "visitButtonHref": null,
+    "parentLink": null,
+    "volledigeBestemming": null,
+    "uitgaandGeklikt": false,
+    "lokaleTool": "Unknown tool",
+    "cloud": "Openbare pin leesbaar; geen login gebruikt."
+  },
+  "kanalenCumulatief": {
+    "facebook": {
+      "kliks": 54,
+      "echt": 22,
+      "actie": 2,
+      "mandje": 3
+    },
+    "pinterest": {
+      "kliks": 3
+    },
+    "youtube": {
+      "kliks": 11
+    },
+    "gids": {
+      "kliks": 6581,
+      "echt": 222,
+      "actie": 2,
+      "mandje": 2
+    }
+  },
+  "gidsBrondekking": {
+    "campagne": "g-gids",
+    "algemeen": {
+      "kliks": 589,
+      "echt": 176
+    },
+    "kanaal": {
+      "kliks": 6581,
+      "echt": 222,
+      "actie": 2,
+      "mandje": 2
+    },
+    "status": "gelezen",
+    "aandeelAlgemeenEcht": 0.7927927927927928,
+    "uitleg": "Algemene gidsbron heeft geen concrete gidsnaam. Cumulatieve events, geen unieke bezoekers of bewezen organische aankopen. Reads zijn niet atomair; onbekende of inconsistente dekking geeft geen aandeel. Historie en totalen blijven intact."
+  },
+  "briefing": {
+    "bron": "https://hjdk-api-henq.vercel.app/api/mm?op=briefing&medium=pinterest&project=kadoly&doel=koop&vorm=json",
+    "stukken": 94,
+    "families": 91,
+    "basis": {
+      "wat": "kliks",
+      "uit": 21,
+      "stukken": 61
+    },
+    "voorlopig": true
+  },
+  "gsc": {
+    "voor": [
+      7,
+      0
+    ],
+    "na": [
+      3,
+      0
+    ],
+    "vensters": [
+      "17–23nov",
+      "24–30nov"
+    ],
+    "eenheden": [
+      "vertoningen",
+      "klikken"
+    ]
+  },
+  "ai": {
+    "status": "onbekend",
+    "fout": "402",
+    "nieuweScan": false
+  },
+  "koop": {
+    "bestellingen": 1,
+    "googleAdsEUR": 75.6,
+    "nieuwOrganischBevestigd": 0,
+    "werkelijkOrganisch": null
+  },
+  "TVPinD7": "2026-12-03T18:45:58.163Z,nog nietvolledig",
+  "kostenExtraDienstenEUR": 0,
+  "beperkingen": [
+    "naleving nieuwe instructie onbekend",
+    "volledige pin-URL onbekend",
+    "koopmeting onvolledig",
+    "mobiele UX en pushmelding onbevestigd",
+    "tijd/tokens/bouwkosten onbekend"
+  ]
+}
