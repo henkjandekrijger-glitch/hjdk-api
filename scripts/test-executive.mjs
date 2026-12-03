@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Script } from 'node:vm';
-import { executiveData, coachActie, leesCoach, vraagSleutel, COACH_KEY } from '../lib/executive.js';
+import { executiveData, coachActie, coachResultaat, leesCoach, vraagSleutel, COACH_KEY } from '../lib/executive.js';
 import { executiveHtml } from '../lib/executive-ui.js';
 import { EXECUTIVE_SCRIPT } from '../lib/executive-client.js';
 import { zetTaken, leesTaken, stilSweep } from '../lib/taken.js';
@@ -64,7 +64,9 @@ test('expliciete focus en herhaald uitstel geven bespreekbaar gedragspatroon',as
 });
 test('afgeronde uitvoerdertaak brengt het echte antwoord terug in hetzelfde gesprek',async()=>{
  const kv=memory(),r=await coachActie(kv,{actie:'bericht',tekst:'Onderzoek de marge van dit boek',project:'kdp'},'Henkjan',nu,{henkjan:true});assert.ok(r.ok&&r.taak);
- assert.ok((await zetTaken(kv,{taakzet:{id:r.taak,klaar:true,resultaat:'De gecontroleerde marge staat op de bronpagina.',link:'https://hnkjn.me/kdp'}},'chatgpt',nu+1000)).ok);
+ // Lease completion and stale writers are verified against real Redis in taaklease.test.mjs.
+ const taak=(await leesTaken(kv,nu+1000)).taken.find(x=>x.id===r.taak);
+ await coachResultaat(kv,{...taak,status:'klaar',klaarT:new Date(nu+1000).toISOString(),resultaat:'De gecontroleerde marge staat op de bronpagina.',link:'https://hnkjn.me/kdp'},nu+1000);
  const p=await leesCoach(kv);assert.ok(p.berichten.some(x=>x.taak===r.taak&&x.klaar&&x.tekst.includes('gecontroleerde marge')));assert.ok(!p.berichten[1].klaar);
 });
 test('veranderd of afgehandeld besluit wordt opnieuw opgehaald',async()=>{

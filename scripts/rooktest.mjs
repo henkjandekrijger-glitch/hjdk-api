@@ -1,5 +1,7 @@
 // Continuïteit: stille uitvoering, echte taakclaims, mislukte pogingen en beide gesloten halfuren.
 { const { spawnSync } = await import('node:child_process'); const r=spawnSync(process.execPath,['--test',new URL('./test-continuiteit.mjs',import.meta.url).pathname],{encoding:'utf8'});process.stdout.write(r.stdout||'');if(r.status!==0){console.error(r.stderr||'Continuïteitscontrole mislukt');process.exit(1);} }
+// Accountstatus en terugval blijven eerlijk en leesbaar in de bestaande interface.
+{ const { spawnSync } = await import('node:child_process'); const r=spawnSync(process.execPath,['--test',new URL('./test-capaciteit-failover.mjs',import.meta.url).pathname],{encoding:'utf8'});process.stdout.write(r.stdout||'');if(r.status!==0){console.error(r.stderr||'Accountstatuscontrole mislukt');process.exit(1);} }
 // Doelo: echte planning, onbekenden, leerretentie en persoonlijke keuzes.
 { const { spawnSync } = await import('node:child_process'); const r=spawnSync(process.execPath,['--test',new URL('./test-doelo.mjs',import.meta.url).pathname,new URL('./test-opdrachtplan.mjs',import.meta.url).pathname,new URL('./test-output-regie.mjs',import.meta.url).pathname,new URL('./test-projectregie.mjs',import.meta.url).pathname,new URL('./test-outcome-regie.mjs',import.meta.url).pathname],{encoding:'utf8'});process.stdout.write(r.stdout||'');if(r.status!==0){console.error(r.stderr||'Doelo-controle mislukt');process.exit(1);} }
 // Bestaande Vercel-login, automatische browsersessie en bescherming van persoonlijke POST-acties.

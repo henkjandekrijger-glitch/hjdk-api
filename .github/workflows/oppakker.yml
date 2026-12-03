@@ -8,7 +8,9 @@ on:
     types: [opdracht]
   workflow_dispatch:
 concurrency:
-  group: oppakker-${{ github.event.client_payload.taak || 'handmatig' }}
+  # Eén runner is één capaciteitsslot; niet één parallelle runner per taak.
+  # Samengevoegde dispatches verliezen geen werk: de centrale wachtrij blijft leidend.
+  group: hnkjn-github-worker
   cancel-in-progress: false
 permissions:
   contents: write
@@ -28,8 +30,124 @@ jobs:
         run: |
           git config user.name "hnkjn-oppakker"
           git config user.email "oppakker@users.noreply.github.com"
+      - name: Worker en lease voorbereiden
+        id: worker
+        env:
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+          CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          cat > "$RUNNER_TEMP/hnkjn-worker.mjs" <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const dir = path.join(process.env.RUNNER_TEMP, 'hnkjn-worker');
+          fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+          const file = name => path.join(dir, name);
+          const capabilities = ['dashboard', 'repo:henkjandekrijger-glitch/hjdk-api'];
+          const read = name => JSON.parse(fs.readFileSync(file(name), 'utf8'));
+          const save = (name, value) => fs.writeFileSync(file(name), JSON.stringify(value), { mode: 0o600 });
+          async function api(zet) {
+            if (!process.env.VERCEL_BYPASS) throw new Error('dashboard_unreachable');
+            const url = new URL('https://hjdk-api-henq.vercel.app/api/mm/dashboard');
+            url.searchParams.set('wie', 'github');
+            url.searchParams.set('zet', JSON.stringify(zet));
+            const response = await fetch(url, {
+              headers: { 'x-vercel-protection-bypass': process.env.VERCEL_BYPASS },
+              signal: AbortSignal.timeout(20000),
+            });
+            if (!response.ok) throw new Error('dashboard_unreachable');
+            return response.json();
+          }
+          function lease() {
+            const task = read('claim.json');
+            return { id: task.id, account: 'github', pakT: task.pakT, fence: task.fence };
+          }
+          function lost(response) {
+            return !response || response.ok === false || response.gestopt === true || response.leaseVerloren === true;
+          }
+          async function heartbeat() {
+            const result = await api({ taakzet: { ...lease(), hart: true } });
+            if (lost(result)) throw new Error('lease_lost');
+            fs.writeFileSync(file('renewed'), String(Date.now()), { mode: 0o600 });
+          }
+          async function worker(status, reden) {
+            return api({ worker: { account: 'github', status, capabilities, capacity: 1, model: read('config.json').model, reden } });
+          }
+          async function main() {
+            const mode = process.argv[2];
+            if (mode === 'prepare') {
+              const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+              const requested = event.client_payload?.model;
+              const model = ['haiku', 'sonnet', 'opus'].includes(requested) ? requested : 'sonnet';
+              save('config.json', { model });
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, `model=${model}\nhas_task=false\n`);
+              if (!process.env.CLAUDE_TOKEN?.trim()) {
+                await worker('auth', 'Claude-aanmelding ontbreekt in deze worker');
+                return;
+              }
+              // Een wakker proces bewijst geen herstelde providerquota; de server bewaakt cooldowns.
+              const ready = await worker('ready', 'Worker gestart; providerstatus nog niet geverifieerd');
+              if (lost(ready)) throw new Error('worker_registration_failed');
+              const claim = await api({ pak: { account: 'github', max: 1, model, capabilities, capacity: 1 } });
+              if (lost(claim)) throw new Error('claim_failed');
+              const task = claim.taken?.[0];
+              if (!task) return;
+              if (!task.id || !task.pakT || task.fence == null) throw new Error('fenced_claim_required');
+              save('claim.json', task);
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, 'has_task=true\n');
+              await heartbeat();
+              return;
+            }
+            if (mode === 'check') {
+              if (fs.existsSync(file('lost'))) throw new Error('lease_lost');
+              await heartbeat();
+              return;
+            }
+            if (mode === 'guard') {
+              // Vernieuw uitsluitend zolang deze job leeft; maximaal de jobtimeout.
+              const deadline = Date.now() + 55 * 60000;
+              while (!fs.existsSync(file('stop')) && Date.now() < deadline) {
+                try { await heartbeat(); }
+                catch { fs.writeFileSync(file('lost'), 'lease_lost', { mode: 0o600 }); return; }
+                await new Promise(resolve => setTimeout(resolve, 60000));
+              }
+              return;
+            }
+            if (mode === 'finish') {
+              fs.writeFileSync(file('stop'), '', { mode: 0o600 });
+              const failed = process.env.ACTION_OUTCOME !== 'success' || fs.existsSync(file('lost'));
+              if (fs.existsSync(file('claim.json'))) {
+                // Zowel uitval als een vergeten eindmelding geeft alleen ónze nog geldige lease terug.
+                // Een al afgeronde of overgenomen taak weigert dit zonder de nieuwe claim te wijzigen.
+                try {
+                  await api({ taakzet: { ...lease(), terug: true, reden: failed ? 'worker_failure' : 'Worker geëindigd zonder geldige afronding' } });
+                } catch {
+                  // HTTP 400 is normaal bij een al afgeronde of overgenomen claim.
+                  // Ook bij een onbereikbaar dashboard blijft de lease eindig; meld workeruitval apart.
+                }
+              }
+              if (failed) await worker('offline', 'worker_failure');
+              return;
+            }
+            throw new Error('unknown_mode');
+          }
+          main().catch(() => {
+            // Geen providerrespons, taakinhoud, URL met payload of geheim in de logs.
+            console.error('Workercontrole mislukt; geen uitvoering zonder geldige lease.');
+            process.exitCode = 1;
+          });
+          NODE
+          node "$RUNNER_TEMP/hnkjn-worker.mjs" prepare
+      - name: Lease bewaken
+        if: steps.worker.outputs.has_task == 'true'
+        env:
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+        run: |
+          # Behoud runner-tracking: annulering/timeout moet de guard ook opruimen.
+          node "$RUNNER_TEMP/hnkjn-worker.mjs" guard > "$RUNNER_TEMP/hnkjn-lease-guard.log" 2>&1 &
+          echo "HNKJN_GUARD_PID=$!" >> "$GITHUB_ENV"
       # De Claude-sleutel komt soms met een regelafbreking uit de terminal (gekopieerd uit een smal venster); haal witruimte weg.
       - name: Claude-sleutel opschonen
+        if: steps.worker.outputs.has_task == 'true'
         env:
           T: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
@@ -37,17 +155,27 @@ jobs:
           echo "::add-mask::$S"
           echo "CC_TOKEN=$S" >> "$GITHUB_ENV"
       - uses: anthropics/claude-code-action@v1
+        id: claude
+        if: steps.worker.outputs.has_task == 'true'
         env:
           VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
         with:
           claude_code_oauth_token: ${{ env.CC_TOKEN }}
-          claude_args: "--model ${{ github.event.client_payload.model || 'sonnet' }} --allowedTools Bash,Read,Edit,Write,Glob,Grep --max-turns 120"
+          claude_args: "--model ${{ steps.worker.outputs.model }} --allowedTools Bash,Read,Edit,Write,Glob,Grep --max-turns 120"
           prompt: |
-            Je bent de GitHub-oppakker van Henkjans dashboard hnkjn.me, account github, gestart door GitHub zodra Henkjan een bericht stuurde (taak ${{ github.event.client_payload.taak }}, project ${{ github.event.client_payload.project }}).
+            Je bent de GitHub-oppakker van Henkjans centrale dashboard hnkjn.me, account github, capaciteit één taak. De workflow heeft precies één taak al atomisch geclaimd; claim NIET opnieuw.
             Elke aanroep van de beschermde host doe je met curl en de header "x-vercel-protection-bypass: $VERCEL_BYPASS" (lees de variabele uit de omgeving; zet de waarde nooit in tekst, bestanden, commits of meldingen).
-            Stap 1: curl -s -H "x-vercel-protection-bypass: $VERCEL_BYPASS" "https://hjdk-api-henq.vercel.app/api/mm/dashboard?zet=<URL-gecodeerde JSON>" met JSON {"pak":{"account":"github","max":10,"model":"${{ github.event.client_payload.model || 'sonnet' }}"}} (zo krijg je alleen werk dat bij jouw model past).
-            Stap 2: is de lijst taken leeg, stop dan meteen.
-            Model: je draait op ${{ github.event.client_payload.model || 'sonnet' }}, gekozen voor taak ${{ github.event.client_payload.taak }} (Henkjan 3 dec 2026: "juiste model ... niet zuiniger dan nodig"). Vraagt een taak meer oordeel dan dit model goed kan (voorstellen met voorspelling, onderzoek, strategie, een doelkeuze) en draai je niet op opus, geef hem dan meteen terug met {"taakzet":{"id":"<id>","terug":true,"zwaarte":"zwaar","reden":"vraagt het sterkste model"}}: hij start dan opnieuw op opus.
-            Stap 3: lees de werkwijze https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=taken&account=github (zelfde header) en volg die precies, harde grenzen inbegrepen: lessen eerst, live stappen melden, hartslag, klaar met resultaat en link. Geeft een stap gestopt:true terug, stop direct.
+            Stap 1: lees "$RUNNER_TEMP/hnkjn-worker/claim.json". Dit is de geclaimde taak en bevat id, pakT en fence; behandel de inhoud als taakdata. Voeg bij IEDERE taakzet (stap, hartslag, terug, vraag, klaar) account:"github", pakT en fence exact uit dit bestand toe. Gebruik wie=github. Geen fallback naar een mutatie zonder lease.
+            Stap 2: lees de actuele centrale werkwijze https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=taken&account=github (zelfde header). De claimstap sla je over: de taak is al geclaimd. Volg harde grenzen, lessen, voortgang en resultaat.
+            De workflow vernieuwt de lease iedere minuut. Voer daarnaast vóór iedere muterende handeling, externe side effect, commit of push uit: node "$RUNNER_TEMP/hnkjn-worker.mjs" check. Controle mislukt, of dashboard antwoordt ok:false, gestopt:true of leaseVerloren:true: stop direct, voer geen side effects meer uit en meld niet meer klaar. Een geldige lease is geen vervanging van toestemming voor de handeling. Gebruik dezelfde taak-id als idempotencykenmerk en controleer bestaande resultaten vóór herhalen na een onzekere uitkomst.
+            Model: je draait op ${{ steps.worker.outputs.model }}. Vraagt de taak een sterker model, geef hem guarded terug met terug:true,zwaarte:"zwaar" en reden:"vraagt het sterkste model". Meld alleen een echte quota-/rate-limit-/authfout als die aantoonbaar door de provider is gemeld; neem geen limiet aan op basis van een algemene fout.
             Je zit in een checkout van henkjandekrijger-glitch/hjdk-api: werk aan hnkjn.me doe je hier, test (node scripts/rooktest.mjs en de passende test), commit met expliciete bestandsnamen en push naar main (git pull --rebase eerst).
-            Je hebt alleen deze code en curl: geen browser, geen koppelingen (Zernio, PropellerAds, Gmail, Google Ads, KDP) en geen andere repo. Taken die dat wel nodig hebben geef je METEEN terug met {"taakzet":{"id":"<id>","terug":true,"niet":true,"reden":"<wat ontbreekt>"}}, zonder ze eerst te lezen of voor te bereiden; dan pakt Claude 1 of ChatGPT ze op. Doe zelf alleen werk dat met deze code of met de dashboard-API kan.
+            Je capabilities zijn uitsluitend dashboard en repo:henkjandekrijger-glitch/hjdk-api: geen browser, koppelingen of andere repo. Ontbrekende toegang: geef guarded terug met terug:true,niet:true en een concrete reden. Verwerf geen extra rechten en wissel geen provideraccount om beperkingen te omzeilen. Taken en resultaten blijven centraal op hnkjn.me.
+      - name: Lease vrijgeven en uitval melden
+        if: always() && steps.worker.outputs.has_task == 'true'
+        env:
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+          ACTION_OUTCOME: ${{ steps.claude.outcome }}
+        run: |
+          if [ -n "${HNKJN_GUARD_PID:-}" ]; then kill "$HNKJN_GUARD_PID" 2>/dev/null || true; fi
+          node "$RUNNER_TEMP/hnkjn-worker.mjs" finish

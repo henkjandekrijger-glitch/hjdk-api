@@ -1,5 +1,9 @@
 # Werkafspraak voor elke chat in deze repo
 
+## Centrale dispatcher (3 december 2026)
+
+Taken en OnO's blijven centraal; een oude accountvoorkeur bindt geen taak. De bestaande beschermde `vorm=taken` is de actuele werkwijze. Elke nieuwe claim geeft `pakT`, `fence` en `leaseTot`; stuur bij IEDERE `taakzet` de twee claimvelden en het account mee. Vernieuw elke vijf minuten en vóór externe handelingen. Bij `ok:false`, `leaseVerloren` of `gestopt` direct stoppen. Een lege claim wist geen quota; alleen werkelijk beschikbare geautoriseerde capabilities en capaciteit melden. `niet:true` geeft tijdelijk terug met backoff, geen blijvende verplaatsing naar een account. Alle accounts offline: centraal wachten met blocker, opnieuw toetsen bij een echte nieuwe oppakronde. Reserveer externe handelingen met een stabiele effect-id en gebruik de provider-idempotency-key. Een onzekere uitkomst eerst bij de provider controleren; nooit blind herhalen. Oude planningsschema's of accountlabels bewijzen geen bereikbaarheid of onafhankelijke providerquota. Geen nieuwe scheduler of extra rechten nodig voor dit protocol.
+
 ## De zes OnO-regels (Henkjan, 1 dec 2026; gaat voor oudere OnO-teksten)
 
 "ONO is een output die we als actie inzetten om outcome te organiseren" en "zorg dat iedere chat ze meteen herkent als ik ze naar hnkjn.me stuur". Bron `ONO_REGELS` in `lib/ono-protocol.js`; staat bovenaan het protocol, de AI-ingang (`vorm=start`), als commentaar bovenaan de dashboardpagina en op hnkjn.me/ono.

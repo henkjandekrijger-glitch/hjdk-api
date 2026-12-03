@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { continuiteitData } from '../lib/continuiteit.js';
 import { metHalfuurhistorie } from '../lib/myway-halfuurhistorie.js';
-import { zetTaken, leesTaken } from '../lib/taken.js';
 
 const now = Date.parse('2026-11-29T17:00:00Z');
 const oud = '2026-11-29T12:00:00Z';
@@ -10,19 +9,21 @@ const stand = () => ({ taken: { taken: [], accounts: {} }, sturing: { rijen: [] 
 
 test('Stille uitvoering wordt overdraagbaar gemeld zonder taak of persoonlijke keuze te veranderen', () => {
   const d = stand();
+  d.taken.accounts = {'worker|chatgpt':{t:new Date(now).toISOString(),status:'ready',capacity:2,capabilities:[],generation:1}};
   d.taken.taken = [
     { id: 'stil', status: 'bezig', door: 'claude-1', hart: oud, t: oud },
     { id: 'vast', status: 'wacht', account: 'claude-1', t: oud },
     { id: 'later', status: 'wacht', t: oud, nietVoor: '2026-11-30T12:00:00Z' },
     { id: 'persoonlijk', status: 'jij', t: oud },
     { id: 'klaar', status: 'klaar', t: oud },
-    { id: 'toegang', status: 'wacht', t: oud, niet: ['chatgpt'] }
+    { id: 'toegang', status: 'wacht', t: oud, uitsluitingen: {chatgpt:{tot:'2026-11-29T18:00:00Z',generation:1,reden:'Toegang ontbreekt'}} }
   ];
   const voor = structuredClone(d), s = continuiteitData(d, now);
   assert.equal(s.aantallen.uitvoeringStil, 1);
   assert.equal(s.aantallen.wachtOpHenkjan, 1);
   assert.equal(s.signalen.find(x => x.taak === 'stil').claimbaar, true);
-  for (const id of ['vast', 'toegang']) assert.equal(s.signalen.find(x => x.taak === id).claimbaar, false);
+  assert.equal(s.signalen.find(x => x.taak === 'vast').claimbaar, true); // oude accountvoorkeur zet centraal werk niet vast
+  assert.equal(s.signalen.find(x => x.taak === 'toegang').claimbaar, false);
   assert.ok(!s.signalen.some(x => ['later', 'persoonlijk', 'klaar'].includes(x.taak)));
   assert.deepEqual(d, voor);
 });
@@ -61,36 +62,6 @@ test('Beide gesloten halfuren blijven afzonderlijk leesbaar over middernacht', a
   assert.equal(mist.dekking, 'vorig-halfuur-onbekend');
 });
 
-function geheugen() {
-  const hashes = new Map(), values = new Map();
-  return { get: async k => values.get(k) ?? null, set: async (k, v) => values.set(k, v), raw: async a => {
-    const [c, k, f, v] = a, h = hashes.get(k) || new Map(); hashes.set(k, h);
-    if (c === 'HGETALL') return [...h.entries()].flat();
-    if (c === 'HGET') return h.get(f) ?? null;
-    if (c === 'HSET') { h.set(f, v); return 1; }
-    if (c === 'HSETNX') { if (h.has(f)) return 0; h.set(f, v); return 1; }
-    if (c === 'HLEN') return h.size;
-    if (c === 'HINCRBY') { const n = Number(h.get(f) || 0) + Number(v); h.set(f, n); return n; }
-    if (c === 'EXPIRE') return 1;
-    if (c === 'SET') { if (a.includes('NX') && values.has(k)) return null; values.set(k, f); return 'OK'; }
-    if (c === 'DEL') return values.delete(k) ? 1 : 0;
-    if (c === 'HDEL') return h.delete(f) ? 1 : 0;
-    throw Error(c);
-  } };
-}
-
-test('Specifieke claim, hartslag en mislukte poging blijven zichtbaar zonder dubbele claim', async () => {
-  const kv = geheugen();
-  const made = await zetTaken(kv, { taak: { tekst: 'Controleer de bestaande meetbron', project: 'dashboard' } }, 'centrale-regie', now);
-  const claim = await zetTaken(kv, { pak: { account: 'chatgpt', max: 1, id: made.taak } }, 'centrale-regie', now + 1);
-  assert.equal(claim.taken.length, 1);
-  assert.equal((await leesTaken(kv, now + 1)).accounts.chatgpt.bron, 'taakclaim');
-  const concurrent = await zetTaken(kv, { pak: { account: 'claude-1', id: made.taak } }, 'andere-uitvoerder', now + 2);
-  assert.equal(concurrent.taken.length, 0);
-  await zetTaken(kv, { taakzet: { id: made.taak, hart: true } }, 'centrale-regie', now + 60000);
-  assert.equal((await leesTaken(kv, now + 60000)).accounts.chatgpt.bron, 'taakhartslag');
-  const returned = await zetTaken(kv, { taakzet: { id: made.taak, terug: true, reden: 'Projectbron is onbereikbaar; bronherstel nodig.' } }, 'centrale-regie', now + 120000);
-  assert.equal(returned.status, 'wacht');
-  assert.equal(returned.leeropslag.ok, true);
-  assert.ok(!(await leesTaken(kv, now + 120000)).besluiten.some(x => x.soort === 'antwoord'));
-});
+// Claims, lease renewal and failed-attempt persistence require real Redis Lua.
+// Their integration coverage lives in scripts/taaklease.test.mjs; a fake raw()
+// implementation cannot verify the atomic compare, fencing and release rules.
