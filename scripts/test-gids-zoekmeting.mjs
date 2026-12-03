@@ -51,8 +51,6 @@ stubs['../lib/gids-llmgat.js']=llmgat;
 stubs['../lib/groepscadeau.js']={gcLijst:()=>[],gcLlms:()=>'',LIVE:new Set(),gcOp:()=>{throw Error('Geen groepscadeau-acties in gidstest');}};
 stubs['../lib/gidsen-zoek.js']=zoek;
 stubs['../lib/gids-ritueel.js']=ritueel;
-// Op tijd voor kerst (taak vlarhi) hoort niet bij deze SSR-proef; fn/gids.js importeert de module alleen als namespace.
-stubs['../lib/kadoly-optijd.js']={OPTIJD_G:'optijd'};
 const imports=[];
 const renderFouten=[];
 context.console={...console,error:(...args)=>{renderFouten.push(args.join(' '));}};
