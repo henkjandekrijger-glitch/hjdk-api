@@ -44,13 +44,20 @@ async function inspect(browser,target,device,repeat=false){
     const req=route.request();
     if(!safeRequest(req))return route.abort();
     const u=new URL(req.url());
-    if(req.isNavigationRequest()&&req.frame()?.parentFrame()===null&&!target.hosts.includes(host(req.url()))){outside=true;return route.abort()}
+    let mainNavigation=false;try{mainNavigation=req.isNavigationRequest()&&!req.frame().parentFrame()}catch{mainNavigation=req.isNavigationRequest()}
+    if(mainNavigation&&!target.hosts.includes(host(req.url()))){outside=true;return route.abort()}
+    if(target.private&&!ownHost(u.hostname))return route.abort();
     // Never let an untrusted public page request authenticated internal data.
     if(ownHost(u.hostname)){
       if(!target.private)return route.abort();
       if(u.hostname===HOST){
         if(!req.isNavigationRequest()&&!/^(?:\/(?:api\/mm\/dashboard|cm\.js|mmm\.js|favicon[^/]*|manifest[^/]*|static\/.*|assets\/.*))$/.test(u.pathname))return route.abort();
-        return route.continue({headers:{...req.headers(),'x-vercel-protection-bypass':SECRET}});
+        // Fetch the exact protected origin without redirects; never forward a secret to a redirected destination.
+        try{
+          const r=await route.fetch({headers:{...req.headers(),'x-vercel-protection-bypass':SECRET},maxRedirects:0,timeout:22000});
+          if(r.status()>=300&&r.status()<400)return route.abort();
+          return route.fulfill({response:r});
+        }catch{return route.abort()}
       }
     }
     return route.continue();
