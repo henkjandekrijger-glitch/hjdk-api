@@ -69,8 +69,8 @@ jobs:
             if (lost(result)) throw new Error('lease_lost');
             fs.writeFileSync(file('renewed'), String(Date.now()), { mode: 0o600 });
           }
-          async function worker(status, reden) {
-            return api({ worker: { account: 'github', status, capabilities, capacity: 1, model: read('config.json').model, reden } });
+          async function worker(status, reden, cooldownTot) {
+            return api({ worker: { account: 'github', status, capabilities, capacity: 1, model: read('config.json').model, reden, ...(cooldownTot ? { cooldownTot } : {}) } });
           }
           async function main() {
             const mode = process.argv[2];
@@ -138,7 +138,11 @@ jobs:
                   }
                 } catch {}
                 const st = /usage limit|limit reached|out of extra usage|weekly limit|hit your limit/i.test(fout) ? 'quota' : /rate.?limit|429|overloaded/i.test(fout) ? 'rate_limit' : /oauth|401|unauthori|expired|log ?in|invalid.*(token|key)|authentication/i.test(fout) ? 'auth' : 'offline';
-                await worker(st, fout ? 'Claude meldt: ' + fout : 'worker_failure');
+                // "resets Dec 8, 12am (UTC)": wacht tot dat moment, niet elk uur opnieuw proberen
+                const m = /resets\s+([A-Z][a-z]{2})\s+(\d{1,2}),?\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*\(UTC\)/i.exec(fout);
+                let tot = '';
+                if (m) { const nu = new Date(), mnd = 'janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[1].toLowerCase()) / 3, uur = (Number(m[3]) % 12) + (m[5].toLowerCase() === 'pm' ? 12 : 0); let d = Date.UTC(nu.getUTCFullYear(), mnd, Number(m[2]), uur, Number(m[4] || 0)); if (d < nu.getTime() - 864e5) d = Date.UTC(nu.getUTCFullYear() + 1, mnd, Number(m[2]), uur, Number(m[4] || 0)); if (mnd >= 0) tot = new Date(d).toISOString(); }
+                await worker(st, fout ? 'Claude meldt: ' + fout : 'worker_failure', tot);
               }
               return;
             }
