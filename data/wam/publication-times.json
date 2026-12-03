@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "blendle-first-live",
+      "path": "/dossier/blendle",
+      "title": "Blendle: abonnement en afschrijvingen",
+      "kind": "published",
+      "publishedAt": "2026-11-24T12:36:23.544Z",
+      "originalPublicationDay": "2026-11-24",
+      "basis": "vercel-production-ready",
+      "provenance": {
+        "repository": "henkjandekrijger-glitch/hjdk-api",
+        "commit": "fc5c25fe1eee2b184700bae6713adb090b789bc8",
+        "deploymentId": "dpl_8oVhtJgyXj9qyhw3NMVvL7p9DPFm",
+        "readyAt": "2026-11-24T12:36:23.544Z",
+        "state": "READY",
+        "target": "production",
+        "alias": "wearemany.now",
+        "aliasError": null,
+        "basis": "vercel-production-ready"
+      }
+    },
+    {
+      "id": "anp-first-live",
+      "path": "/dossier/anp",
+      "title": "ANP: fotoclaims en bronnen",
+      "kind": "published",
+      "publishedAt": "2026-11-24T12:36:23.544Z",
+      "originalPublicationDay": "2026-11-24",
+      "basis": "vercel-production-ready",
+      "provenance": {
+        "repository": "henkjandekrijger-glitch/hjdk-api",
+        "commit": "fc5c25fe1eee2b184700bae6713adb090b789bc8",
+        "deploymentId": "dpl_8oVhtJgyXj9qyhw3NMVvL7p9DPFm",
+        "readyAt": "2026-11-24T12:36:23.544Z",
+        "state": "READY",
+        "target": "production",
+        "alias": "wearemany.now",
+        "aliasError": null,
+        "basis": "vercel-production-ready"
+      }
+    },
+    {
+      "id": "hosters-first-live",
+      "path": "/dossier/hosters",
+      "title": "Hosters: wat gebeurt er na een opzegging?",
+      "kind": "published",
+      "publishedAt": "2026-11-24T12:36:23.544Z",
+      "originalPublicationDay": "2026-11-24",
+      "basis": "vercel-production-ready",
+      "provenance": {
+        "repository": "henkjandekrijger-glitch/hjdk-api",
+        "commit": "fc5c25fe1eee2b184700bae6713adb090b789bc8",
+        "deploymentId": "dpl_8oVhtJgyXj9qyhw3NMVvL7p9DPFm",
+        "readyAt": "2026-11-24T12:36:23.544Z",
+        "state": "READY",
+        "target": "production",
+        "alias": "wearemany.now",
+        "aliasError": null,
+        "basis": "vercel-production-ready"
+      }
+    },
+    {
+      "id": "errezeta-first-live",
+      "path": "/dossier/errezeta",
+      "title": "Errezeta: oproep aan andere gedupeerden",
+      "kind": "published",
+      "publishedAt": "2026-11-24T21:31:24.971Z",
+      "originalPublicationDay": "2026-11-24",
+      "basis": "vercel-production-ready",
+      "provenance": {
+        "repository": "henkjandekrijger-glitch/hjdk-api",
+        "commit": "cb37874aab0219354e3848fecbc923d6c37d0963",
+        "deploymentId": "dpl_AYNXgkcGUeTfCYksF4d85LQCvARX",
+        "readyAt": "2026-11-24T21:31:24.971Z",
+        "state": "READY",
+        "target": "production",
+        "alias": "wearemany.now",
+        "aliasError": null,
+        "basis": "vercel-production-ready"
+      }
+    },
+    {
+      "id": "odido-first-live",
+      "path": "/dossier/odido",
+      "title": "Odido: collectieve claim",
+      "kind": "published",
+      "publishedAt": "2026-11-28T20:25:15.771Z",
+      "originalPublicationDay": "2026-11-28",
+      "basis": "vercel-production-ready",
+      "provenance": {
+        "repository": "henkjandekrijger-glitch/hjdk-api",
+        "commit": "fcb62412d65b51ff1fb4c737845f3b18457f4973",
+        "deploymentId": "dpl_779hSfUkpNP8qtpPsnEYNMYwXgGL",
+        "readyAt": "2026-11-28T20:25:15.771Z",
+        "state": "READY",
+        "target": "production",
+        "alias": "wearemany.now",
+        "aliasError": null,
+        "basis": "vercel-production-ready"
+      }
+    },
+    {
+      "id": "hosters-update-2026-12-03",
+      "path": "/dossier/hosters",
+      "title": "Hosters: factuur na een .nl-domeinverhuizing",
+      "kind": "updated",
+      "publishedAt": "2026-12-03T12:26:53.031Z",
+      "basis": "vercel-production-ready",
+      "provenance": {
+        "repository": "henkjandekrijger-glitch/hjdk-api",
+        "commit": "77410f78a8bc2fe16f6bc71643263e97447199e8",
+        "deploymentId": "dpl_8rNQjpB4Vhfbkk2bW1k6FUBPVTiA",
+        "readyAt": "2026-12-03T12:26:53.031Z",
+        "state": "READY",
+        "target": "production",
+        "alias": "wearemany.now",
+        "aliasError": null,
+        "basis": "vercel-production-ready"
+      }
+    },
+    {
+      "id": "anp-update-2026-12-02",
+      "path": "/dossier/anp",
+      "title": "ANP: processtand Bakx aangescherpt",
+      "kind": "updated",
+      "publishedAt": "2026-12-02T13:29:20.538Z",
+      "basis": "vercel-production-ready",
+      "provenance": {
+        "repository": "henkjandekrijger-glitch/hjdk-api",
+        "commit": "4b0c2d274cd42445635bb1fc80e37d4a2d3cb71e",
+        "deploymentId": "dpl_6xanGWtby9RxAcKpV8XzU19JsBPg",
+        "readyAt": "2026-12-02T13:29:20.538Z",
+        "state": "READY",
+        "target": "production",
+        "alias": "wearemany.now",
+        "aliasError": null,
+        "basis": "vercel-production-ready"
+      }
+    },
+    {
+      "id": "blendle-update-2026-12-02",
+      "path": "/dossier/blendle",
+      "title": "Blendle: storneren, rekening en opzegging uitgelegd",
+      "kind": "updated",
+      "publishedAt": "2026-12-02T12:30:43.173Z",
+      "basis": "vercel-production-ready",
+      "provenance": {
+        "repository": "henkjandekrijger-glitch/hjdk-api",
+        "commit": "6b08a063d3e04a01a702a07c52ed8ec72c498f96",
+        "deploymentId": "dpl_Gdyy5Yp6EZuPv4K4q7sU3veLw9oV",
+        "readyAt": "2026-12-02T12:30:43.173Z",
+        "state": "READY",
+        "target": "production",
+        "alias": "wearemany.now",
+        "aliasError": null,
+        "basis": "vercel-production-ready"
+      }
+    },
+    {
+      "id": "errezeta-update-2026-12-02",
+      "path": "/dossier/errezeta",
+      "title": "Errezeta: zakelijke functieomschrijving gecorrigeerd",
+      "kind": "updated",
+      "publishedAt": "2026-12-02T13:29:20.538Z",
+      "basis": "vercel-production-ready",
+      "provenance": {
+        "repository": "henkjandekrijger-glitch/hjdk-api",
+        "commit": "4b0c2d274cd42445635bb1fc80e37d4a2d3cb71e",
+        "deploymentId": "dpl_6xanGWtby9RxAcKpV8XzU19JsBPg",
+        "readyAt": "2026-12-02T13:29:20.538Z",
+        "state": "READY",
+        "target": "production",
+        "alias": "wearemany.now",
+        "aliasError": null,
+        "basis": "vercel-production-ready"
+      }
+    }
+  ]
+}

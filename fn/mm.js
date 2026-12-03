@@ -157,6 +157,12 @@ export default async function handler(req, res) {
     const r = await welkom({ method: req.method, authorization: req.headers.authorization, body: leesJson(req.body), secret: process.env.CLICKMIND_AI_SECRET });
     return res.status(r.status).json(r.body);
   }
+  if (op === 'todayin-confirm') {
+    res.setHeader('cache-control', 'no-store');
+    const { confirmTodayinOptin } = await import('../lib/todayin-capture.js');
+    const r = await confirmTodayinOptin({ kv, modalUitkomst, method: req.method, body: leesJson(req.body) });
+    return res.status(r.status).json(r.body);
+  }
   if (op === 'ai-confirm') {
     res.setHeader('cache-control', 'no-store');
     const { confirmAIOptin } = await import('../lib/ai-confirm.js');
@@ -802,6 +808,7 @@ export default async function handler(req, res) {
     if (op === 'modalbeheer') {
       res.setHeader('cache-control', 'no-store');
       if (!beschermd(req)) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });
+      if (q('todayinConfig') === '1') { const T = await import('../lib/todayin-capture.js'); return res.status(200).json({ editions: T.CAPTURE_EDITIONS, drafts: T.captureConfigDrafts(), applied: false, note: 'Read-only drafts for the four Todayin-hosted editions. Existing Curaçao/AI/WAM configurations are preserved. Apply through the existing modalbeheer j route after adapters are live.' }); }
       if (q('todayin') === '1') { const T = await import('../lib/todayin-optin.js'); const r = await T.todayinOptin(kv, { dagen: Math.min(60, Number(q('dagen')) || 14) }); if (q('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(T.todayinOptinTekst(r)); } return res.status(200).json(r); } // 2 dec 2026: opt-in per Todayin-merk (taak ohp74l)
       if (q('gedeeld') === '1') { const r = await modalGedeeld(kv, Math.min(60, Number(q('dagen')) || 14)); if (q('vorm') === 'tekst') { res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(r.tekst); } return res.status(200).json(r); } // 1 dec 2026: één lerende modal over alle projecten (Mailmind-OnO)
       if (q('catalogus')) { if (q('j')) { const r = await bewaarCatalogus(kv, JSON.parse(q('j'))); return res.status(r.ok ? 200 : 400).json(r); } return res.status(200).json({ catalogus: await catalogus(kv) }); }
@@ -1631,3 +1638,4 @@ async function modalKnop(req, res, q) {
     + '</main></body></html>';
   res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(html);
 }
+

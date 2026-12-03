@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {confirmAIOptin} from '../lib/ai-confirm.js';
+const now=Date.parse('2026-12-03T18:00:00Z'),mid='a'.repeat(12),secret='unit-test-only',calls=[],events=new Set();
+const kv={raw:async a=>{if(a[0]==='HGETALL')return ['modal','ai-en','arm','kort'];if(a[0]==='EVAL'){const key=a[3];if(events.has(key))return 0;events.add(key);return 1;}throw Error(a[0]);}},modalUitkomst=async(k,m,e,trusted)=>{calls.push([m,e,trusted]);return {ok:true}};
+const call=body=>confirmAIOptin({kv,modalUitkomst,method:'POST',authorization:'Bearer '+secret,body,secret,now});
+assert.equal((await call({site:'ai-en',mid})).status,200);assert.deepEqual(calls.pop(),[mid,'geverifieerd',true]);assert.equal(events.size,0);
+const base={site:'ai-en',edition:'youandai',lang:'en',mid,arm:'kort',eventId:'b'.repeat(32),cohortAt:'2026-12-03T17:00:00Z'};
+assert.equal((await call({...base,event:'requested',verifiedBy:'stored'})).status,200);assert.deepEqual(calls.pop(),[mid,'aanmelding',false]);
+assert.equal((await call({...base,event:'confirmed',verifiedBy:'email-token',confirmedAt:'2026-12-03T17:30:00Z'})).status,200);assert.deepEqual(calls.pop(),[mid,'geverifieerd',true]);assert.equal(events.size,2);
+assert.equal((await call({...base,event:'confirmed',verifiedBy:'pixel',confirmedAt:'2026-12-03T17:30:00Z'})).status,400);
+assert.equal((await call({...base,event:'requested',verifiedBy:'stored',email:'private@example.org'})).status,400);
+assert.equal((await call({...base,event:'requested',verifiedBy:'stored',lang:'nl'})).status,400);
+const n=calls.length;assert.equal((await call({...base,mid:'',arm:'',eventId:'c'.repeat(32),event:'requested',verifiedBy:'stored'})).status,200);assert.equal(calls.length,n);
+assert.equal((await confirmAIOptin({kv,modalUitkomst,method:'POST',authorization:'Bearer bad',body:base,secret,now})).status,401);
+console.log('AI existing auth, strict no-PII new cohorts, locale/arm binding, native aggregate and isolated legacy callback: ok');
