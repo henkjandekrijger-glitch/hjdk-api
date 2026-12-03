@@ -26,7 +26,7 @@ Dit vervangt de oude regel "week 1 en 2 hooguit 3 pins per dag" uit OVERDRACHT-K
 2. Meet de pins van de laatste 14 dagen per pin: vertoningen, bewaard, uitgaande kliks (Zernio analytics of `metrics_get_post_metrics` met account_id) en landingen per `utm_campaign` (Clickmind, `/api/shop?op=orgstand`). Groepeer per soort (product, gids, seizoen), per bord, per titelvorm en per uur.
 3. Beoordeel de actie van 7 dagen terug (outputregie actie evalueer): voorspelling tegen werkelijk, les. Een les noemt een getal ("gidspins geven 3x zoveel uitgaande kliks per vertoning als productpins").
 4. Staat er al een pinsactie voor vandaag (de eerste is a70m93, voor 3 december, gemaakt op 2 december), werk die bij en maak geen tweede. Anders: maak de nieuwe actie van vandaag (zet output, project kadoly) met titel "Pinterest <datum>: 20 pins, <wat er anders is dan gisteren>", wat (de mix en de proef van vandaag, één ding tegelijk veranderen), intentie, link https://www.pinterest.com/kadolyshop/, werkMinuten, facilitair ["distributie","clickmind"], situatie (binnen: de cijfers van stap 2; buiten: wat Pinterest zelf adviseert, met bron), les met onderzoek en 2 bronnen. Daarna de voorspelling (outputregie actie voorspel) met meetmoment over 7 dagen, eenheid "uitgaande kliks naar kadoly", en een tweede getal in de onderbouwing: verwachte aankopen.
-5. Maak en plan de 20 pins. Lees ze terug in Zernio (status Scheduled of Published).
+5. Tel eerst wat er voor vandaag al gepland staat: Zernio `posts_list_posts` met `tags=pins-<JJMMDD>` (elke pin krijgt tags `kadoly`, `pins-<JJMMDD>` en zijn soort, en `external_id` `kadoly-pin-<JJMMDD>-<nr>`). Vul alleen aan tot het aantal van vandaag in de verhouding 12/6/2; nooit dubbel. Maak en plan de pins. Lees ze terug in Zernio (status Scheduled of Published).
 6. Werklog `/api/mm/handover?wie=kadoly-pins&log=<pins gisteren, vertoningen en uitgaande kliks per soort, les, wat vandaag anders>`.
 
 ## Beslisregels
@@ -34,4 +34,6 @@ Dit vervangt de oude regel "week 1 en 2 hooguit 3 pins per dag" uit OVERDRACHT-K
 - Een soort, bord of titelvorm die na 60 pins minder dan de helft van het gemiddelde aan uitgaande kliks per vertoning haalt: aandeel halveren.
 - Een vorm die na 40 pins 2x het gemiddelde haalt: aandeel verdubbelen (binnen de 20 tot 30 per dag).
 - Meldt Pinterest spam, een blokkade of een sterke daling van vertoningen na het opvoeren: terug naar 10 per dag en melden.
+- Rem (Henkjan via OnO a70m93, 3 dec 2026; Tailwind raadt nieuwe accounts 3 tot 5 verse pins per dag aan, 20 is een bewuste proef): vergelijk elke ochtend de pins van de laatste 7 dagen met de 7 dagen daarvoor. Dalen de vertoningen per pin of de uitgaande kliks per pin met meer dan 25%, dan niet opschalen boven 20 en de dag erna 15 pins (zelfde verhouding); twee keer achter elkaar een daling: 10 per dag. Pas weer naar 20 als beide 7 dagen niet meer dalen.
+- 3 december: de eerste 20 pins (12 product, 6 gids, 2 kerst) zijn op 3 december 01:04 UTC al ingepland door de uitvoerder van a70m93; de ronde van 06:17 vult niet aan maar meet en registreert alleen.
 - Geen geld, geen advertenties, geen nieuwe borden zonder eerst tonen.
