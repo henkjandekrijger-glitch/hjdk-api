@@ -84,7 +84,7 @@ function client({search='?project=kdp',prepare=()=>{},delayInstructions=false}={
  return{nodes,pills,regie,requests,pending,instructionRequests,render:scope.clientTest.render,getState:scope.clientTest.getState,getSelected:scope.clientTest.getSelected,act:scope.clientTest.act,say:scope.clientTest.say,button:label=>nodes.conversation.querySelectorAll('button').find(n=>typeof label==='string'?n.textContent===label:label.test(n.textContent))};
 }
 
-const phases=['Voorstel','Bezig','Geleverd','Gemeten','Geleerd']; // Henkjan 3 dec 2026: Gestart vervalt, een startsein is meteen Bezig
+const phases=['Voorstel','Bezig','Ligt stil','Geleverd','Gemeten','Geleerd']; // Henkjan 3 dec 2026: wat op jou wacht of vastzit is Ligt stil, niet Bezig // Henkjan 3 dec 2026: Gestart vervalt, een startsein is meteen Bezig
 const now=new Date().toISOString();
 const output=(project,id,status,extra={})=>({project,ref:'output:'+id,titel:'Actie '+id,wat:'Controleer en lever '+id,status,werkMinuten:10,facilitair:['clickmind'],verwachting:{waarde:2,eenheid:project==='kdp'?'USD nettowinst':'verkopen',meetmoment:'2026-12-20T12:00:00Z'},...extra});
 function data(s){
@@ -116,7 +116,7 @@ test('all five phases mount within the selected project card directly below its 
 });
 
 test('counts use exactly the visible grouped-project inventory, excluding deleted or hidden work',()=>{
- const f=fixture();assert.deepEqual(phases.map(name=>count(f,name)),[2,3,1,1,1]);
+ const f=fixture();assert.deepEqual(phases.map(name=>count(f,name)),[2,0,3,1,1,1]);
  for(const name of phases){phase(f,name).click();const wanted=count(f,name);const titles=visibleTitles(f);
   assert.equal(phase(f,name).getAttribute('aria-pressed'),'true');
   assert.equal(titles.length,wanted,'count must match rendered phase rows for '+name);
@@ -134,7 +134,7 @@ test('phase selection is single-select and clicking its selected button returns 
 test('switching project while a phase is active changes project rather than entering the former multi-project filter',()=>{
  const f=fixture();phase(f,'Bezig').click();f.pills.kadoly.click();assert.equal(f.getSelected(),'kadoly');
  assert.equal(f.pills.kadoly.getAttribute('aria-pressed'),'true');assert.equal(f.pills.kdp.getAttribute('aria-pressed'),'false');
- assert.deepEqual(phases.map(name=>count(f,name)),[1,1,0,0,0]);
+ assert.deepEqual(phases.map(name=>count(f,name)),[1,0,1,0,0,0]);
  const selected=phases.filter(name=>phase(f,name).getAttribute('aria-pressed')==='true');assert.ok(selected.length<=1);
  phase(f,'Geleverd').click();assert.equal(count(f,'Geleverd'),0);assert.notEqual(phase(f,'Geleverd').disabled,true);
  assert.match(f.nodes.conversation.textContent,/geen|niets/i);assert.equal(phase(f,'Geleverd').getAttribute('aria-pressed'),'true');
@@ -143,10 +143,10 @@ test('switching project while a phase is active changes project rather than ente
 });
 
 test('count refresh reflects new phase status, including a measured zero as learned',()=>{
- const f=fixture();phase(f,'Bezig').click();const row=f.getState().sturing.rijen.find(r=>r.id==='kdp');
+ const f=fixture();phase(f,'Ligt stil').click();const row=f.getState().sturing.rijen.find(r=>r.id==='kdp');
  const act=row.output.inzet.find(x=>x.ref==='output:bezig');act.status='klaar';act.evaluatie={waarde:0,gezien:now};f.render();
- assert.equal(count(f,'Bezig'),2);assert.equal(count(f,'Geleerd'),2);assert.equal(phase(f,'Bezig').getAttribute('aria-pressed'),'true');
- assert.equal(visibleTitles(f).length,2); // de twee gestarte acties zonder taak blijven Bezig (Gestart bestaat niet meer)
+ assert.equal(count(f,'Ligt stil'),2);assert.equal(count(f,'Bezig'),0);assert.equal(count(f,'Geleerd'),2);assert.equal(phase(f,'Ligt stil').getAttribute('aria-pressed'),'true');
+ assert.equal(visibleTitles(f).length,2); // gestarte acties zonder werkende taak staan onder Ligt stil, niet onder Bezig (Henkjan 3 dec 2026: "Dit staat onder bezig maar is niet bezig")
  phase(f,'Gemeten').click();assert.equal(visibleTitles(f).length,count(f,'Gemeten'));
 });
 
