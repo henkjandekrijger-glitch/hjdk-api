@@ -72,7 +72,7 @@ test('ingebedde tekst met hoekhaken blijft dezelfde tekst en breekt de JSON niet
 });
 
 test('de directe projectafspraaklink opent de juiste selectie zonder schermtaakparameter',()=>{
- const f=browser(withRow(row()),undefined,'?regieview=afspraak&project=kdp');assert.ok(find(f,'Eén keer afspreken. Dagelijks beter sturen.'));assert.ok(find(f,'KDP-boeken'));assert.ok(find(f,'Laat afspraak of dagplan aanscherpen'));assert.equal(f.requests.length,0);
+ const f=browser(withRow(row()),undefined,'?regieview=afspraak&project=kdp');assert.ok(find(f,'Eén keer afspreken. Dagelijks beter sturen.'));assert.ok(find(f,'KDP-boeken'));assert.ok(find(f,'Laat aanscherpen'));assert.equal(f.requests.length,0);
 });
 
 
