@@ -255,6 +255,22 @@ export default async function handler(req, res) {
       for (const m of maps) uit[m] = await submitSitemap(prop, m, oidc);
       return res.status(200).json({ ok: true, eigendom: prop, sitemaps: uit });
     }
+    if (op === 'todayingap') { // Todayin x Gevonden (taak usk58f, lib/todayin-gevonden.js): stand en links per editie lezen (vorm=tekst|json);
+      // POST lezersvragen (geaggregeerd, alleen tekst en aantal) met de team-sleutel (x-hjdk-token of Bearer, zoals handoverzet); &temeten=1 geeft de volgende 2 om te meten;
+      // uitslag van Demand Radar: &uitslag=<JSON {editie,q,level,zonderKeus,pick,pagina}> (beschermde host of token). Schrijven via beschermde host of sleutel.
+      const TG = await import('../lib/todayin-gevonden.js');
+      const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, ''); const given = [req.headers['x-hjdk-token'], bearer].filter(Boolean);
+      const sleutel = given.some(g => [process.env.ZICHT_TOKEN, process.env.GADS_TOKEN, process.env.HJDK_TOKEN].filter(Boolean).includes(g));
+      const beschermd = /\.vercel\.app$/i.test(String(req.headers.host || '')) || isToken || sleutel;
+      if (req.method === 'POST') { if (!sleutel && !isToken) return res.status(401).json({ ok: false, fout: 'sleutel' });
+        let body = req.body; if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
+        return res.status(200).json(await TG.zetVragen(body)); }
+      if (!beschermd) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });
+      if (url.searchParams.get('uitslag')) { let u = null; try { u = JSON.parse(url.searchParams.get('uitslag')); } catch (e) {} return res.status(u ? 200 : 400).json(u ? await TG.zetUitslag(u) : { ok: false, fout: 'uitslag is geen JSON' }); }
+      if (url.searchParams.get('temeten') === '1') return res.status(200).json({ ok: true, teMeten: await TG.teMeten(2), regel: 'hooguit 2 keer /api/check per ronde, nooit in een lus' });
+      const S = await TG.stand(); if (url.searchParams.get('vorm') === 'json') return res.status(200).json(Object.assign({ ok: true }, S));
+      res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(TG.standTekst(S));
+    }
     if (op === 'gapopschoon') { // opschoonlijst keuzehulpen en AI-gaten (lib/gappagina.js, taak t6ekbc 2 dec 2026): lezen als pagina (vorm=html) of JSON; &nu=1 maakt hem opnieuw. Alleen via de beschermde host. Voert niets uit.
       if (!/\.vercel\.app$/i.test(String(req.headers.host || '')) && !isToken && !isCron) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });
       res.setHeader('cache-control', 'no-store'); let ronde0 = null; if (url.searchParams.get('nu') === '1') ronde0 = await gapRonde(oidc, true);
