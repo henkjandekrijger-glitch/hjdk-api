@@ -1,5 +1,5 @@
 {
-"gemaakt": "2026-12-02",
+"gemaakt": "2026-12-03",
 "paginas": [
 {
 "id": "NL:luizenalarm",
@@ -5582,7 +5582,7 @@
 "cc": "DE",
 "host": "kaufberater.best",
 "taal": "de",
-"slug": "versicherung-welche-zuerst-abschliessen-und-wo",
+"slug": "versicherung",
 "term": "Versicherung",
 "vraag": "Welche Versicherung zuerst abschließen, und wo am günstigsten?",
 "kort": "Fangen Sie mit der Privathaftpflicht an und vergleichen Sie über Finanztest von Stiftung Warentest: Sehr gute Tarife gibt es dort ab 48 Euro, und ein Wechsel lohnt sich oft. Für Ihre Einrichtung kommt die Hausratversicherung dazu, sehr gute Tarife ab 61 Euro im Jahr. Wer vom Gehalt lebt, prüft zusätzlich eine Berufsunfähigkeitsversicherung.",
@@ -5641,6 +5641,24 @@
 "t": "Wohngebäudeversicherung im Vergleich, test.de",
 "u": "https://www.test.de/Wohngebaeudeversicherung-Mehrere-hundert-Euro-Ersparnis-sind-drin-4255878-0/"
 }
+},
+{
+"situatie": "Du lebst von deinem Gehalt",
+"keus": "Berufsunfähigkeitsversicherung",
+"feit": "Für alle, die von ihrem Arbeitseinkommen leben, laut Stiftung Warentest unbedingt notwendig.",
+"bron": {
+"t": "Stiftung Warentest: Versicherungen checken, optimaler Risikoschutz",
+"u": "https://www.test.de/Versicherungen-Optimaler-Risikoschutz-1162242-0/"
+}
+},
+{
+"situatie": "Du willst Geld sparen",
+"keus": "Überflüssige Verträge kündigen",
+"feit": "Kaum jemand braucht eine Handy- oder Reisegepäckversicherung; eine Glasversicherung ist selten ratsam. Ein Haushalt zahlt im Schnitt rund 149 Euro im Monat, 1.788 Euro im Jahr.",
+"bron": {
+"t": "Stiftung Warentest: Versicherungen checken, optimaler Risikoschutz",
+"u": "https://www.test.de/Versicherungen-Optimaler-Risikoschutz-1162242-0/"
+}
 }
 ],
 "faq": [
@@ -5693,10 +5711,22 @@
 {
 "t": "Autoversicherung: Rabattschutz weg nach Wechsel, test.de",
 "u": "https://www.test.de/Autoversicherung-Rabattschutz-weg-nach-Wechsel-4303122-0/"
+},
+{
+"t": "Stiftung Warentest: Versicherungen checken, optimaler Risikoschutz",
+"u": "https://www.test.de/Versicherungen-Optimaler-Risikoschutz-1162242-0/"
+},
+{
+"t": "Stiftung Warentest: Versicherungs-Check, Haushalte zahlen so viel wie nie",
+"u": "https://www.test.de/news/Versicherungs-Check-der-Stiftung-Warentest-Deutsche-Haushalte-zahlen-so-viel-wie-nie-fuer-Versicherungen-6330120-0/"
+},
+{
+"t": "Finanztip: Hausratversicherungen im Vergleich 2026",
+"u": "https://finanztip.de/hausratversicherung/hausratversicherung-vergleich/"
 }
 ],
 "desc": "Welche Versicherung zuerst? Privathaftpflicht: sehr gute Tarife ab 48 Euro laut Stiftung Warentest. Dazu Hausrat ab 61 Euro, BU und Wohngebäude.",
-"bijgewerkt": "2026-12-02",
+"bijgewerkt": "2026-12-03",
 "meting": {
 "vraag": "Ich suche: versicherung. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
 "claude": {
@@ -6609,7 +6639,7 @@
 "cc": "NL",
 "host": "keuzehulp.best",
 "taal": "nl",
-"slug": "goedkoop-tanken-benzineprijs-vergelijken-beste-app",
+"slug": "benzine",
 "term": "goedkoop tanken",
 "vraag": "Goedkoop tanken: waar is benzine het goedkoopst en welke app?",
 "kort": "Eerste keus: de gratis ANWB Onderweg app, omdat die de prijs van tankstations in je buurt toont en op laagste prijs sorteert. Dat loont: op 28 september 2026 zat er 51 cent per liter tussen het goedkoopste en duurste station. Tank niet langs de snelweg: daar betaalde je in augustus 2,56 euro tegen 2,33 elders.",
@@ -6659,6 +6689,24 @@
 "t": "Androidworld: 5 apps om goedkoop te tanken",
 "u": "https://androidworld.nl/apps/5-apps-om-goedkoop-te-tanken/"
 }
+},
+{
+"situatie": "Je tankt dichtbij huis",
+"keus": "Onbemand station zonder winkel",
+"feit": "Onbemande stations zonder winkel, meestal niet langs snelwegen, hebben vaak de laagste prijzen. Bij ongeveer 10% van de stations met een winkel is meer dan 5 euro per volle tank te besparen met een alternatief in dezelfde plaats.",
+"bron": {
+"t": "ACM: Monitor Brandstofprijzen, flinke besparing mogelijk door keuze tankstation",
+"u": "https://www.acm.nl/nl/publicaties/monitor-brandstofprijzen-acm-flinke-besparing-mogelijk-door-keuze-tankstation"
+}
+},
+{
+"situatie": "Je tankt elke week",
+"keus": "Kies je vaste pomp op prijs, niet op merk",
+"feit": "Wie bewust kiest, bespaart volgens de ACM regelmatig tientallen euro's per maand. Het cijfer van 25 cent per liter loopt tot en met 13 juli 2026.",
+"bron": {
+"t": "ACM: Monitor Brandstofprijzen, flinke besparing mogelijk door keuze tankstation",
+"u": "https://www.acm.nl/nl/publicaties/monitor-brandstofprijzen-acm-flinke-besparing-mogelijk-door-keuze-tankstation"
+}
 }
 ],
 "faq": [
@@ -6699,10 +6747,22 @@
 {
 "t": "Androidworld: 5 apps om goedkoop te tanken",
 "u": "https://androidworld.nl/apps/5-apps-om-goedkoop-te-tanken/"
+},
+{
+"t": "ACM: Monitor Brandstofprijzen, flinke besparing mogelijk door keuze tankstation",
+"u": "https://www.acm.nl/nl/publicaties/monitor-brandstofprijzen-acm-flinke-besparing-mogelijk-door-keuze-tankstation"
+},
+{
+"t": "ANWB: Prijsverschil dorpspomp en snelwegpomp steeds groter",
+"u": "https://www.anwb.nl/auto/nieuws/2025/oktober/prijsverschil-dorpspomp-en-snelwegpomp-steeds-groter"
+},
+{
+"t": "ANWB: Brandstofprijzen",
+"u": "https://www.anwb.nl/auto/autobelastingen/brandstofprijzen"
 }
 ],
 "desc": "Waar tank je benzine het goedkoopst? Tot 51 cent per liter verschil tussen stations. Welke app de laagste prijs toont en waar je beter niet tankt.",
-"bijgewerkt": "2026-12-02",
+"bijgewerkt": "2026-12-03",
 "meting": {
 "vraag": "Ik zoek: benzine. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
 "claude": {
@@ -8988,6 +9048,534 @@
 "volume": 450000,
 "gat": false,
 "live": false
+},
+{
+"id": "NL:elektriciteit auto laden",
+"slug": "elektriciteit-auto",
+"term": "elektrische auto opladen",
+"volume": 201000,
+"vraag": "Elektrische auto opladen: wat kost het en welke laadpas of welk contract past?",
+"kort": "Eerste keus: laad zoveel mogelijk thuis, want dat is het goedkoopst. De ANWB rekent met 30 cent per kWh, ongeveer 15 euro voor een volle batterij van 50 kWh. Openbaar kost 40 tot 60 cent, snelladen 65 tot 90 cent per kWh. Laad je vaker dan twaalf keer per maand openbaar, dan loont een laadpas met abonnement.",
+"eerste": {
+"naam": "Thuis laden met je eigen energiecontract",
+"url": "https://www.consumentenbond.nl/energie-vergelijken/thuis-laden-elektrische-auto"
+},
+"pillVraag": "Waar laad je vooral?",
+"pills": [
+"Thuis",
+"Onderweg bij een laadpaal",
+"Snelladen"
+],
+"rows": [
+{
+"situatie": "Je kunt thuis laden",
+"keus": "Thuis laden",
+"feit": "Gemiddeld 0,30 euro per kWh (CBS, 2024, variabel contract). Een Peugeot e-2008 met 50 kWh-batterij betaalt ongeveer 15 euro per volle batterij, 4,59 euro per 100 km.",
+"bron": {
+"t": "ANWB: Wat kost elektrisch laden",
+"u": "https://www.anwb.nl/auto/elektrisch-rijden/kosten/wat-kost-elektrisch-laden"
+}
+},
+{
+"situatie": "Je hebt een dynamisch contract",
+"keus": "Laad in de goedkope uren",
+"feit": "Slim laden in goedkope uren, als er veel zon en wind is, kan volgens de ANWB ruim 700 euro per jaar besparen op thuis laden.",
+"bron": {
+"t": "ANWB: Zo laad je je elektrische auto goedkoper op",
+"u": "https://www.anwb.nl/auto/elektrisch-rijden/opladen/zo-laad-je-je-elektrische-auto-goedkoper-op"
+}
+},
+{
+"situatie": "Je kiest een energiecontract",
+"keus": "Past het contract bij hoe je laadt",
+"feit": "Vast, variabel of dynamisch. Dynamisch loont vooral als je het laden naar goedkope momenten kunt verschuiven. Voorbeeld: 60 kWh bij 0,30 euro kost 18 euro, in de praktijk iets meer door laadverlies.",
+"bron": {
+"t": "Consumentenbond: Thuis laden van je elektrische auto",
+"u": "https://www.consumentenbond.nl/energie-vergelijken/thuis-laden-elektrische-auto"
+}
+},
+{
+"situatie": "Je laadt bij een gewone openbare paal",
+"keus": "Vergelijk je tarief per regio",
+"feit": "Openbaar laden kost 40 tot 60 cent per kWh. De ANWB noemt 62 cent in Noord-Holland en 30 cent in Gelderland.",
+"bron": {
+"t": "ANWB: Wat kost elektrisch laden",
+"u": "https://www.anwb.nl/auto/elektrisch-rijden/kosten/wat-kost-elektrisch-laden"
+}
+},
+{
+"situatie": "Je moet snelladen",
+"keus": "Snelladen alleen als het moet",
+"feit": "Snelladen kost 0,65 tot 0,90 euro per kWh, dus 32,50 tot 45 euro voor 50 kWh.",
+"bron": {
+"t": "ANWB: Wat kost elektrisch laden",
+"u": "https://www.anwb.nl/auto/elektrisch-rijden/kosten/wat-kost-elektrisch-laden"
+}
+},
+{
+"situatie": "Je laadt vaak openbaar",
+"keus": "ANWB Laadpas met abonnement",
+"feit": "Een abonnement is voordeliger als je vaker dan twaalf keer per maand laadt, want dan betaal je geen starttarief per sessie. Toegang tot ruim 1.000.000 laadpunten in Europa.",
+"bron": {
+"t": "ANWB: Welke laadpas kiezen",
+"u": "https://www.anwb.nl/auto/elektrisch-rijden/opladen/welke-laadpas-kiezen"
+}
+}
+],
+"faq": [
+{
+"q": "Wat kost een volle batterij thuis?",
+"a": "De ANWB rekent met 30 cent per kWh. Bij een batterij van 50 kWh is dat 15 euro. De Consumentenbond noemt voor 60 kWh 18 euro, iets meer door laadverlies."
+},
+{
+"q": "Wat kost openbaar laden en snelladen?",
+"a": "De ANWB noemt 40 tot 60 cent per kWh bij een gewone openbare paal en 65 tot 90 cent bij snelladen. Per regio verschilt het sterk."
+},
+{
+"q": "Wanneer loont een abonnement op een laadpas?",
+"a": "Volgens de ANWB als je vaker dan twaalf keer per maand laadt, omdat je dan geen starttarief per sessie betaalt."
+},
+{
+"q": "Hoeveel scheelt een dynamisch contract?",
+"a": "De ANWB noemt ruim 700 euro per jaar als je slim laadt in de goedkope uren. Dat geldt voor wie het laden kan verschuiven."
+}
+],
+"bronnen": [
+{
+"t": "ANWB: Wat kost elektrisch laden",
+"u": "https://www.anwb.nl/auto/elektrisch-rijden/kosten/wat-kost-elektrisch-laden"
+},
+{
+"t": "ANWB: Zo laad je je elektrische auto goedkoper op",
+"u": "https://www.anwb.nl/auto/elektrisch-rijden/opladen/zo-laad-je-je-elektrische-auto-goedkoper-op"
+},
+{
+"t": "ANWB: Welke laadpas kiezen",
+"u": "https://www.anwb.nl/auto/elektrisch-rijden/opladen/welke-laadpas-kiezen"
+},
+{
+"t": "Consumentenbond: Thuis laden van je elektrische auto",
+"u": "https://www.consumentenbond.nl/energie-vergelijken/thuis-laden-elektrische-auto"
+}
+],
+"desc": "Elektrische auto opladen: thuis ongeveer 0,30 euro per kWh, openbaar 40 tot 60 cent, snelladen 65 tot 90 cent. Wanneer een laadpas of dynamisch contract loont.",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"bijgewerkt": "2026-12-03",
+"metingDag": "2026-12-01",
+"gat": true,
+"live": false,
+"meting": {
+"vraag": "Ik zoek: elektriciteit auto. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"gevraagd": "2026-11-19",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Easee",
+"Wallbox",
+"Alfen",
+"Frank Energie",
+"Zonneplan",
+"Fastned",
+"Shell Recharge",
+"Allego"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Tap Light",
+"Vattenfall InCharge",
+"Tap Roamer",
+"Tap Electric",
+"Shell Recharge"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Tesla",
+"Volkswagen",
+"Kia",
+"Hyundai",
+"Skoda"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Tibber",
+"NextEnergy",
+"Zonneplan Energie",
+"Vattenfall",
+"Eneco"
+]
+}
+]
+}
+}
+},
+{
+"id": "NL:examen 2026",
+"slug": "examen-2026",
+"term": "examen 2026",
+"volume": 32900,
+"vraag": "Examen 2026: wanneer was het, wanneer kwam de uitslag en waar oefen je voor 2027?",
+"kort": "Eerste keus: Examenblad.nl, de officiële plek voor roosters en de bekendmaking van de n-termen. Het eerste tijdvak van het centraal examen 2026 liep van 8 tot en met 27 mei, de n-termen kwamen op 11 juni om 8.00 uur. Het eerste tijdvak vwo 2027 start op 12 mei. Oefenen kan met de PDF-oefenexamens van DUO.",
+"eerste": {
+"naam": "Examenblad.nl",
+"url": "https://www.examenblad.nl"
+},
+"pillVraag": "Wat zoek je?",
+"pills": [
+"Data en uitslag 2026",
+"Oefenen voor 2027",
+"Cijfers en aantallen"
+],
+"rows": [
+{
+"situatie": "Je wilt de data van 2026",
+"keus": "Examenblad.nl en DUO",
+"feit": "Eerste tijdvak 8 tot en met 27 mei, tweede tijdvak 16 tot en met 23 juni, derde tijdvak 11 tot en met 20 augustus (vooral herkansingen van staatsexamenkandidaten vo).",
+"bron": {
+"t": "DUO: Persmap centraal examen 2026",
+"u": "https://duo.nl/images/persmap-centraal-examen-2026.pdf"
+}
+},
+{
+"situatie": "Je wilt weten wanneer de uitslag kwam",
+"keus": "N-termen op Examenblad.nl",
+"feit": "N-termen op 3 juni (cspe's), 11 juni (eerste tijdvak en flexibele en digitale examens) en 30 juni (tweede tijdvak), steeds om 8.00 uur op Examenblad.nl.",
+"bron": {
+"t": "VO-raad: Centraal schriftelijke examens eerste tijdvak op 8 mei van start",
+"u": "https://vo-raad.nl/nieuws/centraal-schriftelijke-examens-eerste-tijdvak-op-8-mei-van-start"
+}
+},
+{
+"situatie": "Je doet examen in 2027 (vwo)",
+"keus": "Rooster van DUO",
+"feit": "Het eerste tijdvak vwo 2027 start op woensdag 12 mei en eindigt op dinsdag 1 juni.",
+"bron": {
+"t": "DUO: Rooster eerste tijdvak vwo 2027",
+"u": "https://duo.nl/images/1e-tv-rooster-vwo-2027.pdf"
+}
+},
+{
+"situatie": "Je wilt oefenen met echte examens",
+"keus": "PDF-oefenexamens van DUO",
+"feit": "Schriftelijke oefenexamens van 2023 tot en met 2026 voor vmbo, havo en vwo, onder meer Nederlands, Engels en Wiskunde D, voor het staatsexamen vo. De pagina verwijst ook naar archieven op Examenblad.nl.",
+"bron": {
+"t": "DUO: Oefenen voor het staatsexamen vo",
+"u": "https://www.duo.nl/particulier/staatsexamen-vo/oefenexamens.jsp"
+}
+},
+{
+"situatie": "Je wilt oefenen met een bundel per vak",
+"keus": "Examenbundel",
+"feit": "ThiemeMeulenhoff geeft per schooljaar een Examenbundel uit per vak en niveau, bijvoorbeeld Engels voor vmbo, havo en vwo (editie 2024/2025).",
+"bron": {
+"t": "ThiemeMeulenhoff: Examenbundel 2024/2025 havo Engels (inkijkexemplaar)",
+"u": "https://issuu.com/thiememeulenhoff/docs/9789006650600_inkijkexemplaar"
+}
+},
+{
+"situatie": "Je zoekt landelijke slagingscijfers",
+"keus": "Examenmonitor VO van DUO",
+"feit": "Het slagingspercentage was op de dag van de normering nog niet bekend. DUO publiceert de landelijke resultaten in de Examenmonitor VO in het najaar.",
+"bron": {
+"t": "DUO: Persmap centraal examen 2026",
+"u": "https://duo.nl/images/persmap-centraal-examen-2026.pdf"
+}
+}
+],
+"faq": [
+{
+"q": "Hoeveel kandidaten deden centraal examen in 2026?",
+"a": "Circa 185.454 (vmbo 95.364, havo 53.455, vwo 36.635), gebaseerd op bij DUO bestelde examens. Het werkelijke aantal ligt gemiddeld 5 tot 10% lager."
+},
+{
+"q": "Wanneer was het eerste tijdvak van 2026?",
+"a": "Van 8 mei tot en met 27 mei 2026. Op 14 mei (Hemelvaartsdag) en 25 mei (Tweede Pinksterdag) waren geen examens."
+},
+{
+"q": "Waar vind ik de n-termen?",
+"a": "Op Examenblad.nl, in 2026 op 11 juni om 8.00 uur voor het eerste tijdvak en op 30 juni voor het tweede tijdvak."
+},
+{
+"q": "Hoeveel aanmeldingen had het staatsexamen vo in 2026?",
+"a": "Volgens de persmap van DUO 9.555 aanmeldingen."
+}
+],
+"bronnen": [
+{
+"t": "DUO: Persmap centraal examen 2026",
+"u": "https://duo.nl/images/persmap-centraal-examen-2026.pdf"
+},
+{
+"t": "VO-raad: Centraal schriftelijke examens eerste tijdvak op 8 mei van start",
+"u": "https://vo-raad.nl/nieuws/centraal-schriftelijke-examens-eerste-tijdvak-op-8-mei-van-start"
+},
+{
+"t": "DUO: Rooster eerste tijdvak vwo 2027",
+"u": "https://duo.nl/images/1e-tv-rooster-vwo-2027.pdf"
+},
+{
+"t": "DUO: Oefenen voor het staatsexamen vo",
+"u": "https://www.duo.nl/particulier/staatsexamen-vo/oefenexamens.jsp"
+},
+{
+"t": "Examenblad.nl: rooster eerste tijdvak 2026",
+"u": "https://examenblad.nl/media/1104"
+},
+{
+"t": "ThiemeMeulenhoff: Examenbundel 2024/2025 havo Engels (inkijkexemplaar)",
+"u": "https://issuu.com/thiememeulenhoff/docs/9789006650600_inkijkexemplaar"
+}
+],
+"desc": "Examen 2026: eerste tijdvak 8 tot en met 27 mei, n-termen 11 juni. Rooster vwo 2027 start 12 mei. Waar je oefent en welke cijfers bekend zijn.",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"bijgewerkt": "2026-12-03",
+"metingDag": "2026-12-01",
+"gat": true,
+"live": false,
+"meting": {
+"vraag": "Ik zoek: examen 2026. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"gevraagd": "2026-11-19",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Examenblad.nl",
+"DUO",
+"CvTE",
+"Examenbundel",
+"Wiskunde Academie",
+"StudyGo",
+"CBR"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"ExamenOverzicht",
+"Exambooks",
+"Studystore"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Bol.com",
+"LOI",
+"NTI",
+"Managementboek.nl",
+"Bruna"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"SSL Leiden",
+"Lyceo",
+"Luzac",
+"ThiemeMeulenhoff",
+"Bol.com"
+]
+}
+]
+}
+}
+},
+{
+"id": "NL:nederland weekendje weg",
+"slug": "nederland-weekendje-weg",
+"term": "weekendje weg Nederland",
+"volume": 18100,
+"vraag": "Weekendje weg in Nederland: wat kost het en waar boek je het goedkoopst?",
+"kort": "Eerste keus: een arrangement van twee of drie dagen via de ANWB, want de prijs per persoon staat erbij. Kasteel Steenenburg bij de Loonse en Drunense Duinen kost vanaf 116 euro, Texel vanaf 186 euro. Vergelijk hotels ook rechtstreeks: in een Consumentenbond-onderzoek was de eigen site bij 14 van de 30 hotels het goedkoopst.",
+"eerste": {
+"naam": "ANWB weekendarrangementen",
+"url": "https://www.anwb.nl/vakantie/zoeken/reistype=Korte%2520vakanties--Weekendje%2520weg/land=Nederland"
+},
+"pillVraag": "Wat voor weekend zoek je?",
+"pills": [
+"Natuur en vakantiepark",
+"Waddeneiland",
+"Stad of kerstmarkt"
+],
+"rows": [
+{
+"situatie": "Je wilt zo goedkoop mogelijk",
+"keus": "Kasteel Steenenburg, Loonse en Drunense Duinen",
+"feit": "Arrangement van 2 of 3 dagen vanaf 116 euro per persoon (gelezen op 3 december 2026).",
+"bron": {
+"t": "ANWB: Weekendje weg Nederland, aanbod",
+"u": "https://www.anwb.nl/vakantie/zoeken/reistype=Korte%2520vakanties--Weekendje%2520weg/land=Nederland"
+}
+},
+{
+"situatie": "Je wilt een vakantiepark",
+"keus": "Vakantiepark Eiland van Maurik",
+"feit": "Vanaf 101 euro per persoon voor een weekend, midweek of week. Lake Resort Beekse Bergen vanaf 141 euro (weekend of midweek).",
+"bron": {
+"t": "ANWB: Weekendje weg Nederland, aanbod",
+"u": "https://www.anwb.nl/vakantie/zoeken/reistype=Korte%2520vakanties--Weekendje%2520weg/land=Nederland"
+}
+},
+{
+"situatie": "Je wilt naar een Waddeneiland",
+"keus": "Ameland, Texel of Vlieland",
+"feit": "Ameland (Van Heeckeren Hotels) vanaf 168 euro, Texel (Grand Hotel Opduin) vanaf 186 euro, Vlieland (WestCord Hotel Seeduyn) vanaf 210 euro, alle drie 3 dagen per persoon.",
+"bron": {
+"t": "ANWB: Weekendje weg Nederland, aanbod",
+"u": "https://www.anwb.nl/vakantie/zoeken/reistype=Korte%2520vakanties--Weekendje%2520weg/land=Nederland"
+}
+},
+{
+"situatie": "Je wilt een kerstmarkt",
+"keus": "Valkenburg of Vaals",
+"feit": "Hotel Courage in Valkenburg 138 tot 151 euro, Hotel Bilderberg Vaalsbroek in Vaals 190 tot 203 euro, per persoon voor 3 dagen. De pagina toont twee prijzen naast elkaar.",
+"bron": {
+"t": "ANWB: Weekendje weg Nederland, aanbod",
+"u": "https://www.anwb.nl/vakantie/zoeken/reistype=Korte%2520vakanties--Weekendje%2520weg/land=Nederland"
+}
+},
+{
+"situatie": "Je wilt een stedentrip",
+"keus": "Delft, Rotterdam, Haarlem of Groningen",
+"feit": "Stedentrip Delft (Hampshire Hotel) 190 euro per persoon voor 3 dagen. De ANWB noemt ook Rotterdam, Haarlem, Groningen, Amsterdam en Den Bosch.",
+"bron": {
+"t": "ANWB: Tips voor een weekendje weg in Nederland",
+"u": "https://www.anwb.nl/eropuit/weekendje-weg/tips-weekend-weg-in-nederland"
+}
+},
+{
+"situatie": "Je boekt zelf een hotelkamer",
+"keus": "Check ook de site van het hotel",
+"feit": "In het onderzoek van 27 februari 2020 was de standaard tweepersoonskamer bij 14 van de 30 hotels op de eigen site het goedkoopst. Grootste verschil: 178 euro tegen 217 euro op Booking.com. De meeste verschillen waren een paar euro.",
+"bron": {
+"t": "Consumentenbond: Kamer via hotel vaak goedkoper dan via boekingssite",
+"u": "https://www.consumentenbond.nl/reisverzekering/kamer-via-hotel-vaak-goedkoper-dan-via-boekingssite"
+}
+}
+],
+"faq": [
+{
+"q": "Wat kost een weekendje weg in Nederland?",
+"a": "Op de ANWB-pagina staan arrangementen vanaf 101 tot 210 euro per persoon, bijvoorbeeld Eiland van Maurik vanaf 101 euro en Vlieland vanaf 210 euro. De prijzen zijn vanafprijzen en zijn gelezen op 3 december 2026."
+},
+{
+"q": "Is rechtstreeks boeken bij het hotel goedkoper?",
+"a": "Soms. De Consumentenbond vond in 2020 bij 14 van de 30 hotels de laagste prijs op de eigen site. Meestal scheelde het een paar euro."
+},
+{
+"q": "Welke bestemmingen noemt de ANWB?",
+"a": "De Waddeneilanden (Vlieland, Texel, Terschelling, Ameland, Schiermonnikoog), stedentrips (Rotterdam, Haarlem, Groningen, Amsterdam, Den Bosch), de 21 nationale parken en vakantieparken."
+},
+{
+"q": "Wat doe je met een kerstmarktweekend?",
+"a": "De ANWB toont kerstmarktarrangementen in Valkenburg en Vaals voor 3 dagen, vanaf 138 euro per persoon."
+}
+],
+"bronnen": [
+{
+"t": "ANWB: Weekendje weg Nederland, aanbod",
+"u": "https://www.anwb.nl/vakantie/zoeken/reistype=Korte%2520vakanties--Weekendje%2520weg/land=Nederland"
+},
+{
+"t": "ANWB: Tips voor een weekendje weg in Nederland",
+"u": "https://www.anwb.nl/eropuit/weekendje-weg/tips-weekend-weg-in-nederland"
+},
+{
+"t": "Consumentenbond: Kamer via hotel vaak goedkoper dan via boekingssite",
+"u": "https://www.consumentenbond.nl/reisverzekering/kamer-via-hotel-vaak-goedkoper-dan-via-boekingssite"
+}
+],
+"desc": "Weekendje weg in Nederland: arrangementen vanaf 101 euro per persoon. Vergelijk ANWB-aanbod en check ook de site van het hotel, die bij 14 van 30 hotels goedkoopst was.",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"bijgewerkt": "2026-12-03",
+"metingDag": "2026-12-01",
+"gat": true,
+"live": false,
+"meting": {
+"vraag": "Ik zoek: nederland weekendje weg. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"gevraagd": "2026-11-19",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Fletcher",
+"Van der Valk",
+"Landal",
+"Center Parcs",
+"Roompot",
+"Booking.com",
+"Weekendjeweg.nl"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "TopParken",
+"namen": [
+"TopParken",
+"Weekendesk",
+"HotelSpecials",
+"Voordeeluitjes.nl",
+"Van der Valk Deals"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Booking.com",
+"HotelSpecials.nl",
+"Landal GreenParks",
+"Roompot",
+"Center Parcs"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Voordeeluitjes.nl",
+"Booking.com",
+"Natuurhuisje.nl",
+"Landal GreenParks",
+"Van der Valk"
+]
+}
+]
+}
+}
 }
 ]
 }
