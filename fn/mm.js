@@ -637,6 +637,14 @@ export default async function handler(req, res) {
         const T = await import('../lib/taken.js'); // de takenlijst (27 nov 2026): zelfde ingang, eigen module
         return res.status(200).json(T.isTaken(b) && !b.project ? await T.zetTaken(kv, b, b.wie || 'project') : await D.zetDash(kv, b, b.wie || 'project')); }
       if (!beschermd(req)) return res.status(403).send('alleen via de beschermde vercel.app-host');
+      if (q('vorm') === 'footer') {
+        const F = await import('../lib/footer-monitor.js');
+        res.setHeader('cache-control', 'private, no-store');
+        res.setHeader('x-robots-tag', 'noindex, nofollow');
+        if (q('nu') === '1') return res.status(200).json(await F.footerRound(kv, {force:q('hertest') === '1'}));
+        const report = await F.readFooterMonitor(kv);
+        return res.status(200).json({ok:true,available:!!report,report:report || null});
+      }
       const D = await import('../lib/dashboard.js'); res.setHeader('cache-control', 'no-store');
       const T = await import('../lib/taken.js'); // de takenlijst, Henkjans beslissingen en gewoontes (27 nov 2026)
       const DS = await import('../lib/dashboard-session.js'); // Henkjan 28 nov: skip Telegram; de bestaande Vercel-login volstaat
@@ -1638,5 +1646,6 @@ async function modalKnop(req, res, q) {
     + '</main></body></html>';
   res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(html);
 }
+
 
 
