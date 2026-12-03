@@ -128,6 +128,334 @@
       "lesson": "LCnewpathhas1registeredopening,noretroactiveDec1zero/repairclaim;SB4vs5organisch1vs2,raw93notconversions.",
       "improvements": "Conceptsonly;see2026-12-03-artikel.json",
       "next_test": "Nextmorningreadsameclosedday;matched14to21daywindowafterpublication."
+    },
+    {
+      "observed_at_utc": "2026-12-03T13:40:08.598Z",
+      "round": "morning",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-03T13:35:53.050Z",
+        "dag": {
+          "meetdag": "2026-12-02",
+          "meetperiode": {
+            "vanaf": "2026-12-02T00:00:00.000Z",
+            "totExclusief": "2026-12-03T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 4,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "overig": 1,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 91
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 93,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-02": "gelezen",
+            "bs:klik:2026-12-02": "gelezen",
+            "bs:gosrc:2026-12-02": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-12-01",
+          "meetperiode": {
+            "vanaf": "2026-12-01T00:00:00.000Z",
+            "totExclusief": "2026-12-02T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 2,
+              "perBron": {
+                "google": 2,
+                "direct": 3
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/white-elephant-rules",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 46
+            },
+            "lc": {
+              "paginaOpeningen": null,
+              "organischeOpeningen": null,
+              "perBron": null,
+              "paginas": [],
+              "amazonVerzoeken": 5
+            }
+          },
+          "amazonVerzoeken": 51,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-01": "gelezen",
+            "bs:klik:2026-12-01": "gelezen",
+            "bs:gosrc:2026-12-01": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "reach_and_search": {
+        "date": "2026-12-03",
+        "index": {
+          "dag": "2026-12-03",
+          "inSitemap": 26,
+          "bekeken": 26,
+          "geindexeerd": 17
+        },
+        "site_gsc": {
+          "imp": 153,
+          "clicks": 3,
+          "provider_window": null
+        },
+        "queries_2dec": {
+          "dag": "2026-12-02",
+          "zoekvragen": 18,
+          "imp": 20,
+          "kliks": 0
+        },
+        "ai_mentions": null,
+        "ai_error": "All8SB/all4LCpanelqueries402;no freshAIvisibilitymeasurement",
+        "lc_host_stale": "lastingchange.works"
+      },
+      "pinterest": {
+        "observed_posts": 27,
+        "old_register_posts": 26,
+        "newly_reconciled_post": "6b106497963b66993632bd82",
+        "provider_cancelled": 27,
+        "analytics_unavailable": 27,
+        "impressions": null,
+        "saves": null,
+        "organic_outbound_clicks": null,
+        "generic_clicks": null,
+        "per_pin_landings": null,
+        "period": null,
+        "deltas": null,
+        "last_known_summary": {
+          "at": "2026-12-02T19:41Z",
+          "coverage": 22,
+          "pending": 4,
+          "impressions": 239,
+          "saves": 15,
+          "generic_clicks": 5,
+          "not_current": true
+        },
+        "native_read": {
+          "count": 50,
+          "has_more": true,
+          "window": [
+            "2026-11-21T10:01:02.000Z",
+            "2026-12-03T13:24:40.000Z"
+          ],
+          "known_book_ids_present": 0,
+          "scope": "First50only; not an exhaustive deletion audit."
+        },
+        "new_post": {
+          "id": "6b106497963b66993632bd82",
+          "status": "cancelled",
+          "content": "How do you keep a New Year's resolution past January? Shrink it to a two-minute action, tie it to a daily cue, plan a bad-day version and never miss twice. Free 30-day plan: https://stockingbooks.com/m/9gq7p",
+          "title": "How do you keep a New Year's resolution? A 30-day plan",
+          "scheduled_for": "2026-12-02T18:33:59.417Z",
+          "timezone": "UTC",
+          "published_at": "2026-12-02T18:34:01.382Z",
+          "media_urls": [
+            "https://m.media-amazon.com/images/I/61HnUfIUsHL._SL900_.jpg"
+          ],
+          "targets": [
+            {
+              "platform": "pinterest",
+              "account_id": "6afb8a5d86e8bb18f844fc95",
+              "username": "kadolyshop",
+              "status": "cancelled",
+              "post_url": "https://www.pinterest.com/pin/271060471319911102/"
+            }
+          ],
+          "board": null,
+          "source_shared_log": "kadoly/social-log.json2Dec16:02Curacao,providerID/PinterestURL and historicalPublished",
+          "authorization_not_inferred": true
+        },
+        "account": {
+          "accounts": [
+            {
+              "id": "6afb8a5d86e8bb18f844fc95",
+              "platform": "pinterest",
+              "username": "kadolyshop",
+              "display_name": "kadolyshop",
+              "status": "connected",
+              "profile_url": "https://pinterest.com/kadolyshop"
+            },
+            {
+              "id": "6b05a926ea84b2d2e2000834",
+              "platform": "pinterest",
+              "username": "nexyapp",
+              "display_name": "nexyapp",
+              "status": "connected",
+              "profile_url": "https://pinterest.com/nexyapp"
+            }
+          ]
+        },
+        "stop": true,
+        "reason": "Currentcancelled/unavailable conflicts with historicalPublished evidence. All current stats null, placeholders excluded. 27thpost added,not skippedbecauseanotherroundpublishedit."
+      },
+      "health": {
+        "ok": true,
+        "pdfKnop": false,
+        "pdfBestand": true,
+        "mail": false,
+        "uitleg": "PDF-knop uit: PADDLE_API_KEY ontbreekt in Vercel (hjdk-api); alles verwijst naar Amazon",
+        "fouten": []
+      },
+      "articles": {
+        "live": 4,
+        "concept": 5,
+        "mode": "eerst-zien",
+        "changed_this_round": false
+      },
+      "pdf_sales": null,
+      "commercial": {
+        "historical_us_store_id": "yoors01-20",
+        "status_source": "Historical19Octclosure; currentcentralcontentaccounttaskcallsstoreterminated.3DecbonusnoticeforNovdoesnotprovereinstatement.",
+        "active_eligibility": null,
+        "active_content_tracking_id": null,
+        "december_commission_after_adjustments": null,
+        "amazon_revenue": null,
+        "organic_attributed_kdp_sales": null,
+        "goal_500_commission_preserved": true,
+        "raw_amazon_2dec": 93,
+        "kdp_catalog_1dec_royalty_usd": 116.86,
+        "kdp_catalog_source": "Currentkdp-voorspellen3Dec12:48UTCcentralstand,not attributedtoorganic."
+      },
+      "chosen_leak": {
+        "what": "No currently verifiable book Pinterest exposure or outbound measurement, no own books account in current connector, active Kadoly book stop.",
+        "evidence": "27currentcancelled/unavailable; first50nativepostscontainsnone; oldpublicationproofretained. FiveKDPvideo concepts,0publishedperVM.",
+        "hypothesis": "Onecomplete27-rowreconciliation preventslosthistoricalevidence,default-zero optimizationandduplicateposts.",
+        "primary_technical_measure": "Complete reconciliation rows: expected26,became27afternewgenuinebookpostdiscovered.",
+        "primary_traffic_measure": "Registered organic arrivals and verified organic outbound separately, currently1organicopeningonclosed2Dec.",
+        "control": "Historical26postrecords,oldmetrics,originalgoals andstop unchanged.",
+        "alternatives": [
+          {
+            "action": "Reconcile provider and sharedbook inventory",
+            "selected": true,
+            "why": "Directly addresses missingcoverage without unapprovedpublication or accountchange."
+          },
+          {
+            "action": "Moreunpublishedcontent",
+            "selected": false,
+            "why": "Existing5articleconcepts/5videos alreadywait; morningfocusisdistributioncoverage."
+          },
+          {
+            "action": "Restore/delete/repost orswapaccounts",
+            "selected": false,
+            "why": "No mandate/causalevidence;wouldriskduplicationandbypassstop."
+          }
+        ]
+      },
+      "execution": {
+        "newly_delivered": "27-rowproviderreconciliation audit, newbookpostregistered,27freshsnapshots andclosed-dayaddition.",
+        "technical_delivery_expected": 26,
+        "actual": 27,
+        "expectation_record": "c7b88851cfbd8cfc46bd8a23",
+        "live_site_changes": [],
+        "publications": [],
+        "new_creative": [],
+        "repair_status": "Auditandreviewinstructionsdone;provider/accountrecoverynotexecuted orclaimed.",
+        "control_link": "https://github.com/henkjandekrijger-glitch/hjdk-api/blob/codex/content-dagboek/content/dagrapport/2026-12-03-pinstatus-controle.md",
+        "review_limits": "No cause/actor/cancellationdate established. ExistingKadolyoverdracht27Novsaidnothingdeletedthen; no currentsourceof27cancellationsfound."
+      },
+      "research": {
+        "file": "content/dagrapport/2026-12-03-traffic-onderzoek.md",
+        "primary": "https://www.penguinrandomhouse.com/the-read-down/book-gifts-for-everyone-on-your-list/",
+        "published_updated": "2026-10-12",
+        "observed": "2026-12-03",
+        "observation": "Giftguidecontainsbookcovers,shortdescription,format andbuyoptionperbook. Editorialworkflow,noverifiedchanneltrafficnumbers.",
+        "application": "Nextapprovedbookpreviewkeeponeconcretefitstatement,actualcover/formatandvoluntarydestination;donotaddnewthinpagesorpaidloop.",
+        "causal_traffic_effect": null
+      },
+      "concepts": [
+        {
+          "status": "existingconcept,unchanged",
+          "preview": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=why-self-improvement-books-dont-work&concept=1"
+        },
+        {
+          "status": "existingproposal,unchanged",
+          "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-men-gift-notes-1202"
+        },
+        {
+          "status": "existingvideoconcept,unchanged",
+          "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-lc-step-reveal-1202"
+        }
+      ],
+      "lessons": [
+        {
+          "evidence": "SB4vs5/organic1vs2,LC1vsunknown",
+          "lesson": "No combinedgrowthclaim;5registeredopeningsis155below160proxygoal,forecastunsupported."
+        },
+        {
+          "evidence": "27bookposts includingdifferentpublisher'sDec2post",
+          "lesson": "Sharedlogreadcaughtamissingbookpost;providerzerosarenottrafficabsence."
+        },
+        {
+          "evidence": "12AIpanelsall402",
+          "lesson": "Missing freshAIcoverageisunknown,not0mentions;no paidretry orbudgetchange."
+        }
+      ],
+      "next_test": {
+        "distribution": "Next existinground:provider/nativeavailability andexistingbooks-accountlinkingstatus,neverbypassKadoly-stop.",
+        "traffic": "Closed3DecUTCavailable4Dec;closed4Dectargetfinal5Dec. No validcomplete7dayorganicbaseline/30xreference.",
+        "content": "14to21daysfromactualapprovedpublicationpluscomparabledata;video48h/7dfrompublication.",
+        "technical": "27-rowauditreadbackthisround;nextsourcecoveragecheckinexistingdistributionround."
+      },
+      "scope_limits": [
+        "No new automation/task/cron,budget,ads,mail,outreach,extraTelegram,payments,accountregistration,retagging,repost,liveUXorwebsitebuild.",
+        "No partial numericCMwrite orpinuitkomst. No keys/privatecontent/personaldata in sharedjournal."
+      ]
     }
   ]
 }
