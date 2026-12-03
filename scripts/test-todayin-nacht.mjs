@@ -19,7 +19,14 @@ function memory() {
     if (a[0] === 'GET') return m.get(a[1]) ?? null;
     if (a[0] === 'SET') { if (a.includes('NX') && m.has(a[1])) return null; m.set(a[1], a[2]); return 'OK'; }
     if (a[0] === 'DEL') return m.delete(a[1]) ? 1 : 0;
-    if (a[0] === 'EVAL') { if (m.get(a[3]) === a[4]) { m.delete(a[3]); return 1; } return 0; }
+    if (a[0] === 'EVAL') {
+      if (a[1].startsWith('-- todayin-upload-job-index-v1')) {
+        const old = m.has(a[3]) ? JSON.parse(m.get(a[3])) : null;
+        if (old && old.expiresAt > Number(a[5])) return 0;
+        m.set(a[3], a[4]); return 1;
+      }
+      if (m.get(a[3]) === a[4]) { m.delete(a[3]); return 1; } return 0;
+    }
     throw Error('unknown Redis command');
   } };
 }
@@ -135,6 +142,116 @@ test('timeout of opslagfout na publicatie geeft geen blinde tweede write', async
     assert.equal((await voerTodayinWerk(kv, { action: 'upload-commit', uploadId: begin.uploadId }, options)).code, 'upload-uncertain');
     assert.equal(publishes, 1);
   }
+});
+
+test('upload-lookup herstelt een verloren upload-ID en voortgang zonder netwerk of opslagmutatie', async () => {
+  const kv = memory(); let network = 0;
+  const options = opts(async () => { network++; return reply({ ok: true }); });
+  const bytes = Buffer.from(JSON.stringify(article));
+  const begin = await voerTodayinWerk(kv, { action: 'upload-begin', ...lease, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') }, options);
+  await voerTodayinWerk(kv, { action: 'upload-chunk', uploadId: begin.uploadId, part: 0, data: bytes.subarray(0, 2048).toString('base64') }, options);
+  const calls = kv.calls.length, requests = network;
+  const lookup = await voerTodayinWerk(kv, { action: 'upload-lookup', ...lease }, options);
+  assert.equal(lookup.ok, true); assert.equal(lookup.uploadId, begin.uploadId);
+  assert.equal(lookup.nextPart, 1); assert.equal(lookup.state, 'receiving');
+  assert.equal(lookup.expiresAt, begin.expiresAt); assert.equal(lookup.bytes, bytes.length);
+  assert.equal(network, requests); assert.ok(kv.calls.slice(calls).every(a => a[0] === 'GET'));
+  assert.equal(JSON.stringify(lookup).includes(lease.lease), false);
+  assert.equal('lease' in lookup, false); assert.equal('data' in lookup, false);
+});
+
+test('herhaalde upload-begin verlengt de oude intentie niet en verdringt geen recentere upload', async () => {
+  const kv = memory(); const options = opts(async () => reply({ ok: true }));
+  const first = await stage(kv, options, { ...article, variant: 'eerste' });
+  const newer = await stage(kv, { ...options, nu: nu + 60000 }, { ...article, variant: 'tweede' });
+  const oldAgain = await voerTodayinWerk(kv, { action: 'upload-begin', ...lease, bytes: first.data.length, sha256: createHash('sha256').update(first.data).digest('hex') }, { ...options, nu: nu + 300000 });
+  assert.equal(oldAgain.uploadId, first.begin.uploadId); assert.equal(oldAgain.expiresAt, first.begin.expiresAt);
+  const lookup = await voerTodayinWerk(kv, { action: 'upload-lookup', ...lease }, { ...options, nu: nu + 300000 });
+  assert.equal(lookup.uploadId, newer.begin.uploadId);
+  const indexCalls = kv.calls.filter(a => a[0] === 'EVAL' && a[1].startsWith('-- todayin-upload-job-index-v1'));
+  assert.ok(indexCalls.every(a => Number(a[6]) <= 1800));
+  assert.equal(Number(indexCalls.at(-1)[6]), 1500);
+});
+
+test('lookup zonder of met verkeerde lease geeft nooit de upload-schrijfcapability vrij', async () => {
+  const kv = memory(); let network = 0;
+  const options = opts(async () => { network++; return reply({ ok: true }); });
+  const { begin } = await stage(kv, options);
+  const calls = kv.calls.length, requests = network;
+  const readOnly = await voerTodayinWerk(kv, { action: 'upload-lookup', day: lease.day, jobId: lease.jobId }, options);
+  assert.equal(readOnly.ok, true); assert.equal(readOnly.state, 'ready');
+  assert.equal('uploadId' in readOnly, false); assert.equal(JSON.stringify(readOnly).includes(begin.uploadId), false);
+  for (const wrong of ['a-different-valid-lease', '', null]) {
+    const denied = await voerTodayinWerk(kv, { action: 'upload-lookup', ...lease, lease: wrong }, options);
+    assert.equal(denied.code, 'upload-forbidden');
+    assert.equal(JSON.stringify(denied).includes(begin.uploadId), false);
+    assert.equal('uploadId' in denied, false);
+  }
+  assert.equal(network, requests); assert.ok(kv.calls.slice(calls).every(a => a[0] === 'GET'));
+});
+
+test('herstel-ID met oude lease vernieuwt die lease niet en commit blijft runtime-fenced', async () => {
+  const kv = memory(); let guardedAttempts = 0;
+  const options = opts(async (_url, init) => {
+    if (JSON.parse(init.body).action === 'heartbeat') return reply({ ok: true });
+    guardedAttempts++; return reply({ ok: false, error: 'lease-lost' }, 409);
+  });
+  const { begin } = await stage(kv, options);
+  const calls = kv.calls.length;
+  const laterOptions = { ...options, nu: nu + 16 * 60000 };
+  const lookup = await voerTodayinWerk(kv, { action: 'upload-lookup', ...lease }, laterOptions);
+  assert.equal(lookup.uploadId, begin.uploadId); assert.equal(lookup.expiresAt, begin.expiresAt);
+  assert.equal(guardedAttempts, 0); assert.ok(kv.calls.slice(calls).every(a => a[0] === 'GET'));
+  const commit = await voerTodayinWerk(kv, { action: 'upload-commit', uploadId: lookup.uploadId }, laterOptions);
+  assert.equal(commit.ok, false); assert.equal(commit.reden, 'lease-lost'); assert.equal(guardedAttempts, 1);
+});
+
+test('lookup toont alleen resultaatmetadata en kan een eerdere commit nooit opnieuw uitvoeren', async () => {
+  const kv = memory(); let publishes = 0;
+  const privateValue = 'must-not-leak-private-value';
+  const options = opts(async (_url, init) => {
+    if (JSON.parse(init.body).action === 'heartbeat') return reply({ ok: true });
+    publishes++;
+    return reply({ ok: true, accepted: 1, lease: privateValue, credentials: privateValue,
+      article: { id: 'a'.repeat(32), public: false, url: null, body: privateValue, token: privateValue } });
+  });
+  const { begin } = await stage(kv, options);
+  await voerTodayinWerk(kv, { action: 'upload-commit', uploadId: begin.uploadId }, options);
+  const calls = kv.calls.length;
+  const lookup = await voerTodayinWerk(kv, { action: 'upload-lookup', day: lease.day, jobId: lease.jobId }, options);
+  assert.equal(lookup.state, 'committed');
+  assert.equal('uploadId' in lookup, false);
+  assert.deepEqual(lookup.result, { ok: true, accepted: 1, article: { id: 'a'.repeat(32), public: false, url: null } });
+  assert.equal(JSON.stringify(lookup).includes(privateValue), false);
+  assert.equal(publishes, 1); assert.ok(kv.calls.slice(calls).every(a => a[0] === 'GET'));
+});
+
+test('ontbrekende of verlopen lookup geeft geen bewijs van mislukte publicatie en start geen nieuwe upload', async () => {
+  const kv = memory(); let network = 0;
+  const options = opts(async () => { network++; return reply({ ok: true }); });
+  const missing = await voerTodayinWerk(kv, { action: 'upload-lookup', day: lease.day, jobId: lease.jobId }, options);
+  assert.equal(missing.code, 'upload-not-found'); assert.match(missing.fout, /artikelreceipts/);
+  assert.equal(network, 0); assert.ok(kv.calls.every(a => a[0] === 'GET'));
+  const { begin } = await stage(kv, options);
+  const calls = kv.calls.length, requests = network;
+  const expired = await voerTodayinWerk(kv, { action: 'upload-lookup', day: lease.day, jobId: lease.jobId }, { ...options, nu: Date.parse(begin.expiresAt) });
+  assert.equal(expired.code, 'upload-expired'); assert.match(expired.fout, /bewijst geen mislukte publicatie/);
+  assert.equal(network, requests); assert.ok(kv.calls.slice(calls).every(a => a[0] === 'GET'));
+});
+
+test('lookup weigert ongeldige dag, afwijkende opdracht of extra bevoegdheidsvelden vóór opslag of netwerk', async () => {
+  const kv = memory(); let network = 0;
+  const options = opts(async () => { network++; return reply({ ok: true }); });
+  for (const o of [
+    { day: 'geen-dag', jobId: lease.jobId },
+    { day: '2026-02-31', jobId: '2026-02-31:new-york' },
+    { day: '2026-12-04', jobId: lease.jobId },
+    { day: lease.day, jobId: '' },
+    { day: lease.day, jobId: lease.jobId + '\n' },
+    { day: lease.day, jobId: lease.jobId, budget: 1 },
+    { day: lease.day, jobId: lease.jobId, action: 'control' }
+  ]) assert.equal((await voerTodayinWerk(kv, { ...o, action: o.action || 'upload-lookup' }, options)).ok, false);
+  assert.equal(network, 0); assert.equal(kv.calls.length, 0);
 });
 
 test('Todayin-pill toont echte stand en stuurt de gelezen versie zonder optimistische lokale start', async () => {
