@@ -3,16 +3,17 @@
 // Raakt alleen campagne KADOLY SHOPPING NL (24521637835). Budget blijft altijd van Henkjan (dit script zet geen budget).
 // Vorige inhoud van dit script (20 nov, eenmalig): dagbudget KADOLY SHOPPING NL van EUR 8 naar EUR 15.
 var CAMPAGNE = 24521637835;
-var MIN = 0.15, MAX = 1.20, START = 0.90;
-var BEWEZEN = ['oc_4173959244120065', 'oc_4174003417645057', 'oc_4174002164744193']; // al eens verkocht: nooit uit, nooit onder 0,60
+var MAX = 1.20, MIN_BOD = 0.05;
+// 3 dec 2026 (Henkjan, taak iz4p0n): bieden alleen op wonenproducten met minstens EUR 9 marge, maximaal bod = marge x 1,6% conversie.
+// Shopping kostte 20-26 nov EUR 127 voor 1 verkoop; marge onder EUR 2 verdient ads nooit terug. De lijst komt live uit de shop (op=gbod, alleen het bod, nooit de marge);
+// de oude EUR 0,60-vloer voor lamp brons, bloempot Colyn, tafelhaard en lokkers is weg. Onbereikbare of lege lijst = het script laat alles ongemoeid.
+var BOD_BRON = 'https://keuzehulp.best/api/shop?op=gbod';
 var MERKEN = ['ikea', 'blokker', 'action', 'hema', 'xenos', 'kwantum', 'leen bakker', 'jysk', 'klippan', 'tweedmill', 'marktplaats', 'tweedehands', 'bol.com', 'amazon'];
 var MAX_UIT_PER_UUR = 3;
 var CONV_BRON = 'https://keuzehulp.best/api/shop?op=gconv'; // 25 nov 2026 (Henkjan: "Meld terug aan google"): betaalde bestellingen met gclid, alleen klik-id, tijd en bedrag
 var CONV_NAAM = 'Kadoly aankoop (server)'; // conversieactie van het type Importeren > Conversies van klikken
-var VAST = { 'oc_4174002164400133': 0.60, 'oc_4174003456851970': 0.60, 'oc_4174002211717121': 0.60 }; // lokkers (23 nov, Henkjan: "Ja zet live"): vast bod, nooit uit; hun stopregel zit in de prijslijst (fn/shop.js lokkerStand)
 
 function r2(x) { return Math.round(x * 100) / 100; }
-function isBewezen(pg) { var v = String(pg.getValue() || '').toLowerCase(); return BEWEZEN.indexOf(v) >= 0; }
 
 function main() {
   var log = [];
@@ -20,25 +21,23 @@ function main() {
   if (!cit.hasNext()) { Logger.log('campagne niet gevonden'); return; }
   var camp = cit.next();
 
-  // 1. Productgroepen: idempotent, dus elk uur draaien geeft hetzelfde bod bij dezelfde kosten.
-  var it = AdsApp.productGroups().withCondition('campaign.id = ' + CAMPAGNE).get();
-  while (it.hasNext()) {
-    var pg = it.next();
-    if (pg.isExcluded() || pg.isOtherCase()) continue;
-    if (pg.children().get().hasNext()) continue; // alleen bladeren hebben een bod
-    var s14 = pg.getStatsFor('LAST_14_DAYS'), s30 = pg.getStatsFor('LAST_30_DAYS');
-    var kost = s14.getCost(), conv = s30.getConversions(), bod = pg.getMaxCpc() || 0;
-    var naam = String(pg.getValue() || pg.getDimension());
-    var item = /ITEM/i.test(String(pg.getDimension()));
-    var bewezen = isBewezen(pg);
-    var vast = VAST[String(pg.getValue() || '').toLowerCase()]; if (vast) { if (bod !== vast) { pg.setMaxCpc(vast); log.push(naam + ' lokker: bod ' + bod + ' -> ' + vast); } continue; }
-    if (conv >= 1) { var hoog = Math.min(MAX, Math.max(bod, 1.00)); if (hoog > bod) { pg.setMaxCpc(hoog); log.push(naam + ' verkocht: bod ' + bod + ' -> ' + hoog); } continue; }
-    if (!item) continue; // groeistappen (custom_label_3: verkocht, trek, nieuw, kans, stil) wisselen elke nacht van producten; de labelbron zet een product zelf op uit na 12 betaalde kliks zonder verkoop
-    if (kost >= 8 && !bewezen) { pg.exclude(); log.push(naam + ' uit: EUR ' + r2(kost) + ' in 14 dagen zonder verkoop'); continue; }
-    if (kost >= 2) {
-      var doel = r2(Math.max(MIN, START - 0.10 * Math.floor(kost / 2)));
-      if (bewezen) doel = Math.max(doel, 0.60);
-      if (doel < bod) { pg.setMaxCpc(doel); log.push(naam + ' lager: bod ' + bod + ' -> ' + doel + ' (EUR ' + r2(kost) + ' zonder verkoop)'); }
+  // 1. Productgroepen: alleen producten uit de gbod-lijst (wonen, marge >= EUR 9) houden een bod = marge x 0,016; al het andere gaat uit. Idempotent per uur.
+  var bodLijst = null;
+  try { var rb = UrlFetchApp.fetch(BOD_BRON, { muteHttpExceptions: true }); var jb = rb.getResponseCode() === 200 ? JSON.parse(rb.getContentText()) : null; if (jb && jb.ok && jb.bod) bodLijst = jb.bod; } catch (e) { log.push('bodlijst niet gelezen: ' + e); }
+  if (!bodLijst || !Object.keys(bodLijst).length) { log.push('bodlijst leeg of onbereikbaar: biedingen blijven ongemoeid'); }
+  else {
+    var it = AdsApp.productGroups().withCondition('campaign.id = ' + CAMPAGNE).get();
+    while (it.hasNext()) {
+      var pg = it.next();
+      if (pg.isExcluded() || pg.isOtherCase()) continue;
+      if (pg.children().get().hasNext()) continue; // alleen bladeren hebben een bod
+      var bod = pg.getMaxCpc() || 0, id = String(pg.getValue() || '').toLowerCase();
+      var naam = String(pg.getValue() || pg.getDimension());
+      var item = /ITEM/i.test(String(pg.getDimension()));
+      var max = item ? bodLijst[id] : null;
+      if (!max) { pg.exclude(); log.push(naam + ' uit: geen woonproduct met minstens EUR 9 marge'); continue; }
+      var doel = r2(Math.max(MIN_BOD, Math.min(MAX, max)));
+      if (doel !== bod) { pg.setMaxCpc(doel); log.push(naam + ' bod ' + bod + ' -> ' + doel + ' (marge x 0,016)'); }
     }
   }
 

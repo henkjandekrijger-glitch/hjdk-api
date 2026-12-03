@@ -2115,6 +2115,12 @@ export default async function handler(req, res) {
       res.setHeader('cache-control', 'no-store'); res.setHeader('x-robots-tag', 'noindex');
       if (url.searchParams.get('vorm') === 'stand') return res.status(200).json({ ok: true, feedAt: feed && feed.at ? new Date(feed.at).toISOString() : null, dagen: 90, ...tel, teUploaden: Object.keys(per).length });
       return res.status(200).json({ ok: true, conversie: 'Kadoly aankoop (server)', munt: 'EUR', lijst: Object.values(per).map(({ gclid, tijd, waarde }) => ({ gclid, tijd, waarde })) }); }
+    if (op === 'gbod') { // 3 dec 2026 (taak iz4p0n): maximaal Shopping-bod per product voor het uurscript KADOLY Shopping uurlus: alleen wonenproducten met minstens EUR 9 marge, bod = marge x 1,6% conversie. Geeft alleen het bod, nooit de marge zelf. Valt de lijst weg, dan laat het script alles zoals het staat.
+      let lijst = [], cat = []; try { cat = (await catalog()).items || []; lijst = (await margeStand(kv, cat)).lijst; } catch (e) { res.setHeader('cache-control', 'no-store'); return res.status(200).json({ ok: false, fout: 'marge onbekend' }); }
+      const WONEN = /woon|interieur|mand|placemat|tafelhaard|haard|kaars|vaas|lamp|decor|kussen|plaid|deken|bloempot|pot\b|tafel|dienblad|schaal/i; const bod = {};
+      for (const m of lijst) { if (!(m.marge >= 9)) continue; const it = cat.find(i => i.id === m.id); if (!WONEN.test(String(m.t || '') + ' ' + String((it && (it.c || it.s)) || ''))) continue; bod[m.id] = Math.round(m.marge * 0.016 * 100) / 100; }
+      res.setHeader('cache-control', 'no-store'); res.setHeader('x-robots-tag', 'noindex');
+      return res.status(200).json({ ok: true, regel: 'bod = marge x 0,016, alleen marge vanaf 9 euro, alleen wonen', aantal: Object.keys(bod).length, bod }); }
     if (op === 'verkopen') { // 25 nov (Henkjan: "Zorg dat je niets meer mist en altijd bron kan vinden !"): elke betaalde bestelling met bron, en wat de verkoopwacht al meldde. Beschermde host, geen persoonsgegevens
       const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0]; if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
       const dagen = Math.max(1, Math.min(60, Number(url.searchParams.get('dagen')) || 14)); const r = await verkoopWacht(true, dagen);
