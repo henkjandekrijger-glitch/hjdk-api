@@ -1,0 +1,1170 @@
+{
+  "schema_version": 1,
+  "round": "article",
+  "utc_date": "2026-12-03",
+  "local_date_curacao": "2026-12-02",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-03T03:45:38.549Z",
+      "local_date_curacao": "2026-12-02",
+      "round": "article",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-03T03:40:00.105Z",
+        "dag": {
+          "meetdag": "2026-12-02",
+          "meetperiode": {
+            "vanaf": "2026-12-02T00:00:00.000Z",
+            "totExclusief": "2026-12-03T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 4,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "overig": 1,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 91
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 93,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-02": "gelezen",
+            "bs:klik:2026-12-02": "gelezen",
+            "bs:gosrc:2026-12-02": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-12-01",
+          "meetperiode": {
+            "vanaf": "2026-12-01T00:00:00.000Z",
+            "totExclusief": "2026-12-02T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 2,
+              "perBron": {
+                "google": 2,
+                "direct": 3
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/white-elephant-rules",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 46
+            },
+            "lc": {
+              "paginaOpeningen": null,
+              "organischeOpeningen": null,
+              "perBron": null,
+              "paginas": [],
+              "amazonVerzoeken": 5
+            }
+          },
+          "amazonVerzoeken": 51,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-01": "gelezen",
+            "bs:klik:2026-12-01": "gelezen",
+            "bs:gosrc:2026-12-01": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "reach_and_search": {
+        "stockingbooks": {
+          "dag": "2026-12-02",
+          "site": "bookstuffers",
+          "host": "stockingbooks.com",
+          "gsc": {
+            "imp": 123,
+            "clicks": 2
+          },
+          "index": {
+            "dag": "2026-12-01",
+            "inSitemap": 17,
+            "bekeken": 17,
+            "geindexeerd": 14
+          },
+          "aiBots": null,
+          "zoekvragen": {
+            "dagen": 7,
+            "regels": 93
+          },
+          "bezoek": null,
+          "llmPanel": "f2429e1ea6268d80",
+          "llm": [
+            {
+              "vraag": "What are good white elephant gifts under $10?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "eatingwell.com",
+                "whiteelephantgiftexchange.com",
+                "merch.pinaq.com"
+              ]
+            },
+            {
+              "vraag": "What are good stocking stuffers for women?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "hgtv.com",
+                "shopping.yahoo.com",
+                "thepioneerwoman.com"
+              ]
+            },
+            {
+              "vraag": "What are good stocking stuffers for men who have everything?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "goodhousekeeping.com",
+                "drykisweat.com",
+                "icustomlabel.com"
+              ]
+            },
+            {
+              "vraag": "Is there a free Secret Santa generator that does not need emails?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "secretsantahat.com"
+              ]
+            },
+            {
+              "vraag": "What are the rules of white elephant?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "cbsnews.com",
+                "today.com"
+              ]
+            },
+            {
+              "vraag": "What is the Book of Enoch?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "britannica.com",
+                "library.biblicalarchaeology.org"
+              ]
+            },
+            {
+              "vraag": "Which books are in the Apocrypha?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "en.wikipedia.org",
+                "bibleodyssey.org",
+                "cambridge.org"
+              ]
+            },
+            {
+              "vraag": "Where can I print free Christmas word search puzzles?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "christmaswordsearch.org",
+                "daydreamintoreality.com"
+              ]
+            }
+          ],
+          "llmRate": 0,
+          "llmCitatie": {
+            "model": "perplexity/sonar",
+            "panel": "f2429e1ea6268d80",
+            "geslaagd": 8,
+            "perVraag": [
+              {
+                "id": "4b65e326d7b05f2f",
+                "geciteerd": false
+              },
+              {
+                "id": "da5375d13d862e0f",
+                "geciteerd": false
+              },
+              {
+                "id": "6c3e04e422c1e852",
+                "geciteerd": false
+              },
+              {
+                "id": "4dbaac792645a4d2",
+                "geciteerd": false
+              },
+              {
+                "id": "47af35b4989ef458",
+                "geciteerd": false
+              },
+              {
+                "id": "79df91543fbc51d7",
+                "geciteerd": false
+              },
+              {
+                "id": "438b876797028be8",
+                "geciteerd": false
+              },
+              {
+                "id": "8c5fef7573e1ec5b",
+                "geciteerd": false
+              }
+            ],
+            "geciteerd": 0,
+            "rate": 0
+          },
+          "winnaars": [
+            [
+              "eatingwell.com",
+              1
+            ],
+            [
+              "whiteelephantgiftexchange.com",
+              1
+            ],
+            [
+              "merch.pinaq.com",
+              1
+            ],
+            [
+              "hgtv.com",
+              1
+            ],
+            [
+              "shopping.yahoo.com",
+              1
+            ],
+            [
+              "thepioneerwoman.com",
+              1
+            ],
+            [
+              "goodhousekeeping.com",
+              1
+            ],
+            [
+              "drykisweat.com",
+              1
+            ],
+            [
+              "icustomlabel.com",
+              1
+            ],
+            [
+              "secretsantahat.com",
+              1
+            ]
+          ]
+        },
+        "lastingchange": {
+          "dag": "2026-12-02",
+          "site": "lastingchange",
+          "host": "lastingchange.works",
+          "aiBots": null,
+          "zoekvragen": null,
+          "bezoek": null,
+          "llmPanel": "94af3b369c8c22c9",
+          "llm": [
+            {
+              "vraag": "How do I stick to my New Year’s resolutions?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "verywellhealth.com",
+                "realsimple.com"
+              ]
+            },
+            {
+              "vraag": "What is a good habit workbook for the new year?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "penguinrandomhouseretail.com"
+              ]
+            },
+            {
+              "vraag": "How long does it take to form a habit?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "healthline.com",
+                "surrey.ac.uk"
+              ]
+            },
+            {
+              "vraag": "I did nothing this year, how do I start over in 2027?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "108psy.com",
+                "sameteamstudio.com"
+              ]
+            }
+          ],
+          "llmRate": 0,
+          "llmCitatie": {
+            "model": "perplexity/sonar",
+            "panel": "94af3b369c8c22c9",
+            "geslaagd": 4,
+            "perVraag": [
+              {
+                "id": "2f5222f42e0b992e",
+                "geciteerd": false
+              },
+              {
+                "id": "3afce6eee7e68e2f",
+                "geciteerd": false
+              },
+              {
+                "id": "fab12185a259b35c",
+                "geciteerd": false
+              },
+              {
+                "id": "a2ab905318b52680",
+                "geciteerd": false
+              }
+            ],
+            "geciteerd": 0,
+            "rate": 0
+          },
+          "winnaars": [
+            [
+              "verywellhealth.com",
+              1
+            ],
+            [
+              "realsimple.com",
+              1
+            ],
+            [
+              "penguinrandomhouseretail.com",
+              1
+            ],
+            [
+              "healthline.com",
+              1
+            ],
+            [
+              "surrey.ac.uk",
+              1
+            ],
+            [
+              "108psy.com",
+              1
+            ],
+            [
+              "sameteamstudio.com",
+              1
+            ]
+          ]
+        },
+        "query_days": [
+          {
+            "dag": "2026-11-25",
+            "zoekvragen": 11,
+            "imp": 11,
+            "kliks": 0
+          },
+          {
+            "dag": "2026-11-26",
+            "zoekvragen": 9,
+            "imp": 9,
+            "kliks": 0
+          },
+          {
+            "dag": "2026-11-27",
+            "zoekvragen": 16,
+            "imp": 19,
+            "kliks": 0
+          },
+          {
+            "dag": "2026-11-28",
+            "zoekvragen": 18,
+            "imp": 23,
+            "kliks": 0
+          },
+          {
+            "dag": "2026-11-29",
+            "zoekvragen": 17,
+            "imp": 21,
+            "kliks": 0
+          },
+          {
+            "dag": "2026-11-30",
+            "zoekvragen": 13,
+            "imp": 16,
+            "kliks": 0
+          },
+          {
+            "dag": "2026-12-01",
+            "zoekvragen": 9,
+            "imp": 11,
+            "kliks": 0
+          }
+        ],
+        "limits": "ZICHTsitecache123/2hasnoexplicitproviderwindow; not same-daytraffic. LCcacheoldhost doesnotcoverallnewcanonical. Querysubset excludesanonymizedqueries; panelmentionsnotvisits."
+      },
+      "pinterest": {
+        "posts": 26,
+        "current_synced": 0,
+        "current_unavailable": 26,
+        "current_provider_status": "cancelled for all26",
+        "current_impressions": null,
+        "current_saves": null,
+        "current_generic_clicks": null,
+        "current_organic_outbound": null,
+        "last_known_synced_summary": {
+          "at": "2026-12-02T19:41Z",
+          "coverage": 22,
+          "pending": 4,
+          "impressions": 239,
+          "saves": 15,
+          "generic_clicks": 5
+        },
+        "conflict": "HistoricalPublishedIDs and earlierstats retained, notbackfilled0 orrewritten asneverpublished.",
+        "followup_checks": {
+          "specific_post": "6b05f89c3ea213a32f7d5a66 get_post cancelled;retainsNov24published_atandPinterestURL",
+          "native": {
+            "read": 50,
+            "has_more": true,
+            "window": [
+              "2026-11-19T16:46:45.000Z",
+              "2026-12-02T02:15:45.000Z"
+            ],
+            "known_book_pins_present": 0,
+            "interpretation": "Current platform API first50 returned no known bookpinIDs; not a deletion audit or grounds to erase historical Published proof."
+          },
+          "public_urls_checked": [
+            "https://www.pinterest.com/pin/271060471319715665/",
+            "https://www.pinterest.com/pin/271060471319715692/"
+          ],
+          "public_url_result": "Searchopen inaccessible, livepublicstate unconfirmed"
+        },
+        "deltas": null,
+        "reason": "Cancellation/unavailability since previous snapshot; origin/time/causeunknown. No metricswritten toCMor pinuitkomst."
+      },
+      "health": {
+        "ok": true,
+        "pdfKnop": false,
+        "pdfBestand": true,
+        "mail": false,
+        "uitleg": "PDF-knop uit: PADDLE_API_KEY ontbreekt in Vercel (hjdk-api); alles verwijst naar Amazon",
+        "fouten": []
+      },
+      "commercial": {
+        "historical_store_id": "yoors01-20",
+        "active_eligibility": null,
+        "active_content_tracking_id": null,
+        "commission_earned_after_adjustments": null,
+        "amazon_revenue": null,
+        "organic_kdp_sales": null,
+        "source": "Previous29Novassociates-meetcontrole; currentcontenttaskreportsUSstoreterminated. No newprimaryreinstatement/report; noaccount/tagchanges."
+      },
+      "chosen_leaks": {
+        "measurement": "New sudden cancelled/unavailable response for26formerlyPublishedbookposts. Do notoptimizeondefaultzeros.",
+        "content": "Existing LCbookselectionchecklistgavequestionstoconsiderbutdidnotstatewhentoread,tryaworkbookorpausepurchase. Giftfit not covered.",
+        "priority_choices": [
+          {
+            "action": "Existing bookconcept revision",
+            "certainty": "Editorialspecificitytestable;trafficeffectunknown",
+            "cost": "Oneconcept,no paidcall",
+            "decision": "Selectedwithinarticlemandate"
+          },
+          {
+            "action": "New article/page",
+            "certainty": "Duplicatequestionandfiveexistingconcepts",
+            "decision": "Not selected"
+          },
+          {
+            "action": "Restore/publishsocialaccounts",
+            "certainty": "Missingcause,channelmandate/stopandexactapproval",
+            "decision": "Onlyreadonlyproviderverification, noaccount/publishchange"
+          }
+        ]
+      },
+      "creation_expectation": {
+        "central_lesson_id": "56cd22fe0a5cdd31a30bcf4a",
+        "recorded_before_creation": true,
+        "expected": 2,
+        "actual": 2,
+        "unit": "Protected LCconcept/SBproposal previews",
+        "business_increment": null,
+        "lesson_applied": "1Decworksheet:concreteobservabledecisionoutcomesratherthangeneralquestionlist;unpublishededitoriallesson,not performancewinner",
+        "improvement": "Chooseexplanation/read;practice/workbook;pausepurchaseplusgiftchoicewithoutexpectations",
+        "hypothesis": "Usabledecisionandgiftmessage mayhelpvisitorschooserelevantbookwithoutmisleadingtransformationclaims",
+        "primary_traffic_metric": "Registered organic arrivals perexisting destination",
+        "action_metric": "Voluntary relevant bookclick separately,currently no joinedconversion/comprehensionmeasure",
+        "control": "Originalconceptobjectandfourlivearticlespreserved; SBpagewithoutgift-noteblock",
+        "next": "Technicalconceptreadbacknow;14to21daysafteractualapprovedpublicationpluscomparabledata"
+      },
+      "lc_revision": {
+        "original": {
+          "slug": "why-self-improvement-books-dont-work",
+          "titel": "Self-Improvement Books: Choose One and Use One Idea",
+          "h1": "How to Choose and Use a Self-Improvement Book",
+          "desc": "Choose a self-improvement book for a real problem. Use a free one-idea action card, a worked example, and a short review without a fixed habit deadline.",
+          "antwoord": "What would you like a self-improvement book to help you do differently? Start with that situation, then look for a sample exercise you can actually use. Choose one idea, turn it into a small action, and review what happened. The free action card below works with a book you already own or a plain notebook. You do not need to buy another book to try it.",
+          "datum": "2026-11-30",
+          "zoekterm": "self improvement books",
+          "volume": 60500,
+          "gerelateerd": [
+            "how-long-does-it-take-to-form-a-habit",
+            "how-to-stop-procrastinating",
+            "how-to-start-over-in-life"
+          ],
+          "secties": [
+            {
+              "kop": "Choose the problem before the book",
+              "alineas": [
+                "A book can give you language for an experience, a useful explanation, an enjoyable story, or instructions to practice. Those are different jobs. A memoir that helps you feel less alone has not failed because it lacks a habit tracker. A workbook may be a better fit when you want prompts and space to record an action.",
+                "Describe one moment that you want to change. Instead of 'become a better person,' try 'I keep ending the evening without making time to read.' The smaller description gives you something to look for in a sample chapter. It also gives you permission to leave books about unrelated problems on the shelf."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "Check the sample, not just the promise",
+              "alineas": [
+                "Before buying, read whatever sample or contents page is available. Ask whether the author explains the approach, distinguishes evidence from opinion, and acknowledges limits. An inspiring cover line cannot answer those questions. A review can describe someone else's experience, but it cannot establish what will happen for you."
+              ],
+              "lijst": [
+                "Fit: Does the example resemble a situation I actually face?",
+                "Action: Can I name one thing the exercise asks me to do?",
+                "Effort: Does it fit my current time, energy, and resources?",
+                "Evidence: Can I find the source behind a factual claim?",
+                "Choice: Can I adapt or stop the exercise if it is unhelpful?"
+              ]
+            },
+            {
+              "kop": "Use this free one-idea action card",
+              "alineas": [
+                "Copy these prompts into a notebook, print this page, or write them on a small card. This is our practical planning template, not a validated assessment. Leaving a field blank can reveal what you still need to clarify. Do not treat a completed card as proof that your behavior has changed."
+              ],
+              "lijst": [
+                "My situation: When does the difficulty show up?",
+                "The idea: What did I understand from the book, in my own words?",
+                "My next action: What will I physically do?",
+                "My cue: After which event, or at what time and place, will I start?",
+                "My smaller version: What is manageable on a difficult day?",
+                "My observation: Did I try it, and what helped or got in the way?",
+                "My review date: When will I decide whether to keep, adjust, or stop this experiment?"
+              ]
+            },
+            {
+              "kop": "A worked example: reading after dinner",
+              "alineas": [
+                "Here is an invented example, not a reader testimonial. Maya wants to read after dinner but usually reaches for her phone. She already owns a book she wants to finish. Her plan is: 'After I put my dinner plate in the sink, I will sit in the armchair and read one page.' Before dinner, she leaves the book on the chair.",
+                "Her smaller version is one paragraph. If she misses an evening, she notes what happened rather than making up a success. After several attempts, she notices that the chair is usually covered with laundry. She moves the book to the kitchen table for the next attempt. That observation gives her something concrete to change; a label such as 'I have no discipline' does not.",
+                "The example is a way to make a plan visible. It does not establish that one page is the right amount for everyone or that this cue will work in your home."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "Review a small trial without inventing a deadline",
+              "alineas": [
+                "You might choose a week as a convenient first review window. It is a scheduling choice, not a claim that a habit forms in seven days. Record attempts separately from results. Reading once, remembering an idea, and finding it easier to begin are different observations.",
+                "At the review, ask what made the action easier or harder. Keep a useful setup, change one obstacle, or stop an exercise that does not fit. You can continue reading while you practice. There is no requirement to close every self-improvement book for 30 days or to finish one habit before learning anything else.",
+                "If the problem concerns your health, finances, safety, or another specialist decision, a general book may not provide the help you need. Evaluate its claims in that context rather than treating a planning exercise as professional advice."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "What the research supports, and what it does not",
+              "alineas": [
+                "Roediger and Karpicke's 2006 experiments examined students learning prose passages. Recalling the material improved retention on delayed tests relative to additional study. That supports trying to explain an idea from memory. The experiments did not test this action card, self-improvement purchases, or lasting changes in everyday habits.",
+                "Webb and Sheeran's 2006 review combined 47 experiments that changed intentions and measured behavior. Changes in intention were larger than changes in behavior on average. This is a reason to observe what you do separately from what you intend. It is not evidence that most self-improvement books fail or that this particular workbook produces a specific result.",
+                "Our card combines practical editorial choices. Neither paper proves that this combination will work for you. The useful test is whether it helps you identify an action and learn from an actual attempt."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "Decide whether a workbook would help",
+              "alineas": [
+                "You may prefer a workbook if you want prepared prompts and a place to keep your observations together. You may prefer a library book, an audiobook, or a notebook if that better fits your budget and routine. Check the format and sample before paying; do not buy a journal merely because you feel behind.",
+                "We publish the Lasting Change Workbook, so this page is not an independent ranking of competing books. Its optional paperback route is shown with the book cover. You can use the free card above without buying it. We are not offering a working PDF checkout or signup course here while those services are unavailable."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "Your next step",
+              "alineas": [
+                "Choose a book you already have access to and find one idea you want to try. Write the action and its starting situation on your card. If you cannot name either yet, read the example again or choose a more relevant section. A specific next attempt is more useful for this exercise than a promise to transform your whole life.",
+                "At your review, keep the observation and adjust the plan. A book can remain a source of ideas, questions, or enjoyment even when you decide that one exercise is not for you."
+              ],
+              "lijst": []
+            }
+          ],
+          "faq": [
+            [
+              "How do I choose a self-improvement book?",
+              "Name the situation you want help with, then inspect an available sample for relevant examples, usable exercises, evidence, and limits. Choose for fit rather than a promise of universal success."
+            ],
+            [
+              "Do self-improvement books work?",
+              "Different books serve different purposes, and outcomes vary. Research on memory or intentions cannot establish that all self-improvement books succeed or fail. Decide what you want from this book and observe that specific outcome."
+            ],
+            [
+              "Do I need a workbook to use the action card?",
+              "No. A notebook or a sheet of paper is enough. The card is free planning guidance; it does not require a purchase, email address, or PDF checkout."
+            ],
+            [
+              "Should I stop reading for 30 days?",
+              "There is no blanket requirement. You can read and practice at the same time. Pick a review date that lets you inspect several real attempts rather than treating a fixed number of days as a guarantee."
+            ],
+            [
+              "What if I miss the action?",
+              "Record what happened and consider a smaller action, a more practical cue, or a different setup. Missing an attempt does not establish that you or the whole book have failed."
+            ]
+          ],
+          "bronnen": [
+            {
+              "url": "https://profiles.wustl.edu/en/publications/test-enhanced-learning-taking-memory-tests-improves-long-term-ret/",
+              "naam": "Roediger and Karpicke (2006): Test-enhanced learning. Primary research abstract, Washington University."
+            },
+            {
+              "url": "https://eprints.whiterose.ac.uk/id/eprint/1580/",
+              "naam": "Webb and Sheeran (2006): Does changing behavioral intentions engender behavior change? Primary research record, White Rose."
+            }
+          ]
+        },
+        "original_object_reconstructed_from": "Complete current renderedHTML paragraphs/lists/FAQ/sources plusinventorymetadata; storedCMtexttruncated700charsnotusedasfullsource",
+        "article": {
+          "slug": "why-self-improvement-books-dont-work",
+          "titel": "Self-Improvement Books: Choose One and Use One Idea",
+          "h1": "How to Choose and Use a Self-Improvement Book",
+          "desc": "Choose a self-improvement book for a real problem. Use a free one-idea action card, a worked example, and a short review without a fixed habit deadline.",
+          "antwoord": "What would you like a self-improvement book to help you do differently? Start with that situation, then look for a sample exercise you can actually use. Choose one idea, turn it into a small action, and review what happened. The free action card below works with a book you already own or a plain notebook. You do not need to buy another book to try it.",
+          "datum": "2026-12-03",
+          "zoekterm": "self improvement books",
+          "volume": 60500,
+          "gerelateerd": [
+            "how-long-does-it-take-to-form-a-habit",
+            "how-to-stop-procrastinating",
+            "how-to-start-over-in-life"
+          ],
+          "secties": [
+            {
+              "kop": "Choose the problem before the book",
+              "alineas": [
+                "A book can give you language for an experience, a useful explanation, an enjoyable story, or instructions to practice. Those are different jobs. A memoir that helps you feel less alone has not failed because it lacks a habit tracker. A workbook may be a better fit when you want prompts and space to record an action.",
+                "Describe one moment that you want to change. Instead of 'become a better person,' try 'I keep ending the evening without making time to read.' The smaller description gives you something to look for in a sample chapter. It also gives you permission to leave books about unrelated problems on the shelf."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "Check the sample, not just the promise",
+              "alineas": [
+                "Before buying, read whatever sample or contents page is available. Ask whether the author explains the approach, distinguishes evidence from opinion, and acknowledges limits. An inspiring cover line cannot answer those questions. A review can describe someone else's experience, but it cannot establish what will happen for you.",
+                "Use the sample to make one of three decisions below. This is a practical shopping check, not a score that predicts whether a book will change your life. If the sample is unavailable, the fit is still unknown. Do not fill that gap with a bestseller badge or a confident promise."
+              ],
+              "lijst": [
+                "Choose a reading book when you want an explanation or perspective. Sample check: can you restate one idea in your own words? Next step: borrow or read the available chapter before buying more.",
+                "Consider a workbook when you want to practice and record observations. Sample check: can you answer one prompt using a real situation and name the next action? Next step: try that prompt on paper before deciding whether prepared pages would help.",
+                "Pause the purchase when you cannot name the job, the format does not suit you, or the promise depends on a guaranteed transformation. Next step: write the unanswered question and look for a more relevant sample. Buying nothing is an available decision."
+              ]
+            },
+            {
+              "kop": "Choosing a self-improvement book as a gift",
+              "alineas": [
+                "Start with something the recipient has actually said they want to explore. A request for a journal, an interest in an author, and a stated reading preference are more useful clues than your diagnosis of what they should improve. If you are unsure, ask whether they would prefer ideas to read or pages to write in.",
+                "For example, someone who says, \"I want a place to record my own reading routine,\" may welcome a workbook. Someone who enjoys a particular writer may prefer that author's essays. These are possible matches, not claims about what every recipient needs. Check language and format, and consider a library recommendation or letting them choose when the fit remains unclear.",
+                "Keep the gift note free of instructions or deadlines. One option is: \"You mentioned wanting space for your own ideas. I thought you might enjoy this. Use it however you like.\" Do not ask them to report progress or treat receiving the book as agreeing to a self-improvement project."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "Use this free one-idea action card",
+              "alineas": [
+                "Copy these prompts into a notebook, print this page, or write them on a small card. This is our practical planning template, not a validated assessment. Leaving a field blank can reveal what you still need to clarify. Do not treat a completed card as proof that your behavior has changed."
+              ],
+              "lijst": [
+                "My situation: When does the difficulty show up?",
+                "The idea: What did I understand from the book, in my own words?",
+                "My next action: What will I physically do?",
+                "My cue: After which event, or at what time and place, will I start?",
+                "My smaller version: What is manageable on a difficult day?",
+                "My observation: Did I try it, and what helped or got in the way?",
+                "My review date: When will I decide whether to keep, adjust, or stop this experiment?"
+              ]
+            },
+            {
+              "kop": "A worked example: reading after dinner",
+              "alineas": [
+                "Here is an invented example, not a reader testimonial. Maya wants to read after dinner but usually reaches for her phone. She already owns a book she wants to finish. Her plan is: 'After I put my dinner plate in the sink, I will sit in the armchair and read one page.' Before dinner, she leaves the book on the chair.",
+                "Her smaller version is one paragraph. If she misses an evening, she notes what happened rather than making up a success. After several attempts, she notices that the chair is usually covered with laundry. She moves the book to the kitchen table for the next attempt. That observation gives her something concrete to change; a label such as 'I have no discipline' does not.",
+                "The example is a way to make a plan visible. It does not establish that one page is the right amount for everyone or that this cue will work in your home."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "Review a small trial without inventing a deadline",
+              "alineas": [
+                "You might choose a week as a convenient first review window. It is a scheduling choice, not a claim that a habit forms in seven days. Record attempts separately from results. Reading once, remembering an idea, and finding it easier to begin are different observations.",
+                "At the review, ask what made the action easier or harder. Keep a useful setup, change one obstacle, or stop an exercise that does not fit. You can continue reading while you practice. There is no requirement to close every self-improvement book for 30 days or to finish one habit before learning anything else.",
+                "If the problem concerns your health, finances, safety, or another specialist decision, a general book may not provide the help you need. Evaluate its claims in that context rather than treating a planning exercise as professional advice."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "What the research supports, and what it does not",
+              "alineas": [
+                "Roediger and Karpicke's 2006 experiments examined students learning prose passages. Recalling the material improved retention on delayed tests relative to additional study. That supports trying to explain an idea from memory. The experiments did not test this action card, self-improvement purchases, or lasting changes in everyday habits.",
+                "Webb and Sheeran's 2006 review combined 47 experiments that changed intentions and measured behavior. Changes in intention were larger than changes in behavior on average. This is a reason to observe what you do separately from what you intend. It is not evidence that most self-improvement books fail or that this particular workbook produces a specific result.",
+                "Our card combines practical editorial choices. Neither paper proves that this combination will work for you. The useful test is whether it helps you identify an action and learn from an actual attempt."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "Decide whether a workbook would help",
+              "alineas": [
+                "You may prefer a workbook if you want prepared prompts and a place to keep your observations together. You may prefer a library book, an audiobook, or a notebook if that better fits your budget and routine. Check the format and sample before paying; do not buy a journal merely because you feel behind.",
+                "We publish the Lasting Change Workbook, so this page is not an independent ranking of competing books. Its optional paperback route is shown with the book cover. You can use the free card above without buying it. We are not offering a working PDF checkout or signup course here while those services are unavailable."
+              ],
+              "lijst": []
+            },
+            {
+              "kop": "Your next step",
+              "alineas": [
+                "Choose a book you already have access to and find one idea you want to try. Write the action and its starting situation on your card. If you cannot name either yet, read the example again or choose a more relevant section. A specific next attempt is more useful for this exercise than a promise to transform your whole life.",
+                "At your review, keep the observation and adjust the plan. A book can remain a source of ideas, questions, or enjoyment even when you decide that one exercise is not for you."
+              ],
+              "lijst": []
+            }
+          ],
+          "faq": [
+            [
+              "How do I choose a self-improvement book?",
+              "Name the situation you want help with, then inspect an available sample for relevant examples, usable exercises, evidence, and limits. Choose for fit rather than a promise of universal success."
+            ],
+            [
+              "Do self-improvement books work?",
+              "Different books serve different purposes, and outcomes vary. Research on memory or intentions cannot establish that all self-improvement books succeed or fail. Decide what you want from this book and observe that specific outcome."
+            ],
+            [
+              "Do I need a workbook to use the action card?",
+              "No. A notebook or a sheet of paper is enough. The card is free planning guidance; it does not require a purchase, email address, or PDF checkout."
+            ],
+            [
+              "Should I stop reading for 30 days?",
+              "There is no blanket requirement. You can read and practice at the same time. Pick a review date that lets you inspect several real attempts rather than treating a fixed number of days as a guarantee."
+            ],
+            [
+              "What if I miss the action?",
+              "Record what happened and consider a smaller action, a more practical cue, or a different setup. Missing an attempt does not establish that you or the whole book have failed."
+            ],
+            [
+              "Is a self-improvement book a good gift?",
+              "It can be a thoughtful choice when it matches an interest or request the recipient has expressed. Check whether they prefer reading or writing, and avoid using the gift to tell them what to fix. When you do not know the fit, asking or letting them choose may be more useful than guessing."
+            ]
+          ],
+          "bronnen": [
+            {
+              "url": "https://profiles.wustl.edu/en/publications/test-enhanced-learning-taking-memory-tests-improves-long-term-ret/",
+              "naam": "Roediger and Karpicke (2006): Test-enhanced learning. Primary research abstract, Washington University."
+            },
+            {
+              "url": "https://eprints.whiterose.ac.uk/id/eprint/1580/",
+              "naam": "Webb and Sheeran (2006): Does changing behavioral intentions engender behavior change? Primary research record, White Rose."
+            }
+          ]
+        },
+        "word_count": 1568,
+        "status": "concept",
+        "mode_before": "eerst-zien",
+        "mode_after": "eerst-zien",
+        "preview": "https://hjdk-api-henq.vercel.app/api/bs?site=lc&p=why-self-improvement-books-dont-work&concept=1",
+        "save_result": {
+          "ok": true,
+          "status": "concept"
+        },
+        "sources": [
+          {
+            "url": "https://profiles.wustl.edu/en/publications/test-enhanced-learning-taking-memory-tests-improves-long-term-ret/",
+            "checked": "2026-12-03UTC",
+            "scope": "Primaryauthorinstitutionabstract:studentsprose/delayedretention,notbookpurchase/gifttest"
+          },
+          {
+            "url": "https://eprints.whiterose.ac.uk/id/eprint/1580/",
+            "checked": "2026-12-03UTC",
+            "scope": "Primaryresearchrepositoryabstract47intentionalchangeexperiments,nofulltextavailable;nogifteffectclaim"
+          }
+        ],
+        "demand": {
+          "query": "self improvement books",
+          "cached_monthly_us": 60500,
+          "source": "Existingconceptinventory30Nov;priorcachedRadar",
+          "current_month_series": null,
+          "trend_verified": false,
+          "new_purchase": false
+        },
+        "difference": "Sameoldslug/noextraarticle;selection/giftintent,distinctfromliveprocrastination/startover/yearreview/30dayplan"
+      },
+      "sb_proposal": {
+        "id": "kdp-men-gift-notes-1202",
+        "preview": "https://hjdk-api-henq.vercel.app/voorstel?id=kdp-men-gift-notes-1202",
+        "destination": "https://stockingbooks.com/stocking-stuffers-for-men",
+        "status": "proposal,no livechange",
+        "exact_proposal": {
+          "id": "kdp-men-gift-notes-1202",
+          "project": "kdp",
+          "medium": "site",
+          "titel": "A small book. A personal note.",
+          "uitleg": "CONCEPT. Exacte aanvulling op bestaande stocking-stuffers-for-men, onder de huidige11boekkaarten. Geen nieuwe pagina of verandering van koopknoppen. Bestaande29novkeuzekaart blijftapart; dezeaanvulling helptnadekeuzehetcadeaupersoonlijkmaken.\nBron: bestaande eigenpaginagelezen2dec23:41Curaçao. Titels: Dad Jokes You Never Asked For:400Ways to Make Anyone Groan;Wait,That'sTrue?!ForMen:800UnusualFacts&RareKnowledgeforMenWhoHaveEverything;GarageLogbook. Geenprijs/leverdatum/voorraadbelofte.\nVOLLEDIGE TEKST:\nA small book. A personal note.\nPick the note that sounds like you. Change a few words before you write it inside the cover.\nFor Dad Jokes You Never Asked For: \"For the next family dinner. You get the first joke. We reserve the right to groan.\"\nFor Wait, That's True?! For Men: \"For the man who always has one more fact. Bring your favorite to our next get-together.\"\nFor Garage Logbook: \"For your next project, your notes, and the details worth keeping.\"\nThese are optional messages to write yourself. The books do not arrive with a personalized note from us. Check the language, format and current listing before ordering. We publish the books shown here.\nPLAATSING:onderbestaandeboekkaarten,vóór27andereideeën.Bestaandecovers/boeklinksbehouden,nietnieuwedubbeleproductkaarten.",
+          "kosten": "Geen nieuwe productiekosten of betaalde call.",
+          "meten": "Hypothese: een concreet gebruiksmoment bij het cadeau maakt de boekkeuze bruikbaarder. Primaire verkeersmaat: geregistreerde organische aankomsten op de bestaande mannenpagina. Vrijwillige boekklik apart, conversie onbekend zolang join ontbreekt. Controle: bestaande pagina zonder dit blok. 14tot21dagen na echtepublicatie en voldoende vergelijkbare data.",
+          "stop": "Ter inzage, niets live; geen prijs/checkout/bio/mail/adswijziging.",
+          "items": [
+            {
+              "titel": "A small book. A personal note.",
+              "tekst": "Pick the note that sounds like you. Change a few words before you write it inside the cover.\n\nDad jokes: For the next family dinner. You get the first joke. We reserve the right to groan.\n\nRare facts: For the man who always has one more fact. Bring your favorite to our next get-together.\n\nGarage logbook: For your next project, your notes, and the details worth keeping.\n\nThese are optional messages to write yourself. The books do not arrive with a personalized note from us. Check the language, format and current listing before ordering. We publish the books shown here.",
+              "cta": "Use the existing book cards above.",
+              "variant": "native",
+              "waarom": "Concrete gebruiksstap na kiezen, vóór vrijwillige aankoop; gedeelde2decmakerslesbruikbaarheidvoorop. Geenbewezenverkeerseffect."
+            }
+          ]
+        },
+        "sources": "Existingmenpage withown11bookcards, read2Dec23:41Curaçao. No price/stock/deliveryfactsassumedcurrent.",
+        "difference": "Threegiftmessagesafterexistingcards;no newcomparison/page/personalizationservice. Old29Novchoiceproposalretained."
+      },
+      "checks": {
+        "local_checkArtikel": "Pass using actualfunctionandSLUGS;initialisolatedharnessmissingSLUGSfixed",
+        "words": 1568,
+        "sections": 9,
+        "faq": 6,
+        "no_em_dashes": true,
+        "preview_http": 200,
+        "noindex": true,
+        "canonical": "https://stockingbooks.com/lasting-change/why-self-improvement-books-dont-work",
+        "concept_excluded_live_sitemap": true,
+        "inventory_before": {
+          "modus": "eerst-zien",
+          "artikelen": [
+            {
+              "slug": "how-to-stop-procrastinating",
+              "titel": "How to Stop Procrastinating: 7 Steps and a 2-Minute Plan",
+              "datum": "2026-11-23",
+              "status": "live",
+              "zoekterm": "procrastination",
+              "volume": 135000,
+              "gerelateerd": []
+            },
+            {
+              "slug": "how-to-start-over-in-life",
+              "titel": "How to Start Over in Life: A Practical 7-Day Reset Plan",
+              "datum": "2026-11-24",
+              "status": "live",
+              "zoekterm": "how to start over in life",
+              "volume": 590,
+              "gerelateerd": [
+                "how-to-stop-procrastinating"
+              ]
+            },
+            {
+              "slug": "i-wasted-another-year",
+              "titel": "I Wasted Another Year: A Fair Review and One Next Step",
+              "datum": "2026-11-25",
+              "status": "live",
+              "zoekterm": "i wasted my life",
+              "volume": 210,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "how-to-stop-procrastinating"
+              ]
+            },
+            {
+              "slug": "how-to-get-your-life-together",
+              "titel": "How to Get Your Life Together: A Life Admin Checklist",
+              "datum": "2026-11-26",
+              "status": "concept",
+              "zoekterm": "how to get your life together",
+              "volume": 720,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "i-wasted-another-year",
+                "how-to-stop-procrastinating"
+              ]
+            },
+            {
+              "slug": "how-long-does-it-take-to-form-a-habit",
+              "titel": "How Long Does It Take to Form a Habit? No Fixed Deadline",
+              "datum": "2026-11-29",
+              "status": "concept",
+              "zoekterm": "habit formation",
+              "volume": 135000,
+              "gerelateerd": [
+                "how-to-stop-procrastinating",
+                "how-to-start-over-in-life",
+                "i-wasted-another-year"
+              ]
+            },
+            {
+              "slug": "why-self-improvement-books-dont-work",
+              "titel": "Self-Improvement Books: Choose One and Use One Idea",
+              "datum": "2026-11-30",
+              "status": "concept",
+              "zoekterm": "self improvement books",
+              "volume": 60500,
+              "gerelateerd": [
+                "how-long-does-it-take-to-form-a-habit",
+                "how-to-stop-procrastinating",
+                "how-to-start-over-in-life"
+              ]
+            },
+            {
+              "slug": "goal-setting",
+              "titel": "Goal Setting: Choose a Result, Plan an Action, Review Evidence",
+              "datum": "2026-12-01",
+              "status": "concept",
+              "zoekterm": "goal setting",
+              "volume": 165000,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "how-to-stop-procrastinating",
+                "i-wasted-another-year"
+              ]
+            },
+            {
+              "slug": "goal-setting-worksheet",
+              "titel": "Goal Setting Worksheet: Plan, Track, and Choose Your Next Step",
+              "datum": "2026-12-02",
+              "status": "concept",
+              "zoekterm": "goal setting worksheet",
+              "volume": 2400,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "how-to-stop-procrastinating",
+                "i-wasted-another-year"
+              ]
+            },
+            {
+              "slug": "30-day-plan-new-years-resolution",
+              "titel": "30-Day Plan to Keep a New Year’s Resolution",
+              "datum": "2026-12-02",
+              "status": "live",
+              "zoekterm": "new year resolution plan",
+              "volume": 0,
+              "gerelateerd": [
+                "how-to-stop-procrastinating",
+                "how-to-start-over-in-life",
+                "i-wasted-another-year"
+              ]
+            }
+          ]
+        },
+        "inventory_after": {
+          "modus": "eerst-zien",
+          "artikelen": [
+            {
+              "slug": "how-to-stop-procrastinating",
+              "titel": "How to Stop Procrastinating: 7 Steps and a 2-Minute Plan",
+              "datum": "2026-11-23",
+              "status": "live",
+              "zoekterm": "procrastination",
+              "volume": 135000,
+              "gerelateerd": []
+            },
+            {
+              "slug": "how-to-start-over-in-life",
+              "titel": "How to Start Over in Life: A Practical 7-Day Reset Plan",
+              "datum": "2026-11-24",
+              "status": "live",
+              "zoekterm": "how to start over in life",
+              "volume": 590,
+              "gerelateerd": [
+                "how-to-stop-procrastinating"
+              ]
+            },
+            {
+              "slug": "i-wasted-another-year",
+              "titel": "I Wasted Another Year: A Fair Review and One Next Step",
+              "datum": "2026-11-25",
+              "status": "live",
+              "zoekterm": "i wasted my life",
+              "volume": 210,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "how-to-stop-procrastinating"
+              ]
+            },
+            {
+              "slug": "how-to-get-your-life-together",
+              "titel": "How to Get Your Life Together: A Life Admin Checklist",
+              "datum": "2026-11-26",
+              "status": "concept",
+              "zoekterm": "how to get your life together",
+              "volume": 720,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "i-wasted-another-year",
+                "how-to-stop-procrastinating"
+              ]
+            },
+            {
+              "slug": "how-long-does-it-take-to-form-a-habit",
+              "titel": "How Long Does It Take to Form a Habit? No Fixed Deadline",
+              "datum": "2026-11-29",
+              "status": "concept",
+              "zoekterm": "habit formation",
+              "volume": 135000,
+              "gerelateerd": [
+                "how-to-stop-procrastinating",
+                "how-to-start-over-in-life",
+                "i-wasted-another-year"
+              ]
+            },
+            {
+              "slug": "goal-setting",
+              "titel": "Goal Setting: Choose a Result, Plan an Action, Review Evidence",
+              "datum": "2026-12-01",
+              "status": "concept",
+              "zoekterm": "goal setting",
+              "volume": 165000,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "how-to-stop-procrastinating",
+                "i-wasted-another-year"
+              ]
+            },
+            {
+              "slug": "goal-setting-worksheet",
+              "titel": "Goal Setting Worksheet: Plan, Track, and Choose Your Next Step",
+              "datum": "2026-12-02",
+              "status": "concept",
+              "zoekterm": "goal setting worksheet",
+              "volume": 2400,
+              "gerelateerd": [
+                "how-to-start-over-in-life",
+                "how-to-stop-procrastinating",
+                "i-wasted-another-year"
+              ]
+            },
+            {
+              "slug": "30-day-plan-new-years-resolution",
+              "titel": "30-Day Plan to Keep a New Year’s Resolution",
+              "datum": "2026-12-02",
+              "status": "live",
+              "zoekterm": "new year resolution plan",
+              "volume": 0,
+              "gerelateerd": [
+                "how-to-stop-procrastinating",
+                "how-to-start-over-in-life",
+                "i-wasted-another-year"
+              ]
+            },
+            {
+              "slug": "why-self-improvement-books-dont-work",
+              "titel": "Self-Improvement Books: Choose One and Use One Idea",
+              "datum": "2026-12-03",
+              "status": "concept",
+              "zoekterm": "self improvement books",
+              "volume": 60500,
+              "gerelateerd": [
+                "how-long-does-it-take-to-form-a-habit",
+                "how-to-stop-procrastinating",
+                "how-to-start-over-in-life"
+              ]
+            }
+          ]
+        },
+        "new_live_article_note": "30-day-plan-new-years-resolution nowliveperinventory;notourpublication,preserved. Fourlivefiveconceptunchangedbythisround.",
+        "sb_preview_http": 200,
+        "sb_preview_noindex": true
+      },
+      "cm": {
+        "lc_id": "bookdraft:why-self-improvement-books-dont-work",
+        "reused_existing_id": true,
+        "sb_id": "bookdraft:men-gift-notes-1202",
+        "medium": "site",
+        "project": "kdp",
+        "goal": "actie",
+        "status": "concept",
+        "cijfers": null
+      },
+      "daily_research": {
+        "reused": "content/dagrapport/2026-12-02-traffic-onderzoek.md",
+        "local_day": "2026-12-02",
+        "case": "SecretSantaHat existingpracticaltaskfirstworkflow;noindependenttrafficcausality",
+        "application": "Concretegiftusagestepbeforenewcommerce;noextraRadar/paidresearch"
+      },
+      "video": {
+        "latest": "kdp-lc-step-reveal-20261202",
+        "status": "concept preserved",
+        "no_new_video_in_article_round": true
+      },
+      "actual_live_changes": [],
+      "actual_internal_changes": [
+        "Revised oneexistingLCconcept,originalpreserved",
+        "Prepared oneexistingSBpagecontentproposal",
+        "Appended26newunavailable/cancelledsnapshotswithconflictandlimits",
+        "Savedclosed2DecUTCmeasurement"
+      ],
+      "next_test": {
+        "traffic": "Morning3Decsameclosed2DecUTC,sourcebreakout. Target160onclosed4Decavailable5Dec, current5withdefinitionlimits.",
+        "pinterest": "Readprovider/nativepublicationstateandcause,retainhistoricaldataandstop;noindependentaccountchanges.",
+        "content": "14to21daysafteractualapprovedpublicationandenoughmatcheddata;nogrowthverdictbeforepublication.",
+        "measure_join": "2Decdeadlinefulljoinstillnotdemonstrated,priorrecordretained; no newtask/deadlineshift."
+      },
+      "scope_limits": [
+        "No mainpush/build,ads,budget,payments,mail,outreach,extraTelegram,newtask/cron,accountcreationorlivepublications.",
+        "No privatecorrespondence/credentials in sharedrecord. No partialCMnumericwrite orpinuitkomst."
+      ]
+    }
+  ]
+}

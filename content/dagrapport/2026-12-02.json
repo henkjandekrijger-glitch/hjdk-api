@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "meetdag": "2026-12-02",
+  "meetperiode": {
+    "vanaf": "2026-12-02T00:00:00.000Z",
+    "totExclusief": "2026-12-03T00:00:00.000Z"
+  },
+  "waarnemingstijd": "2026-12-03T03:45:38.549Z",
+  "exacte_bron": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+  "meetdefinitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-03T03:45:38.549Z",
+      "round": "article",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-03T03:40:00.105Z",
+        "dag": {
+          "meetdag": "2026-12-02",
+          "meetperiode": {
+            "vanaf": "2026-12-02T00:00:00.000Z",
+            "totExclusief": "2026-12-03T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 4,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "overig": 1,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 91
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 93,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-02": "gelezen",
+            "bs:klik:2026-12-02": "gelezen",
+            "bs:gosrc:2026-12-02": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-12-01",
+          "meetperiode": {
+            "vanaf": "2026-12-01T00:00:00.000Z",
+            "totExclusief": "2026-12-02T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 2,
+              "perBron": {
+                "google": 2,
+                "direct": 3
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/white-elephant-rules",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 46
+            },
+            "lc": {
+              "paginaOpeningen": null,
+              "organischeOpeningen": null,
+              "perBron": null,
+              "paginas": [],
+              "amazonVerzoeken": 5
+            }
+          },
+          "amazonVerzoeken": 51,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-01": "gelezen",
+            "bs:klik:2026-12-01": "gelezen",
+            "bs:gosrc:2026-12-01": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "limits": [
+        "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+        "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+        "Alleen bekende publieke paginapaden worden getoond."
+      ],
+      "lesson": "LCnewpathhas1registeredopening,noretroactiveDec1zero/repairclaim;SB4vs5organisch1vs2,raw93notconversions.",
+      "improvements": "Conceptsonly;see2026-12-03-artikel.json",
+      "next_test": "Nextmorningreadsameclosedday;matched14to21daywindowafterpublication."
+    }
+  ]
+}
