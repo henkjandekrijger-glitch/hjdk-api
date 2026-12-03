@@ -16,18 +16,18 @@
   "pt": "Alugar em Curaçao: onde encontrar um aluguel de longa duração?"
  },
  "titel": {
-  "nl": "Huis huren op Curaçao: {n} verhuurders en complexen (2026)",
-  "en": "Long-term rentals in Curaçao: {n} agencies and complexes (2026)",
-  "de": "Langzeitmiete auf Curaçao: {n} Agenturen und Anlagen (2026)",
-  "es": "Alquileres a largo plazo en Curazao: {n} agencias y complejos (2026)",
-  "pt": "Aluguéis de longa duração em Curaçao: {n} imobiliárias e condomínios (2026)"
+  "nl": "Huurwoning Curaçao: kamer vanaf €590, appartement vanaf €750 per maand ({n} verhuurders)",
+  "en": "Long-term rentals in Curaçao: rooms from €590, apartments from €750 a month ({n} agencies)",
+  "de": "Langzeitmiete Curaçao: Zimmer ab €590, Wohnung ab €750 im Monat ({n} Agenturen)",
+  "es": "Alquiler a largo plazo en Curazao: habitación desde €590, apartamento desde €750 al mes ({n} agencias)",
+  "pt": "Aluguel em Curaçao: quarto a partir de €590, apartamento a partir de €750 por mês ({n} imobiliárias)"
  },
  "metaDesc": {
-  "nl": "Huurwoning op Curaçao voor emigranten, stagiairs en remote workers: {n} opties met huurprijzen per maand, van studentenkamer tot villa.",
-  "en": "Long-term rentals in Curaçao for expats, interns and remote workers: {n} options with monthly rents, from student rooms to villas.",
-  "de": "Langzeitmiete auf Curaçao für Expats, Praktikanten und Remote-Arbeiter: {n} Optionen mit Monatsmieten, vom Studentenzimmer bis zur Villa.",
-  "es": "Alquileres a largo plazo en Curazao para expatriados, pasantes y trabajadores remotos: {n} opciones con renta mensual, desde habitaciones de estudiante hasta villas.",
-  "pt": "Aluguéis de longa duração em Curaçao para expatriados, estagiários e trabalhadores remotos: {n} opções com aluguel mensal, de quartos para estudantes a villas."
+  "nl": "Huis huren op Curaçao: kamer vanaf ongeveer €590, appartement vanaf €750, villa vanaf XCG 6.000 per maand. {n} verhuurders met aanbod voor emigranten, stagiairs en remote workers.",
+  "en": "Renting in Curaçao: a room from about €590, an apartment from €750, a villa from XCG 6,000 a month. {n} agencies for expats, interns and remote workers.",
+  "de": "Mieten auf Curaçao: Zimmer ab etwa €590, Wohnung ab €750, Villa ab XCG 6.000 im Monat. {n} Agenturen für Expats, Praktikanten und Remote-Arbeiter.",
+  "es": "Alquilar en Curazao: habitación desde unos €590, apartamento desde €750, villa desde XCG 6.000 al mes. {n} agencias para expatriados, pasantes y trabajadores remotos.",
+  "pt": "Alugar em Curaçao: quarto a partir de cerca de €590, apartamento a partir de €750, villa a partir de XCG 6.000 por mês. {n} imobiliárias para expatriados, estagiários e trabalhadores remotos."
  },
  "kort": {
   "nl": "Bij makelaars staan ruim 400 huurwoningen; CuraHouseCare, At Home en RE/MAX BonBini hebben het meeste aanbod. Een kamer of studentenhuis kost ongeveer €590 tot XCG 950 per maand, een appartement met 2 slaapkamers vaak XCG 2.900 tot 4.000 en een villa XCG 6.000 of meer. Voor 3 tot 6 maanden gemeubileerd zijn Remote Work Curaçao en Coral Estate Rentals gericht op remote workers.",
@@ -1784,5 +1784,12 @@
    "Quanto custa o aluguel de um apartamento em Curaçao?",
    "Onde trabalhadores remotos podem alugar um apartamento mobiliado em Curaçao por alguns meses?"
   ]
+ },
+ "lede": {
+  "nl": "Een huurwoning op Curaçao kost ongeveer €590 per maand voor een kamer, vanaf €750 voor een appartement en XCG 6.000 of meer voor een villa. Makelaars hebben ruim 400 woningen; CuraHouseCare, At Home en RE/MAX BonBini hebben het meeste.",
+  "en": "A long-term rental in Curaçao costs about €590 a month for a room, from €750 for an apartment and XCG 6,000 or more for a villa. Agencies list over 400 homes; CuraHouseCare, At Home and RE/MAX BonBini have the most.",
+  "de": "Eine Langzeitmiete auf Curaçao kostet etwa €590 im Monat für ein Zimmer, ab €750 für eine Wohnung und XCG 6.000 oder mehr für eine Villa. Agenturen führen über 400 Objekte; CuraHouseCare, At Home und RE/MAX BonBini haben die meisten.",
+  "es": "Un alquiler a largo plazo en Curazao cuesta unos €590 al mes por una habitación, desde €750 por un apartamento y XCG 6.000 o más por una villa. Las agencias listan más de 400 viviendas; CuraHouseCare, At Home y RE/MAX BonBini tienen más.",
+  "pt": "Um aluguel de longa duração em Curaçao custa cerca de €590 por mês por um quarto, a partir de €750 por um apartamento e XCG 6.000 ou mais por uma villa. As imobiliárias listam mais de 400 imóveis; CuraHouseCare, At Home e RE/MAX BonBini têm mais."
  }
 }

@@ -16,18 +16,18 @@
   "pt": "Internet em Curaçao: qual provedor é o certo para você?"
  },
  "titel": {
-  "nl": "Internet op Curaçao vergelijken: {n} aanbieders en prijzen",
-  "en": "Curaçao internet and mobile plans: {n} options compared",
-  "de": "Internet und Mobilfunktarife auf Curaçao: {n} Optionen im Vergleich",
-  "es": "Internet y planes móviles en Curazao: {n} opciones comparadas",
-  "pt": "Internet e planos de celular em Curaçao: {n} opções comparadas"
+  "nl": "Internet op Curaçao: glasvezel vanaf XCG 209 per maand, prepaid data vanaf XCG 65 ({n} aanbieders)",
+  "en": "Curaçao internet and mobile plans: fiber from XCG 209 a month, prepaid data from XCG 65 ({n} options)",
+  "de": "Internet auf Curaçao: Glasfaser ab XCG 209 im Monat, Prepaid-Daten ab XCG 65 ({n} Anbieter)",
+  "es": "Internet en Curazao: fibra desde XCG 209 al mes, datos prepago desde XCG 65 ({n} opciones)",
+  "pt": "Internet em Curaçao: fibra a partir de XCG 209 por mês, dados pré-pagos a partir de XCG 65 ({n} opções)"
  },
  "metaDesc": {
-  "nl": "Thuisinternet en mobiel op Curaçao: Flow, Digicel, Qonèkt en Starlink naast elkaar, met prijzen in XCG, snelheden en Google-reviews.",
-  "en": "Home internet and mobile plans in Curaçao: Flow, Digicel, Qonèkt and Starlink side by side, with XCG prices, speeds and Google reviews.",
-  "de": "Heiminternet und Mobilfunktarife auf Curaçao: Flow, Digicel, Qonèkt und Starlink im direkten Vergleich, mit Preisen in XCG, Geschwindigkeiten und Google-Bewertungen.",
-  "es": "Internet para el hogar y planes móviles en Curazao: Flow, Digicel, Qonèkt y Starlink lado a lado, con precios en XCG, velocidades y reseñas de Google.",
-  "pt": "Internet residencial e planos de celular em Curaçao: Flow, Digicel, Qonèkt e Starlink lado a lado, com preços em XCG, velocidades e avaliações do Google."
+  "nl": "Digicel, Flow, Qonèkt en Starlink op Curaçao vergeleken: glasvezel vanaf XCG 209 per maand (250 Mbit/s met tv), prepaid mobiel vanaf XCG 65 voor 8 GB, met snelheden en Google-reviews.",
+  "en": "Digicel, Flow, Qonèkt and Starlink in Curaçao compared: fiber from XCG 209 a month (250 Mbps with TV), prepaid mobile from XCG 65 for 8 GB, with speeds and Google reviews.",
+  "de": "Digicel, Flow, Qonèkt und Starlink auf Curaçao im Vergleich: Glasfaser ab XCG 209 im Monat (250 Mbps mit TV), Prepaid-Mobil ab XCG 65 für 8 GB, mit Geschwindigkeiten und Google-Bewertungen.",
+  "es": "Digicel, Flow, Qonèkt y Starlink en Curazao comparados: fibra desde XCG 209 al mes (250 Mbps con TV), móvil prepago desde XCG 65 por 8 GB, con velocidades y reseñas de Google.",
+  "pt": "Digicel, Flow, Qonèkt e Starlink em Curaçao comparados: fibra a partir de XCG 209 por mês (250 Mbps com TV), celular pré-pago a partir de XCG 65 por 8 GB, com velocidades e avaliações do Google."
  },
  "kort": {
   "nl": "Op Curaçao kies je thuis vooral tussen Flow en Digicel+ glasvezel (vanaf XCG 209 per maand voor 250 Mbit/s met tv), met Qonèkt als nieuwe glasvezelaanbieder en Starlink sinds 14 oktober 2026. Digicel+ had het snelste vaste internet in de Ookla-meting van 2025, Flow het snelste mobiele netwerk. Prepaid data begint bij Digicel op XCG 65 voor 8 GB per 30 dagen.",
@@ -1343,5 +1343,12 @@
    "Qual plano de celular devo escolher como residente de Curaçao?"
   ]
  },
- "reviewGewicht": 0.3
+ "reviewGewicht": 0.3,
+ "lede": {
+  "nl": "Digicel+ glasvezel kost op Curaçao vanaf XCG 209 per maand (250 Mbit/s met tv) en had het snelste vaste internet in de Ookla-meting van 2025; Flow had het snelste mobiele netwerk. Prepaid mobiele data begint bij Digicel op XCG 65 voor 8 GB per 30 dagen.",
+  "en": "Digicel+ fiber in Curaçao costs from XCG 209 a month (250 Mbps with TV) and had the fastest fixed internet in Ookla's 2025 report; Flow had the fastest mobile network. Prepaid mobile data at Digicel starts at XCG 65 for 8 GB per 30 days.",
+  "de": "Digicel+ Glasfaser kostet auf Curaçao ab XCG 209 im Monat (250 Mbps mit TV) und hatte im Ookla-Report 2025 das schnellste Festnetzinternet; Flow hatte das schnellste Mobilfunknetz. Prepaid-Mobildaten beginnen bei Digicel bei XCG 65 für 8 GB pro 30 Tage.",
+  "es": "La fibra de Digicel+ en Curazao cuesta desde XCG 209 al mes (250 Mbps con TV) y tuvo el internet fijo más rápido en el informe Ookla de 2025; Flow tuvo la red móvil más rápida. Los datos móviles prepago de Digicel empiezan en XCG 65 por 8 GB cada 30 días.",
+  "pt": "A fibra Digicel+ em Curaçao custa a partir de XCG 209 por mês (250 Mbps com TV) e teve a internet fixa mais rápida no relatório Ookla de 2025; a Flow teve a rede móvel mais rápida. Os dados móveis pré-pagos da Digicel começam em XCG 65 por 8 GB a cada 30 dias."
+ }
 }
