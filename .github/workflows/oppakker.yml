@@ -125,7 +125,21 @@ jobs:
                   // Ook bij een onbereikbaar dashboard blijft de lease eindig; meld workeruitval apart.
                 }
               }
-              if (failed) await worker('offline', 'worker_failure');
+              if (failed) {
+                // Henkjan 3 dec 2026: "weet niet wat er gebeurd is": de echte fout van Claude (limiet, verlopen aanmelding) gaat mee naar hnkjn.me
+                let fout = '';
+                try {
+                  const f = process.env.CLAUDE_LOG;
+                  if (f && fs.existsSync(f)) {
+                    const raw = fs.readFileSync(f, 'utf8');
+                    let l; try { l = JSON.parse(raw); } catch { l = raw.split('\n').filter(Boolean).map(r => { try { return JSON.parse(r); } catch { return null; } }); }
+                    const r = (Array.isArray(l) ? l : [l]).filter(x => x && x.type === 'result').pop();
+                    if (r && r.is_error) fout = String(r.result || r.error || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+                  }
+                } catch {}
+                const st = /usage limit|limit reached|out of extra usage|weekly limit|hit your limit/i.test(fout) ? 'quota' : /rate.?limit|429|overloaded/i.test(fout) ? 'rate_limit' : /oauth|401|unauthori|expired|log ?in|invalid.*(token|key)|authentication/i.test(fout) ? 'auth' : 'offline';
+                await worker(st, fout ? 'Claude meldt: ' + fout : 'worker_failure');
+              }
               return;
             }
             throw new Error('unknown_mode');
@@ -212,6 +226,7 @@ jobs:
         env:
           VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
           ACTION_OUTCOME: ${{ steps.gate.outputs.tweede == 'true' && steps.claude2.outcome || steps.claude1.outcome }}
+          CLAUDE_LOG: ${{ steps.gate.outputs.tweede == 'true' && steps.claude2.outputs.execution_file || steps.claude1.outputs.execution_file }}
         run: |
           if [ -n "${HNKJN_GUARD_PID:-}" ]; then kill "$HNKJN_GUARD_PID" 2>/dev/null || true; fi
           node "$RUNNER_TEMP/hnkjn-worker.mjs" finish

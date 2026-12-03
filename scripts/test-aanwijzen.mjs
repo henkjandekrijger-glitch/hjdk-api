@@ -35,6 +35,7 @@ function fixture({ selected = 'dashboard' } = {}) {
     addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
     focus() { doc.activeElement = this; (this.listeners.focus || []).forEach(fn => fn({ target: this })); }
     scrollIntoView() { this.scrolled = true; }
+    getBoundingClientRect() { return this._rect || { left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }; }
     matches(selector) {
       const q = selector.trim();
       if (q.includes(',')) return q.split(',').some(s => this.matches(s));
@@ -81,7 +82,7 @@ function fixture({ selected = 'dashboard' } = {}) {
   const point = el('button', 'aanwijsknop', box);
   const hint = el('p', 'aanwijs-hint', form);
   const status = el('span', 'aanwijs-status', form);
-  let state = { sturing: { rijen: [] } }, ordinaryClicks = 0;
+  let state = { sturing: { rijen: [] } }, ordinaryClicks = 0; const naarAi = [];
   function addRow(project, ref, title, id = '') {
     const source = { project, ref, titel: title, wat: 'Concrete output voor ' + title };
     let data = state.sturing.rijen.find(r => r.id === project);
@@ -103,9 +104,9 @@ function fixture({ selected = 'dashboard' } = {}) {
     if (!e.stopped && type === 'click') target.closest('button')?.onclick?.(e);
     return e;
   }
-  const api = maakAanwijzen({ document: doc, getState: () => state, getProject: () => selected, projectNaam: id => ({ curacao: 'Todayin', kadoly: 'Kadoly', dashboard: 'Regie' }[id] || id) });
+  const api = maakAanwijzen({ document: doc, getState: () => state, getProject: () => selected, projectNaam: id => ({ curacao: 'Todayin', kadoly: 'Kadoly', dashboard: 'Regie' }[id] || id), naarAi: (waar, lijst) => naarAi.push({ waar, lijst }) });
   const pick = target => { const down = fire('pointerdown', target); const click = fire('click', target); return { down, click }; };
-  return { doc, el, wrap, content, form, box, slot, input, point, hint, status, a, b, fire, pick, api,
+  return { doc, el, wrap, content, form, box, slot, input, point, hint, status, a, b, fire, pick, api, naarAi,
     ordinaryClicks: () => ordinaryClicks, replaceRow: (previous, nextRef) => {
       previous.row.remove();
       const row = el('div', previous.row.id, content); row.className = 'onoregel'; row.setAttribute('data-ref', nextRef); row.setAttribute('data-project', previous.source.project);
@@ -184,15 +185,26 @@ test('hostile labels remain inert text in chips and sent-message references', ()
 });
 
 for (const pointerType of ['touch', 'pen']) {
-  test(`${pointerType} scrolling leaves the page scrollable and does not add a reference`, () => {
+  // Henkjan 3 dec 2026: "Moet gewoon windowtje zijn wat daarna in chat geschoten wordt": slepen tekent een kader.
+  test(`${pointerType} drag draws a frame that lands in the chat field with the text inside it`, () => {
     const f = fixture(); f.point.onclick();
-    const down = f.fire('pointerdown', f.a.heading, { pointerType, pointerId: 7, clientX: 20, clientY: 100 });
-    assert.equal(down.defaultPrevented, false, 'the scroll gesture must remain available at pointerdown');
-    assert.equal(down.stopped, false); assert.equal(f.api.selecties().length, 0);
-    const move = f.fire('pointermove', f.a.heading, { pointerType, pointerId: 7, clientX: 20, clientY: 145 });
-    assert.equal(move.defaultPrevented, false);
-    f.fire('pointerup', f.a.heading, { pointerType, pointerId: 7, clientX: 20, clientY: 145 });
-    assert.equal(f.api.selecties().length, 0);
+    const box = (n, l, t, w, h) => { n._rect = { left: l, top: t, right: l + w, bottom: t + h, width: w, height: h }; };
+    box(f.a.row, 0, 90, 300, 60); box(f.a.heading.parentElement, 10, 95, 200, 20); box(f.a.heading, 10, 95, 120, 20); box(f.a.detail, 10, 125, 80, 20);
+    box(f.b.heading, 10, 400, 120, 20);
+    const down = f.fire('pointerdown', f.a.heading, { pointerType, pointerId: 7, clientX: 0, clientY: 85 });
+    assert.equal(down.defaultPrevented, false);
+    f.fire('pointermove', f.a.heading, { pointerType, pointerId: 7, clientX: 250, clientY: 160 });
+    assert.ok(f.doc.body.querySelector('.aanwijs-kader'), 'the frame is visible while dragging');
+    const up = f.fire('pointerup', f.a.heading, { pointerType, pointerId: 7, clientX: 250, clientY: 160 });
+    assert.equal(up.stopped, true);
+    assert.equal(f.doc.body.querySelector('.aanwijs-kader'), null, 'the frame overlay is gone after release');
+    const [k] = f.api.selecties();
+    assert.equal(k.type, 'kader'); assert.equal(k.project, 'curacao'); assert.equal(k.ref, 'output:a11ce1');
+    assert.match(k.tekst, /Bevestigingsmail/); assert.doesNotMatch(k.tekst, /Aanmeldvraag/);
+    assert.equal(f.point.getAttribute('aria-pressed'), 'false', 'pointing stops after a frame');
+    const click = f.fire('click', f.a.detail); assert.equal(click.stopped, true); assert.equal(f.ordinaryClicks(), 0);
+    const rij = f.slot.querySelector('.aanwijs-naar'); assert.ok(rij, 'Claude and ChatGPT appear next to a frame');
+    rij.children[2].onclick(); assert.equal(f.naarAi[0].waar, 'chatgpt'); assert.equal(f.naarAi[0].lijst[0].type, 'kader');
   });
 
   test(`${pointerType} tap selects on pointerup once and suppresses its synthetic control click`, () => {
