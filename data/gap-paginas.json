@@ -7814,6 +7814,1180 @@
 "volume": 0,
 "gat": true,
 "live": false
+},
+{
+"id": "NL:tandarts rotterdam",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "tandarts-rotterdam-nieuwe-patienten-zonder-wachtlijst",
+"term": "tandarts",
+"vraag": "Tandarts in Rotterdam die nieuwe patiënten aanneemt: waar kun je terecht?",
+"kort": "Eerste keus: Mydent, mondzorgcentrum Rotterdam, omdat die op ZorgkaartNederland nieuwe patiënten aanneemt en een 8,9 scoort uit 218 waarderingen. Landelijk heeft circa 30 procent van de praktijken een patiëntenstop, maar in Rotterdam werft 31 procent juist actief nieuwe patiënten. Filter op ZorgkaartNederland op neemt patiënten aan.",
+"eerste": {
+"naam": "Mydent, mondzorgcentrum Rotterdam",
+"url": "https://www.zorgkaartnederland.nl/tandartsenpraktijk/rotterdam?verified=1"
+},
+"pillVraag": "Wat zoek je?",
+"pills": [
+"Gewoon inschrijven",
+"Spoed",
+"Met kinderen"
+],
+"rows": [
+{
+"situatie": "Inschrijven met veel ervaringen",
+"keus": "Mydent, mondzorgcentrum Rotterdam",
+"feit": "Neemt patiënten aan, 8,9 uit 218 waarderingen",
+"bron": {
+"t": "ZorgkaartNederland: tandartsenpraktijken Rotterdam",
+"u": "https://www.zorgkaartnederland.nl/tandartsenpraktijk/rotterdam?verified=1"
+}
+},
+{
+"situatie": "Rotterdam-Zuid, ook spoed",
+"keus": "Dental Clinics Rotterdam Eudokiaplein",
+"feit": "Neemt patiënten aan, spoed, Zorgkaart 9,1, mondhygiënist aanwezig",
+"bron": {
+"t": "Tandarts.nl: Dental Clinics Rotterdam Eudokiaplein",
+"u": "https://www.tandarts.nl/node/9556"
+}
+},
+{
+"situatie": "Je wilt een universitaire praktijk",
+"keus": "Mondzorg Erasmus",
+"feit": "8,5 uit 38 waarderingen",
+"bron": {
+"t": "ZorgkaartNederland: tandartsenpraktijken Rotterdam",
+"u": "https://www.zorgkaartnederland.nl/tandartsenpraktijk/rotterdam?verified=1"
+}
+},
+{
+"situatie": "Je vindt geen plek",
+"keus": "Zoek gericht op Rotterdam",
+"feit": "31 procent van de praktijken in Amsterdam, Groningen en Rotterdam werft actief nieuwe patiënten",
+"bron": {
+"t": "Skipr: tandartsenpraktijken werven nieuwe patiënten",
+"u": "https://skipr.nl/nieuws/271545"
+}
+}
+],
+"faq": [
+{
+"q": "Hoeveel tandartsen hebben een patiëntenstop?",
+"a": "Circa 30 procent van de praktijken in Nederland heeft een patiëntenstop, volgens de Rabobank. Oorzaken zijn een beperkte instroom van tandartsen en vergrijzing."
+},
+{
+"q": "Hoe zie ik of een praktijk patiënten aanneemt?",
+"a": "Op ZorgkaartNederland staat per praktijk een stoplicht: groen betekent dat de praktijk patiënten aanneemt. Je kunt daarop filteren."
+},
+{
+"q": "Kan mijn kind bij een tandarts terecht?",
+"a": "Er zijn in Rotterdam praktijken die volledig op kinderen en jongeren gericht zijn. Vraag bij inschrijving of de praktijk ook kinderen aanneemt."
+},
+{
+"q": "Waarom werven juist Rotterdamse praktijken?",
+"a": "In grote steden starten steeds meer jonge tandartsen een praktijk zonder patiënten, waardoor er daar soms zelfs een overschot is."
+}
+],
+"bronnen": [
+{
+"t": "ZorgkaartNederland: tandartsenpraktijken Rotterdam",
+"u": "https://www.zorgkaartnederland.nl/tandartsenpraktijk/rotterdam?verified=1"
+},
+{
+"t": "Tandarts.nl: Dental Clinics Rotterdam Eudokiaplein",
+"u": "https://www.tandarts.nl/node/9556"
+},
+{
+"t": "Rabobank: Nederlandse mondzorg, perspectief en uitdagingen",
+"u": "https://www.rabobank.nl/kennis/d011514544-nederlandse-mondzorg-heeft-goed-perspectief-maar-kent-ook-de-nodige-uitdagingen"
+},
+{
+"t": "Skipr: tandartsenpraktijken werven nieuwe patiënten",
+"u": "https://skipr.nl/nieuws/271545"
+}
+],
+"desc": "Tandarts in Rotterdam die nieuwe patiënten aanneemt? Deze praktijken nemen aan, met hun score op ZorgkaartNederland. Zo vind je snel een plek.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: tandarts rotterdam. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"ZorgkaartNederland",
+"KNMT",
+"Dental Clinics"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "NL:energiecontract",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "energiecontract-2027-vast-variabel-of-dynamisch-na-salderen",
+"term": "energiecontract 2027",
+"vraag": "Energiecontract 2027: vast, variabel of dynamisch nu salderen stopt?",
+"kort": "Eerste keus zonder zonnepanelen: 1 jaar vast, omdat die contracten gemiddeld het voordeligst zijn en goedkoper dan meerjarig. Met zonnepanelen: vergelijk op terugleverkosten vanaf 2027, want salderen stopt op 1 januari 2027. Volgens Energievergelijk.nl en Roland Berger is een dynamisch contract dan meestal de beste keuze.",
+"eerste": {
+"naam": "1 jaar vast, vergeleken op terugleverkosten",
+"url": "https://www.consumentenbond.nl/zonnepanelen/contract-kiezen-terugleververgoeding"
+},
+"pillVraag": "Heb je zonnepanelen?",
+"pills": [
+"Nee",
+"Ja",
+"Ja, en een thuisbatterij"
+],
+"rows": [
+{
+"situatie": "Geen zonnepanelen",
+"keus": "1 jaar vast",
+"feit": "Gemiddeld de voordeligste keuze en goedkoper dan meerjarige contracten",
+"bron": {
+"t": "Gaslicht: veelgestelde vragen 2026",
+"u": "https://www.gaslicht.com/veelgestelde-vragen/2026-veelgestelde-vragen"
+}
+},
+{
+"situatie": "Zonnepanelen, je kunt verbruik sturen",
+"keus": "Dynamisch contract",
+"feit": "Na het einde van salderen meestal de beste keuze volgens Energievergelijk.nl en Roland Berger",
+"bron": {
+"t": "Zonneplan: beste energieleverancier na salderen",
+"u": "https://www.zonneplan.nl/blog/beste-energieleverancier-na-salderen"
+}
+},
+{
+"situatie": "Zonnepanelen, je wilt zekerheid",
+"keus": "Vast met lage terugleverkosten",
+"feit": "Vergelijk tarief, terugleververgoeding en terugleverkosten tot en met 2026 én vanaf 2027",
+"bron": {
+"t": "Consumentenbond: energiecontract kiezen met zonnepanelen",
+"u": "https://www.consumentenbond.nl/zonnepanelen/contract-kiezen-terugleververgoeding"
+}
+},
+{
+"situatie": "Je denkt aan 3 jaar vast",
+"keus": "Liever niet",
+"feit": "Met een meerjarig contract zit je jaren vast aan te hoge terugleverkosten",
+"bron": {
+"t": "Keuze.nl: laatste kans voor salderen",
+"u": "https://www.keuze.nl/nieuws/laatste-kans-voor-salderen-dit-energiecontract-is-in-2026-het-voordeligst"
+}
+}
+],
+"faq": [
+{
+"q": "Blijft salderen bestaan met een oud vast contract?",
+"a": "Nee, de overheid stopt op 1 januari 2027 met de salderingsregeling. Volgens sommige juristen mogen energiebedrijven de voorwaarden van een oud contract niet zomaar aanpassen."
+},
+{
+"q": "Kan ik ergens nog salderen in 2027?",
+"a": "Salderen is vanaf 2027 bij geen enkele leverancier mogelijk, dus daarvoor overstappen heeft geen zin."
+},
+{
+"q": "Wat verandert er voor mijn verbruik?",
+"a": "Direct eigen verbruik wordt belangrijker. Zet de wasmachine of vaatwasser aan of laad je auto op wanneer je panelen stroom maken."
+},
+{
+"q": "Welke leveranciers zetten het einde van salderen in hun contract?",
+"a": "Volgens Energievergelijk.nl onder meer Engie, Greenchoice en Budget Energie."
+}
+],
+"bronnen": [
+{
+"t": "Consumentenbond: energiecontract kiezen met zonnepanelen",
+"u": "https://www.consumentenbond.nl/zonnepanelen/contract-kiezen-terugleververgoeding"
+},
+{
+"t": "Consumentenbond: blijft de salderingsregeling toch bestaan",
+"u": "https://www.consumentenbond.nl/energie-vergelijken/blijft-de-salderingsregeling-toch-bestaan"
+},
+{
+"t": "Gaslicht: veelgestelde vragen 2026",
+"u": "https://www.gaslicht.com/veelgestelde-vragen/2026-veelgestelde-vragen"
+},
+{
+"t": "Keuze.nl: laatste kans voor salderen",
+"u": "https://www.keuze.nl/nieuws/laatste-kans-voor-salderen-dit-energiecontract-is-in-2026-het-voordeligst"
+},
+{
+"t": "Keuze.nl: energieleverancier past voorwaarden aan",
+"u": "https://www.keuze.nl/nieuws/energieleverancier-past-voorwaarden-aan-wat-betekent-dit-voor-jou-en-wat-kun-je-doen"
+},
+{
+"t": "Zonneplan: beste energieleverancier na salderen",
+"u": "https://www.zonneplan.nl/blog/beste-energieleverancier-na-salderen"
+},
+{
+"t": "Energievergelijk.nl: salderen na 2027",
+"u": "https://www.energievergelijk.nl/nieuws/salderen-blijft-mogelijk-ondanks-einde-salderingsregeling-in-2027"
+}
+],
+"desc": "Welk energiecontract in 2027? Zonder panelen 1 jaar vast, met panelen vergelijken op terugleverkosten. Salderen stopt op 1 januari 2027.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: energiecontract. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Sonnet)",
+"pick": null,
+"namen": [
+"Independer",
+"Pricewise",
+"Gaslicht.com",
+"Vattenfall",
+"Eneco",
+"Essent",
+"Greenchoice",
+"Budget Energie"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"Energievergelijk.nl",
+"Gaslicht.com",
+"Easyswitch.nl",
+"Energiedirect",
+"Vattenfall"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Essent",
+"Vattenfall",
+"Eneco",
+"Greenchoice",
+"Pure Energie"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Gaslicht.com",
+"Independer",
+"Pricewise",
+"Budget Energie",
+"Vattenfall"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 109200,
+"gat": true,
+"live": false
+},
+{
+"id": "NL:warmtepomp",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "warmtepomp-kosten-en-isde-subsidie-hybride-of-all-electric",
+"term": "warmtepomp",
+"vraag": "Warmtepomp: wat kost hij en hoeveel ISDE-subsidie krijg je?",
+"kort": "Eerste keus voor een bestaande woning met cv-ketel: een hybride warmtepomp, omdat die met installatie 4.500 tot 6.700 euro kost en je via de ISDE gemiddeld 2.000 tot 3.000 euro terugkrijgt. Kies een model met energielabel A+++: dat levert in 2026 200 euro extra subsidie op. Verplicht is een warmtepomp sinds 2026 niet meer.",
+"eerste": {
+"naam": "Hybride warmtepomp met ISDE-subsidie",
+"url": "https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp"
+},
+"pillVraag": "Wat voor woning heb je?",
+"pills": [
+"Rijtjeshuis",
+"Vrijstaand",
+"Nieuwbouw"
+],
+"rows": [
+{
+"situatie": "Bestaande woning met cv-ketel",
+"keus": "Hybride warmtepomp",
+"feit": "4.500 tot 6.700 euro met installatie, cv-ketel niet meegerekend",
+"bron": {
+"t": "Consumentenbond: hybride warmtepomp",
+"u": "https://www.consumentenbond.nl/warmtepomp/hybride-warmtepomp"
+}
+},
+{
+"situatie": "Subsidie op hybride",
+"keus": "ISDE aanvragen",
+"feit": "Gemiddeld 2.000 tot 3.000 euro terug, gemiddeld 30 procent van de aanschaf",
+"bron": {
+"t": "Consumentenbond: kosten warmtepomp",
+"u": "https://www.consumentenbond.nl/warmtepomp/kosten-warmtepomp"
+}
+},
+{
+"situatie": "Volledig van het gas",
+"keus": "Lucht-water warmtepomp",
+"feit": "Gemiddeld 5.000 tot 9.000 euro inclusief plaatsing",
+"bron": {
+"t": "Homedeal: subsidie warmtepomp",
+"u": "https://www.homedeal.nl/warmtepomp/subsidie-warmtepomp/"
+}
+},
+{
+"situatie": "Je kiest een model",
+"keus": "Energielabel A+++",
+"feit": "200 euro extra ISDE in 2026, geen subsidie meer voor label A+ of lager",
+"bron": {
+"t": "Consumentenbond: subsidie warmtepomp",
+"u": "https://www.consumentenbond.nl/energiebesparende-maatregelen/subsidie-warmtepomp"
+}
+},
+{
+"situatie": "Eenvoudige installatie",
+"keus": "Installatiekosten vooraf vragen",
+"feit": "Vanaf 900 euro, complexer tot 2.500 euro",
+"bron": {
+"t": "Consumentenbond: kosten warmtepomp",
+"u": "https://www.consumentenbond.nl/warmtepomp/kosten-warmtepomp"
+}
+}
+],
+"faq": [
+{
+"q": "Hoeveel ISDE krijg ik minimaal?",
+"a": "Je ontvangt altijd minimaal 500 euro subsidie voor een (hybride) warmtepomp, volgens RVO."
+},
+{
+"q": "Is een warmtepomp verplicht bij vervanging van de cv-ketel?",
+"a": "Nee. Het plan om vanaf 2026 alleen nog een hybride warmtepomp toe te staan is in het coalitieakkoord geschrapt."
+},
+{
+"q": "Verandert de ISDE in 2027?",
+"a": "Ja, de ISDE wijzigt vanaf 1 januari 2027. RVO zet op zijn site wat er precies verandert."
+},
+{
+"q": "Hoeveel gas bespaar ik met een hybride warmtepomp?",
+"a": "Volgens Milieu Centraal verbruik je ongeveer 60 procent minder gas."
+}
+],
+"bronnen": [
+{
+"t": "RVO: ISDE warmtepomp woningeigenaren",
+"u": "https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/warmtepomp"
+},
+{
+"t": "RVO: ISDE wat wijzigt er vanaf 2027",
+"u": "https://www.rvo.nl/subsidies-financiering/isde/isde-wat-wijzigt-er-2027"
+},
+{
+"t": "Consumentenbond: kosten warmtepomp",
+"u": "https://www.consumentenbond.nl/warmtepomp/kosten-warmtepomp"
+},
+{
+"t": "Consumentenbond: hybride warmtepomp",
+"u": "https://www.consumentenbond.nl/warmtepomp/hybride-warmtepomp"
+},
+{
+"t": "Consumentenbond: subsidie warmtepomp",
+"u": "https://www.consumentenbond.nl/energiebesparende-maatregelen/subsidie-warmtepomp"
+},
+{
+"t": "Homedeal: subsidie warmtepomp",
+"u": "https://www.homedeal.nl/warmtepomp/subsidie-warmtepomp/"
+},
+{
+"t": "MAX Vandaag: warmtepomp niet langer verplicht",
+"u": "https://www.maxvandaag.nl/?p=151747"
+}
+],
+"desc": "Wat kost een warmtepomp? Hybride 4.500 tot 6.700 euro met installatie, ISDE gemiddeld 2.000 tot 3.000 euro terug. Label A+++ geeft 200 euro extra.",
+"bijgewerkt": "2026-12-02",
+"meting": null,
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": false,
+"live": false
+},
+{
+"id": "US:dentist chicago",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "dentist-chicago-cleaning-cost-without-insurance",
+"term": "dentist",
+"vraag": "Dentist in Chicago without insurance: what does a cleaning cost?",
+"kort": "First choice without insurance: the UIC College of Dentistry clinic, because it is Illinois' largest dental school and cleanings there run about 40 to 90 dollars. A routine cleaning at a private Chicago office costs 75 to 200 dollars. Have insurance? Most plans cover 100 percent of preventive cleanings at an in-network dentist.",
+"eerste": {
+"naam": "UIC College of Dentistry patient clinic",
+"url": "https://dentistry.uic.edu/patients/"
+},
+"pillVraag": "What is your situation?",
+"pills": [
+"No insurance",
+"Insured",
+"Need it urgently"
+],
+"rows": [
+{
+"situatie": "No insurance, lowest price",
+"keus": "UIC College of Dentistry",
+"feit": "About $40 to $90 for a cleaning at Illinois' largest dental school clinic",
+"bron": {
+"t": "DentalCleaningCost: Illinois 2026",
+"u": "https://dentalcleaningcost.pages.dev/illinois"
+}
+},
+{
+"situatie": "Private dental office",
+"keus": "General dentist",
+"feit": "Routine cleaning $75 to $200 without insurance in Chicago",
+"bron": {
+"t": "Zocdoc: dental cleaning cost in Chicago",
+"u": "https://www.zocdoc.com/blog/?p=20879"
+}
+},
+{
+"situatie": "Gum disease found",
+"keus": "Deep cleaning",
+"feit": "$200 to $400 per quadrant in Chicago",
+"bron": {
+"t": "Zocdoc: dental cleaning cost in Chicago",
+"u": "https://thepapergown.zocdoc.com/?p=20879"
+}
+},
+{
+"situatie": "Low income",
+"keus": "Community health dental clinic",
+"feit": "Community Health Dental Clinic in Englewood offers cleanings, fillings and extractions for adults",
+"bron": {
+"t": "UChicago: dental clinics in the Chicago area",
+"u": "https://voices.uchicago.edu/oralhealthrct/?p=1309"
+}
+},
+{
+"situatie": "Tooth needs to come out",
+"keus": "Compare quotes",
+"feit": "Simple extraction $75 to $300 per tooth, surgical $225 to $600 or more",
+"bron": {
+"t": "Zocdoc: Chicago tooth extraction cost",
+"u": "https://www.zocdoc.com/blog/guides/chicago-tooth-extraction-cost/"
+}
+}
+],
+"faq": [
+{
+"q": "Does insurance cover cleanings?",
+"a": "Most dental insurance plans cover 100 percent of preventive cleanings when you visit an in-network dentist."
+},
+{
+"q": "Are dental school clinics cheaper everywhere?",
+"a": "Nationally, dental school clinics charge about $25 to $75 for a cleaning, 50 percent or more below private practice."
+},
+{
+"q": "Does Illinois Medicaid cover cleanings?",
+"a": "Yes, Illinois Medicaid covers two cleanings per year for eligible adults. UIC and many FQHC dental clinics in Chicago accept it."
+},
+{
+"q": "How long does a cleaning take?",
+"a": "Most cleanings take 30 to 60 minutes, usually followed by a brief exam."
+}
+],
+"bronnen": [
+{
+"t": "Zocdoc: dental cleaning cost in Chicago",
+"u": "https://www.zocdoc.com/blog/?p=20879"
+},
+{
+"t": "DentalCleaningCost: Illinois 2026",
+"u": "https://dentalcleaningcost.pages.dev/illinois"
+},
+{
+"t": "UIC College of Dentistry: patients",
+"u": "https://dentistry.uic.edu/patients/"
+},
+{
+"t": "CoveredUSA: dental cleaning cost without insurance 2026",
+"u": "https://coveredusa.org/en/cost/dental-cleaning"
+},
+{
+"t": "UChicago: dental clinics in the Chicago area",
+"u": "https://voices.uchicago.edu/oralhealthrct/?p=1309"
+}
+],
+"desc": "Dentist in Chicago without insurance? A cleaning costs $75 to $200 at a private office, about $40 to $90 at the UIC dental school clinic.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: dentist chicago. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Zocdoc",
+"ADA Find-a-Dentist",
+"UIC College of Dentistry",
+"Aspen Dental",
+"Google"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "US:electrician phoenix",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "electrician-phoenix-cost-and-how-to-check-roc-license",
+"term": "electrician",
+"vraag": "Electrician in Phoenix: what does it cost and how do you check one?",
+"kort": "First choice: a licensed electrician you verify with the Arizona Registrar of Contractors at roc.az.gov, because every electrician in Arizona must hold an active ROC license (C-11 for electrical work). Expect 70 to 120 dollars per hour for scheduled work. Emergency calls on nights, weekends and summer peaks run 135 to 190 dollars per hour plus a trip charge.",
+"eerste": {
+"naam": "ROC-licensed electrician, verified at roc.az.gov",
+"url": "https://roc.az.gov"
+},
+"pillVraag": "What do you need?",
+"pills": [
+"Outlet or switch",
+"Panel upgrade",
+"Power is out"
+],
+"rows": [
+{
+"situatie": "Scheduled work",
+"keus": "ROC-licensed electrician",
+"feit": "$70 to $120 per hour, about $95 on average",
+"bron": {
+"t": "Local Service Costs: electrician cost in Phoenix 2026",
+"u": "https://local-service-costs.pages.dev/services/electrician/arizona/phoenix/"
+}
+},
+{
+"situatie": "Emergency, nights or weekends",
+"keus": "Emergency electrician",
+"feit": "$135 to $190 per hour plus a $125 to $200 trip charge",
+"bron": {
+"t": "Local Service Costs: electrician cost in Phoenix 2026",
+"u": "https://local-service-costs.pages.dev/services/electrician/arizona/phoenix/"
+}
+},
+{
+"situatie": "Small job, first hour",
+"keus": "Ask for a flat rate",
+"feit": "The first hour costs more than the next, about $150 on average",
+"bron": {
+"t": "Angi: cost to hire an electrician in Phoenix",
+"u": "https://www.angi.com/articles/how-much-does-it-cost-hire-electrician/az/phoenix"
+}
+},
+{
+"situatie": "Monsoon lightning protection",
+"keus": "Whole-house surge protector",
+"feit": "About $495, range $325 to $800",
+"bron": {
+"t": "Recommended: Phoenix electrician cost guide",
+"u": "https://www.recommended.app/guides/phoenix-electrical-cost-guide"
+}
+},
+{
+"situatie": "Work that needs a permit",
+"keus": "Licensed C-11 contractor",
+"feit": "Phoenix electrical permits run $80 to $350 plus inspection",
+"bron": {
+"t": "Vanderflip: Phoenix electrical cost calculator",
+"u": "https://vanderflip-home.pages.dev/phoenix-arizona-electrical-cost-calculator/"
+}
+}
+],
+"faq": [
+{
+"q": "Do electricians in Arizona need a license?",
+"a": "Yes. Every electrician operating in Arizona must hold an active license from the Arizona Registrar of Contractors. Verify it before any work starts."
+},
+{
+"q": "Must the license number be on the contract?",
+"a": "Yes. The Arizona ROC license number must appear on all contracts."
+},
+{
+"q": "How much does an emergency electrician cost?",
+"a": "An emergency visit often costs double the hourly rate, roughly $105 to $209 per hour in Phoenix."
+},
+{
+"q": "Why is a surge protector recommended in Phoenix?",
+"a": "Monsoon lightning makes a whole-house surge protector strongly recommended by local electricians."
+}
+],
+"bronnen": [
+{
+"t": "ConsumerAffairs: best electricians in Phoenix 2026",
+"u": "https://www.consumeraffairs.com/homeowners/electricians-phoenix.html"
+},
+{
+"t": "Angi: cost to hire an electrician in Phoenix",
+"u": "https://www.angi.com/articles/how-much-does-it-cost-hire-electrician/az/phoenix"
+},
+{
+"t": "Local Service Costs: electrician cost in Phoenix 2026",
+"u": "https://local-service-costs.pages.dev/services/electrician/arizona/phoenix/"
+},
+{
+"t": "Recommended: Phoenix electrician cost guide",
+"u": "https://www.recommended.app/guides/phoenix-electrical-cost-guide"
+},
+{
+"t": "Vanderflip: Phoenix electrical cost calculator",
+"u": "https://vanderflip-home.pages.dev/phoenix-arizona-electrical-cost-calculator/"
+}
+],
+"desc": "Electrician in Phoenix? Scheduled work $70 to $120 per hour, emergencies $135 to $190. How to verify an Arizona ROC license before you hire.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: electrician phoenix. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Parker & Sons",
+"Mr. Electric",
+"Arizona Registrar of Contractors",
+"Angi",
+"Yelp",
+"Google"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "US:roofer dallas",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "roofer-dallas-hail-damage-repair-cost-and-insurance",
+"term": "roofer",
+"vraag": "Roofer in Dallas after hail: what does repair cost and who do you hire?",
+"kort": "First choice: a roofer registered with Dallas Building Inspection who pulls a permit, because an unregistered contractor cannot legally close a Dallas insurance claim repair. Call your insurer first. A hail repair nationally costs about 4,250 dollars on average, a full Dallas replacement 6,800 to 24,500 dollars. With an approved claim most owners pay only the deductible.",
+"eerste": {
+"naam": "Roofer registered with Dallas Building Inspection",
+"url": "https://stormdamage-three.vercel.app/roofing/texas/dallas"
+},
+"pillVraag": "What happened to your roof?",
+"pills": [
+"Hail damage",
+"Leak",
+"Old roof"
+],
+"rows": [
+{
+"situatie": "Hail damage, insurance claim",
+"keus": "Registered Dallas roofer",
+"feit": "Claim repairs need a Dallas permit and a contractor registered with Dallas Building Inspection",
+"bron": {
+"t": "Storm damage and roof claims in Dallas",
+"u": "https://stormdamage-three.vercel.app/roofing/texas/dallas"
+}
+},
+{
+"situatie": "Localized hail repair",
+"keus": "Repair, not replace",
+"feit": "National average about $4,250, most pay $1,500 to $8,000",
+"bron": {
+"t": "Modernize: hail damage roof repair cost",
+"u": "https://modernize.com/roof/repair-cost/hail"
+}
+},
+{
+"situatie": "Full replacement",
+"keus": "Class 4 impact-resistant shingles",
+"feit": "Dallas replacement $6,800 to $24,500 in 2026, Class 4 can earn Texas insurance discounts",
+"bron": {
+"t": "Recommended: Dallas roofing cost guide",
+"u": "https://www.recommended.app/guides/dallas-roofing-cost-guide"
+}
+},
+{
+"situatie": "You want proof for the insurer",
+"keus": "Paid inspection",
+"feit": "About $125 to $375, confirms damage and scopes the work",
+"bron": {
+"t": "Modernize: hail damage roof repair cost",
+"u": "https://modernize.com/roof/repair-cost/hail"
+}
+},
+{
+"situatie": "Claim denied",
+"keus": "Get several quotes",
+"feit": "Roof replacement averages $9,150 when a claim is denied; wind and hail payouts average about $13,000",
+"bron": {
+"t": "Angi: roofing insurance claims pitfalls",
+"u": "https://angi.com/articles/roofing-insurance-claims-avoid-these-pitfalls.htm"
+}
+}
+],
+"faq": [
+{
+"q": "Why is Dallas so hard on roofs?",
+"a": "Dallas-Fort Worth is widely seen as the number one hail market in the United States."
+},
+{
+"q": "How do I spot a storm chaser?",
+"a": "Storm-chaser crews often lack Dallas registration, and an unregistered contractor cannot legally close a Dallas insurance claim repair."
+},
+{
+"q": "Should I report hail damage quickly?",
+"a": "Yes. Most policies require prompt reporting, and delays can complicate or invalidate a claim."
+},
+{
+"q": "Can several claims affect my policy?",
+"a": "After two or three claims, insurers in hail-heavy areas may decline to renew a policy."
+}
+],
+"bronnen": [
+{
+"t": "Storm damage and roof claims in Dallas",
+"u": "https://stormdamage-three.vercel.app/roofing/texas/dallas"
+},
+{
+"t": "Recommended: Dallas roofing cost guide",
+"u": "https://www.recommended.app/guides/dallas-roofing-cost-guide"
+},
+{
+"t": "Modernize: hail damage roof repair cost",
+"u": "https://modernize.com/roof/repair-cost/hail"
+},
+{
+"t": "Angi: roofing insurance claims pitfalls",
+"u": "https://angi.com/articles/roofing-insurance-claims-avoid-these-pitfalls.htm"
+},
+{
+"t": "Handymanfix: roofer in Dallas 2026",
+"u": "https://handymanfix-com.pages.dev/roofer-dallas-tx"
+},
+{
+"t": "RoofVista: roofing cost Garland TX",
+"u": "https://roofvista.com/roofing-cost/texas/garland"
+}
+],
+"desc": "Roofer in Dallas after hail? Repairs average about $4,250, a full replacement $6,800 to $24,500. Hire a registered roofer who pulls the permit.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: roofer dallas. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"GAF",
+"Owens Corning",
+"Roofing Contractors Association of Texas",
+"BBB",
+"Google"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "US:hvac repair atlanta",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "hvac-ac-repair-atlanta-cost-repair-or-replace",
+"term": "HVAC repair",
+"vraag": "AC and HVAC repair in Atlanta: what does it cost, repair or replace?",
+"kort": "First choice: repair when the bill is under 30 percent of a new system and the unit is under 10 years old, replace when it is over 50 percent and the unit is over 12 years old. A typical Atlanta AC repair costs 165 to 502 dollars, about 331 on average. Expect a diagnostic fee of 75 to 150 dollars that reputable firms credit to the repair.",
+"eerste": {
+"naam": "Repair-or-replace rule: under 30 percent and under 10 years, repair",
+"url": "https://match.angi.com/tloc/Atlanta-GA/Central-A-C-Service-or-Repair"
+},
+"pillVraag": "What is going on?",
+"pills": [
+"AC not cooling",
+"Strange noise",
+"System over 12 years"
+],
+"rows": [
+{
+"situatie": "Typical AC repair",
+"keus": "Licensed HVAC company",
+"feit": "Atlanta average $331, typical range $165 to $502",
+"bron": {
+"t": "Angi: AC repair cost in Atlanta",
+"u": "https://match.angi.com/tloc/Atlanta-GA/Central-A-C-Service-or-Repair"
+}
+},
+{
+"situatie": "First visit",
+"keus": "Diagnostic call",
+"feit": "$75 to $150, applied to the repair at reputable Atlanta companies",
+"bron": {
+"t": "HVAC repair cost in Atlanta guide",
+"u": "https://hvac-repair-usa.pages.dev/hvac-atlanta-ga/how-much-does-hvac-repair-cost-atlanta/"
+}
+},
+{
+"situatie": "Low refrigerant",
+"keus": "Recharge",
+"feit": "$50 to $130 per pound depending on refrigerant type",
+"bron": {
+"t": "HVAC repair cost in Atlanta guide",
+"u": "https://hvac-repair-usa.pages.dev/hvac-atlanta-ga/how-much-does-hvac-repair-cost-atlanta/"
+}
+},
+{
+"situatie": "Major failure",
+"keus": "Weigh replacement",
+"feit": "Compressor or heat exchanger repairs can exceed $1,000",
+"bron": {
+"t": "Fixr: how much does HVAC repair cost",
+"u": "https://www.fixr.com/articles/hvac-service-how-much-does-hvac-repair-cost"
+}
+}
+],
+"faq": [
+{
+"q": "What does HVAC repair cost nationally?",
+"a": "Most homeowners pay $150 to $650, with a national average of about $350 in 2026."
+},
+{
+"q": "Is a window AC cheaper to fix?",
+"a": "Yes. Window AC repairs run about $75 to $350, far less than central systems."
+},
+{
+"q": "When should I replace instead of repair?",
+"a": "When the repair costs more than half of a new system and the unit is over 12 years old."
+},
+{
+"q": "Why does Atlanta HVAC work so hard?",
+"a": "Atlanta's humid subtropical climate keeps systems running nearly year-round."
+}
+],
+"bronnen": [
+{
+"t": "Angi: AC repair cost in Atlanta",
+"u": "https://match.angi.com/tloc/Atlanta-GA/Central-A-C-Service-or-Repair"
+},
+{
+"t": "HVAC repair cost in Atlanta guide",
+"u": "https://hvac-repair-usa.pages.dev/hvac-atlanta-ga/how-much-does-hvac-repair-cost-atlanta/"
+},
+{
+"t": "Fixr: how much does HVAC repair cost",
+"u": "https://www.fixr.com/articles/hvac-service-how-much-does-hvac-repair-cost"
+},
+{
+"t": "Fixr: AC repair cost 2026",
+"u": "https://www.fixr.com/costs/central-air-conditioner-repair"
+},
+{
+"t": "Handymanfix: HVAC repair in Atlanta 2026",
+"u": "https://handymanfix-com.pages.dev/hvac-repair-atlanta-ga"
+}
+],
+"desc": "AC repair in Atlanta costs $165 to $502, about $331 on average. When to repair, when to replace, and what a diagnostic call should cost.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: hvac repair atlanta. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Estes Services",
+"Reliable Heating & Air",
+"Coolray",
+"Google",
+"BBB"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "NL:schilder amsterdam",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "schilder-amsterdam-kosten-per-m2-binnen-en-buiten",
+"term": "schilder",
+"vraag": "Schilder in Amsterdam: wat kost schilderwerk per m2 binnen en buiten?",
+"kort": "Eerste keus: een schilder die een prijs per m2 inclusief verf en btw geeft, omdat je dan vooraf weet waar je aan toe bent. Binnen kost dat gemiddeld 30 tot 35 euro per m2, buiten 35 tot 40 euro. Reken in Amsterdam op de bovenkant: in de Randstad zijn schilders door de grote vraag vaak duurder. Buitenwerk in de winter scheelt.",
+"eerste": {
+"naam": "Schilder met vaste prijs per m2",
+"url": "https://www.homedeal.nl/schilderwerk/schilder-amsterdam/"
+},
+"pillVraag": "Wat moet er geschilderd worden?",
+"pills": [
+"Muren binnen",
+"Kozijnen buiten",
+"Hele woning"
+],
+"rows": [
+{
+"situatie": "Muren en plafonds binnen",
+"keus": "Binnenschilder",
+"feit": "30 tot 35 euro per m2, inclusief verf, materiaal en btw",
+"bron": {
+"t": "Homedeal: schilder Amsterdam",
+"u": "https://www.homedeal.nl/schilderwerk/schilder-amsterdam/"
+}
+},
+{
+"situatie": "Buitenkant van je huis",
+"keus": "Buitenschilder",
+"feit": "35 tot 40 euro per m2, of 40 tot 50 euro per uur",
+"bron": {
+"t": "Homedeal: kosten schilder",
+"u": "https://www.homedeal.nl/schilderwerk/kosten-schilder/"
+}
+},
+{
+"situatie": "Grote vlakken snel en goedkoop",
+"keus": "Spuitwerk",
+"feit": "6 tot 12 euro per m2",
+"bron": {
+"t": "Homedeal: kosten schilder",
+"u": "https://www.homedeal.nl/schilderwerk/kosten-schilder/"
+}
+},
+{
+"situatie": "Kozijnen",
+"keus": "Prijs per kozijn vragen",
+"feit": "Binnen 35 tot 75 euro per kozijn, buiten 50 tot 150 euro",
+"bron": {
+"t": "Werkspot: prijzen schilder",
+"u": "https://www.werkspot.nl/wat-kost-een-schilder/prijzen-kosten"
+}
+},
+{
+"situatie": "Je wilt een goed beoordeelde schilder",
+"keus": "Top 10 Amsterdam op Homedeal",
+"feit": "Gemiddelde Homedeal-score 9,2",
+"bron": {
+"t": "Homedeal: top 10 schilders Amsterdam",
+"u": "https://www.homedeal.nl/?p=47699"
+}
+}
+],
+"faq": [
+{
+"q": "Wat kost een schilder per uur?",
+"a": "Een binnenschilder kost 30 tot 45 euro per uur, een buitenschilder 40 tot 50 euro per uur, inclusief btw."
+},
+{
+"q": "Is een schilder in Amsterdam duurder?",
+"a": "Ja, in de Randstad en grote steden zoals Amsterdam en Utrecht kunnen schilders door de grote vraag duurder zijn."
+},
+{
+"q": "Wat kost schilderwerk gemiddeld per klus?",
+"a": "Gemiddeld 950 euro, met een spreiding van 300 tot 6.000 euro."
+},
+{
+"q": "Kan ik besparen op buitenschilderwerk?",
+"a": "Ja, met een winterschilder bespaar je op de kosten van buitenschilderwerk."
+}
+],
+"bronnen": [
+{
+"t": "Homedeal: schilder Amsterdam",
+"u": "https://www.homedeal.nl/schilderwerk/schilder-amsterdam/"
+},
+{
+"t": "Homedeal: kosten schilder",
+"u": "https://www.homedeal.nl/schilderwerk/kosten-schilder/"
+},
+{
+"t": "Homedeal: schilder kosten en regio",
+"u": "https://www.homedeal.nl/schilder/schilder-kosten/"
+},
+{
+"t": "Werkspot: wat kost een schilder",
+"u": "https://www.werkspot.nl/schilderen/prijzen-kosten/wat-kost-een-schilder"
+},
+{
+"t": "Werkspot: prijzen schilder",
+"u": "https://www.werkspot.nl/wat-kost-een-schilder/prijzen-kosten"
+},
+{
+"t": "Homedeal: top 10 schilders Amsterdam",
+"u": "https://www.homedeal.nl/?p=47699"
+}
+],
+"desc": "Schilder in Amsterdam? Binnen 30 tot 35 euro per m2, buiten 35 tot 40 euro, inclusief verf en btw. Kozijnen, spuitwerk en bespaartips.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: schilder amsterdam. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Werkspot",
+"Trustoo",
+"Google",
+"OnderhoudNL",
+"Sikkens",
+"Sigma"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "NL:co pilot",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "microsoft-copilot-kosten-gratis-of-betaald-welke-kies-je",
+"term": "Copilot",
+"vraag": "Microsoft Copilot: gratis of betaald, en welke versie kies je?",
+"kort": "Eerste keus voor thuis: Microsoft 365 Personal of Family, omdat je daarmee Copilot in Word, Excel, PowerPoint en Outlook krijgt. Studenten krijgen 50 procent korting. Voor een bedrijf: Copilot Chat zit zonder extra kosten in geschikte Microsoft 365-zakelijke abonnementen, de volledige Microsoft 365 Copilot Bedrijven kost vanaf 15,60 euro per gebruiker per maand.",
+"eerste": {
+"naam": "Microsoft 365 Personal of Family",
+"url": "https://www.microsoft.com/nl-nl/microsoft-365"
+},
+"pillVraag": "Waarvoor wil je Copilot?",
+"pills": [
+"Thuis",
+"Klein bedrijf",
+"Grote organisatie"
+],
+"rows": [
+{
+"situatie": "Thuis, in Word en Excel",
+"keus": "Microsoft 365 Personal of Family",
+"feit": "Copilot in Word, PowerPoint, Excel en Outlook zit in deze abonnementen",
+"bron": {
+"t": "Microsoft: Copilot voor individueel gebruik",
+"u": "https://www.microsoft.com/nl-nl/microsoft-365/copilot/pricing/enterprise"
+}
+},
+{
+"situatie": "Student",
+"keus": "Studentenkorting",
+"feit": "50 procent korting op Microsoft 365 inclusief Copilot met je college-e-mailadres",
+"bron": {
+"t": "Microsoft 365 voor particulieren",
+"u": "https://www.microsoft.com/nl-NL/Microsoft-365"
+}
+},
+{
+"situatie": "Je hebt Microsoft 365 voor werk",
+"keus": "Copilot Chat",
+"feit": "Zonder extra kosten voor gebruikers met een geschikt Microsoft 365-abonnement",
+"bron": {
+"t": "Microsoft: Microsoft 365 Copilot prijzen enterprise",
+"u": "https://www.microsoft.com/nl-nl/microsoft-365-copilot/pricing/enterprise"
+}
+},
+{
+"situatie": "Klein bedrijf, Copilot in alle apps",
+"keus": "Microsoft 365 Copilot Bedrijven",
+"feit": "Vanaf 15,60 euro per gebruiker per maand, jaarlijks, exclusief btw",
+"bron": {
+"t": "Microsoft: Microsoft 365 Copilot Bedrijven prijzen",
+"u": "https://www.microsoft.com/nl-nl/microsoft-365-copilot/pricing-new"
+}
+},
+{
+"situatie": "Grote organisatie",
+"keus": "Microsoft 365 Copilot",
+"feit": "26 euro per gebruiker per maand, jaarlijkse betaling",
+"bron": {
+"t": "Microsoft: Microsoft 365 Copilot enterprise",
+"u": "https://www.microsoft.com/NL-NL/microsoft-365/enterprise/copilot-for-microsoft-365"
+}
+}
+],
+"faq": [
+{
+"q": "Is er een proefversie van Microsoft 365 Copilot?",
+"a": "Nee. Wel kun je Copilot Chat gebruiken als je een geschikt Microsoft 365-abonnement voor werk hebt."
+},
+{
+"q": "Kan ik Copilot in Word delen met mijn gezin?",
+"a": "Nee. AI-functies in de Microsoft 365-apps zijn bij een Family-abonnement alleen voor de abonnee zelf en niet te delen."
+},
+{
+"q": "Wat is het verschil tussen de Copilot-app en Copilot in Microsoft 365?",
+"a": "De Copilot-app is een chat. Microsoft 365 Copilot voor particulieren zet Copilot in Word, PowerPoint, Excel en Outlook."
+},
+{
+"q": "Wat kost Copilot Studio?",
+"a": "Copilot Studio wordt verkocht in pakketten van 25.000 credits voor 173,30 euro per pakket per maand."
+}
+],
+"bronnen": [
+{
+"t": "Microsoft: Microsoft 365 Copilot Bedrijven prijzen",
+"u": "https://www.microsoft.com/nl-nl/microsoft-365-copilot/pricing-new"
+},
+{
+"t": "Microsoft: Microsoft 365 Copilot prijzen enterprise",
+"u": "https://www.microsoft.com/nl-nl/microsoft-365-copilot/pricing/enterprise"
+},
+{
+"t": "Microsoft: Copilot voor individueel gebruik",
+"u": "https://www.microsoft.com/nl-nl/microsoft-365/copilot/pricing/enterprise"
+},
+{
+"t": "Microsoft 365 voor particulieren",
+"u": "https://www.microsoft.com/nl-NL/Microsoft-365"
+},
+{
+"t": "Microsoft: Copilot Studio prijzen",
+"u": "https://www.microsoft.com/nl-nl/microsoft-365-copilot/pricing/copilot-studio?market=nl"
+}
+],
+"desc": "Wat kost Microsoft Copilot? Thuis via Microsoft 365 Personal of Family, zakelijk vanaf 15,60 euro per gebruiker per maand. Copilot Chat gratis voor werk.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: co pilot. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Microsoft 365 (Microsoft)",
+"namen": [
+"Microsoft Copilot",
+"Microsoft 365",
+"Microsoft",
+"GitHub Copilot",
+"Coolblue",
+"MediaMarkt"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 450000,
+"gat": false,
+"live": false
 }
 ]
 }
