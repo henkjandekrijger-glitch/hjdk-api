@@ -1,5 +1,9 @@
 # Overdracht we are many now: de dossiersite
 
+## Editiecontrole 3 december 2026: datum dossieroverzicht
+
+Het dossieroverzicht `/dossiers` gebruikt nu dezelfde laatste inhoudsdatum als de voorkant: de maximumdatum van de basisgegevens en de bestaande dossiers. De vaste datum 24 november uit het oorspronkelijke importbestand maakte latere dossierwijzigingen onzichtbaar. Geen dossierfeiten, zaakuitkomsten, toestemmingen of verzendstromen veranderd. Bron- en controledatums blijven ongewijzigd. Gecontroleerd met syntaxcontrole en een rendervergelijking tussen overzicht en voorkant.
+
 ## Dagronde 3 december 2026: factuur na .nl-domeinverhuizing
 
 Familie `wam-hosting-domeinverhuizing` · [Bekijk de FAQ](https://wearemany.now/dossier/hosters#vragen). Bestaand hostingdossier krijgt één antwoord over het onderscheid tussen de .nl-verhuisbevestiging, de einddatum van webhosting en e-mail en de factuurperiode. De lezer controleert per product en maakt vóór stopzetten een back-up. Primaire bronnen SIDN en TransIP, gelezen op 3 december. Betalingsplicht en pakketvoorwaarden verschillen per zaak. Blendle: publiek verstreken reactiedatum, geen nieuw geverifieerd antwoord of betaalbewijs; geen zaakuitkomst afgeleid. De bestaande feitenronde blijft eigenaar van haar eigen controle.
