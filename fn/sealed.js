@@ -136,7 +136,7 @@ export default async function handler(req, res) {
   // De oude knoppenboom (MW.mywayPagina) blijft alleen bron voor de keuzehulp-links in de chat en het blok op de gap-pagina's.
   if (op === 'myway') {
     const t = MW.taalVan(req, q), bot = /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''));
-    let open; try { open = await mwPills(kv, t, 5, { tel: !bot && q.get('proef') !== '1' }); } catch { open = await openPills(kv, t); }
+    let open; try { open = await mwPills(kv, t, 4, { tel: !bot && q.get('proef') !== '1' }); } catch { open = await openPills(kv, t); }
     res.setHeader('Vary', 'Accept-Language');
     const robots = MW.MYWAY_LIVE ? 'index, follow' : 'noindex, nofollow';
     return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(t, { zoek: q, open, schoon: true, gidsen: MW.gidsen(t), robots }), 'private, no-store', t, robots);
@@ -149,7 +149,7 @@ export default async function handler(req, res) {
   if (op === 'mwtik') {
     if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
     try { const b = await leesBody(req), id = String(b.id || '').slice(0, 40), basis = id.split(':')[0], geldig = MW.ids();
-      if (!/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || '')) && (geldig.has(basis) || basis === 'zelf') && /^[a-z]+(:(open|raak|mis))?$/.test(id)) await kv.raw(['HINCRBY', 'mw:kies', id, 1]);
+      if (!/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || '')) && (geldig.has(basis) || basis === 'zelf' || basis === 'lp') && /^[a-z]+(:(open|raak|mis))?$/.test(id)) await kv.raw(['HINCRBY', 'mw:kies', id, 1]);
     } catch {}
     return stuur(res, 200, 'application/json', '{"ok":true}', 'no-store', '', 'noindex, nofollow');
   }
