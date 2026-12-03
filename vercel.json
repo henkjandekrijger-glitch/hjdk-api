@@ -1041,7 +1041,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed"
@@ -1051,7 +1051,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=robots"
@@ -1061,7 +1061,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=sitemap"
@@ -1071,7 +1071,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=llms"
@@ -1081,7 +1081,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=zicht"
@@ -1091,7 +1091,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=overdracht"
@@ -1101,7 +1101,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=logo"
@@ -1111,7 +1111,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=icon&f=favicon.ico"
@@ -1121,7 +1121,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=logo"
@@ -1131,7 +1131,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=icon&f=apple-touch-icon.png"
@@ -1141,7 +1141,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=icon&f=apple-touch-icon.png"
@@ -1151,7 +1151,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=icon&f=icon-192.png"
@@ -1161,7 +1161,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=icon&f=icon-512.png"
@@ -1171,7 +1171,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=manifest"
@@ -1181,7 +1181,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?op=key"
@@ -1191,7 +1191,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?taal=:taal"
@@ -1201,7 +1201,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?taal=:taal&slug=:slug"
@@ -1211,7 +1211,7 @@
       "has": [
         {
           "type": "host",
-          "value": "sealedintent\\.com"
+          "value": "(sealedintent\\.com|myway\\.chat)"
         }
       ],
       "destination": "/api/sealed?taal=zz"
