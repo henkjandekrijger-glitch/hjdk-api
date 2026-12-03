@@ -18,6 +18,7 @@ const inhoud = `// GEGENEREERD door scripts/router-maak.mjs. Niet met de hand wi
 // /api/<naam>?... komt hier binnen (dynamische route, parameter hjdkfn) en gaat naar fn/<naam>.js met dezelfde req en res.
 // Nieuw eindpunt: liever een actie (op=...) in een bestaand bestand; anders een bestand in fn/ en dan node scripts/router-maak.mjs.
 // Nooit een nieuw bestand in api/: elk bestand daar is een eigen functie en maakt elke build langer (.vercelignore laat het weg).
+import { decorateProjectResponse } from '../lib/project-footer-response.js';
 const FN = {
 ${namen.map(n => `  ${/^[a-z_$][a-z0-9_$]*$/i.test(n) ? n : JSON.stringify(n)}: () => import('../fn/${n}.js'),`).join('\n')}
 };
@@ -53,6 +54,7 @@ export default async function handler(req, res) {
   // De handler ziet de URL en de query precies zoals voorheen, zonder hjdkfn.
   req.url = zonder(url);
   try { if (req.query && 'hjdkfn' in req.query) delete req.query.hjdkfn; } catch (e) {}
+  decorateProjectResponse(req, res);
   return mod.default(req, res);
 }
 `;
@@ -68,3 +70,4 @@ if (process.argv.includes('--check')) {
   fs.writeFileSync(doel, inhoud);
   console.log(`api/[hjdkfn].js geschreven: ${namen.length} handlers` + (losInApi.length ? `\nLET OP, los bestand in api/ (hoort in fn/): ${losInApi.join(', ')}` : ''));
 }
+

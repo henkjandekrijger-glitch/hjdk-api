@@ -475,7 +475,7 @@ export default async function handler(req, res) {
     if (op === 'uitkomst') {
       cors(res); res.setHeader('cache-control', 'no-store');
       if (req.method === 'OPTIONS') return res.status(204).end();
-      const j = req.method === 'POST' ? (leesJson(req.body) || {}) : { cid: q('cid') || q('mmc'), soort: q('soort'), waarde: q('waarde'), bron: q('bron') };
+      const j = req.method === 'POST' ? (leesJson(req.body) || {}) : { cid: q('cid') || q('mmc'), soort: q('soort'), waarde: q('waarde'), bron: q('bron'), ...(/^footer_/.test(String(q('soort')||'')) ? {pagina:q('pagina'),footerVersion:q('footerVersion')} : {}) };
       const r = await uitkomst(kv, j).catch(e => ({ ok: false, fout: String(e && e.message || e).slice(0, 200) }));
       return req.method === 'POST' ? res.status(204).end() : res.status(r.ok ? 200 : 400).json(r);
     }
@@ -1242,7 +1242,7 @@ var vp=new URL(location.href).searchParams,vt={l:location.pathname.slice(0,80)},
 var vn=!sessionStorage.getItem('cmvs');sessionStorage.setItem('cmvs','1');if(vn||vr||vx)vz({v:vid,t:vt,c:lcc});
 if(/\/checkout/.test(location.pathname)&&W.crypto&&crypto.subtle&&W.TextEncoder){var vem='',vh=function(){var e=D.getElementById('f-guest-email')||D.querySelector('input[type=email]'),m=e&&String(e.value||'').trim().toLowerCase();if(!m||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(m)||m===vem)return;vem=m;crypto.subtle.digest('SHA-256',new TextEncoder().encode(m)).then(function(b){var h='',a=new Uint8Array(b);for(var i=0;i<a.length;i++)h+=('0'+a[i].toString(16)).slice(-2);vz({v:vid,em:h,c:lcc})})['catch'](function(){})};D.addEventListener('change',vh,true);D.addEventListener('focusout',vh,true);W.addEventListener('pagehide',vh)}
 }catch(e){}}
-var gehad={};W.mmUitkomst=function(soort,waarde){try{if(!c||gehad[soort])return;gehad[soort]=1;var x=JSON.stringify({cid:c,soort:soort,waarde:waarde||0,bron:location.host});
+var gehad={};W.mmUitkomst=function(soort,waarde){try{if(!c||gehad[soort])return;gehad[soort]=1;var payload={cid:c,soort:soort,waarde:waarde||0,bron:location.host};if(/^footer_/.test(soort)){var footer=D.querySelector('[data-project-footer][data-footer-version]');if(!footer)return;payload.pagina=location.pathname.slice(0,320);payload.footerVersion=footer.getAttribute('data-footer-version')||'';}var x=JSON.stringify(payload);
 if(!(navigator.sendBeacon&&navigator.sendBeacon('https://whichtobuy.best/api/mm/uitkomst',x))&&W.fetch)fetch('https://whichtobuy.best/api/mm/uitkomst',{method:'POST',body:x,keepalive:true,mode:'no-cors'})}catch(e){}};
 W.mmKlikId=c;
 if(/(^|\.)kadoly\.com$/.test(location.hostname)){try{var dk=D.createElement('style');dk.textContent='[data-cm-zicht="drukte"]{display:none!important}'+
@@ -1638,4 +1638,5 @@ async function modalKnop(req, res, q) {
     + '</main></body></html>';
   res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(html);
 }
+
 

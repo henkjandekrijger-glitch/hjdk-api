@@ -1,3 +1,5 @@
+import { renderProjectsPage, FOOTER_VERSION } from '../lib/project-footer.js';
+import { publicProjectCatalog } from '../lib/public-projects.js';
 // Startpagina van hjdk-api.vercel.app: laat zien wat dit domein is (keuzehulpen van Yoors), met links naar de pagina's.
 // Belangrijk voor de beoordeling van het bol-partnerkanaal: een bezoeker (of bol) die de hoofdpagina opent, moet een echte site zien.
 const KEUZEHULPEN = [
@@ -20,6 +22,14 @@ const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 export default async function handler(req, res) {
   const params = new URL(req.url, 'https://hjdk-api-henq.vercel.app').searchParams;
+  const publicOp = req.query?.op || params.get('op');
+  if (publicOp === 'projecten' || publicOp === 'projectcatalogus') {
+    res.setHeader('cache-control', 'public, max-age=300');
+    res.setHeader('x-project-footer-version', FOOTER_VERSION);
+    if (publicOp === 'projectcatalogus') return res.status(200).json({ ...publicProjectCatalog(), footerVersion: FOOTER_VERSION });
+    res.setHeader('content-type', 'text/html; charset=utf-8');
+    return res.status(200).send(renderProjectsPage({lang: req.query?.lang || params.get('lang') || 'nl'}));
+  }
   if (req.query?.op === 'krant-gedeeld' || params.get('op') === 'krant-gedeeld') {
     const { gedeeldArtikel } = await import('../lib/kranten-delen.js');
     const { kv } = await import('../lib/db.js');
@@ -47,3 +57,4 @@ export default async function handler(req, res) {
   res.setHeader('content-type', 'text/html; charset=utf-8');
   return res.status(200).send(html);
 }
+

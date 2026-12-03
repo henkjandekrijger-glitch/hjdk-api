@@ -384,6 +384,8 @@
     }
   ],
   "rewrites": [
+    {"source":"/projecten/catalogus.json","has":[{"type":"host","value":"hnkjn.me"}],"destination":"/api/home?op=projectcatalogus"},
+    {"source":"/projecten","has":[{"type":"host","value":"hnkjn.me"}],"destination":"/api/home?op=projecten"},
     {"source":"/news","has":[{"type":"host","value":"hjdk-api-henq.vercel.app"}],"destination":"/api/home?op=kranten"},
     {"source":"/news/gedeeld/:token","has":[{"type":"host","value":"hnkjn.me"}],"destination":"/api/home?op=krant-gedeeld&token=:token"},
     {
@@ -3913,3 +3915,4 @@
     }
   ]
 }
+

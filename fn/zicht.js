@@ -82,6 +82,7 @@ export default async function handler(req, res) {
       return res.status(200).json(Object.assign({ ok: true, ververst }, await zoekvragen(id, q.dagen, q.dag)));
     }
     if (op === 'crawl') { const Z = await import('../lib/zicht.js'); const ids = q.site ? [String(q.site)] : ['kz', 'us', 'de']; const out = {}; for (const id of ids) out[id] = await Z.crawlTrend(id); return res.status(200).json({ ok: true, dag: DAY(), crawl: out }); } // Googlebot/Bingbot per dag, 28 dagen
+    if (op === 'footer') { const { kv } = await import('../lib/db.js'); const F = await import('../lib/footer-monitor.js'); const report = await F.readFooterMonitor(kv); return res.status(200).json({ ok: true, available: !!report, report: report || null }); }
     if (op === 'stand') return res.status(200).json({ ok: true, dag: DAY(), sites: await stand(q.site) });
     if (op === 'manifest') { const PJ = await import('../lib/zicht-projecten.js'); res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(PJ.MANIFEST_UITLEG); }
     if (op === 'werk') { const PJ = await import('../lib/zicht-projecten.js'); const w = await PJ.werk(await sites(), q.site || null);
@@ -112,3 +113,4 @@ export default async function handler(req, res) {
     return res.status(400).json({ fout: 'onbekende op' });
   } catch (e) { return res.status(500).json({ fout: String(e.message || e).slice(0, 300) }); }
 }
+
