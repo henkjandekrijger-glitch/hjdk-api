@@ -8988,6 +8988,636 @@
 "volume": 450000,
 "gat": false,
 "live": false
+},
+{
+"id": "DE:elektriker frankfurt",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "elektriker-frankfurt-stundensatz-und-meisterbetrieb-finden",
+"term": "Elektriker",
+"vraag": "Elektriker in Frankfurt: was kostet die Stunde und wen beauftragen?",
+"kort": "Erste Wahl: ein Meisterbetrieb, weil für Elektriker die Meisterpflicht gilt und du im Schadensfall abgesichert bist. Bundesweit kostet ein Elektriker 55 bis 85 Euro pro Stunde inklusive Mehrwertsteuer; in Frankfurt liegen Handwerkerpreise 15 bis 25 Prozent darüber. Rechne mit 80 bis 120 Euro Mindesteinsatz. 20 Prozent der Lohnkosten holst du über die Steuer zurück.",
+"eerste": {
+"naam": "Elektro-Meisterbetrieb aus der Region",
+"url": "https://www.hwk-rhein-main.de"
+},
+"pillVraag": "Was steht an?",
+"pills": [
+"Steckdose oder Lampe",
+"Sicherungskasten",
+"Stromausfall"
+],
+"rows": [
+{
+"situatie": "Normaler Auftrag",
+"keus": "Elektro-Meisterbetrieb",
+"feit": "55 bis 85 Euro pro Stunde inkl. MwSt., Spanne 45 bis 110 Euro",
+"bron": {
+"t": "clean-invoice: Handwerker Stundenlohn 2026",
+"u": "https://www.clean-invoice.com/lexikon/kalkulation"
+}
+},
+{
+"situatie": "Großstadt Frankfurt",
+"keus": "Mehrere Angebote",
+"feit": "In München, Frankfurt und Stuttgart liegen Handwerkerpreise 15 bis 25 Prozent über dem Schnitt",
+"bron": {
+"t": "clean-invoice: Stundenlohn Handwerker nach Region",
+"u": "https://www.clean-invoice.com/lexikon/stundenlohn-handwerker"
+}
+},
+{
+"situatie": "Kleiner Auftrag",
+"keus": "Pauschalpreis vereinbaren",
+"feit": "Elektriker verlangen oft 80 bis 120 Euro Mindesteinsatz für die erste Stunde",
+"bron": {
+"t": "clean-invoice: Handwerker Stundenlohn 2026",
+"u": "https://www.clean-invoice.com/wissen/allgemein/handwerker-stundenlohn-kosten-2026"
+}
+},
+{
+"situatie": "Nacht, Wochenende, Notfall",
+"keus": "Notdienst nur wenn nötig",
+"feit": "Notdienst plus 50 bis 100 Prozent, Feiertag plus 100 bis 150 Prozent",
+"bron": {
+"t": "clean-invoice: Stundenlohn Handwerker nach Region",
+"u": "https://www.clean-invoice.com/lexikon/stundenlohn-handwerker"
+}
+},
+{
+"situatie": "Kosten absetzen",
+"keus": "Rechnung überweisen",
+"feit": "20 Prozent der Lohnkosten zurück, maximal 1.200 Euro pro Jahr",
+"bron": {
+"t": "clean-invoice: Handwerker Stundenlohn 2026",
+"u": "https://www.clean-invoice.com/lexikon/kalkulation"
+}
+}
+],
+"faq": [
+{
+"q": "Muss ein Elektriker Meister sein?",
+"a": "Ja. Für 53 Gewerke, darunter Elektriker, ist der Meistertitel nach Anlage A der Handwerksordnung vorgeschrieben."
+},
+{
+"q": "Was kostet ein Elektriker laut Anfragen?",
+"a": "Nach Anfragedaten von Trustlocal kostet ein Elektriker 2026 in Deutschland 50 bis 70 Euro pro Stunde inklusive Mehrwertsteuer."
+},
+{
+"q": "Wie wird die Anfahrt berechnet?",
+"a": "Das ist von Betrieb zu Betrieb verschieden. Frag vor der Beauftragung, wie die Anfahrt berechnet wird."
+},
+{
+"q": "Wie viel Mehrwertsteuer kommt auf Handwerkerleistungen?",
+"a": "19 Prozent nach Paragraf 12 Umsatzsteuergesetz."
+}
+],
+"bronnen": [
+{
+"t": "clean-invoice: Handwerker Stundenlohn 2026",
+"u": "https://www.clean-invoice.com/lexikon/kalkulation"
+},
+{
+"t": "clean-invoice: Stundenlohn Handwerker nach Region",
+"u": "https://www.clean-invoice.com/lexikon/stundenlohn-handwerker"
+},
+{
+"t": "clean-invoice: Handwerker Stundenlohn Tabelle",
+"u": "https://www.clean-invoice.com/wissen/allgemein/handwerker-stundenlohn-kosten-2026"
+},
+{
+"t": "Trustlocal: Elektriker Kosten 2026",
+"u": "https://trustlocal.de/kosten/elektriker-kosten/"
+},
+{
+"t": "expert-zoom: Handwerker in der Nähe finden",
+"u": "https://expert-zoom.com/de/magazin/handwerker-hausverbesserung/handwerker-in-der-nahe"
+}
+],
+"desc": "Elektriker in Frankfurt? 55 bis 85 Euro pro Stunde, in Frankfurt eher 15 bis 25 Prozent mehr. Meisterpflicht, Mindesteinsatz, Notdienst und Steuerbonus.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: elektriker frankfurt. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"NRM Netzdienste Rhein-Main",
+"Elektro-Innung Frankfurt",
+"MyHammer",
+"Check24 Profis",
+"Google"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "US:dog groomer seattle",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "dog-groomer-seattle-full-groom-price-and-where-to-book",
+"term": "dog groomer",
+"vraag": "Dog groomer in Seattle: what does a full groom cost and where to book?",
+"kort": "First choice for a small or medium dog: an in-home groomer on Rover, because a full groom for a small dog averages 86 dollars there against 130 dollars at a salon like Dogtopia Roosevelt Square. Large dogs cost more everywhere: Rover averages 211 dollars for extra large. Groom every 4 to 8 weeks to avoid a costly matted coat.",
+"eerste": {
+"naam": "Rover in-home groomers",
+"url": "https://www.rover.com/seatac--wa--pet-grooming/"
+},
+"pillVraag": "How big is your dog?",
+"pills": [
+"Small",
+"Medium",
+"Large"
+],
+"rows": [
+{
+"situatie": "Small dog, full groom",
+"keus": "Rover groomer",
+"feit": "Average $86 for a small dog, $211 for extra large, $51 for a bath only",
+"bron": {
+"t": "Rover: pet grooming near SeaTac",
+"u": "https://www.rover.com/seatac--wa--pet-grooming/"
+}
+},
+{
+"situatie": "You want a salon",
+"keus": "Dogtopia Roosevelt Square",
+"feit": "Full body grooming $130 small, $150 medium, $175 large",
+"bron": {
+"t": "Dogtopia Seattle Roosevelt Square: grooming",
+"u": "https://www.dogtopia.com/seattle-rooseveltsquare/?p=417"
+}
+},
+{
+"situatie": "Lowest starting price",
+"keus": "Independent groomer",
+"feit": "Full grooming starts around $40 for a small dog and $75 for a large dog",
+"bron": {
+"t": "HomeGuide: dog groomers in Seattle",
+"u": "https://homeguide.com/wa/seattle/dog-grooming/"
+}
+},
+{
+"situatie": "Compare with the country",
+"keus": "Price check",
+"feit": "National median lowest advertised dog groom was $65 across 1,354 shops in June 2026",
+"bron": {
+"t": "ThePricer: professional pet grooming cost",
+"u": "https://www.thepricer.org/how-much-does-professional-pet-grooming-cost/"
+}
+}
+],
+"faq": [
+{
+"q": "How often should I groom my dog?",
+"a": "Typically every 4 to 8 weeks, which averages about $480 a year, depending on breed and coat."
+},
+{
+"q": "Why does waiting too long cost more?",
+"a": "With some breeds the coat becomes too matted to save, which means a full shave and a harder appointment."
+},
+{
+"q": "Are Seattle groomers more expensive?",
+"a": "Care.com puts Seattle groomer rates about 36 percent above the national average."
+},
+{
+"q": "Is a second dog cheaper?",
+"a": "Often yes. Prices for the second and third dog can be significantly lower."
+}
+],
+"bronnen": [
+{
+"t": "Rover: pet grooming near SeaTac",
+"u": "https://www.rover.com/seatac--wa--pet-grooming/"
+},
+{
+"t": "Dogtopia Seattle Roosevelt Square: grooming",
+"u": "https://www.dogtopia.com/seattle-rooseveltsquare/?p=417"
+},
+{
+"t": "HomeGuide: dog groomers in Seattle",
+"u": "https://homeguide.com/wa/seattle/dog-grooming/"
+},
+{
+"t": "ThePricer: professional pet grooming cost",
+"u": "https://www.thepricer.org/how-much-does-professional-pet-grooming-cost/"
+},
+{
+"t": "Care.com: dog groomer cost in Seattle",
+"u": "https://www.care.com/cost/dog-groomers/seattle-wa"
+},
+{
+"t": "Hepper: dog grooming prices 2026",
+"u": "https://articles.hepper.com/dog-grooming-costs/"
+}
+],
+"desc": "Dog groomer in Seattle? A full groom averages $86 for a small dog on Rover, $130 to $175 at a salon. Where to book and how often to go.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: dog groomer seattle. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Google",
+"Yelp",
+"Petco",
+"PetSmart",
+"Aussie Pet Mobile",
+"NDGAA"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "NL:glazenwasser den haag",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "glazenwasser-kosten-per-keer-rijtjeshuis-en-hoe-vaak",
+"term": "glazenwasser",
+"vraag": "Glazenwasser in Den Haag: wat kost het per keer en hoe vaak laat je komen?",
+"kort": "Eerste keus: een glazenwasser met een vaste prijs per beurt voor de buitenkant, omdat dat voor een rijtjeshuis meestal 15 tot 35 euro kost. Wil je ook de binnenkant, reken dan 20 tot 25 euro extra. Eén tot drie keer per jaar is genoeg voor de meeste ramen. Dit zijn landelijke richtprijzen; vraag in Den Haag twee prijzen op.",
+"eerste": {
+"naam": "Glazenwasser met vaste prijs per beurt",
+"url": "https://slimster.nl/schoonmaak/glazenwasser/"
+},
+"pillVraag": "Wat voor huis heb je?",
+"pills": [
+"Rijtjeshuis",
+"Twee-onder-een-kap",
+"Appartement"
+],
+"rows": [
+{
+"situatie": "Rijtjeshuis, buitenkant",
+"keus": "Vaste prijs per beurt",
+"feit": "15 tot 35 euro inclusief btw en materiaal",
+"bron": {
+"t": "Slimster: glazenwasser kosten",
+"u": "https://slimster.nl/schoonmaak/glazenwasser/"
+}
+},
+{
+"situatie": "Twee-onder-een-kap",
+"keus": "Vaste prijs per beurt",
+"feit": "25 tot 35 euro inclusief btw en materiaal",
+"bron": {
+"t": "Slimster: glazenwasser kosten",
+"u": "https://slimster.nl/schoonmaak/glazenwasser/"
+}
+},
+{
+"situatie": "Ook de binnenkant",
+"keus": "Binnen erbij",
+"feit": "20 tot 25 euro voor de binnenzijde",
+"bron": {
+"t": "Slimster: glazenwasser kosten",
+"u": "https://slimster.nl/schoonmaak/glazenwasser/"
+}
+},
+{
+"situatie": "Hoge of slecht bereikbare ramen",
+"keus": "Offerte vooraf",
+"feit": "Gemiddeld 20 tot 50 euro per keer, afhankelijk van hoogte en bereikbaarheid",
+"bron": {
+"t": "Werkspot: kosten glazenwasser",
+"u": "https://www.werkspot.nl/schoonmaak/prijzen-kosten/glazenwasser"
+}
+}
+],
+"faq": [
+{
+"q": "Hoe vaak moet ik mijn ramen laten wassen?",
+"a": "Voor houten, pvc en aluminium ramen wordt meestal één tot drie keer per jaar aangeraden."
+},
+{
+"q": "Wat kost een glazenwasser per uur?",
+"a": "Gemiddeld 35 euro per uur, met een spreiding van 15 tot 55 euro, inclusief btw."
+},
+{
+"q": "Waar hangt de prijs van af?",
+"a": "Van het aantal ramen, de hoogte, de bereikbaarheid, binnen of buiten, en of je eenmalig of periodiek laat komen."
+},
+{
+"q": "Hoe voorkom ik extra kosten?",
+"a": "Zorg dat de glazenwasser bij de ramen kan. Moet hij terugkomen omdat hij er niet bij kon, dan betaal je vaak extra."
+}
+],
+"bronnen": [
+{
+"t": "Slimster: glazenwasser kosten",
+"u": "https://slimster.nl/schoonmaak/glazenwasser/"
+},
+{
+"t": "Werkspot: kosten glazenwasser",
+"u": "https://www.werkspot.nl/schoonmaak/prijzen-kosten/glazenwasser"
+},
+{
+"t": "Bobex: ruitenwasser offerte",
+"u": "https://www.bobex.be/nl-be/ruitenwasser/ruiten-wassen-offerte/"
+},
+{
+"t": "Homedeal: onderhoud kozijnen",
+"u": "https://www.homedeal.nl/kozijnen/onderhoud-kozijnen/"
+}
+],
+"desc": "Wat kost een glazenwasser? Rijtjeshuis buitenkant 15 tot 35 euro per keer, binnenkant 20 tot 25 euro extra. Eén tot drie keer per jaar is genoeg.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: glazenwasser den haag. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Werkspot",
+"Trustoo",
+"Nextdoor",
+"OSB"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "NL:elektricien utrecht",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "elektricien-kosten-per-uur-2026-en-vaste-prijs-per-klus",
+"term": "elektricien",
+"vraag": "Elektricien in Utrecht: wat kost hij per uur en per klus?",
+"kort": "Eerste keus: een zelfstandige elektricien met een vaste prijs per klus, omdat een zzp-elektricien gemiddeld 56 euro per uur rekent tegen 40 tot 85 euro bij bedrijven. Een stopcontact bijplaatsen kost 80 tot 200 euro inclusief materiaal. Spoed in de avond of het weekend kost 70 tot 100 euro per uur. Dit zijn landelijke richtprijzen.",
+"eerste": {
+"naam": "Zzp-elektricien met vaste prijs per klus",
+"url": "https://www.homedeal.nl/elektricien/kosten-elektricien"
+},
+"pillVraag": "Wat moet er gebeuren?",
+"pills": [
+"Stopcontact of lamp",
+"Meterkast",
+"Storing nu"
+],
+"rows": [
+{
+"situatie": "Gewone klus overdag",
+"keus": "Zzp-elektricien",
+"feit": "Gemiddeld 56 euro per uur, bedrijven 40 tot 85 euro, exclusief btw en materiaal",
+"bron": {
+"t": "Homedeal: kosten elektricien 2026",
+"u": "https://www.homedeal.nl/elektricien/kosten-elektricien"
+}
+},
+{
+"situatie": "Stopcontact bijplaatsen",
+"keus": "Vaste prijs",
+"feit": "80 tot 200 euro inclusief materiaal, 1 tot 2 uur",
+"bron": {
+"t": "Expert-zoom: elektricien kosten per klus",
+"u": "https://expert-zoom.com/nl/magazine/huisverbetering/elektriciens/elektricien-kosten"
+}
+},
+{
+"situatie": "Spoed, avond of weekend",
+"keus": "Spoedelektricien",
+"feit": "70 tot 100 euro per uur, plus voorrijkosten van 25 tot 50 euro",
+"bron": {
+"t": "Expert-zoom: elektricien kosten per klus",
+"u": "https://expert-zoom.com/nl/magazine/huisverbetering/elektriciens/elektricien-kosten"
+}
+},
+{
+"situatie": "Meterkast vervangen",
+"keus": "Gecertificeerde elektricien",
+"feit": "Vanaf 365 euro, afhankelijk van 1- of 3-fase en het aantal groepen",
+"bron": {
+"t": "Homedeal: meterkast vervangen kosten 2026",
+"u": "https://www.homedeal.nl/elektricien/meterkast-vervangen-kosten/"
+}
+},
+{
+"situatie": "Laadpaal of warmtepomp",
+"keus": "Specialist",
+"feit": "80 tot 120 euro per uur",
+"bron": {
+"t": "Homedeal: kosten elektricien 2026",
+"u": "https://www.homedeal.nl/elektricien/kosten-elektricien"
+}
+}
+],
+"faq": [
+{
+"q": "Wat kost een elektricien per dag?",
+"a": "Bij 8 uur en 56 euro per uur ongeveer 450 euro exclusief btw en materiaal. Een mkb-bedrijf zit eerder op 550 tot 680 euro per dag."
+},
+{
+"q": "Kan ik een vaste prijs afspreken?",
+"a": "Ja, bij grote en kleine klussen, zoals een stopcontact plaatsen, is een vaste prijs vaak mogelijk."
+},
+{
+"q": "Wat kost elektra aanleggen?",
+"a": "Gemiddeld 1.700 euro, met een spreiding van 460 tot 5.000 euro."
+},
+{
+"q": "Wat kost een lichtschakelaar vervangen?",
+"a": "60 tot 120 euro inclusief materiaal, in 30 tot 60 minuten."
+}
+],
+"bronnen": [
+{
+"t": "Homedeal: kosten elektricien 2026",
+"u": "https://www.homedeal.nl/elektricien/kosten-elektricien"
+},
+{
+"t": "Homedeal: meterkast vervangen kosten 2026",
+"u": "https://www.homedeal.nl/elektricien/meterkast-vervangen-kosten/"
+},
+{
+"t": "Homedeal: elektra aanleggen",
+"u": "https://homedeal.nl/elektricien/elektriciteit-aanleggen-kosten/"
+},
+{
+"t": "Expert-zoom: elektricien kosten per klus",
+"u": "https://expert-zoom.com/nl/magazine/huisverbetering/elektriciens/elektricien-kosten"
+},
+{
+"t": "Trustoo: uurtarief elektricien",
+"u": "https://trustoo.nl/kosten/elektricien-kosten/"
+}
+],
+"desc": "Wat kost een elektricien? Zzp gemiddeld 56 euro per uur, stopcontact 80 tot 200 euro, spoed 70 tot 100 euro per uur. Vaste prijs per klus loont.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: elektricien utrecht. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Werkspot",
+"Trustoo",
+"Homedeal",
+"Google",
+"InstallQ",
+"Techniek Nederland"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "US:yoga lessons near me",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "yoga-classes-near-me-cost-drop-in-vs-classpass",
+"term": "yoga classes",
+"vraag": "Yoga classes near me: drop-in, membership or ClassPass?",
+"kort": "First choice to start: ClassPass, because new members get 14 days free and plans start at 19 dollars a month, so you can try several local studios before you commit. A single drop-in usually costs 15 to 30 dollars. Going more than six times a month? An unlimited membership becomes cheaper from the seventh class.",
+"eerste": {
+"naam": "ClassPass",
+"url": "https://classpass.com"
+},
+"pillVraag": "How often will you go?",
+"pills": [
+"Once a week",
+"Several times a week",
+"Just trying it"
+],
+"rows": [
+{
+"situatie": "Trying out studios",
+"keus": "ClassPass",
+"feit": "14 days free for new members, plans from $19 for 8 credits to $249 for 125 credits a month",
+"bron": {
+"t": "How much does ClassPass cost",
+"u": "https://www.lilachbullock.com/classpass-cost/"
+}
+},
+{
+"situatie": "Now and then",
+"keus": "Drop-in class",
+"feit": "$15 to $30 per group class at US studios, hot yoga $30 to $35",
+"bron": {
+"t": "Superprof: yoga classes cost",
+"u": "https://www.superprof.com/blog/yoga-classes-cost/"
+}
+},
+{
+"situatie": "Several times a week",
+"keus": "Unlimited membership",
+"feit": "$98 to $199 a month at the studios checked",
+"bron": {
+"t": "Superprof: yoga classes cost",
+"u": "https://www.superprof.com/blog/yoga-classes-cost/"
+}
+},
+{
+"situatie": "Big city chain",
+"keus": "Compare with drop-in",
+"feit": "CorePower charges $35 per drop-in in Boston and $40 in Manhattan; membership wins from the seventh class",
+"bron": {
+"t": "ThePricer: how much do yoga classes cost",
+"u": "https://www.thepricer.org/yoga-classes-cost/"
+}
+},
+{
+"situatie": "One-on-one help",
+"keus": "Private session",
+"feit": "About $60 to $150 for 60 minutes, $90 on average",
+"bron": {
+"t": "Yoga class pricing guide 2026",
+"u": "https://new.risingsunartscentre.org/news/yoga-class-pricing-guide-cost-price-ranges-and-budget-tips-2026.html"
+}
+}
+],
+"faq": [
+{
+"q": "How many ClassPass credits is a hot yoga class?",
+"a": "ClassPass's own examples put hot yoga at about 7 credits and prenatal yoga at 4 credits."
+},
+{
+"q": "Is there a cheaper way than a studio?",
+"a": "Yes. Free YouTube videos and apps cost nothing, and app subscriptions like Alo Moves or Glo run about $15 to $25 a month."
+},
+{
+"q": "What does a 5-class pack cost?",
+"a": "Typically $65 to $110."
+},
+{
+"q": "Do studios charge for no-shows?",
+"a": "Some do. YogaSix lists $10 for a late cancellation and $15 for a no-show."
+}
+],
+"bronnen": [
+{
+"t": "Superprof: yoga classes cost",
+"u": "https://www.superprof.com/blog/yoga-classes-cost/"
+},
+{
+"t": "ThePricer: how much do yoga classes cost",
+"u": "https://www.thepricer.org/yoga-classes-cost/"
+},
+{
+"t": "How much does ClassPass cost",
+"u": "https://www.lilachbullock.com/classpass-cost/"
+},
+{
+"t": "Mariana Tek: average yoga class cost",
+"u": "https://www.marianatek.com/?p=9581"
+},
+{
+"t": "ThePricer: YogaSix cost",
+"u": "https://www.thepricer.org/how-much-does-yogasix-cost/"
+},
+{
+"t": "CalcTheCost: yoga class cost 2026",
+"u": "https://calcthecost-pages.pages.dev/yoga-class-cost"
+}
+],
+"desc": "Yoga classes near you: drop-in $15 to $30, unlimited $98 to $199 a month, ClassPass from $19 with 14 days free. Which one fits how often you go.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: yoga lessons near me. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "ClassPass",
+"namen": [
+"ClassPass",
+"Mindbody",
+"CorePower Yoga",
+"Y7 Studio",
+"Modo Yoga",
+"YMCA",
+"Yoga With Adriene",
+"YouTube"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 450000,
+"gat": false,
+"live": false
 }
 ]
 }
