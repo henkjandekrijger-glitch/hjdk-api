@@ -88,7 +88,7 @@ Dit is een eenmalige extra proef met de drie goedgekeurde ontwerpen. Vaste frequ
   - Kanaalcodes (`KAN_ORG`): fb, ig, pin, tt, th, x, li, yt, tg, wa, gbp, nb, bs, rd. Een nieuw kanaal is alleen een nieuwe `k=`.
   - Stand: `https://keuzehulp.best/api/shop/orgstand` (openbaar, alleen totalen; `?dagen=` tot 30).
   - Maat per post: koop x100 > mandje x10 > echt x2 > kliks, per 1000 bereik.
-- **Pinterest**: geen doorstuurlinks (Pinterest ziet die als spam). Pins linken direct naar `https://kadoly.com/product/<pid>?lang=nl&utm_source=pinterest&utm_medium=social&utm_campaign=pin-<post>&utm_content=<pid>`; cm.js op kadoly.com meet. Posten met Zernio `call_tool` `posts_create_post` en `platformSpecificData` {boardId, title (max 100), link}. Week 1 en 2 hooguit 3 pins per dag, titel met zoekwoord voorop, geen hashtags, nooit hetzelfde product binnen 14 dagen.
+- **Pinterest**: geen doorstuurlinks (Pinterest ziet die als spam). Pins linken direct naar `https://kadoly.com/product/<pid>?lang=nl&utm_source=pinterest&utm_medium=social&utm_campaign=pin-<post>&utm_content=<pid>`; cm.js op kadoly.com meet. Posten met Zernio `call_tool` `posts_create_post` en `platformSpecificData` {boardId, title (max 100), link}. Sinds 2 dec 2026 (Henkjan) minstens 20 pins per dag via de ronde kadoly-pins volgens kadoly/pins-dag.md, elke dag een nieuwe lerende actie; titel met zoekwoord voorop, geen hashtags, nooit hetzelfde product binnen 14 dagen.
 
 ## 4. Grenzen
 
