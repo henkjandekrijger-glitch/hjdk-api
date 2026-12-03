@@ -7183,6 +7183,1470 @@
 "live": false
 },
 {
+"id": "NL:iphone 18",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "iphone-18-wanneer-en-wat-kost-hij-of-nu-kopen",
+"term": "iphone 18",
+"vraag": "iPhone 18: wanneer komt hij en moet je wachten of nu kopen?",
+"kort": "De gewone iPhone 18 is er nog niet: Apple brengt hem naar verwachting pas in het voorjaar van 2027, samen met de iPhone 18e. In september 2026 kwamen alleen de iPhone 18 Pro, Pro Max en de opvouwbare iPhone Duo. Wil je nu een nieuwe gewone iPhone, neem dan de iPhone 17; wil je per se de 18, wacht dan tot het voorjaar.",
+"eerste": {
+"naam": "iPhone 17 nu, of wachten tot voorjaar 2027",
+"url": "https://www.macrumors.com/roundup/iphone-18/"
+},
+"pillVraag": "Wat wil je?",
+"pills": [
+"Nu een nieuwe iPhone",
+"Wachten op de 18",
+"Topmodel"
+],
+"rows": [
+{
+"situatie": "Nu een gewone iPhone",
+"keus": "iPhone 17",
+"feit": "De iPhone 17 kost na de prijsverhoging van juni 2026 in de VS $899",
+"bron": {
+"t": "MacRumors: iPhone 18",
+"u": "https://macrumors.com/roundup/iphone-18/"
+}
+},
+{
+"situatie": "Wachten op de 18",
+"keus": "Voorjaar 2027",
+"feit": "iPhone 18, iPhone 18e en een tweede iPhone Air worden in het voorjaar van 2027 verwacht",
+"bron": {
+"t": "MacRumors: iPhone 18",
+"u": "https://www.macrumors.com/roundup/iphone-18/"
+}
+},
+{
+"situatie": "Topmodel nu",
+"keus": "iPhone 18 Pro of Pro Max",
+"feit": "Pro, Pro Max en de vouwbare iPhone Duo kwamen in september 2026",
+"bron": {
+"t": "MacRumors: release schedule",
+"u": "https://macrumors.com/guide/iphone-18-release-schedule"
+}
+},
+{
+"situatie": "Op budget",
+"keus": "iPhone 18e afwachten",
+"feit": "Verwachte prijs in de VS: iPhone 18 $899, iPhone 18e $699, nog niet bevestigd",
+"bron": {
+"t": "Macworld: iPhone 18 en 18e",
+"u": "https://www.macworld.com/article/3188152/iphone-18e-iphone-18-2027-release-date-specs-cameras-price.html"
+}
+}
+],
+"faq": [
+{
+"q": "Waarom komt de gewone iPhone 18 later?",
+"a": "Apple splitst de lancering: de duurdere modellen in het najaar, de goedkopere in het voorjaar. Zo spreidt Apple de verkoop over het jaar."
+},
+{
+"q": "Is de prijs al bekend?",
+"a": "Nee. Apple bevestigde alleen de datum van de herfstlancering; prijzen voor de iPhone 18 en 18e zijn schattingen."
+},
+{
+"q": "Wordt de iPhone 18 duurder dan de 17?",
+"a": "Waarschijnlijk: Apple verhoogde in juni 2026 de prijzen van Macs, iPads en de iPhone 17."
+}
+],
+"bronnen": [
+{
+"t": "MacRumors: iPhone 18",
+"u": "https://www.macrumors.com/roundup/iphone-18/"
+},
+{
+"t": "MacRumors: iPhone 18 release schedule",
+"u": "https://macrumors.com/guide/iphone-18-release-schedule"
+},
+{
+"t": "Macworld: iPhone 18 en 18e in 2027",
+"u": "https://www.macworld.com/article/3188152/iphone-18e-iphone-18-2027-release-date-specs-cameras-price.html"
+},
+{
+"t": "Tech Advisor: iPhone 18",
+"u": "https://www.techadvisor.com/article/2582644/iphone-18.html"
+},
+{
+"t": "VietNamNet: 18 en 18e in voorjaar 2027",
+"u": "https://vietnamnet.vn/en/iphone-18-and-18e-tipped-for-spring-2027-launch-as-price-pressures-mount-2559673.html"
+}
+],
+"desc": "iPhone 18: de gewone versie komt naar verwachting pas in het voorjaar van 2027. Wat er nu te koop is, verwachte prijzen en wanneer wachten loont.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: iphone 18. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Sonnet)",
+"pick": null,
+"namen": [
+"Apple",
+"Coolblue",
+"MediaMarkt",
+"bol",
+"Belsimpel",
+"Odido",
+"KPN",
+"Vodafone"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 3,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": null,
+"namen": [
+"bol",
+"Amazon",
+"Coolblue",
+"Belsimpel",
+"KPN"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Apple Store Nederland",
+"Coolblue",
+"MediaMarkt",
+"Belsimpel",
+"Mobiel.nl"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Apple Store",
+"Coolblue",
+"MediaMarkt",
+"Bol.com",
+"Belsimpel"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 411000,
+"gat": true,
+"live": false
+},
+{
+"id": "NL:zonnepanelen",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "zonnepanelen-na-einde-salderen-2027-nog-lonend",
+"term": "zonnepanelen",
+"vraag": "Zonnepanelen na het einde van salderen op 1 januari 2027: nog lonend?",
+"kort": "Ja, nog steeds lonend, maar je verdient ze langzamer terug: 8 tot 15 jaar volgens Vereniging Eigen Huis. Huishoudens besparen na 2027 gemiddeld nog 831 euro per jaar, tegen 1.597 euro met salderen. Eerste keus: panelen plus een energiecontract met een goede terugleververgoeding, want bij veel vaste contracten levert terugleveren bijna niets meer op.",
+"eerste": {
+"naam": "Consumentenbond: terugverdientijd zonnepanelen",
+"url": "https://consumentenbond.nl/zonnepanelen/terugverdientijd-zonnepanelen"
+},
+"pillVraag": "Wat is jouw situatie?",
+"pills": [
+"Nog geen panelen",
+"Al panelen",
+"Met thuisbatterij"
+],
+"rows": [
+{
+"situatie": "Nieuwe panelen in 2027",
+"keus": "Kopen, met verwachting 8 tot 15 jaar",
+"feit": "Terugverdientijd volgens Vereniging Eigen Huis, afhankelijk van aantal panelen en verbruik",
+"bron": {
+"t": "ANWB: zijn zonnepanelen nog interessant",
+"u": "https://www.anwb.nl/energie/zijn-zonnepanelen-nog-wel-interessant"
+}
+},
+{
+"situatie": "Wat het oplevert",
+"keus": "Eigen verbruik verhogen",
+"feit": "Gemiddeld €831 besparing per jaar na 2027, tegen €1.597 met salderen",
+"bron": {
+"t": "Solar Magazine: rendabel na salderen",
+"u": "https://solarmagazine.nl/nieuws-zonne-energie/i43737/nieuw-onderzoek-zonnepanelen-ook-rendabel-na-einde-salderingsregeling"
+}
+},
+{
+"situatie": "Vast energiecontract",
+"keus": "Contract vergelijken",
+"feit": "Netto krijg je bij de meeste vaste contracten nog maar €0,0025 per teruggeleverde kWh",
+"bron": {
+"t": "Zonneplan: zonnepanelen na 2027",
+"u": "https://www.zonneplan.nl/blog/zijn-zonnepanelen-nu-en-na-2027-rendabel?c=111139"
+}
+},
+{
+"situatie": "Terugleverkosten",
+"keus": "Er valt te kiezen",
+"feit": "Terugleverkosten verdwijnen niet, maar gaan in 2027 flink omlaag",
+"bron": {
+"t": "Solar Magazine: terugleverkosten 2027",
+"u": "https://solarmagazine.nl/nieuws-zonne-energie/i45400/terugleverkosten-na-einde-salderingsregeling-er-valt-zeker-wat-te-kiezen"
+}
+},
+{
+"situatie": "Slecht eigen verbruik",
+"keus": "Eerst rekenen",
+"feit": "Lukt het niet je directe verbruik te verhogen, dan kan de terugverdientijd oplopen tot 25 jaar",
+"bron": {
+"t": "Consumentenbond: zonnepanelen moeten lonen",
+"u": "https://www.consumentenbond.nl/acties-claims/acties/zonnepanelen-moeten-lonen"
+}
+}
+],
+"faq": [
+{
+"q": "Stopt salderen echt op 1 januari 2027?",
+"a": "Ja, het kabinet stopt de regeling in één keer per 1 januari 2027. Je krijgt daarna wel een terugleververgoeding."
+},
+{
+"q": "Wat kost een installatie?",
+"a": "De Consumentenbond rekent met circa €4.100, plus €1.000 voor een nieuwe omvormer na 12 jaar; in 2026 geldt nog 0% btw."
+},
+{
+"q": "Helpt een dynamisch contract?",
+"a": "Vaak wel: wie stroom gebruikt als de zon schijnt, haalt meer uit eigen opwek dan met een vast contract."
+}
+],
+"bronnen": [
+{
+"t": "Rijksoverheid: salderingsregeling",
+"u": "https://www.rijksoverheid.nl/onderwerpen/energie-thuis/salderingsregeling"
+},
+{
+"t": "Consumentenbond: terugverdientijd",
+"u": "https://consumentenbond.nl/zonnepanelen/terugverdientijd-zonnepanelen"
+},
+{
+"t": "ANWB: nog interessant?",
+"u": "https://www.anwb.nl/energie/zijn-zonnepanelen-nog-wel-interessant"
+},
+{
+"t": "Solar Magazine: €831 per jaar",
+"u": "https://solarmagazine.nl/nieuws-zonne-energie/i43737/nieuw-onderzoek-zonnepanelen-ook-rendabel-na-einde-salderingsregeling"
+},
+{
+"t": "Solar Magazine: terugleverkosten 2027",
+"u": "https://solarmagazine.nl/nieuws-zonne-energie/i45400/terugleverkosten-na-einde-salderingsregeling-er-valt-zeker-wat-te-kiezen"
+}
+],
+"desc": "Zonnepanelen na 1 januari 2027: terugverdientijd 8 tot 15 jaar, gemiddeld €831 besparing per jaar. Waarom je contract en eigen verbruik het verschil maken.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: zonnepanelen. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Zonneplan",
+"namen": [
+"Aiko",
+"LONGi",
+"Jinko",
+"DMEGC",
+"REC",
+"Enphase",
+"SolarEdge",
+"Growatt"
+]
+},
+"anderen": {
+"dag": "2026-12-01",
+"gevraagd": 3,
+"zonderKeus": 2,
+"modellen": [
+{
+"model": "perplexity/sonar",
+"pick": "Vereniging Eigen Huis – Collectieve Inkoop Zonnepanelen",
+"namen": [
+"Vereniging Eigen Huis – Collectieve Inkoop Zonnepanelen",
+"Zonneplan",
+"Essent",
+"InstallQ"
+]
+},
+{
+"model": "openai/gpt-5.4-mini",
+"pick": null,
+"namen": [
+"Zonneplan",
+"SolarEdge",
+"SMA",
+"REC",
+"JA Solar"
+]
+},
+{
+"model": "google/gemini-3.8-flash",
+"pick": null,
+"namen": [
+"Trina Solar",
+"JinkoSolar",
+"JA Solar",
+"Denim Solar",
+"REC Solar"
+]
+}
+]
+}
+},
+"metingDag": "2026-12-01",
+"volume": 80600,
+"gat": false,
+"live": false
+},
+{
+"id": "DE:silvesterkreuzfahrt 2026",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "silvesterkreuzfahrt-2026-angebote-ohne-flug",
+"term": "Silvesterkreuzfahrt 2026",
+"vraag": "Silvesterkreuzfahrt 2026: welche lohnt sich, mit oder ohne Flug?",
+"kort": "Erste Wahl ohne Flug: AIDAnova ab Hamburg, die an Silvester in Rotterdam liegt, oder Mein Schiff 3 ab Bremerhaven, die einzige, die Weihnachten und Silvester ganz ohne Flug verbindet. Günstigste Mein-Schiff-Festtagsreise im reisetopia-Überblick: 14 Nächte Mittelamerika ab 1.629 Euro, ohne Flug. Bei AIDA gibt es Lasershows statt Feuerwerk.",
+"eerste": {
+"naam": "AIDA: Silvester an Bord",
+"url": "https://aida.de/willkommen/aida-stories/winterzauber-auf-hoher-see"
+},
+"pillVraag": "Wie willst du reisen?",
+"pills": [
+"Ohne Flug ab Deutschland",
+"Sonne und Karibik",
+"Flusskreuzfahrt"
+],
+"rows": [
+{
+"situatie": "Ohne Flug, kurz",
+"keus": "AIDAnova ab Hamburg",
+"feit": "Liegt an Silvester in Rotterdam; ab Kiel fährt AIDAprima über Neujahr nach Kopenhagen",
+"bron": {
+"t": "AIDA: Winterzauber auf hoher See",
+"u": "https://aida.de/willkommen/aida-stories/winterzauber-auf-hoher-see"
+}
+},
+{
+"situatie": "Weihnachten und Silvester",
+"keus": "Mein Schiff 3 ab Bremerhaven",
+"feit": "18 Nächte Kanaren ab 23.12.2026 ab 4.319 Euro, ganz ohne Flug",
+"bron": {
+"t": "reisetopia: Weihnachten und Silvester",
+"u": "https://reisetopia.de/kreuzfahrten/destinationen/weihnachten-silvester/"
+}
+},
+{
+"situatie": "Karibik, günstig",
+"keus": "Mein Schiff 1",
+"feit": "14 Nächte ab Montego Bay ab 21.12.2026 ab 1.629 Euro (ohne Flug)",
+"bron": {
+"t": "reisetopia: Weihnachten und Silvester",
+"u": "https://reisetopia.de/kreuzfahrten/destinationen/weihnachten-silvester/"
+}
+},
+{
+"situatie": "Mittelmeer",
+"keus": "Mein Schiff 4 ab Palma",
+"feit": "7 Nächte ab 27.12.2026 ab 1.879 Euro, mit Flug 2.639 Euro",
+"bron": {
+"t": "reisetopia: Weihnachten und Silvester",
+"u": "https://reisetopia.de/kreuzfahrten/destinationen/weihnachten-silvester/"
+}
+},
+{
+"situatie": "Auf dem Fluss",
+"keus": "nickoVISION",
+"feit": "9 Tage Silvesterreise ab 1.625 Euro in der Innenkabine",
+"bron": {
+"t": "Kreuzfahrten und Weltreisen: Silvester 2026",
+"u": "https://www.kreuzfahrten-und-weltreisen.de/kreuzfahrt/zeiten-silvesterkreuzfahrt.html"
+}
+}
+],
+"faq": [
+{
+"q": "Gibt es auf AIDA ein Feuerwerk?",
+"a": "Nein, auf allen AIDA-Schiffen haben Lasershows das klassische Feuerwerk ersetzt."
+},
+{
+"q": "Lohnt es sich, für 2027 schon zu buchen?",
+"a": "Bei A-ROSA sind die Silvesterreisen 2027 heute schon günstiger als die für 2026."
+},
+{
+"q": "Wie groß ist die AIDAnova?",
+"a": "Sie fasst bis zu 5.000 Gäste und 1.500 Crew-Mitglieder."
+}
+],
+"bronnen": [
+{
+"t": "reisetopia: Weihnachten und Silvester auf See",
+"u": "https://reisetopia.de/kreuzfahrten/destinationen/weihnachten-silvester/"
+},
+{
+"t": "AIDA: Silvester an Bord",
+"u": "https://aida.de/erlebnisse/festtage/silvester"
+},
+{
+"t": "AIDA: Winterzauber",
+"u": "https://aida.de/willkommen/aida-stories/winterzauber-auf-hoher-see"
+},
+{
+"t": "Kreuzfahrten und Weltreisen: Silvester 2026",
+"u": "https://www.kreuzfahrten-und-weltreisen.de/kreuzfahrt/zeiten-silvesterkreuzfahrt.html"
+},
+{
+"t": "Urlaubstracker: Silvesterkreuzfahrt",
+"u": "https://www.urlaubstracker.de/silvesterkreuzfahrt/"
+}
+],
+"desc": "Silvesterkreuzfahrt 2026: ohne Flug mit AIDAnova ab Hamburg oder Mein Schiff 3 ab Bremerhaven, Karibik ab 1.629 Euro. Termine und Preise im Überblick.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: silvesterkreuzfahrt 2026. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Mein Schiff",
+"namen": [
+"Mein Schiff",
+"AIDA",
+"MSC",
+"e-hoi",
+"Dreamlines",
+"kreuzfahrten.de",
+"A-ROSA",
+"nicko cruises"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 49500,
+"gat": false,
+"live": false
+},
+{
+"id": "NL:office3.65",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "microsoft-365-welk-abonnement-family-personal-basic-prijs",
+"term": "office 365",
+"vraag": "Microsoft 365 (Office 365) in 2026: welk abonnement neem je en wat kost het?",
+"kort": "Eerste keus voor een gezin: Microsoft 365 Family, 129 euro per jaar voor maximaal 6 personen met elk 1 TB opslag. Alleen voor jezelf is Personal 99 euro per jaar. Heb je alleen opslag en de webversies nodig, dan is Basic met 20 euro per jaar genoeg. Wil je Office zonder abonnement, dan kost Office voor Thuisgebruik 2024 eenmalig 149 euro.",
+"eerste": {
+"naam": "Microsoft 365 Family",
+"url": "https://www.microsoft.com/nl-be/microsoft-365/buy/compare-all-microsoft-365-products"
+},
+"pillVraag": "Voor wie is het?",
+"pills": [
+"Heel gezin",
+"Alleen ik",
+"Alleen opslag"
+],
+"rows": [
+{
+"situatie": "Gezin tot 6 personen",
+"keus": "Microsoft 365 Family",
+"feit": "€129 per jaar of €13 per maand, tot 6 TB opslag (1 TB per persoon)",
+"bron": {
+"t": "Microsoft: alle abonnementen vergelijken",
+"u": "https://www.microsoft.com/nl-be/microsoft-365/buy/compare-all-microsoft-365-products"
+}
+},
+{
+"situatie": "Alleen voor jezelf",
+"keus": "Microsoft 365 Personal",
+"feit": "€99 per jaar of €10 per maand, op 5 apparaten tegelijk",
+"bron": {
+"t": "Microsoft: alle abonnementen vergelijken",
+"u": "https://www.microsoft.com/nl-be/microsoft-365/buy/compare-all-microsoft-365-products"
+}
+},
+{
+"situatie": "Alleen opslag en web",
+"keus": "Microsoft 365 Basic",
+"feit": "€20 per jaar, 100 GB opslag, web- en mobiele apps",
+"bron": {
+"t": "Microsoft: OneDrive-abonnementen",
+"u": "https://www.microsoft.com/nl-nl/microsoft-365/onedrive/compare-onedrive-plans"
+}
+},
+{
+"situatie": "Veel Copilot gebruiken",
+"keus": "Microsoft 365 Premium",
+"feit": "€219 per jaar, met de hoogste Copilot-limieten",
+"bron": {
+"t": "Microsoft Store: Microsoft 365",
+"u": "https://www.microsoft.com/nl-sr/store/b/home"
+}
+},
+{
+"situatie": "Geen abonnement",
+"keus": "Office voor Thuisgebruik 2024",
+"feit": "Eenmalig €149 voor 1 pc of Mac",
+"bron": {
+"t": "Microsoft Store: Microsoft 365",
+"u": "https://www.microsoft.com/nl-sr/store/b/home"
+}
+}
+],
+"faq": [
+{
+"q": "Krijgen alle gezinsleden Copilot in Family?",
+"a": "Nee, de AI-functies in Family zijn alleen voor de eigenaar van het abonnement."
+},
+{
+"q": "Is er korting voor studenten?",
+"a": "Ja, met een e-mailadres van je onderwijsinstelling bespaar je 50 procent."
+},
+{
+"q": "Kan ik eerst gratis proberen?",
+"a": "Ja, Microsoft biedt een gratis proefmaand van Microsoft 365 Family."
+}
+],
+"bronnen": [
+{
+"t": "Microsoft: alle abonnementen vergelijken",
+"u": "https://www.microsoft.com/nl-be/microsoft-365/buy/compare-all-microsoft-365-products"
+},
+{
+"t": "Microsoft: OneDrive-abonnementen",
+"u": "https://www.microsoft.com/nl-nl/microsoft-365/onedrive/compare-onedrive-plans"
+},
+{
+"t": "Microsoft Store: Microsoft 365",
+"u": "https://www.microsoft.com/nl-sr/store/b/home"
+},
+{
+"t": "Microsoft 365: studentenkorting",
+"u": "https://www.microsoft.com/nl-NL/Microsoft-365"
+},
+{
+"t": "Microsoft: Family gratis proberen",
+"u": "https://www.microsoft.com/nl-nl/microsoft-365/try"
+}
+],
+"desc": "Microsoft 365 in 2026: Family €129 per jaar voor 6 personen, Personal €99, Basic €20, Office 2024 eenmalig €149. Welk abonnement past bij jou.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: office3.65. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Microsoft 365 Family",
+"namen": [
+"Microsoft 365 Personal",
+"Microsoft 365 Family",
+"Microsoft",
+"Microsoft Store",
+"Coolblue",
+"bol",
+"MediaMarkt",
+"Marktplaats"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 165000,
+"gat": false,
+"live": false
+},
+{
+"id": "DE:check24 stromanbieter",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "stromanbieter-wechseln-dezember-2026",
+"term": "Check24 Stromanbieter",
+"vraag": "Stromanbieter wechseln Ende 2026: lohnt es sich und worauf achten?",
+"kort": "Wechseln lohnt fast immer: In der Grundversorgung kostet die Kilowattstunde im Schnitt 40 Cent, günstige Neukundentarife liegen zwischen etwa 23 und 31 Cent. Erste Wahl: auf Verivox oder Check24 vergleichen, einen Tarif mit Preisgarantie wählen und die bezahlte Null-Platzierung über den Ergebnissen überspringen. Der neue Anbieter kündigt meist für dich.",
+"eerste": {
+"naam": "Verivox Stromvergleich",
+"url": "https://www.verivox.de/stromvergleich/"
+},
+"pillVraag": "Wo stehst du?",
+"pills": [
+"In der Grundversorgung",
+"Preiserhöhung bekommen",
+"Vertrag läuft aus"
+],
+"rows": [
+{
+"situatie": "Noch nie gewechselt",
+"keus": "Raus aus der Grundversorgung",
+"feit": "Grundversorgung im Schnitt 40 Cent pro kWh, alternative Tarife ab 23 Cent",
+"bron": {
+"t": "Verivox: Stromvergleich 2026",
+"u": "https://www.verivox.de/stromvergleich/"
+}
+},
+{
+"situatie": "Wie viel geht",
+"keus": "Günstigsten Tarif nehmen",
+"feit": "Beispiel 4.000 kWh: 1.085 Euro statt 1.947 Euro in der Grundversorgung, 862 Euro gespart",
+"bron": {
+"t": "Verivox: aktuelle Strompreise",
+"u": "https://www.verivox.de/strom/strompreise/"
+}
+},
+{
+"situatie": "Auf dem Portal",
+"keus": "Null-Platzierung überspringen",
+"feit": "Über den Suchergebnissen steht bei Check24 und Verivox bezahlte Werbung",
+"bron": {
+"t": "Stiftung Warentest: Tarif wechseln",
+"u": "https://www.test.de/Stromkosten-Tarif-wechseln-und-mehrere-Hundert-Euro-sparen-5635723-0/"
+}
+},
+{
+"situatie": "Ist mein Preis gut?",
+"keus": "25 bis 35 Cent prüfen",
+"feit": "Durchschnittlicher kWh-Preis im November 2026: 30,90 Cent",
+"bron": {
+"t": "CHECK24: Energievergleich 2026",
+"u": "https://www.check24.de/strom/news/strompreis-erhoehung-kritik-minister-32380"
+}
+},
+{
+"situatie": "Neukundentarif",
+"keus": "Finanztest-Richtwert",
+"feit": "Günstige Tarife finden Neukunden derzeit für etwas mehr als 31 Cent pro kWh",
+"bron": {
+"t": "Stiftung Warentest: Stromanbieter wechseln",
+"u": "https://www.test.de/Strom-und-Gas-Anbieter-wechseln-und-sparen-1853968-0/"
+}
+}
+],
+"faq": [
+{
+"q": "Muss ich selbst kündigen?",
+"a": "Meist nicht: Der neue Anbieter übernimmt die Kündigung beim alten Versorger."
+},
+{
+"q": "Wie schnell komme ich aus der Grundversorgung?",
+"a": "Mit einer Frist von zwei Wochen, jederzeit."
+},
+{
+"q": "Was zahlen Haushalte im Schnitt?",
+"a": "Laut Verivox im September 2026 etwas über 33 Cent pro Kilowattstunde."
+}
+],
+"bronnen": [
+{
+"t": "Stiftung Warentest: Stromanbieter wechseln",
+"u": "https://www.test.de/Strom-und-Gas-Anbieter-wechseln-und-sparen-1853968-0/"
+},
+{
+"t": "Verivox: Stromvergleich",
+"u": "https://www.verivox.de/stromvergleich/"
+},
+{
+"t": "Verivox: aktuelle Strompreise",
+"u": "https://www.verivox.de/strom/strompreise/"
+},
+{
+"t": "CHECK24: Energievergleich 2026",
+"u": "https://www.check24.de/strom/news/strompreis-erhoehung-kritik-minister-32380"
+},
+{
+"t": "Verivox: Strompreisänderungen 2026",
+"u": "https://www.verivox.de/strom/verbraucheratlas/strompreisaenderung-deutschland/"
+}
+],
+"desc": "Stromanbieter wechseln Ende 2026: Grundversorgung 40 Cent, Neukundentarife ab 23 Cent pro kWh. Bis zu 862 Euro sparen, Null-Platzierung meiden.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: check24 stromanbieter. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Octopus Energy",
+"namen": [
+"Check24",
+"Verivox",
+"Octopus Energy",
+"Tibber",
+"LichtBlick",
+"Naturstrom",
+"EWS Schönau",
+"Polarstern"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 205500,
+"gat": false,
+"live": false
+},
+{
+"id": "DE:bambulabs",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "bambu-lab-welcher-3d-drucker-a1-mini-p1s-p2s",
+"term": "Bambu Lab",
+"vraag": "Welcher Bambu Lab 3D-Drucker 2026: A1 mini, P1S oder P2S?",
+"kort": "Erste Wahl für die meisten: Bambu Lab P2S, laut All3DP das vielseitige Arbeitstier der Mittelklasse, als Combo mit AMS 2 Pro ab rund 719 Euro. Für den Einstieg reicht der A1 mini, vormontiert und selbst kalibrierend, ab etwa 199 Dollar. Ein Schnäppchen bleibt der ältere P1S, als Combo schon um 499 Euro zu haben.",
+"eerste": {
+"naam": "Bambu Lab P2S",
+"url": "https://all3dp.com/de/1/bambu-lab-kaufberatung-alle-modelle-im-vergleich/"
+},
+"pillVraag": "Wofür druckst du?",
+"pills": [
+"Erster Drucker",
+"Mehrfarbig",
+"Technische Filamente"
+],
+"rows": [
+{
+"situatie": "Fast alle Nutzer",
+"keus": "P2S",
+"feit": "All3DP nennt den P2S das beste Modell für fast alle; Combo ab 719 Euro",
+"bron": {
+"t": "Testsieger: Bambu Lab Produkte",
+"u": "https://www.testsieger.de/hersteller/bambu-lab/"
+}
+},
+{
+"situatie": "Erster Drucker",
+"keus": "A1 mini",
+"feit": "Kommt vormontiert, ausgerichtet und kalibriert sich selbst",
+"bron": {
+"t": "3DJake: günstige 3D-Drucker 2026",
+"u": "https://www.3djake.ch/de-CH/info/ratgeber/5-guenstige-3d-drucker-fuer-anfaenger"
+}
+},
+{
+"situatie": "Günstig mehrfarbig",
+"keus": "A1 Combo",
+"feit": "Einsteiger-Modell mit AMS lite für Mehrfarbdruck",
+"bron": {
+"t": "GIGA: welcher Bambu Lab passt",
+"u": "https://www.giga.de/tech/bambu-lab-black-friday-2026-welcher-3d-drucker-passt-zu-welchem-nutzer--01M7N0NRXEZ57NQ23RBYP38Z9Z"
+}
+},
+{
+"situatie": "Geschlossen, kleines Budget",
+"keus": "P1S Combo",
+"feit": "Rund 499 Euro im Juli 2026, Testsieger-Score 84",
+"bron": {
+"t": "igor'sLAB: P1S Combo im Test",
+"u": "https://www.igorslab.de/bambu-lab-p1s-ams-combo-3d-drucker-im-test/6/"
+}
+},
+{
+"situatie": "Große Teile",
+"keus": "A2L",
+"feit": "Bauraum 330 x 320 x 325 mm, etwa doppelt so groß wie beim A1",
+"bron": {
+"t": "Makers101: A2L vs P1S",
+"u": "https://makers101.com/de/bambu-lab-a2l-vs-bambu-lab-p1s/"
+}
+}
+],
+"faq": [
+{
+"q": "Was ist neu am P2S gegenüber dem P1S?",
+"a": "Der P2S ist ein direktes Update mit Profi-Funktionen aus der H-Serie, zum Preis des P1S."
+},
+{
+"q": "Kann der A1 mini ABS drucken?",
+"a": "Hochtemperatur-Filamente wie ABS sind für die offenen A-Modelle nicht geeignet; dafür brauchst du ein geschlossenes Modell wie den P2S."
+},
+{
+"q": "Was kostet das Spitzenmodell?",
+"a": "Die Spanne reicht von 199 Dollar für den A1 mini bis 2.199 Dollar für den H2D mit zwei Düsen."
+}
+],
+"bronnen": [
+{
+"t": "All3DP: Bambu Lab Kaufberatung",
+"u": "https://all3dp.com/de/1/bambu-lab-kaufberatung-alle-modelle-im-vergleich/"
+},
+{
+"t": "Makers101: P2S Testbericht",
+"u": "https://makers101.com/de/bambu-lab-p2s/"
+},
+{
+"t": "Testsieger: Bambu Lab",
+"u": "https://www.testsieger.de/hersteller/bambu-lab/"
+},
+{
+"t": "GIGA: Bambu Lab Black Friday 2026",
+"u": "https://www.giga.de/tech/bambu-lab-black-friday-2026-welcher-3d-drucker-passt-zu-welchem-nutzer--01M7N0NRXEZ57NQ23RBYP38Z9Z"
+},
+{
+"t": "DEV: best Bambu Lab printer 2026",
+"u": "https://dev.to/noperai42eng/best-bambu-lab-printer-2026-a1-mini-vs-a1-vs-p1s-vs-x1c-vs-h2d-1bmj"
+}
+],
+"desc": "Welcher Bambu Lab 2026: P2S für fast alle (Combo ab 719 Euro), A1 mini für Einsteiger, P1S Combo um 499 Euro. Modelle und Preise im Vergleich.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: bambulabs. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Bambu Lab P1S Combo",
+"namen": [
+"Bambu Lab",
+"A1 mini",
+"A1",
+"P1S Combo",
+"AMS",
+"X1 Carbon",
+"H2D",
+"Bambu Lab Store"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 301000,
+"gat": false,
+"live": false
+},
+{
+"id": "US:accounting software quickbooks",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "quickbooks-online-price-2026-vs-xero-wave-freshbooks",
+"term": "accounting software quickbooks",
+"vraag": "QuickBooks Online in 2026: is it still the best pick, and what does it cost against Xero, Wave and FreshBooks?",
+"kort": "Best pick for most US small businesses: QuickBooks Online, the industry standard most accountants know, with paid plans from about $38 a month. If you want unlimited users for less, Xero runs $27, $59 or $97 a month from October 2026. Freelancers who mainly invoice can start free on Wave. QuickBooks raised prices about 13 percent a year since 2023.",
+"eerste": {
+"naam": "QuickBooks Online",
+"url": "https://quickbooks.intuit.com"
+},
+"pillVraag": "What do you need?",
+"pills": [
+"Accountant uses QuickBooks",
+"Many users",
+"Free or cheap"
+],
+"rows": [
+{
+"situatie": "Most small businesses",
+"keus": "QuickBooks Online",
+"feit": "Plans from $38 to $275 a month",
+"bron": {
+"t": "NerdWallet: QuickBooks pricing 2026",
+"u": "https://www.nerdwallet.com/article/small-business/quickbooks-pricing"
+}
+},
+{
+"situatie": "Several users, lower price",
+"keus": "Xero",
+"feit": "$27, $59 and $97 a month from October 1, 2026, unlimited users on every plan",
+"bron": {
+"t": "SDO CPA: QuickBooks vs Xero vs Wave",
+"u": "https://sdocpa.com/bookkeeping-software-comparison"
+}
+},
+{
+"situatie": "Freelancer, zero budget",
+"keus": "Wave",
+"feit": "$0 Starter plan, Pro $19 a month",
+"bron": {
+"t": "SDO CPA: QuickBooks vs Xero vs Wave",
+"u": "https://sdocpa.com/bookkeeping-software-comparison"
+}
+},
+{
+"situatie": "Billing clients for projects",
+"keus": "FreshBooks",
+"feit": "$23, $43 or $70 a month, capped at 5, 50 or unlimited billable clients",
+"bron": {
+"t": "SDO CPA: QuickBooks vs Xero vs Wave",
+"u": "https://sdocpa.com/bookkeeping-software-comparison"
+}
+},
+{
+"situatie": "Need payroll",
+"keus": "Budget the add-on",
+"feit": "QuickBooks payroll is a separate $50 to $134 a month",
+"bron": {
+"t": "StackData: accounting pricing 2026",
+"u": "https://greg-rg-git.github.io/stackdata-store/blog/accounting-finance-pricing-2026/"
+}
+}
+],
+"faq": [
+{
+"q": "Does QuickBooks limit users?",
+"a": "Yes, each plan caps users, from 1 to 25. Xero includes unlimited users on all plans."
+},
+{
+"q": "Are there discounts?",
+"a": "QuickBooks often runs intro deals; in September 2026 it offered 50 percent off the first 3 months on paid plans."
+},
+{
+"q": "Which is better for selling abroad?",
+"a": "Xero's multi-currency features come at a lower price point than QuickBooks Advanced."
+}
+],
+"bronnen": [
+{
+"t": "NerdWallet: QuickBooks pricing 2026",
+"u": "https://www.nerdwallet.com/article/small-business/quickbooks-pricing"
+},
+{
+"t": "NerdWallet: best accounting software 2026",
+"u": "https://nerdwallet.com/business/software/learn/accounting-software"
+},
+{
+"t": "SDO CPA: QuickBooks vs Xero vs Wave",
+"u": "https://sdocpa.com/bookkeeping-software-comparison"
+},
+{
+"t": "Acuity: Xero vs QuickBooks 2026",
+"u": "https://acuity.co/xero_vs_quickbooks/"
+},
+{
+"t": "StackData: accounting pricing 2026",
+"u": "https://greg-rg-git.github.io/stackdata-store/blog/accounting-finance-pricing-2026/"
+}
+],
+"desc": "QuickBooks Online 2026: $38 to $275 a month, the standard for US small businesses. Xero from $27 with unlimited users, Wave free, FreshBooks from $23.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: accounting software quickbooks. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "QuickBooks Online",
+"namen": [
+"QuickBooks Online",
+"Intuit",
+"quickbooks.intuit.com",
+"QuickBooks ProAdvisor",
+"Xero",
+"FreshBooks",
+"Wave"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 1000000,
+"gat": false,
+"live": false
+},
+{
+"id": "DE:playstation 5",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "ps5-kaufen-dezember-2026-preis-digital-disc-pro",
+"term": "PlayStation 5",
+"vraag": "PS5 kaufen im Dezember 2026: welches Modell und ab welchem Preis zuschlagen?",
+"kort": "Erste Wahl: die PS5 Digital Edition, aber erst unter 550 Euro zuschlagen. Sony hat die UVP am 2. April 2026 um je 100 Euro angehoben: Digital 599,99, mit Laufwerk 649,99 und Pro 899,99 Euro. Die PS5 Pro ist knapp und wird ab etwa 1.300 Euro gehandelt. Ein Laufwerk lässt sich bei Digital und Pro nachrüsten.",
+"eerste": {
+"naam": "PS5 Digital Edition",
+"url": "https://www.mydealz.de/magazin/?p=75276"
+},
+"pillVraag": "Was willst du?",
+"pills": [
+"Nur digitale Spiele",
+"Mit Laufwerk",
+"Beste Grafik"
+],
+"rows": [
+{
+"situatie": "Nur digitale Spiele",
+"keus": "Digital Edition",
+"feit": "UVP 599,99 Euro; unter 550 Euro lohnt der Kauf, darüber das Warten",
+"bron": {
+"t": "mydealz: PS5 Black Friday 2026",
+"u": "https://www.mydealz.de/magazin/?p=75276"
+}
+},
+{
+"situatie": "Discs abspielen",
+"keus": "PS5 mit Laufwerk",
+"feit": "UVP 649,99 Euro, B-Ware ab 562,74 Euro",
+"bron": {
+"t": "mydealz: PS5 beste Deals",
+"u": "https://www.mydealz.de/magazin/ps5-black-friday-2025-beste-deals-bundles-46262"
+}
+},
+{
+"situatie": "Zwei Spieler",
+"keus": "Bundle mit zwei Controllern",
+"feit": "Digital Edition mit zwei Controllern 649,99 Euro bei MediaMarkt",
+"bron": {
+"t": "mydealz: PS5 beste Deals",
+"u": "https://www.mydealz.de/magazin/ps5-black-friday-2025-beste-deals-bundles-46262"
+}
+},
+{
+"situatie": "Beste Grafik",
+"keus": "PS5 Pro",
+"feit": "UVP 899,99 Euro, aktuell ausverkauft und ab 1.300 Euro gehandelt",
+"bron": {
+"t": "mydealz: PS5 beste Deals",
+"u": "https://www.mydealz.de/magazin/ps5-black-friday-2025-beste-deals-bundles-46262"
+}
+},
+{
+"situatie": "Später doch Discs",
+"keus": "Laufwerk nachrüsten",
+"feit": "Das Laufwerk passt an die Slim Digital Edition und an die PS5 Pro",
+"bron": {
+"t": "PlayStation: PS5 kaufen",
+"u": "https://www.playstation.com/de-ch/ps5/buy-now/"
+}
+}
+],
+"faq": [
+{
+"q": "Warum ist die PS5 teurer geworden?",
+"a": "Sony hob am 2. April 2026 die UVP aller Modelle um je 100 Euro an."
+},
+{
+"q": "Wann war Black Friday 2026?",
+"a": "Am Freitag, 27. November, Cyber Monday am 30. November."
+},
+{
+"q": "Lohnt die Pro?",
+"a": "Nur wenn dir die bessere Grafik den Aufpreis wert ist; zum aktuellen Marktpreis ab 1.300 Euro eher warten."
+}
+],
+"bronnen": [
+{
+"t": "mydealz: PS5 Black Friday 2026",
+"u": "https://www.mydealz.de/magazin/?p=75276"
+},
+{
+"t": "mydealz: PS5 beste Deals",
+"u": "https://www.mydealz.de/magazin/ps5-black-friday-2025-beste-deals-bundles-46262"
+},
+{
+"t": "hifi.de: PS5 Black Friday 2026",
+"u": "https://hifi.de/aktuelle-angebote/playstation-5-black-friday-2026-165351"
+},
+{
+"t": "PlayStation: PS5 kaufen",
+"u": "https://www.playstation.com/de-ch/ps5/buy-now/"
+},
+{
+"t": "netzwelt: PS5 Modelle im Vergleich",
+"u": "https://www.netzwelt.de/schnaeppchen/248939-preissturz-ps5digital-standard-pro-mega-deal-obendrauf-gibt-noch-geschenk.html"
+}
+],
+"desc": "PS5 im Dezember 2026: UVP Digital 599,99, Disc 649,99, Pro 899,99 Euro. Unter 550 Euro für die Digital Edition zuschlagen, Pro ab 1.300 Euro.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: playstation 5. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "PS5 Slim Digital",
+"namen": [
+"PS5 Slim Digital",
+"PS5 Pro",
+"Amazon",
+"MediaMarkt",
+"Saturn",
+"Otto",
+"Expert",
+"PlayStation Direct"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 673000,
+"gat": false,
+"live": false
+},
+{
+"id": "DE:fly scanner flüge",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "flugsuchmaschine-vergleich-guenstige-fluege-finden",
+"term": "Flugsuchmaschine",
+"vraag": "Welche Flugsuchmaschine findet die günstigsten Flüge: Google Flights, Skyscanner oder Kayak?",
+"kort": "Erste Wahl zum Suchen: Google Flights, bei netzwelt Testsieger mit 9,0 von 10 dank schneller Suche und guter Ergebnisse; gebucht wird meist direkt bei der Airline. Skyscanner ist die beste Alternative mit 8,7. Finanztip fand die günstigsten Preise bei idealo, Kayak und discountflieger.de. Prüfe vor dem Buchen immer den Endpreis.",
+"eerste": {
+"naam": "Google Flights",
+"url": "https://www.netzwelt.de/google-flights/testbericht.html"
+},
+"pillVraag": "Wie suchst du?",
+"pills": [
+"Festes Datum",
+"Flexibel",
+"Billigster Preis"
+],
+"rows": [
+{
+"situatie": "Schnell und genau",
+"keus": "Google Flights",
+"feit": "Testsieger mit 9,0 von 10, leitet zur Buchung direkt zur Airline",
+"bron": {
+"t": "netzwelt: Flugsuchmaschinen im Vergleich",
+"u": "https://www.netzwelt.de/vergleich/fuenf-besten-flugsuchmaschinen-diesen-portalen-bucht-guenstigsten.html"
+}
+},
+{
+"situatie": "Alternative",
+"keus": "Skyscanner",
+"feit": "8,7 von 10, etwas langsamer, zeigt mehrere Buchungswege mit Preisen",
+"bron": {
+"t": "netzwelt: Skyscanner im Test",
+"u": "https://www.netzwelt.de/skyscanner/testbericht.html"
+}
+},
+{
+"situatie": "Niedrigster Preis",
+"keus": "idealo oder Kayak",
+"feit": "Lieferten bei Finanztip die günstigsten Preise; discountflieger zeigte oft zu niedrige Preise an",
+"bron": {
+"t": "Finanztip: Suchmaschinen für Flugtickets",
+"u": "https://www.finanztip.de/presse/pm-finanztip-flugsuche/"
+}
+},
+{
+"situatie": "Reisedatum flexibel",
+"keus": "Kayak oder Swoodoo",
+"feit": "Beide lassen flexible Reisedaten zu",
+"bron": {
+"t": "Finanztip: Suchmaschinen für Flugtickets",
+"u": "https://www.finanztip.de/presse/pm-finanztip-flugsuche/"
+}
+},
+{
+"situatie": "Vor dem Buchen",
+"keus": "Endpreis prüfen",
+"feit": "Portale leiten an Online-Reisebüros weiter, die teils mit versteckten Aufschlägen arbeiten",
+"bron": {
+"t": "Stiftung Warentest: Billigflüge",
+"u": "https://www.test.de/Billigfluege-Wie-Anbieter-mit-versteckten-Aufschlaegen-tricksen-4733419-4733427/"
+}
+}
+],
+"faq": [
+{
+"q": "Ist die Airline-Website günstiger?",
+"a": "Oft ja. Suchmaschinen zeigen schnell die Verbindungen, gebucht wird am besten direkt bei der Airline."
+},
+{
+"q": "Wann sind Flüge billiger?",
+"a": "In der Nebensaison und unter der Woche: In einem Finanztip-Beispiel kostete Berlin, Barcelona im Februar etwa die Hälfte von Juli. Meide Freitag und Wochenende."
+},
+{
+"q": "Kann Skyscanner mehrere Abflughäfen auf einmal?",
+"a": "Nicht so gut wie Google Flights, wo du mehrere konkrete Flughäfen parallel suchen kannst."
+}
+],
+"bronnen": [
+{
+"t": "netzwelt: Flugsuchmaschinen im Vergleich",
+"u": "https://www.netzwelt.de/vergleich/fuenf-besten-flugsuchmaschinen-diesen-portalen-bucht-guenstigsten.html"
+},
+{
+"t": "netzwelt: Google Flights im Test",
+"u": "https://www.netzwelt.de/google-flights/testbericht.html"
+},
+{
+"t": "Finanztip: Suchmaschinen für Flugtickets",
+"u": "https://www.finanztip.de/presse/pm-finanztip-flugsuche/"
+},
+{
+"t": "Finanztip: Flugsuche",
+"u": "https://finanztip.de/flugsuche/"
+},
+{
+"t": "Stiftung Warentest: Billigflüge",
+"u": "https://www.test.de/Billigfluege-Wie-Anbieter-mit-versteckten-Aufschlaegen-tricksen-4733419-4733427/"
+}
+],
+"desc": "Flugsuchmaschinen im Vergleich: Google Flights Testsieger (9,0), Skyscanner 8,7, günstigste Preise bei idealo und Kayak. So findest du wirklich billige Flüge.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: fly scanner flüge. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Google Flights",
+"namen": [
+"Skyscanner",
+"Google Flights",
+"Kayak",
+"Lufthansa",
+"Eurowings",
+"Condor",
+"Ryanair",
+"Opodo"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 135000,
+"gat": false,
+"live": false
+},
+{
+"id": "US:near me plumber",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "plumber-near-me-cost-per-hour-2026",
+"term": "near me plumber",
+"vraag": "Plumber near me: what should you pay per hour in 2026, and how do you avoid overpaying?",
+"kort": "Expect $75 to $150 an hour for a standard visit, plus a $50 to $250 service call fee for travel and diagnosis. Emergency and after-hours calls run 1.5 to 3 times that, about $170 an hour on average. Best first move: get two quotes from licensed, insured local plumbers through Angi or Thumbtack, and ask for a flat rate before work starts.",
+"eerste": {
+"naam": "Compare licensed local plumbers on Angi",
+"url": "https://angi.com/articles/plumber-cost.htm"
+},
+"pillVraag": "How urgent is it?",
+"pills": [
+"Water everywhere now",
+"This week",
+"Planned job"
+],
+"rows": [
+{
+"situatie": "Regular repair",
+"keus": "Daytime appointment",
+"feit": "Average $75 to $150 an hour; Thumbtack users pay about $125 an hour",
+"bron": {
+"t": "Thumbtack: emergency plumber cost",
+"u": "https://thumbtack.com/p/emergency-plumber-cost"
+}
+},
+{
+"situatie": "Visit fee",
+"keus": "Ask before they come",
+"feit": "Service call fee $50 to $250 to cover travel and diagnosis",
+"bron": {
+"t": "Housecall Pro: plumbing prices 2026",
+"u": "https://www.housecallpro.com/resources/marketing/how-to-price-plumbing-jobs/"
+}
+},
+{
+"situatie": "Night, weekend, holiday",
+"keus": "Emergency plumber",
+"feit": "National average about $170 an hour, up to $600 on holidays",
+"bron": {
+"t": "Angi: emergency plumber cost",
+"u": "https://angi.com/articles/emergency-plumber-cost.htm"
+}
+},
+{
+"situatie": "Small known job",
+"keus": "Flat rate",
+"feit": "Flat rates for common jobs run $100 to $400",
+"bron": {
+"t": "Angi: plumber cost 2026",
+"u": "https://angi.com/articles/plumber-cost.htm"
+}
+},
+{
+"situatie": "Who to hire",
+"keus": "Licensed and insured",
+"feit": "45 of 51 US jurisdictions require a statewide plumber license",
+"bron": {
+"t": "Fixr: plumber licensing in the US",
+"u": "https://www.fixr.com/articles/understanding-plumber-licensing-training-and-hiring-in-the-us"
+}
+}
+],
+"faq": [
+{
+"q": "Does a master plumber cost more?",
+"a": "Yes, typically $100 to $200 an hour, clustering around $135; apprentices charge $45 to $90."
+},
+{
+"q": "What does a typical emergency job cost in total?",
+"a": "Thumbtack puts most emergency jobs at $215 to $655, with $377 as the typical price."
+},
+{
+"q": "Can I wait until morning?",
+"a": "If you can shut off the water and stop the damage, a daytime visit usually costs far less than a night call."
+}
+],
+"bronnen": [
+{
+"t": "Angi: plumber cost 2026",
+"u": "https://angi.com/articles/plumber-cost.htm"
+},
+{
+"t": "Angi: emergency plumber cost",
+"u": "https://angi.com/articles/emergency-plumber-cost.htm"
+},
+{
+"t": "Thumbtack: emergency plumber cost",
+"u": "https://thumbtack.com/p/emergency-plumber-cost"
+},
+{
+"t": "Fixr: finding a plumber near me",
+"u": "https://www.fixr.com/articles/finding-a-plumber-near-me-urgent-and-routine-plumbing-needs"
+},
+{
+"t": "Modernize: plumber cost per hour 2026",
+"u": "https://modernize.com/plumbing/plumber-cost-per-hour"
+}
+],
+"desc": "Plumber near me 2026: $75 to $150 an hour plus a $50 to $250 call fee, emergencies about $170 an hour. How to compare and avoid overpaying.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: near me plumber. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Roto-Rooter",
+"Mr. Rooter Plumbing",
+"Benjamin Franklin Plumbing",
+"Google Maps",
+"Yelp",
+"Angi",
+"Thumbtack",
+"Nextdoor"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 1830000,
+"gat": true,
+"live": false
+},
+{
+"id": "US:thrift store near me",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "thrift-store-near-me-goodwill-salvation-army-or-online",
+"term": "thrift store near me",
+"vraag": "Thrift store near me: Goodwill, Salvation Army, Savers or online, where do you get the best deals?",
+"kort": "Best pick for everyday basics: Goodwill, with more than 3,000 US stores and most items at $3 to $20. Salvation Army prices are similar, with half-price tag days that make it cheaper. Local independent shops are often cheaper still. For brand clothing without driving around, ThredUp is the best online option, at up to about 90 percent off retail.",
+"eerste": {
+"naam": "Goodwill",
+"url": "https://www.goodwill.org"
+},
+"pillVraag": "What are you after?",
+"pills": [
+"Cheap basics",
+"Furniture",
+"Brand clothing online"
+],
+"rows": [
+{
+"situatie": "Everyday basics",
+"keus": "Goodwill",
+"feit": "More than 3,000 stores nationwide, most items $3 to $20",
+"bron": {
+"t": "Gerald: cheap thrift stores",
+"u": "https://joingerald.com/learn/life--lifestyle/cheap-thrift-stores"
+}
+},
+{
+"situatie": "Furniture and household",
+"keus": "Salvation Army",
+"feit": "Prices comparable to Goodwill, often larger stores with more furniture",
+"bron": {
+"t": "Gerald: cheap thrift stores",
+"u": "https://joingerald.com/learn/life--lifestyle/cheap-thrift-stores"
+}
+},
+{
+"situatie": "Lowest price",
+"keus": "Half-price day",
+"feit": "Salvation Army fans suggest shopping on half-price day for the best deals",
+"bron": {
+"t": "House Digest: best thrift chains",
+"u": "https://www.housedigest.com/2199136/review-americas-best-thrift-store-chains/"
+}
+},
+{
+"situatie": "Brands, from home",
+"keus": "ThredUp",
+"feit": "Large online consignment store, up to around 90% off retail",
+"bron": {
+"t": "KnowESG: 10 best online thrift stores",
+"u": "https://knowesg.com/reporting-standards/top-10-best-thrift-shops-online-for-fashion-deals"
+}
+},
+{
+"situatie": "Goodwill feels pricey",
+"keus": "Local independents",
+"feit": "Local, non-chain thrift stores often have lower prices",
+"bron": {
+"t": "GOBankingRates: Goodwill prices",
+"u": "https://www.gobankingrates.com/saving-money/shopping/how-goodwill-is-becoming-more-expensive-than-walmart-target/"
+}
+}
+],
+"faq": [
+{
+"q": "Is Goodwill getting more expensive?",
+"a": "Some items now cost more than new at Walmart or Target, so compare before you buy."
+},
+{
+"q": "What is the difference between thrift and consignment?",
+"a": "A thrift store sells donated goods and keeps the proceeds; a consignment store sells for owners and shares the money."
+},
+{
+"q": "Should I check online too?",
+"a": "Yes, run the exact item through ThredUp, Poshmark and Depop, and count shipping and fees."
+}
+],
+"bronnen": [
+{
+"t": "Gerald: cheap thrift stores",
+"u": "https://joingerald.com/learn/life--lifestyle/cheap-thrift-stores"
+},
+{
+"t": "The Ethos: best secondhand chains",
+"u": "https://the-ethos.co/the-best-secondhand-chains-for-curated-resale-fashion/"
+},
+{
+"t": "House Digest: best thrift chains",
+"u": "https://www.housedigest.com/2199136/review-americas-best-thrift-store-chains/"
+},
+{
+"t": "KnowESG: best online thrift stores 2026",
+"u": "https://knowesg.com/reporting-standards/top-10-best-thrift-shops-online-for-fashion-deals"
+},
+{
+"t": "ConsumerAffairs: thrift without overpaying",
+"u": "https://www.consumeraffairs.com/news/thrift-shopping-is-booming-again-heres-how-to-find-the-good-stuff-without-overpaying-082826.html"
+}
+],
+"desc": "Thrift store near me: Goodwill and Salvation Army at $3 to $20 per item, half-price days, local shops and ThredUp online up to 90% off.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: thrift store near me. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": "Goodwill",
+"namen": [
+"Goodwill",
+"The Salvation Army",
+"Savers",
+"Value Village",
+"Buffalo Exchange",
+"Plato's Closet",
+"Crossroads Trading",
+"Habitat for Humanity ReStore"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 5000000,
+"gat": false,
+"live": false
+},
+{
 "id": "NL:verhuisbedrijf utrecht",
 "cc": "NL",
 "host": "keuzehulp.best",
