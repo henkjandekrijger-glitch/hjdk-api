@@ -203,7 +203,7 @@ document.querySelectorAll('a[href^="/naar/"]').forEach(naar);t('arm-'+arm);try{n
 var f=document.getElementById('kf'),q=document.getElementById('kq'),z=document.getElementById('kz'),tm,lt,laatst='',H='';
 function dicht(){z.hidden=true;q.setAttribute('aria-expanded','false')}
 function toon(d,v){var h='';if(d.producten&&d.producten.length){h+='<div class="kzk">Producten</div>';d.producten.forEach(function(p){h+='<a class="kzr" role="option" href="/naar/'+encodeURIComponent(p.pid)+'?g=zoek&b=zoek&h='+d.h+'" rel="nofollow"><img src="'+e(p.img)+'" alt="" loading="lazy" width="44" height="44"><span>'+e(p.naam)+'</span><b>'+e(p.prijsTekst)+'</b></a>'})}
-if(d.gidsen&&d.gidsen.length){h+='<div class="kzk">Gidsen</div>';d.gidsen.forEach(function(g){h+='<a class="kzg" href="/'+e(g.slug)+'">'+e(g.h1)+'</a>'})}
+if(d.gidsen&&d.gidsen.length){h+='<div class="kzk">'+(d.populair?'Niets gevonden, populair nu':'Gidsen')+'</div>';d.gidsen.forEach(function(g){h+='<a class="kzg" href="/'+e(g.slug)+'">'+e(g.h1)+'</a>'})}
 if(!h)h='<div class="kzk">Niets gevonden in de winkel</div>';h+='<button type="button" class="kzv" id="kzv">Vraag het Kadoly: \\u201c'+e(v)+'\\u201d</button>';z.innerHTML=h;z.hidden=false;q.setAttribute('aria-expanded','true');z.querySelectorAll('a[href^="/naar/"]').forEach(naar);
 document.getElementById('kzv').onclick=function(){dicht();open(v)};z.querySelectorAll('.kzr').forEach(function(a){a.addEventListener('click',function(){t('zoek-klik')})})}
 q.addEventListener('input',function(){var v=q.value.trim();clearTimeout(tm);clearTimeout(lt);if(v.length<2){dicht();return}tm=setTimeout(function(){fetch('/zoek?f=json&q='+encodeURIComponent(v)).then(function(r){return r.json()}).then(function(d){if(q.value.trim()===v){H=d.h;toon(d,v)}}).catch(function(){})},180);
@@ -256,13 +256,17 @@ let IDX = null, IDX_AT = -1;
 async function index() { const cat = await catalogus(); if (IDX && IDX_AT === CAT_AT) return IDX; IDX = Object.values(cat).filter(i => i && i.vr !== false && i.t && i.id).map(i => ({ i, t: ' ' + norm(i.t) + ' ', m: ' ' + norm(i.b) + ' ', c: ' ' + norm((i.c || '') + ' ' + (i.s || '')) + ' ' })); IDX_AT = CAT_AT; return IDX; }
 function score(x, ws) { let s = 0, hits = 0; for (const w of ws) { const st = stam(w); let h = 0; if (x.t.includes(' ' + w + ' ')) h = 3; else if (x.t.includes(' ' + w) || x.t.includes(' ' + st)) h = 2; else if (st.length > 3 && x.t.includes(st)) h = 1; if (x.m.includes(' ' + w)) h = Math.max(h, 2); if (x.c.includes(' ' + st)) h = Math.max(h, 1.2); if (h) hits++; s += h; } return hits ? s * (hits / ws.length) : 0; }
 const prijsTekst = v => euro(v) + ' inclusief btw en verzending';
+// 3 dec 2026 (taak 9xqgz8): zoektermen zonder uitkomst krijgen synoniemen (alleen voor het zoeken, de logsleutel blijft de eigen term) en een lege uitkomst toont populaire gidsen.
+const SYNONIEM = { noodpakket: ['pakket', 'box', 'set', 'survival'], kookboekrek: ['boekenstandaard', 'kookboekstandaard', 'standaard', 'keukenrek'], adventskalender: ['kalender', 'advent', 'kerstkalender', 'aftelkalender'] };
+const POPULAIR = ['kerstcadeau', 'kerstcadeau-voor-man', 'cadeau-idee-vrouw', 'kerstballen-set'];
 async function zoek(vraag, n = 8) {
-  const ws = woorden(vraag); const k = qSleutel(ws); const h = qHash(k || '-'); if (!ws.length) return { ws, k, h, producten: [], gidsen: [] };
+  const ws0 = woorden(vraag); const k = qSleutel(ws0); const ws = [...new Set([...ws0, ...ws0.flatMap(w => SYNONIEM[w] || [])])].slice(0, 12); const h = qHash(k || '-'); if (!ws.length) return { ws, k, h, producten: [], gidsen: [] };
   const idx = await index(); let L = {}; try { const a = await kv.raw(['HGETALL', 'gk:zk:' + h]); if (Array.isArray(a)) for (let j = 0; j + 1 < a.length; j += 2) L[a[j]] = N(a[j + 1]); } catch (e) {}
   const lijst = []; for (const x of idx) { const s = score(x, ws); const l = N(L[x.i.id]); if (s > 0 || l > 0) lijst.push({ x, s: s + 1.6 * Math.log1p(l) + Math.min(0.4, N(x.i.f) / 60) }); }
   lijst.sort((a, b) => b.s - a.s);
   const producten = lijst.slice(0, n).map(({ x }) => ({ pid: x.i.id, naam: x.i.t, merk: x.i.b || '', prijs: thuis(x.i), prijsTekst: prijsTekst(thuis(x.i)), img: x.i.img || '', lt: N(x.i.lt) || 0, levering: leveringsBeperking(x.i), adviesHtml: bronLink(x.i), datum: !leveringsBeperking(x.i) && N(x.i.lt) ? nlDatum(leverDatum(x.i.lt)) : '' }));
   const gidsen = GIDS_IDS.map(id => GIDSEN[id]).map(g => { const t = ' ' + norm([g.h1, g.kicker, g.kort, g.keuze.map(c => c.naam || '').join(' ')].join(' ')) + ' '; let s = 0; for (const w of ws) if (t.includes(' ' + stam(w))) s++; return { g, s }; }).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 3).map(({ g }) => ({ slug: g.slug, h1: g.h1 }));
+  if (!producten.length && !gidsen.length) { const pop = POPULAIR.filter(id => GIDSEN[id]).slice(0, 3).map(id => ({ slug: id, h1: GIDSEN[id].h1 })); return { ws, k, h, producten, gidsen: pop, populair: true }; }
   return { ws, k, h, producten, gidsen };
 }
 async function logZoek(k, nul, g) { if (!k) return; try { const d = 'gk:zq:' + DAG(); await kv.raw(['HINCRBY', d, k, '1']); if (nul) await kv.raw(['HINCRBY', d, '0|' + k, '1']); await kv.raw(['EXPIRE', d, String(90 * 86400)]); } catch (e) {} await tel(g && (GIDSEN[g] || g === '_home') ? g : '_home', 'zoek'); }
@@ -1085,7 +1089,7 @@ export default async function handler(req, res) {
       const per = {}; for (const p of Object.keys(m)) { const b = blok(p); if (b) per[p] = { url: b.url, html: b.html }; }
       return res.status(200).json({ ok: true, bijgewerkt: new Date().toISOString(), producten: Object.keys(per).length, perProduct: per }); }
     if (op === 'zoek') { const v = String(q.get('q') || '').replace(/\s+/g, ' ').trim().slice(0, 160);
-      if (q.get('log') === '1') { res.setHeader('cache-control', 'no-store'); if (!isBot(ua) && v) { const r = await zoek(v, 8); await logZoek(r.k, !r.producten.length && !r.gidsen.length, String(q.get('g') || '')); } return res.status(204).end(); }
+      if (q.get('log') === '1') { res.setHeader('cache-control', 'no-store'); if (!isBot(ua) && v) { const r = await zoek(v, 8); await logZoek(r.k, !r.producten.length && (!r.gidsen.length || r.populair), String(q.get('g') || '')); } return res.status(204).end(); }
       if (q.get('f') === 'json') { res.setHeader('cache-control', 'public, max-age=60, s-maxage=300'); const r = await zoek(v, 8); return res.status(200).json({ ok: true, h: r.h, producten: r.producten, gidsen: r.gidsen }); }
       res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', 'no-store'); if (!isBot(ua) && v) { const r0 = await zoek(v, 8); await logZoek(r0.k, !r0.producten.length, '_home'); } return res.status(200).send(await zoekPagina(v || 'kadoly', await armKans())); }
     if (op === 'vraag') { res.setHeader('cache-control', 'no-store'); if (req.method !== 'POST' && /\.vercel\.app$/i.test(host) && q.get('q')) { const oidc0 = String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || ''); const r = await chatAntwoord({ headers: { 'x-forwarded-for': 'test' }, body: { v: [{ r: 'u', t: String(q.get('q')) }], p: String(q.get('p') || ''), test: 1 } }, oidc0); return res.status(r.status).json(r.j); } // proef via de beschermde host, telt niet mee
