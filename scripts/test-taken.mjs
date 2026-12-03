@@ -172,9 +172,15 @@ ok((await T.vulRooster(kv, rt + dg + 2 * uur)).gemaakt.length === 1, 'rooster: n
   ok(g1.includes('eigen-naam-meting-20270101') && !g2.some(x => x.startsWith('eigen-naam-meting-')) && st.dag === '2027-01-01', 'rooster: maandronde alleen op de eerste van de maand'); }
 H.clear(); S.clear();
 rp = await T.zetTaken(kv, { pak: { account: 'chatgpt', max: 1 } }, '', rt);
-ok(rp.taken.length === 1 && rp.taken[0].rooster === 'tk-dagronde' && rp.taken[0].model === '' && /account chatgpt/.test(T.takenTekst(await T.leesTaken(kv, rt), 'chatgpt', d0)), 'rooster: ChatGPT claimt als zichzelf, zonder een extra accounttaak');
+ok(rp.taken.length === 1 && rp.taken[0].rooster === 'tk-dagronde' && /model/.test(rp.taken[0].model) && /account chatgpt/.test(T.takenTekst(await T.leesTaken(kv, rt), 'chatgpt', d0)), 'rooster: ChatGPT claimt als zichzelf, zonder een extra accounttaak');
 H.clear(); S.clear(); let leesFout = false;
 try { await T.vulRooster({ ...kv, raw: async a => { if (a[0] === 'HGETALL') throw new Error('database uit'); return kv.raw(a); } }, rt); } catch { leesFout = true; }
 ok(leesFout && (await T.leesTaken(kv, rt)).taken.length === 0, 'rooster: geen nieuwe ronde als de vorige taken niet gelezen kunnen worden');
+{ // Henkjan 3 dec 2026: "En als het een chatgpt taak is dan ook slimme model keuze ?": ChatGPT op een standaardmodel laat zwaar oordeelwerk eerst liggen voor Claude op Opus
+  const kv2 = kv; H.clear(); S.clear(); const t0 = Date.parse('2027-03-01T04:10:00Z');
+  const z = await T.zetTaken(kv2, { taak: { tekst: 'Maak NU 1 voorstel voor project kdp dat alleen al het hele gat dicht', project: 'kdp' } }, '', t0);
+  const a = await T.zetTaken(kv2, { pak: { account: 'chatgpt', max: 10 } }, '', t0 + 60e3);
+  const b = await T.zetTaken(kv2, { pak: { account: 'chatgpt', max: 10, model: 'thinking' } }, '', t0 + 120e3);
+  ok(z.taak && !a.taken.some(x => x.id === z.taak) && b.taken.some(x => x.id === z.taak && /denkmodel/.test(x.model)), 'model: ChatGPT standaard laat opus-werk liggen, ChatGPT thinking pakt het met de juiste modelopdracht');
+}
 console.log(process.exitCode ? 'taken: FOUT' : 'taken ok');
-
