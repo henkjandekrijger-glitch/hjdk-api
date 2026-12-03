@@ -343,7 +343,8 @@ export default async function handler(req, res) {
   if (op === 'cat') { const h = await overzichtCat(m, all, String(q.get('c') || '').replace(/[^a-z0-9-]/g, '')); if (!h) { res.setHeader('cache-control', 'no-store'); return res.status(404).send(shell(m, { title: '404: ' + m.name, desc: '', path: '/', body: `<h1>404</h1><p><a href="/">${esc(m.s.home)}</a></p>` })); } await count(m, req, q, ''); return send(h); }
   if (op === 'home' || path === '/') { await count(m, req, q, ''); return send(await home(m, all, q.get('ontwerp') !== '2')); }
   const it = all.find(i => i.slug === path.slice(1));
-  if (!it) { res.setHeader('cache-control', 'no-store'); return res.status(404).send(shell(m, { title: '404: ' + m.name, desc: '', path: '/', body: `<h1>404</h1><p><a href="/">${esc(m.s.home)}</a></p>` })); }
+  if (!it) { { const G = await import('../lib/gappagina.js'); const gd = G.gapPagina(m.host, path.slice(1)); if (gd) { await count(m, req, q, path.slice(1)); res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', 'public, max-age=0, must-revalidate'); if (!gd.live) res.setHeader('x-robots-tag', 'noindex'); return res.status(200).send(G.gapPaginaHtml(gd)); } } // gap-pagina's met eigen inhoud (data/gap-paginas.json, 2 dec 2026)
+    res.setHeader('cache-control', 'no-store'); return res.status(404).send(shell(m, { title: '404: ' + m.name, desc: '', path: '/', body: `<h1>404</h1><p><a href="/">${esc(m.s.home)}</a></p>` })); }
   if (it.tool) { res.setHeader('location', 'https://' + m.host + '/' + it.slug); return res.status(308).end(); }
   { const KWL = await import('../lib/kwaliteit.js'); const op0 = await KWL.opruimen(m.id, it.slug, q, s => all.some(i => i.slug === s)); // opschonen 27 nov 2026 (lib/kwaliteit.js)
     if (op0 && op0.code === 301) { res.setHeader('location', 'https://' + m.host + '/' + op0.naar); res.setHeader('cache-control', 'public, max-age=3600'); return res.status(301).end(); }
