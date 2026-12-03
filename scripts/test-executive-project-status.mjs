@@ -9,7 +9,7 @@ const response=value=>({ok:true,status:200,redirected:false,headers:{get:()=> 'a
 
 // Small DOM fixture; all selection handlers, writes, response handling and goal
 // rendering run from the actual delivered client script. Timers never poll live APIs.
-function client({search='?project=kdp'}={}){
+function client({search='?project=kdp',prepare=()=>{}}={}){
  class Element {
   constructor(tag='div'){this.tag=tag;this.tagName=tag.toUpperCase();this.children=[];this.parentNode=null;this.style={};this.dataset={};this.attrs={};this.value='';this._text='';this._html='';this.handlers={};this.className='';this.classList={
    contains:k=>this.className.split(/\s+/).includes(k),
@@ -29,6 +29,7 @@ function client({search='?project=kdp'}={}){
   setAttribute(k,v){this.attrs[k]=String(v);if(k.startsWith('data-'))this.dataset[k.slice(5).replace(/-([a-z])/g,(_,a)=>a.toUpperCase())]=String(v);}
   getAttribute(k){return this.attrs[k]??null;}
   addEventListener(k,f){(this.handlers[k]??=[]).push(f);}
+  click(){if(!this.disabled&&this.onclick)this.onclick({target:this});}
   focus(){doc.activeElement=this;}
   scrollIntoView(){}
   contains(n){return n===this||this.children.some(c=>c.contains(n));}
@@ -67,6 +68,7 @@ function client({search='?project=kdp'}={}){
  for(const p of [{id:'',naam:'Alles'},...projects]){const n=new Element('button');n.textContent=p.naam;n.setAttribute('data-project',p.id);nodes['project-list'].appendChild(n);}
  const row=(id,naam,waarde,eenheid,nu)=>({id,naam,rol:'project',doel:{waarde,eenheid,datum:'2026-12-31',tekst:`${waarde} ${eenheid}`,versie:'fixture'},nu:{waarde:nu,kwaliteit:'gemeten'},verwacht:{waarde:nu,onderbouwd:true},output:{inzet:[]}});
  const initial={csrf:'test-csrf',gemaakt:new Date().toISOString(),geheugen:{focus:'',detail:'kort',schoonNa:3,keuzes:0,patronen:[]},projecten:projects,vragen:[],schoon:[],geparkeerd:[],feedback:[],berichten:[],klaar:[],lopend:[],opdrachten:{},werk:{bezig:0,wacht:0},sturing:{rijen:[row('kdp','Boeken',10000,'USD nettowinst',2335),row('kadoly','Kadoly',15,'bevestigde organische aankopen per 7 dagen',0)]}};
+ prepare(initial);
  nodes['exec-state'].textContent=JSON.stringify(initial);
  const send=new Element('button');send.className='send';nodes.compose.appendChild(send);
  const requests=[],pending=[];
@@ -154,4 +156,29 @@ test('een laat geladen Boeken-taaklink toont geen oude taak of fout na wisselen 
   assertKadoly(f);assert.doesNotMatch(f.nodes.conversation.textContent,/Oud Boeken-doel|Boeken-taak/);
   assert.equal(f.nodes.status.textContent,'');
  }
+});
+
+test('Alles bewaart de volledige lange doeltekst, waarden en reden voor een onbekende verwachting',()=>{
+ const eenheid='bevestigde organische aankopen per 7 volledige Curaçaose dagen via aanbevelingen van bestaande klanten';
+ const f=client({search:'',prepare:s=>{
+  const kadoly=s.sturing.rijen.find(r=>r.id==='kadoly');
+  kadoly.doel.eenheid=eenheid;
+  kadoly.nu.waarde=null;
+ }});
+ const table=f.nodes.conversation.querySelector('table.doelentabel');assert.ok(table);
+ assert.deepEqual(table.querySelectorAll('thead th').map(n=>n.textContent),['Project','Doel','Nu','Verwacht']);
+ const rows=table.querySelectorAll('tbody tr');assert.equal(rows.length,2);
+ assert.deepEqual(rows[0].children.map(n=>n.textContent),['Boeken','10.000 USD nettowinst op 31 dec','2.335','2.335 · 23%']);
+ assert.deepEqual(rows[1].children.map(n=>n.textContent),['Kadoly','15 '+eenheid+' op 31 dec','onbekend','onbekend, nog niet gemeten']);
+ assert.deepEqual(rows[1].querySelectorAll('td').map(n=>n.getAttribute('data-label')),['Doel','Nu','Verwacht']);
+});
+
+test('een doelrij op Alles opent het bijbehorende project en behoudt het eigen doel',()=>{
+ const f=client({search:''});
+ const table=f.nodes.conversation.querySelector('table.doelentabel');assert.ok(table);
+ const kadoly=table.querySelectorAll('tbody tr').find(n=>n.children[0].textContent==='Kadoly');assert.ok(kadoly);
+ kadoly.click();
+ assertKadoly(f);
+ assert.equal(f.pills.kdp.getAttribute('aria-pressed'),'false');
+ assert.equal(f.nodes.conversation.querySelector('table.doelentabel'),null);
 });
