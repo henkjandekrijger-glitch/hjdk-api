@@ -662,6 +662,10 @@ export default async function handler(req, res) {
         const E=await import('../lib/executive.js'),u=await E.leesTempoStatus(kv,String(q('project')||''));
         return res.status(u.ok?200:400).json(u);
       }
+      if(q('vorm')==='todayin'){
+        const N=await import('../lib/todayin-redactieregie.js'),u=await N.leesTodayinNacht();
+        res.setHeader('cache-control','no-store');return res.status(u.ok?200:503).json(u);
+      }
       if(q('vorm')==='outputstatus'){
         const R=await import('../lib/output-regie.js');
         const u=await R.leesOutputKaarten(kv,leesJson(q('kaarten')||'null'));
