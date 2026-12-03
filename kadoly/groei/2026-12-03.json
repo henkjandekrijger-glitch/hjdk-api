@@ -1,0 +1,263 @@
+{
+  "datum": "2026-12-03",
+  "gemeten": "2026-12-03T09:43:00Z",
+  "ref": "plan:2026-12-03:pin-bestemmingen",
+  "doelversie": "bestaand-2e0896bd899a7eff4edf",
+  "verwachting": {
+    "dag": 0,
+    "week": 0,
+    "hoog": null,
+    "eenheid": "extra bevestigde organische aankopen",
+    "direct": "controle verspreidt niets extra; preventiewaarde onbekend",
+    "meetmoment": "2026-12-10T09:43:00Z",
+    "registratie": "Vooraf dagplan, numerieke API eerst geweigerd wegens soort controle; als lek hersteld na routecontrole en vóór codewijziging. Niet terugdateren."
+  },
+  "kanalenCumulatief": {
+    "facebook": {
+      "kliks": 54,
+      "echt": 22,
+      "actie": 2,
+      "mandje": 3
+    },
+    "pinterest": {
+      "kliks": 3
+    },
+    "youtube": {
+      "kliks": 11
+    },
+    "gids": {
+      "kliks": 6226,
+      "echt": 222,
+      "actie": 2,
+      "mandje": 2
+    }
+  },
+  "gidsBrondekking": {
+    "campagne": "g-gids",
+    "algemeen": {
+      "kliks": 589,
+      "echt": 176
+    },
+    "kanaal": {
+      "kliks": 6226,
+      "echt": 222,
+      "actie": 2,
+      "mandje": 2
+    },
+    "status": "gelezen",
+    "aandeelAlgemeenEcht": 0.7927927927927928,
+    "uitleg": "Algemene gidsbron heeft geen concrete gidsnaam. Cumulatieve events, geen unieke bezoekers of bewezen organische aankopen. Reads zijn niet atomair; onbekende of inconsistente dekking geeft geen aandeel. Historie en totalen blijven intact."
+  },
+  "koop": {
+    "feedDagen": 8,
+    "betaaldAantal": 1,
+    "googleAdsEUR": 75.6,
+    "nieuwOrganischBevestigd": 0,
+    "werkelijkOrganisch": null,
+    "afgeslotenLokaleWeek": "26nov04:00Z tot3dec04:00Z",
+    "verschil": "Order25novEUR69.95buiten schuivend venster, geen annulering bewezen."
+  },
+  "tvPin": {
+    "post": "6b083a2d58833ba789e0e2f8",
+    "url": "https://www.pinterest.com/pin/271060471319766759/",
+    "published": "2026-11-26T18:45:58.163Z",
+    "impressies": 18,
+    "bewaard": 1,
+    "klikken": 0,
+    "sync": "synced",
+    "leeftijd": "6dagen14uur57min",
+    "D7": "2026-12-03T18:45:58.163Z",
+    "oordeel": "Tussentoets, nog geen volledige D7. Geen winnaar of extra koop bewezen."
+  },
+  "google": {
+    "status": "beschrijvend",
+    "voor": 0,
+    "na": 0,
+    "verschil": 0,
+    "procent": null,
+    "eenheid": "klikken",
+    "vertoningen": {
+      "voor": 7,
+      "na": 3,
+      "verschil": -4,
+      "procent": -57.1
+    },
+    "klikken": {
+      "voor": 0,
+      "na": 0,
+      "verschil": 0,
+      "procent": null
+    },
+    "voorPeriode": [
+      "2026-11-17",
+      "2026-11-23"
+    ],
+    "naPeriode": [
+      "2026-11-24",
+      "2026-11-30"
+    ],
+    "reden": "Niet-overlappende weken. Dit bewijst geen oorzakelijk optimalisatie-effect."
+  },
+  "routes": [
+    {
+      "post": "6b10c0080104e767d2284b02",
+      "pid": "oc_4251974589218817",
+      "scheduled": "2026-12-04T02:12:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4251974589218817?lang=nl",
+        "200 /product/minimalist-sterling-silver-rectangle-hoop-earrings?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10c006e9f8dab177266fb8",
+      "pid": "oc_4174004776992771",
+      "scheduled": "2026-12-04T00:36:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4174004776992771?lang=nl",
+        "200 /product/saliere-et-poivriere-cristal-7-cm?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10bff70104e767d2284ab6",
+      "pid": "oc_4254789950750721",
+      "scheduled": "2026-12-03T23:00:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4254789950750721?lang=nl",
+        "200 /product/britt-necklace?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10bff569ae35f0903ae36e",
+      "pid": "oc_4173959373094913",
+      "scheduled": "2026-12-03T21:24:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4173959373094913?lang=nl",
+        "200 /product/bath-and-nail-gift-set-gingerbread-cranberry?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10bff4c85b00180ae5be05",
+      "pid": "oc_4254789951422465",
+      "scheduled": "2026-12-03T19:48:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4254789951422465?lang=nl",
+        "200 /product/ellaria-pearl-hoop-ec4049g?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10bfe0f16aea83bcf40578",
+      "pid": "oc_4173959227441153",
+      "scheduled": "2026-12-03T19:00:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4173959227441153?lang=nl",
+        "200 /product/rechargeable-lamp-dark-brown-cordless-design?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10bfdfc85b00180ae5bda3",
+      "pid": "oc_4173958902349825",
+      "scheduled": "2026-12-03T17:24:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4173958902349825?lang=nl",
+        "200 /product/orchid-surprise-box-with-2-fresh-plants-o9cm-2?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10bfdec85b00180ae5bd97",
+      "pid": "oc_4251974857670657",
+      "scheduled": "2026-12-03T16:36:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4251974857670657?lang=nl",
+        "200 /product/bold-square-frame-links-bracelet-ot-buckle?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10bfcbe69c230f20feebec",
+      "pid": "oc_4174003732054018",
+      "scheduled": "2026-12-03T15:00:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4174003732054018?lang=nl",
+        "200 /product/wool-throw-blanket-multicolored-red-zigzag-pattern?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10bfc9ccccb5beb3b8f22c",
+      "pid": "oc_4174002162204675",
+      "scheduled": "2026-12-03T13:24:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4174002162204675?lang=nl",
+        "200 /product/wall-clock-mint-green-cuckoo-24x27cm-for-trendy-interiors?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10bfc9e69c230f20feebde",
+      "pid": "oc_4254789982339073",
+      "scheduled": "2026-12-03T12:36:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4254789982339073?lang=nl",
+        "200 /product/bloom-necklace?lang=nl"
+      ],
+      "checkoutSKU": true
+    },
+    {
+      "post": "6b10bfb30104e767d2284a31",
+      "pid": "oc_4174003419430913",
+      "scheduled": "2026-12-03T11:00:00.000Z",
+      "apiStatus": 200,
+      "status": 200,
+      "hops": [
+        "301 /product/oc_4174003419430913?lang=nl",
+        "200 /product/lantern-modern-black-metal-frame-for-candles-mica-decorations?lang=nl"
+      ],
+      "checkoutSKU": true
+    }
+  ],
+  "negatieveControle": {
+    "sku": "oc_4251973869322241",
+    "apiStatus": 200,
+    "eindstatus": 200,
+    "eindpad": "/shop/sieraden?sub=armbanden",
+    "exactCheckoutFormulier": false,
+    "oordeel": "Categorie200isgeenexactproduct; bestaande helper moet afwijkend geven."
+  },
+  "beperkingen": [
+    "Beeld-SKU is geen onafhankelijk bewijs van opgeslagen Pinterest-link",
+    "serverformulier bewijst geen voorraad of werkende betaling",
+    "mobiele UX en pushmelding onbevestigd",
+    "bouw/modelkosten onbekend"
+  ],
+  "extraDienstenEUR": 0,
+  "volgende": "Middag controleert helperuitslag/uitvoerder en TVpin D7pasna14:45:58Curacao; bestaande pinronde niet verdubbelen."
+}

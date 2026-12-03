@@ -21,6 +21,14 @@ Dit vervangt de oude regel "week 1 en 2 hooguit 3 pins per dag" uit OVERDRACHT-K
 - 2 seizoenspins (kerstcadeau voor haar, hem, collega; laatste besteldag).
 - Kerstgidsen sieraden en cadeaus voor haar (taak ydrbm3, OnO bw842b, live 3 dec): van 4 tot en met 20 december gaan minstens 3 van de 6 gidspins naar deze 10 pagina's, elke dag andere, bord Sieraden of Cadeau-ideeën, met de laatste besteldag in de beschrijving: /kerstcadeau-vrouw-onder-30, /moissanite-sieraden, /ketting-met-hartje, /sieraad-met-edelsteen, /kerstsieraden, /parel-oorbellen, /creolen, /oorknopjes, /haarclip-cadeau, /enkelbandje. Beeld: het eigen gidsbeeld `https://gids.kadoly.com/beeld/<slug>.jpg` of de eerste keus van de pagina. Een pagina die 410 geeft (minder dan 4 producten) of noindex heeft, sla je over.
 
+## Bestemming controleren (groei-account, 3 december 2026)
+
+Neem vóór nieuwe planning de bestaande controle uit taak-social stap5a over. Lees de exacte gekozen SKU via `https://hjdk-api-henq.vercel.app/api/gids?op=pagina&u=%2Fproduct%2F<SKU>%3Flang%3Dnl`. Het buitenste HTTP200 is geen bewijs. Alleen `status:200` én `productBestemming.status:passend` laten deze controle slagen: eigen productpad en serverformulier naar `/checkout/<dezelfde SKU>`. Een200categoriepagina, andereSKU,404, fout of onbekend niet vrijgeven. Bij een oudere API zonder dit veld: controleer hops/eindpad en exactSKU-formulier zelf, anders onbekend.
+
+Bewaar post-ID, SKU, controlemoment, bron en uitkomst bij de bestaande plaatsing. Voer dit ook voor reeds geplande slots uit in de bestaande pinronde, zonder tweede planning. Een kandidaat die niet slaagt, wordt niet als geldig afgevinkt; vervanging alleen binnen bestaande goedgekeurde vorm/voorraad/marge, geen willekeurige andere bestemming. Lees de echt opgeslagen Pinterest-link terug als de provider hem toont. Beeld-SKU en een berekende link bewijzen die opgeslagen bestemming niet. Ontbreekt dit providerbewijs, noteer het afzonderlijk.
+
+Voor gidsen blijft de controle op eigen URL200, canonical en indexeerbaarheid gelden. Exact productformulier is uitsluitend voor productpins. Daarna blijven voorraad, marge, materiaal, levertijd en beeldcontrole nodig; serverbewijs is geen mobiele zichtbaarheid of werkende betaling. Geen echte trackinglink openen, geen mandje of aankoop nabootsen. Aantallen, ritme, campagnes en bestaande20slots ongewijzigd.
+
 ## Elke ochtend
 
 1. Lees de 3 lessen: `/api/mm/dashboard?vorm=onolessen&project=kadoly&onderwerp=pinterest%20pins`.
