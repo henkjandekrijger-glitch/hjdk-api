@@ -19,7 +19,7 @@ assert.equal(boomVoor('nl', tel).k[0].id, 'werk');
 const werk = boomVoor('nl', tel).k[0]; assert.equal(werk.k[werk.k.length - 1].id, 'personeel');
 // bestaande routes blijven bereikbaar als eindpunt
 const urls = eindpunten().flatMap(e => [e.u.nl, e.u.en]).filter(Boolean);
-for (const r of ['https://sealedintent.com/nl/bedrijf-verkopen', 'https://sealedintent.com/en/sell-my-business', 'https://sealedintent.com/nl/headhunter', 'https://sealedintent.com/nl/start', 'https://named.now/'])
+for (const r of ['https://myway.chat/nl/bedrijf-verkopen', 'https://myway.chat/en/sell-my-business', 'https://myway.chat/nl/headhunter', 'https://myway.chat/nl/start', 'https://named.now/'])
   assert.ok(urls.includes(r), 'route ontbreekt: ' + r);
 // taal
 const req = al => ({ headers: { 'accept-language': al } }), q = new URLSearchParams();
