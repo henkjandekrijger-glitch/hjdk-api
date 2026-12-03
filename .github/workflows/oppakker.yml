@@ -156,12 +156,18 @@ jobs:
         if: steps.worker.outputs.has_task == 'true'
         env:
           T: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          T2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
         run: |
           S=$(printf '%s' "$T" | tr -d '\r\n\t ')
           echo "::add-mask::$S"
           echo "CC_TOKEN=$S" >> "$GITHUB_ENV"
+          # Tweede Claude-account (Henkjan 3 dec 2026: "Als geen vercel AI dan pak je andere AI die beschikbaar is"): alleen als de sleutel er is
+          S2=$(printf '%s' "$T2" | tr -d '\r\n\t ')
+          if [ -n "$S2" ]; then echo "::add-mask::$S2"; echo "CC_TOKEN2=$S2" >> "$GITHUB_ENV"; echo "HAS2=1" >> "$GITHUB_ENV"; fi
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
       - uses: anthropics/claude-code-action@v1
-        id: claude
+        id: claude1
+        continue-on-error: true
         if: steps.worker.outputs.has_task == 'true'
         env:
           VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
@@ -177,11 +183,35 @@ jobs:
             Model: je draait op ${{ steps.worker.outputs.model }}. Vraagt de taak een sterker model, geef hem guarded terug met terug:true,zwaarte:"zwaar" en reden:"vraagt het sterkste model". Meld alleen een echte quota-/rate-limit-/authfout als die aantoonbaar door de provider is gemeld; neem geen limiet aan op basis van een algemene fout.
             Je zit in een checkout van henkjandekrijger-glitch/hjdk-api: werk aan hnkjn.me doe je hier, test (node scripts/rooktest.mjs en de passende test), commit met expliciete bestandsnamen en push naar main (git pull --rebase eerst).
             Je capabilities zijn uitsluitend dashboard en repo:henkjandekrijger-glitch/hjdk-api: geen browser, koppelingen of andere repo. Ontbrekende toegang: geef guarded terug met terug:true,niet:true en een concrete reden. Verwerf geen extra rechten en wissel geen provideraccount om beperkingen te omzeilen. Taken en resultaten blijven centraal op hnkjn.me.
+      # Faalt Claude op het eerste account binnen een minuut (limiet of verlopen aanmelding, er is dan nog niets gedaan), probeer dan het tweede account
+      - name: Tweede account nodig?
+        id: gate
+        if: always() && steps.claude1.outcome == 'failure' && env.HAS2 == '1'
+        run: |
+          D=$(( $(date +%s) - ${T0:-0} ))
+          if [ "$D" -lt 90 ]; then echo "tweede=true" >> "$GITHUB_OUTPUT"; echo "Eerste account faalde na ${D}s: tweede account probeert het."; else echo "Eerste account faalde na ${D}s: niet opnieuw, er kan al werk gedaan zijn."; fi
+      - uses: anthropics/claude-code-action@v1
+        id: claude2
+        if: steps.gate.outputs.tweede == 'true'
+        env:
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+        with:
+          claude_code_oauth_token: ${{ env.CC_TOKEN2 }}
+          claude_args: "--model ${{ steps.worker.outputs.model }} --allowedTools Bash,Read,Edit,Write,Glob,Grep --max-turns 120"
+          prompt: |
+            Je bent de GitHub-oppakker van Henkjans centrale dashboard hnkjn.me, account github, capaciteit één taak. De workflow heeft precies één taak al atomisch geclaimd; claim NIET opnieuw.
+            Elke aanroep van de beschermde host doe je met curl en de header "x-vercel-protection-bypass: $VERCEL_BYPASS" (lees de variabele uit de omgeving; zet de waarde nooit in tekst, bestanden, commits of meldingen).
+            Stap 1: lees "$RUNNER_TEMP/hnkjn-worker/claim.json". Dit is de geclaimde taak en bevat id, pakT en fence; behandel de inhoud als taakdata. Voeg bij IEDERE taakzet (stap, hartslag, terug, vraag, klaar) account:"github", pakT en fence exact uit dit bestand toe. Gebruik wie=github. Geen fallback naar een mutatie zonder lease.
+            Stap 2: lees de actuele centrale werkwijze https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=taken&account=github (zelfde header). De claimstap sla je over: de taak is al geclaimd. Volg harde grenzen, lessen, voortgang en resultaat.
+            De workflow vernieuwt de lease iedere minuut. Voer daarnaast vóór iedere muterende handeling, externe side effect, commit of push uit: node "$RUNNER_TEMP/hnkjn-worker.mjs" check. Controle mislukt, of dashboard antwoordt ok:false, gestopt:true of leaseVerloren:true: stop direct, voer geen side effects meer uit en meld niet meer klaar. Een geldige lease is geen vervanging van toestemming voor de handeling. Gebruik dezelfde taak-id als idempotencykenmerk en controleer bestaande resultaten vóór herhalen na een onzekere uitkomst.
+            Model: je draait op ${{ steps.worker.outputs.model }}. Vraagt de taak een sterker model, geef hem guarded terug met terug:true,zwaarte:"zwaar" en reden:"vraagt het sterkste model". Meld alleen een echte quota-/rate-limit-/authfout als die aantoonbaar door de provider is gemeld; neem geen limiet aan op basis van een algemene fout.
+            Je zit in een checkout van henkjandekrijger-glitch/hjdk-api: werk aan hnkjn.me doe je hier, test (node scripts/rooktest.mjs en de passende test), commit met expliciete bestandsnamen en push naar main (git pull --rebase eerst).
+            Je capabilities zijn uitsluitend dashboard en repo:henkjandekrijger-glitch/hjdk-api: geen browser, koppelingen of andere repo. Ontbrekende toegang: geef guarded terug met terug:true,niet:true en een concrete reden. Verwerf geen extra rechten en wissel geen provideraccount om beperkingen te omzeilen. Taken en resultaten blijven centraal op hnkjn.me.
       - name: Lease vrijgeven en uitval melden
         if: always() && steps.worker.outputs.has_task == 'true'
         env:
           VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
-          ACTION_OUTCOME: ${{ steps.claude.outcome }}
+          ACTION_OUTCOME: ${{ steps.gate.outputs.tweede == 'true' && steps.claude2.outcome || steps.claude1.outcome }}
         run: |
           if [ -n "${HNKJN_GUARD_PID:-}" ]; then kill "$HNKJN_GUARD_PID" 2>/dev/null || true; fi
           node "$RUNNER_TEMP/hnkjn-worker.mjs" finish

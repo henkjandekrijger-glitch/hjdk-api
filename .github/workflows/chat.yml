@@ -23,11 +23,18 @@ jobs:
       - name: Claude-sleutel opschonen
         env:
           T: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          T2: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
         run: |
           S=$(printf '%s' "$T" | tr -d '\r\n\t ')
           echo "::add-mask::$S"
           echo "CC_TOKEN=$S" >> "$GITHUB_ENV"
+          # Tweede Claude-account (Henkjan 3 dec 2026: "Als geen vercel AI dan pak je andere AI die beschikbaar is"): alleen als de sleutel er is
+          S2=$(printf '%s' "$T2" | tr -d '\r\n\t ')
+          if [ -n "$S2" ]; then echo "::add-mask::$S2"; echo "CC_TOKEN2=$S2" >> "$GITHUB_ENV"; echo "HAS2=1" >> "$GITHUB_ENV"; fi
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
       - uses: anthropics/claude-code-action@v1
+        id: claude1
+        continue-on-error: true
         env:
           VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
         with:
@@ -38,8 +45,28 @@ jobs:
             Elke aanroep van de beschermde host doe je met curl en de header "x-vercel-protection-bypass: $VERCEL_BYPASS" (lees de variabele uit de omgeving; zet de waarde nooit in tekst, bestanden of meldingen).
             Lees eerst je opdracht: curl -s -H "x-vercel-protection-bypass: $VERCEL_BYPASS" "https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=chatbeurt&id=${{ github.event.client_payload.beurt }}" en volg die precies.
             Staat daar dat de beurt gestopt of al beantwoord is, stop dan meteen. Je wijzigt geen code, commit niets en pusht niets.
+      # Faalt Claude op het eerste account binnen een minuut (limiet of verlopen aanmelding, er is dan nog niets gedaan), probeer dan het tweede account
+      - name: Tweede account nodig?
+        id: gate
+        if: always() && steps.claude1.outcome == 'failure' && env.HAS2 == '1'
+        run: |
+          D=$(( $(date +%s) - ${T0:-0} ))
+          if [ "$D" -lt 90 ]; then echo "tweede=true" >> "$GITHUB_OUTPUT"; echo "Eerste account faalde na ${D}s: tweede account probeert het."; else echo "Eerste account faalde na ${D}s: niet opnieuw, er kan al werk gedaan zijn."; fi
+      - uses: anthropics/claude-code-action@v1
+        id: claude2
+        if: steps.gate.outputs.tweede == 'true'
+        env:
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+        with:
+          claude_code_oauth_token: ${{ env.CC_TOKEN2 }}
+          claude_args: "--model sonnet --allowedTools Bash,Read,Glob,Grep --max-turns 30"
+          prompt: |
+            Je bent Henkjans assistent op zijn regiescherm hnkjn.me en draait op zijn eigen Claude-account. Beurt ${{ github.event.client_payload.beurt }}. Henkjan wacht live op je antwoord: wees snel.
+            Elke aanroep van de beschermde host doe je met curl en de header "x-vercel-protection-bypass: $VERCEL_BYPASS" (lees de variabele uit de omgeving; zet de waarde nooit in tekst, bestanden of meldingen).
+            Lees eerst je opdracht: curl -s -H "x-vercel-protection-bypass: $VERCEL_BYPASS" "https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=chatbeurt&id=${{ github.event.client_payload.beurt }}" en volg die precies.
+            Staat daar dat de beurt gestopt of al beantwoord is, stop dan meteen. Je wijzigt geen code, commit niets en pusht niets.
       - name: Mislukt melden
-        if: failure()
+        if: always() && ((steps.claude1.outcome == 'failure' && steps.gate.outputs.tweede != 'true') || steps.claude2.outcome == 'failure')
         env:
           VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
           BEURT: ${{ github.event.client_payload.beurt }}
