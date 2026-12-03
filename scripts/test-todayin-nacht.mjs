@@ -152,7 +152,7 @@ test('upload-lookup herstelt een verloren upload-ID en voortgang zonder netwerk 
   await voerTodayinWerk(kv, { action: 'upload-chunk', uploadId: begin.uploadId, part: 0, data: bytes.subarray(0, 2048).toString('base64') }, options);
   const calls = kv.calls.length, requests = network;
   const lookup = await voerTodayinWerk(kv, { action: 'upload-lookup', ...lease }, options);
-  assert.equal(lookup.ok, true); assert.equal(lookup.uploadId, begin.uploadId);
+  assert.equal(lookup.ok, true); assert.equal(lookup.found, true); assert.equal(lookup.uploadId, begin.uploadId);
   assert.equal(lookup.nextPart, 1); assert.equal(lookup.state, 'receiving');
   assert.equal(lookup.expiresAt, begin.expiresAt); assert.equal(lookup.bytes, bytes.length);
   assert.equal(network, requests); assert.ok(kv.calls.slice(calls).every(a => a[0] === 'GET'));
@@ -179,7 +179,7 @@ test('lookup zonder of met verkeerde lease geeft nooit de upload-schrijfcapabili
   const { begin } = await stage(kv, options);
   const calls = kv.calls.length, requests = network;
   const readOnly = await voerTodayinWerk(kv, { action: 'upload-lookup', day: lease.day, jobId: lease.jobId }, options);
-  assert.equal(readOnly.ok, true); assert.equal(readOnly.state, 'ready');
+  assert.equal(readOnly.ok, true); assert.equal(readOnly.found, true); assert.equal(readOnly.state, 'ready');
   assert.equal('uploadId' in readOnly, false); assert.equal(JSON.stringify(readOnly).includes(begin.uploadId), false);
   for (const wrong of ['a-different-valid-lease', '', null]) {
     const denied = await voerTodayinWerk(kv, { action: 'upload-lookup', ...lease, lease: wrong }, options);
@@ -230,12 +230,21 @@ test('ontbrekende of verlopen lookup geeft geen bewijs van mislukte publicatie e
   const kv = memory(); let network = 0;
   const options = opts(async () => { network++; return reply({ ok: true }); });
   const missing = await voerTodayinWerk(kv, { action: 'upload-lookup', day: lease.day, jobId: lease.jobId }, options);
-  assert.equal(missing.code, 'upload-not-found'); assert.match(missing.fout, /artikelreceipts/);
+  assert.equal(missing.ok, true); assert.equal(missing.found, false); assert.equal(missing.state, 'missing');
+  assert.equal(missing.day, lease.day); assert.equal(missing.jobId, lease.jobId);
+  assert.equal(missing.code, 'upload-not-found'); assert.match(missing.bericht, /artikelreceipts/);
+  assert.equal('verbonden' in missing, false); assert.equal('fout' in missing, false); assert.equal('uploadId' in missing, false);
   assert.equal(network, 0); assert.ok(kv.calls.every(a => a[0] === 'GET'));
   const { begin } = await stage(kv, options);
   const calls = kv.calls.length, requests = network;
   const expired = await voerTodayinWerk(kv, { action: 'upload-lookup', day: lease.day, jobId: lease.jobId }, { ...options, nu: Date.parse(begin.expiresAt) });
-  assert.equal(expired.code, 'upload-expired'); assert.match(expired.fout, /bewijst geen mislukte publicatie/);
+  assert.equal(expired.ok, true); assert.equal(expired.found, false); assert.equal(expired.state, 'expired');
+  assert.equal(expired.code, 'upload-expired'); assert.match(expired.bericht, /bewijst geen mislukte publicatie/);
+  assert.equal('verbonden' in expired, false); assert.equal('uploadId' in expired, false);
+  kv.m.delete('mm:todayin:nacht:upload:' + begin.uploadId);
+  const missingMeta = await voerTodayinWerk(kv, { action: 'upload-lookup', day: lease.day, jobId: lease.jobId }, options);
+  assert.equal(missingMeta.ok, true); assert.equal(missingMeta.found, false); assert.equal(missingMeta.state, 'missing');
+  assert.equal(missingMeta.code, 'upload-not-found'); assert.equal('verbonden' in missingMeta, false);
   assert.equal(network, requests); assert.ok(kv.calls.slice(calls).every(a => a[0] === 'GET'));
 });
 
