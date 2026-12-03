@@ -1,0 +1,40 @@
+name: Journey and Mailmind verification
+on:
+  push:
+    branches: [main, minds-journey-mailmind-20261203]
+    paths:
+      - 'lib/journey-learning.js'
+      - 'lib/mailmind-contacten.js'
+      - 'lib/mailmind.js'
+      - 'lib/rondes.js'
+      - 'fn/mm.js'
+      - 'lib/dashboard.js'
+      - 'lib/executive*.js'
+      - 'lib/projectrollen.js'
+      - 'scripts/test-minds-journey.mjs'
+      - '.github/workflows/minds-journey-tests.yml'
+  pull_request:
+    paths:
+      - 'lib/journey-learning.js'
+      - 'lib/mailmind-contacten.js'
+      - 'lib/mailmind.js'
+      - 'lib/rondes.js'
+      - 'fn/mm.js'
+      - 'lib/dashboard.js'
+      - 'lib/executive*.js'
+      - 'lib/projectrollen.js'
+      - 'scripts/test-minds-journey.mjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Syntax and regression tests (no production secrets)
+        run: |
+          for f in lib/journey-learning.js lib/mailmind-contacten.js lib/mailmind.js lib/rondes.js fn/mm.js lib/dashboard.js lib/executive.js lib/executive-client.js lib/projectrollen.js; do node --check "$f"; done
+          node scripts/test-minds-journey.mjs

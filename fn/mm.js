@@ -586,6 +586,18 @@ export default async function handler(req, res) {
       res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(V.verderHtml(d)); }
     if (op === 'adsfair') { const A = await import('../lib/adsfair.js'); return A.adsfairHandler(req, res, kv, { beschermd, q, leesJson }); } // adsfair.xyz: pagina, weekupdate en goedkeuring (27 nov 2026, lib/adsfair.js)
     if (op === 'dashboard') { // dashboard voor alle projecten (Henkjan 25 nov 2026): doel, voortgang, planning, overdracht en logboek per project; ?zet=<JSON> werkt bij, ?vorm=json|tekst, ?project=<id>
+      if (q('minds')) {
+        const mode=String(q('minds')),cron=!!process.env.CRON_SECRET&&req.headers.authorization==='Bearer '+process.env.CRON_SECRET;
+        const privateHost=beschermd(req)&&String(req.headers.host||'').split(':')[0]==='hjdk-api-henq.vercel.app';
+        if(!privateHost&&!(cron&&mode==='journey-ronde'))return res.status(403).end();
+        res.setHeader('cache-control','private, no-store');res.setHeader('x-content-type-options','nosniff');res.setHeader('x-robots-tag','noindex, nofollow');
+        if(mode.startsWith('contact')){const M=await import('../lib/mailmind-contacten.js');return M.contactRoute(req,res,kv,mode,q,leesJson)}
+        const J=await import('../lib/journey-learning.js');
+        if(mode==='journey-meld'&&req.method==='POST'){const b=leesJson(req.body)||{},r=await J.saveJourney(kv,String(b.project||''),b.cohort);return res.status(r.ok?200:400).json(r)}
+        if(mode==='journey'&&req.method==='GET'){const D=await import('../lib/dashboard.js'),d=await D.dashData(kv,{alleenLezen:true});return res.status(200).json(await J.journeyRead(kv,d,Date.now(),{vers:q('vers')==='1'}))}
+        if(mode==='journey-ronde'&&(cron||req.method==='POST')){const D=await import('../lib/dashboard.js'),d=await D.dashData(kv,{alleenLezen:true});return res.status(200).json(await J.journeyRonde(kv,d))}
+        return res.status(405).json({ok:false});
+      }
       if (q('sensebrowser')) {
         if (!beschermd(req) || String(req.headers.host||'').split(':')[0] !== 'hjdk-api-henq.vercel.app') return res.status(403).end();
         const B=await import('../lib/sensebrowser.js');return B.browserRoute(req,res,kv,q('sensebrowser'),q,leesJson);
@@ -602,6 +614,7 @@ export default async function handler(req, res) {
         let prognose = null;
         if(q('droog') !== '1'){
           try { const D=await import('../lib/dashboard.js'),O=await import('../lib/outcome-regie.js');const stand=await D.dashData(kv,{alleenLezen:true});prognose=await O.bewaarDagPrognose(kv,stand);
+            try{const J=await import('../lib/journey-learning.js');await J.journeyRonde(kv,stand);}catch{}
             // Radar per project (Henkjan 2 dec 2026, self-healing): elke ochtend met deze ronde; het slot voorkomt een tweede ronde via het vangnet
             try { if (await kv.raw(['SET','mm:opruim:ronde:'+new Date(Date.now()-4*3600e3).toISOString().slice(0,10),String(Date.now()),'NX','EX','86400'])) { const OP=await import('../lib/opruim.js'); await OP.opruimRondeVeilig(kv,stand); } } catch {} // opruimcheck vóór de radar als de nacht hem miste (Henkjan 2 dec 2026)
             try { if (await kv.raw(['SET','mm:kdp:rang:ronde:'+new Date(Date.now()-4*3600e3).toISOString().slice(0,10),String(Date.now()),'NX','EX','86400'])) { const RG=await import('../lib/kdp-rang.js'); await RG.rangRondeVeilig(kv); } } catch {} // Amazon-rang per boek vastleggen (Henkjan 3 dec 2026, OnO j7rtt4)
