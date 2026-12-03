@@ -1,5 +1,6 @@
 import { sbIn, sbSectie, SB_CSS, SB_SCRIPT } from '../lib/sharedby-terug.js';
 import { faqZonderDubbel } from '../lib/faq-dubbel.js';
+import { ervRoute } from '../lib/ervaringen.js';
 import { vulAan } from '../lib/aanvulling.js';
 import { HUISSTIJL_CSS, FAVICON, voetEenRegel, chatErbij } from '../lib/huisstijl.js';
 import { leesbaarBlok, antwoordBlok } from '../lib/leesbaar.js';
@@ -836,6 +837,7 @@ export default async function handler(req, res) {
   ONTWERP2 = url.searchParams.get('ontwerp') !== '1'; // nieuwe huisstijl is standaard (Henkjan 20 okt), ?ontwerp=1 toont de oude
   const op = url.searchParams.get('op') || '';
   if (req.method === 'OPTIONS') return res.status(204).end();
+  if (/^erv/.test(op)) { try { if (await ervRoute(op, req, res, url)) return; } catch (e) { return res.status(500).json({ ok: false, error: String(e && e.message || e).slice(0, 200) }); } } // ervaringen op het eigen domein (vervangt sharedby.ai, 3 dec 2026)
   { const bd = botDag(req); if (bd.length) { try { await kv.incrMany(bd); } catch (e) {} } }
   try { const host = String(req.headers.host || ''); if (SITE.domain && host === SITE.domain && !domainSeen) { domainSeen = true; await kv.set('hjdk:kz:domainok', { at: Date.now() }); } } catch (e) {} /* eigen domein gezien -> mails linken ernaar */
   const slug = (url.searchParams.get('slug') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
