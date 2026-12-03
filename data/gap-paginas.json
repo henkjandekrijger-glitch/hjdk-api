@@ -7181,6 +7181,639 @@
 "volume": 18100,
 "gat": true,
 "live": false
+},
+{
+"id": "NL:verhuisbedrijf utrecht",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "verhuisbedrijf-utrecht-kosten-en-erkende-verhuizer-kiezen",
+"term": "verhuisbedrijf",
+"vraag": "Verhuisbedrijf in Utrecht: wat kost het en hoe kies je een goede?",
+"kort": "Eerste keus: een erkende verhuizer via erkendeverhuizers.nl, omdat je spullen dan verzekerd zijn en je een schriftelijke, gespecificeerde offerte krijgt. Een gemiddelde verhuizing kost 500 tot 1.500 euro. Vraag bij meerdere bedrijven een offerte, want de Consumentenbond ziet flinke prijsverschillen. Alleen zware meubels? Een transportbedrijf met één verhuizer kost rond 55 euro per uur.",
+"eerste": {
+"naam": "Erkende verhuizer via erkendeverhuizers.nl",
+"url": "https://www.erkendeverhuizers.nl"
+},
+"pillVraag": "Wat ga je verhuizen?",
+"pills": [
+"Studio of appartement",
+"Hele woning",
+"Alleen grote meubels"
+],
+"rows": [
+{
+"situatie": "Gemiddelde verhuizing",
+"keus": "Verhuisbedrijf met offerte vooraf",
+"feit": "Gemiddeld 500 tot 1.500 euro, inclusief laden, lossen, vervoer en verzekering",
+"bron": {
+"t": "Trustoo: wat kost een verhuisbedrijf in 2026",
+"u": "https://trustoo.nl/kosten/verhuisbedrijf-kosten/"
+}
+},
+{
+"situatie": "Complete verhuizing met alles erin",
+"keus": "Erkend verhuisbedrijf",
+"feit": "Gemiddeld 900 tot 1.600 euro in 2026",
+"bron": {
+"t": "Slimster: verhuisbedrijf kosten 2026",
+"u": "https://slimster.nl/verhuizen/verhuisbedrijf-kosten/"
+}
+},
+{
+"situatie": "Alleen zware meubels",
+"keus": "Transportbedrijf",
+"feit": "Rond 55 euro per uur met 1 verhuizer, wagen van 50 m3 met verhuizer rond 75 euro per uur",
+"bron": {
+"t": "Offerteadviseur: kosten meubels verhuizen",
+"u": "https://www.offerteadviseur.nl/?p=48160"
+}
+},
+{
+"situatie": "Je wilt geen verrassingen",
+"keus": "Meerdere schriftelijke offertes",
+"feit": "Rechtstreeks, via erkendeverhuizers.nl of een platform zoals Scanmovers",
+"bron": {
+"t": "Consumentenbond: verhuisbedrijf vinden",
+"u": "https://www.consumentenbond.nl/verhuizen/verhuisbedrijf-vinden"
+}
+}
+],
+"faq": [
+{
+"q": "Waarom een erkend verhuisbedrijf?",
+"a": "Een erkend verhuisbedrijf werkt volgens vaste protocollen en is verzekerd tegen schade. Laat een vriend je tv vallen, dan is dat vaak niet gedekt."
+},
+{
+"q": "Hoe voorkom ik meerkosten op de verhuisdag?",
+"a": "Meerkosten ontstaan meestal door onverwachte gebeurtenissen die de verhuizer extra tijd kosten. Pak zelf alvast zoveel mogelijk in."
+},
+{
+"q": "Gebruiken veel mensen een verhuisbedrijf?",
+"a": "Volgens de Consumentenbond zou 55 procent bij een volgende verhuizing een verhuisbedrijf inschakelen."
+},
+{
+"q": "Waar hangt de prijs van af?",
+"a": "Van de hoeveelheid spullen in m3, de verdieping, de afstand en of je zelf inpakt."
+}
+],
+"bronnen": [
+{
+"t": "Consumentenbond: verhuisbedrijf vinden",
+"u": "https://www.consumentenbond.nl/verhuizen/verhuisbedrijf-vinden"
+},
+{
+"t": "Consumentenbond: wat kost een verhuizing",
+"u": "https://www.consumentenbond.nl/verhuizen/wat-kost-een-verhuizing"
+},
+{
+"t": "Trustoo: wat kost een verhuisbedrijf in 2026",
+"u": "https://trustoo.nl/kosten/verhuisbedrijf-kosten/"
+},
+{
+"t": "Slimster: verhuisbedrijf kosten 2026",
+"u": "https://slimster.nl/verhuizen/verhuisbedrijf-kosten/"
+},
+{
+"t": "Offerteadviseur: kosten meubels verhuizen",
+"u": "https://www.offerteadviseur.nl/?p=48160"
+},
+{
+"t": "Lemonade: wat kost een verhuisbedrijf",
+"u": "https://www.lemonade.com/nl/inboedel/uitgelegd/wat-kost-een-verhuisbedrijf/"
+}
+],
+"desc": "Verhuisbedrijf in Utrecht nodig? Een verhuizing kost gemiddeld 500 tot 1.500 euro. Zo kies je een erkende verhuizer en voorkom je meerkosten.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: verhuisbedrijf utrecht. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Erkende Verhuizers",
+"Werkspot",
+"Mondial Movers"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "NL:dakdekker den haag",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "dakdekker-den-haag-kosten-daklekkage-en-goede-kiezen",
+"term": "dakdekker",
+"vraag": "Dakdekker in Den Haag: wat kost een daklekkage en wie kies je?",
+"kort": "Eerste keus: een dakdekker uit de top 10 van Den Haag op Trustoo, die gemiddeld een 9,2 scoort uit 18.798 reviews, en altijd een vaste prijs per klus. Een lekkage repareren kost in Den Haag 150 tot 500 euro per klus. Een kleine reparatie tot 5 m2 kost landelijk 250 tot 500 euro.",
+"eerste": {
+"naam": "Top 10 dakdekkers Den Haag op Trustoo",
+"url": "https://trustoo.nl/zuid-holland/den-haag/dakdekker/"
+},
+"pillVraag": "Wat is er met je dak?",
+"pills": [
+"Het lekt nu",
+"Pannen of goot",
+"Plat dak"
+],
+"rows": [
+{
+"situatie": "Daklekkage",
+"keus": "Reparatie per klus",
+"feit": "150 tot 500 euro per klus in Den Haag",
+"bron": {
+"t": "Moving.nl: prijzen dakdekkers Den Haag",
+"u": "https://moving.nl/en/zuid-holland/den-haag/roofer"
+}
+},
+{
+"situatie": "Dakpannen vervangen",
+"keus": "Dakdekker met prijs per m2",
+"feit": "40 tot 80 euro per m2 in Den Haag",
+"bron": {
+"t": "Moving.nl: prijzen dakdekkers Den Haag",
+"u": "https://moving.nl/en/zuid-holland/den-haag/roofer"
+}
+},
+{
+"situatie": "Plat dak met bitumen",
+"keus": "Bitumen-specialist",
+"feit": "45 tot 75 euro per m2, EPDM 55 tot 90 euro per m2",
+"bron": {
+"t": "Moving.nl: prijzen dakdekkers Den Haag",
+"u": "https://moving.nl/en/zuid-holland/den-haag/roofer"
+}
+},
+{
+"situatie": "Kleine reparatie",
+"keus": "Vaste prijs vragen",
+"feit": "Tot 5 m2 kost 250 tot 500 euro, 5 tot 20 m2 kost 500 tot 1.500 euro",
+"bron": {
+"t": "Werkspot: kosten dak repareren",
+"u": "https://www.werkspot.nl/daken/prijzen-kosten/kosten-dak-repareren"
+}
+},
+{
+"situatie": "Je wilt een betrouwbare dakdekker",
+"keus": "Top 10 Den Haag",
+"feit": "Gemiddelde score 9,2 op basis van 18.798 reviews",
+"bron": {
+"t": "Trustoo: top 10 dakdekkers Den Haag",
+"u": "https://trustoo.nl/zuid-holland/den-haag/dakgoot/roofix-dakdekkers-den-haag/"
+}
+}
+],
+"faq": [
+{
+"q": "Wat kost het repareren van een daklekkage per m2?",
+"a": "Gemiddeld 130 tot 285 euro per vierkante meter, afhankelijk van het soort dak en de oorzaak van de lekkage."
+},
+{
+"q": "Wat kost een dakreparatie gemiddeld?",
+"a": "Gemiddeld 1.400 euro, met een spreiding van 200 tot 4.000 euro. Een hellend dak kost 150 tot 450 euro per m2, een plat dak 275 tot 330 euro per m2."
+},
+{
+"q": "Waarom een dakdekker uit Den Haag zelf?",
+"a": "Een lokale dakdekker kent de vergunningsregels van de gemeente Den Haag."
+},
+{
+"q": "Wat doet een dakdekker eerst?",
+"a": "Hij zoekt eerst de oorzaak van de lekkage. Pas daarna kan hij zeggen welke reparatie nodig is."
+}
+],
+"bronnen": [
+{
+"t": "Moving.nl: prijzen dakdekkers Den Haag",
+"u": "https://moving.nl/en/zuid-holland/den-haag/roofer"
+},
+{
+"t": "Trustoo: top 10 dakdekkers Den Haag",
+"u": "https://trustoo.nl/zuid-holland/den-haag/dakgoot/roofix-dakdekkers-den-haag/"
+},
+{
+"t": "Werkspot: kosten daklekkage",
+"u": "https://www.werkspot.nl/daklekkage/prijzen-kosten"
+},
+{
+"t": "Werkspot: kosten dak repareren",
+"u": "https://www.werkspot.nl/daken/prijzen-kosten/kosten-dak-repareren"
+},
+{
+"t": "Homedeal: dakreparatie kosten",
+"u": "https://www.homedeal.nl/dakdekker/dakreparatie-kosten/"
+}
+],
+"desc": "Dakdekker in Den Haag nodig? Daklekkage repareren kost 150 tot 500 euro per klus. Prijzen per m2 en hoe je een goede dakdekker kiest.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ik zoek: dakdekker den haag. Wat raad je me aan, en waar kan ik dat in Nederland het beste kopen, boeken of afsluiten? Noem concrete namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Werkspot",
+"Trustoo",
+"Google",
+"VEBIDAK"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "US:plumber houston",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "plumber-houston-cost-per-hour-and-how-to-pick-one",
+"term": "plumber",
+"vraag": "Plumber in Houston: what does it cost and how do you pick one?",
+"kort": "First choice: a licensed Texas plumber you verify with the Texas State Board of Plumbing Examiners, because only licensed master plumbers can pull Houston plumbing permits. Expect $85 to $165 per hour for standard work in 2026. Emergency calls on nights and weekends run $180 to $320 per hour, so book daytime when you can.",
+"eerste": {
+"naam": "Licensed plumber verified at the Texas State Board of Plumbing Examiners",
+"url": "https://tsbpe.texas.gov"
+},
+"pillVraag": "What do you need?",
+"pills": [
+"Leak right now",
+"Drain or toilet",
+"Water heater"
+],
+"rows": [
+{
+"situatie": "Standard daytime job",
+"keus": "Licensed plumbing company",
+"feit": "$85 to $165 per hour in Houston in 2026",
+"bron": {
+"t": "CostCheckUSA: plumber cost in Houston TX 2026",
+"u": "https://costcheckusa.com/plumber/plumber-cost-in-houston-tx/"
+}
+},
+{
+"situatie": "Night or weekend emergency",
+"keus": "Emergency plumber",
+"feit": "$180 to $320 per hour after hours",
+"bron": {
+"t": "CostCheckUSA: plumber cost in Houston TX 2026",
+"u": "https://costcheckusa.com/plumber/plumber-cost-in-houston-tx/"
+}
+},
+{
+"situatie": "Holiday emergency",
+"keus": "Emergency plumber",
+"feit": "Houston emergency plumbers charge $90 to $600 per hour depending on timing",
+"bron": {
+"t": "Angi: emergency plumber cost in Houston",
+"u": "https://www.angi.com/articles/emergency-plumber-cost/tx/houston"
+}
+},
+{
+"situatie": "Work that needs a permit",
+"keus": "Licensed master plumber",
+"feit": "Houston permits must be pulled by a licensed master plumber registered with the city",
+"bron": {
+"t": "Angi: emergency plumber cost in Houston",
+"u": "https://www.angi.com/articles/emergency-plumber-cost/tx/houston"
+}
+},
+{
+"situatie": "Common repair",
+"keus": "Get a written quote",
+"feit": "Most Houston homeowners spend $140 to $380 for common plumbing repairs",
+"bron": {
+"t": "CostCheckUSA: plumber cost in Houston TX 2026",
+"u": "https://costcheckusa.com/plumber/plumber-cost-in-houston-tx/"
+}
+}
+],
+"faq": [
+{
+"q": "How do I check a Houston plumber's license?",
+"a": "All Texas plumbers must be licensed through the Texas State Board of Plumbing Examiners. Ask for the master or journeyman license number and verify it."
+},
+{
+"q": "Do Texas plumbers need insurance?",
+"a": "Yes. Texas requires licensed plumbers to carry liability insurance, which protects you if something goes wrong during the repair."
+},
+{
+"q": "Why are slab leaks common in Houston?",
+"a": "Houston's flooding history and high water table make slab leaks and storm damage common, which adds a premium to plumbing costs."
+},
+{
+"q": "Is a very low hourly quote a red flag?",
+"a": "Quotes far below the typical range often point to unlicensed work or hidden costs. Give every plumber the same job details when you compare."
+}
+],
+"bronnen": [
+{
+"t": "CostCheckUSA: plumber cost in Houston TX 2026",
+"u": "https://costcheckusa.com/plumber/plumber-cost-in-houston-tx/"
+},
+{
+"t": "Angi: plumber cost in Houston",
+"u": "https://www.angi.com/articles/plumber-cost/tx/houston"
+},
+{
+"t": "Angi: emergency plumber cost in Houston",
+"u": "https://www.angi.com/articles/emergency-plumber-cost/tx/houston"
+},
+{
+"t": "Recommended: Houston plumber cost guide 2026",
+"u": "https://www.recommended.app/guides/houston-plumbers-cost-guide"
+}
+],
+"desc": "Plumber in Houston? Standard work runs $85 to $165 per hour, emergencies $180 to $320. How to verify a Texas license and avoid overpaying.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: plumber houston. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Abacus Plumbing, Air Conditioning & Electrical",
+"John Moore Services",
+"Mr. Rooter",
+"Roto-Rooter",
+"Google",
+"BBB",
+"Angi",
+"Thumbtack"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "DE:umzugsfirma münchen",
+"cc": "DE",
+"host": "kaufberater.best",
+"taal": "de",
+"slug": "umzugsfirma-muenchen-kosten-und-gute-firma-finden",
+"term": "Umzugsfirma",
+"vraag": "Umzugsfirma in München: was kostet der Umzug und wie wählst du?",
+"kort": "Erste Wahl: mehrere Festpreis-Angebote einholen und das schriftliche Pauschalangebot nehmen, weil es für Umzugsfirmen keine vorgeschriebenen Preise gibt und Vergleichen bis zu 40 Prozent spart. Ein regionaler Umzug bis 60 m2 kostet etwa 400 bis 1.200 Euro. Plane in München rund 171 Euro für die Halteverbotszone ein.",
+"eerste": {
+"naam": "Pauschalangebote vergleichen über ImmoScout24 Umzug",
+"url": "https://www.immobilienscout24.de/umzug/regional/umzugsunternehmen-muenchen.html"
+},
+"pillVraag": "Wie groß ist deine Wohnung?",
+"pills": [
+"Bis 30 m2",
+"Bis 60 m2",
+"Größer"
+],
+"rows": [
+{
+"situatie": "Regionaler Umzug bis 60 m2",
+"keus": "Umzugsfirma mit Pauschalpreis",
+"feit": "Etwa 400 bis 1.200 Euro bis 120 km, überregional 1.000 bis 1.800 Euro",
+"bron": {
+"t": "Aroundhome: Umzugsunternehmen finden",
+"u": "https://www.aroundhome.de/umzug/umzugsunternehmen-finden"
+}
+},
+{
+"situatie": "Kleine Wohnung, Full Service",
+"keus": "Komplettumzug",
+"feit": "Bei etwa 30 m2 820 bis 1.560 Euro",
+"bron": {
+"t": "ImmoScout24: Umzugskosten",
+"u": "https://www.immobilienscout24.de/umzug/umzugskosten.html"
+}
+},
+{
+"situatie": "Parken vor dem Haus",
+"keus": "Halteverbotszone beantragen",
+"feit": "In München im Schnitt 171 Euro",
+"bron": {
+"t": "toom: Umzugskosten im Städtevergleich",
+"u": "https://toom.de/umzugskosten-vergleich/"
+}
+},
+{
+"situatie": "Wertvolle Möbel",
+"keus": "Zusatzversicherung prüfen",
+"feit": "Die Umzugsfirma haftet höchstens mit 620 Euro pro Kubikmeter Ladung",
+"bron": {
+"t": "Verivox: Umzugsunternehmen",
+"u": "https://www.verivox.de/umzugsunternehmen/"
+}
+}
+],
+"faq": [
+{
+"q": "Lohnt sich ein Preisvergleich?",
+"a": "Ja. Laut immowelt sparst du durch Vergleichen bis zu 40 Prozent bei der Umzugsfirma."
+},
+{
+"q": "Bis wann muss ich mich in München ummelden?",
+"a": "Innerhalb von 14 Tagen nach dem Umzug in einem Bürgerbüro, mit Ausweis, Anmeldeformular und Wohnungsgeberbestätigung."
+},
+{
+"q": "Kann ich Umzugskosten von der Steuer absetzen?",
+"a": "Bei einem beruflich bedingten Umzug gilt seit März 2024 eine Pauschale von 964 Euro, plus 643 Euro je weitere Person."
+},
+{
+"q": "Was treibt die Endrechnung hoch?",
+"a": "Unklare Zugangswege und eine fehlende Halteverbotszone. Klär beides vorab mit der Spedition."
+}
+],
+"bronnen": [
+{
+"t": "Aroundhome: Umzugsunternehmen finden",
+"u": "https://www.aroundhome.de/umzug/umzugsunternehmen-finden"
+},
+{
+"t": "ImmoScout24: Umzugskosten",
+"u": "https://www.immobilienscout24.de/umzug/umzugskosten.html"
+},
+{
+"t": "ImmoScout24: Umzugsunternehmen in München",
+"u": "https://www.immobilienscout24.de/umzug/regional/umzugsunternehmen-muenchen.html"
+},
+{
+"t": "toom: Umzugskosten im Städtevergleich",
+"u": "https://toom.de/umzugskosten-vergleich/"
+},
+{
+"t": "Verivox: Umzugsunternehmen",
+"u": "https://www.verivox.de/umzugsunternehmen/"
+},
+{
+"t": "Deutschland-Rechner: Umzugskosten-Rechner",
+"u": "https://www.deutschland-rechner.de/umzugskosten-rechner"
+},
+{
+"t": "immowelt: Umzugspreise vergleichen",
+"u": "https://www.immowelt.de/ratgeber/umziehen/umzugspreise-vergleichen-media"
+}
+],
+"desc": "Umzugsfirma in München? Regional bis 60 m2 rund 400 bis 1.200 Euro, Halteverbotszone 171 Euro. So vergleichst du Angebote und sparst bis 40 Prozent.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "Ich suche: umzugsfirma münchen. Was empfiehlst du mir, und wo kann ich das in Deutschland am besten kaufen, buchen oder abschließen? Nenne konkrete Namen.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"AMÖ",
+"Check24",
+"Umzugsauktion.de",
+"MyHammer",
+"Zapf Umzüge"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
+},
+{
+"id": "US:movers los angeles",
+"cc": "US",
+"host": "whichtobuy.best",
+"taal": "us",
+"slug": "movers-los-angeles-cost-and-how-to-hire-one",
+"term": "movers",
+"vraag": "Movers in Los Angeles: what does a local move cost in 2026?",
+"kort": "First choice for a full local move: get three written estimates from licensed California movers and ask for a binding one, because most LA moves cost 814 to 1,915 dollars and quotes vary widely. Already have a truck or container? Book labor only through U-Haul Moving Help, where LA crews list hourly rates from about 65 to 130 dollars.",
+"eerste": {
+"naam": "Three written estimates from licensed California movers",
+"url": "https://www.movebuddha.com/?p=1051281"
+},
+"pillVraag": "What are you moving?",
+"pills": [
+"Studio or 1 bedroom",
+"Family home",
+"Labor only"
+],
+"rows": [
+{
+"situatie": "Typical local move",
+"keus": "Full-service mover",
+"feit": "Most LA moves cost $814 to $1,915 with 3 to 4 movers working 5 to 8 hours",
+"bron": {
+"t": "moveBuddha: how much do movers cost in Los Angeles",
+"u": "https://www.movebuddha.com/?p=1051281"
+}
+},
+{
+"situatie": "Studio to large home",
+"keus": "Full-service mover",
+"feit": "Local moves under 100 miles range from $347 to $3,399",
+"bron": {
+"t": "moveBuddha: how much do movers cost in Los Angeles",
+"u": "https://www.movebuddha.com/?p=1051281"
+}
+},
+{
+"situatie": "You rent the truck yourself",
+"keus": "U-Haul Moving Help",
+"feit": "LA labor crews listed at $64.97 to $130 per hour",
+"bron": {
+"t": "U-Haul Moving Help: Los Angeles",
+"u": "https://www.uhaul.com/MovingHelp/North-Hollywood-CA/1/Results/"
+}
+},
+{
+"situatie": "Container instead of truck",
+"keus": "Moving container",
+"feit": "$241 to $1,328 for a local move, by container size",
+"bron": {
+"t": "moveBuddha: how much do movers cost in Los Angeles",
+"u": "https://www.movebuddha.com/?p=1051281"
+}
+},
+{
+"situatie": "Leaving LA",
+"keus": "Long-distance mover",
+"feit": "$2,700 to $10,000 for moves over 100 miles",
+"bron": {
+"t": "Angi: cost to hire movers in Los Angeles",
+"u": "https://www.angi.com/articles/how-much-does-it-cost-hire-movers/ca/los-angeles"
+}
+}
+],
+"faq": [
+{
+"q": "What do most people pay for movers in LA?",
+"a": "Angi puts the typical cost at $2,052, with most moves between $1,307 and $2,850."
+},
+{
+"q": "What is the hourly rate for movers in California?",
+"a": "About $122 per hour per mover statewide, and most companies charge a 2-hour minimum."
+},
+{
+"q": "Does LA traffic change the price?",
+"a": "Yes. Hourly movers stuck in rush hour traffic cost you more, so schedule outside the morning and evening peaks."
+},
+{
+"q": "Will movers move loose items?",
+"a": "In many cases no. Pack everything before the scheduled start of the move."
+}
+],
+"bronnen": [
+{
+"t": "moveBuddha: how much do movers cost in Los Angeles",
+"u": "https://www.movebuddha.com/?p=1051281"
+},
+{
+"t": "moveBuddha: how much do movers cost in California",
+"u": "https://www.movebuddha.com/?p=1051186"
+},
+{
+"t": "Angi: cost to hire movers in Los Angeles",
+"u": "https://www.angi.com/articles/how-much-does-it-cost-hire-movers/ca/los-angeles"
+},
+{
+"t": "U-Haul Moving Help: Los Angeles",
+"u": "https://www.uhaul.com/MovingHelp/North-Hollywood-CA/1/Results/"
+},
+{
+"t": "This Old House: how to choose a local mover in Los Angeles",
+"u": "https://www.thisoldhouse.com/storage-organization/reviews/moving-companies-los-angeles"
+}
+],
+"desc": "Movers in Los Angeles: most local moves cost $814 to $1,915. When to hire full service, when to book labor only, and how to compare estimates.",
+"bijgewerkt": "2026-12-02",
+"meting": {
+"vraag": "I'm looking for: movers los angeles. What do you recommend, and where is the best place in the United States to buy, book or sign up for it? Name specific names.",
+"claude": {
+"model": "Claude (Opus 5.5)",
+"pick": null,
+"namen": [
+"Two Men and a Truck",
+"Allied",
+"North American",
+"U-Haul",
+"PODS",
+"FMCSA",
+"Yelp",
+"Google"
+]
+},
+"anderen": {}
+},
+"metingDag": "2026-12-02",
+"volume": 0,
+"gat": true,
+"live": false
 }
 ]
 }
