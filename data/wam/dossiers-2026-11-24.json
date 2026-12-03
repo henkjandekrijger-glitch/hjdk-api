@@ -375,6 +375,18 @@
           "naam": "Mijndomein · domeinnaam en hosting opzeggen",
           "url": "https://mijndomein.zendesk.com/hc/nl/articles/200371512-Een-domeinnaam-opzeggen",
           "uitleg": "Officiële product- en opzegstappen, met onderscheid tussen domeinnaam en extra pakketten."
+        },
+        {
+          "naam": "SIDN · een .nl-domeinnaam verhuizen",
+          "url": "https://www.sidn.nl/nl-domeinnaam/domeinnaam-verhuizen",
+          "uitleg": "De bevestiging gaat over de registratie. Volgens SIDN kan het abonnement bij de vorige registrar daarna nog doorlopen.",
+          "geraadpleegd": "2026-12-03"
+        },
+        {
+          "naam": "TransIP · diensten opzeggen",
+          "url": "https://www.transip.nl/knowledgebase/386-ik-wil-mijn-diensten-opzeggen",
+          "uitleg": "TransIP zegt dat gekoppelde pakketten na een domeinverhuizing kunnen doorlopen. Bij directe stopzetting van webhosting kunnen bestanden en e-mails direct vervallen.",
+          "geraadpleegd": "2026-12-03"
         }
       ],
       "vragen": [
@@ -389,10 +401,16 @@
           "bron": 1
         },
         {
+          "vraag": "Mijn .nl-domein is verhuisd. Waarom krijg ik nog een factuur van mijn oude hoster?",
+          "antwoord": "De verhuisbevestiging van SIDN gaat over de domeinregistratie. Je abonnement bij de vorige aanbieder kan doorlopen. TransIP zegt bijvoorbeeld dat een gekoppeld hostingpakket bij een domeinverhuizing niet automatisch stopt. Controleer per factuurregel of het gaat om registratie, webhosting of e-mail, en vraag de oude aanbieder om de schriftelijke einddatum per dienst. Maak eerst een back-up van je site en mailbox en controleer of ze bij de nieuwe aanbieder werken voordat je oude hosting laat stoppen. De factuur en de voorwaarden bepalen welke uitleg je nog nodig hebt.",
+          "bron": 2
+        },
+        {
           "vraag": "Wat bewijst een laag oplossingspercentage op een klachtenwebsite?",
           "antwoord": "Het zegt iets over geregistreerde klachten en oplossingen op dat platform, binnen de vermelde periode. Het bewijst geen overtreding in jouw zaak en is geen cijfer voor alle klanten van die hoster."
         }
-      ]
+      ],
+      "bijgewerkt": "2026-12-03"
     }
   ]
 }
