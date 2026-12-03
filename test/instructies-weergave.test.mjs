@@ -43,13 +43,14 @@ test('serialized renderer is self-contained and keeps quotes as literal text', (
 test('week navigation delegates dates, and project filter changes lessons and archive together', () => {
   const calls = [];
   const target = new Element('div');
-  renderInstructies(D, target, data({aantal:2,projecten:[['curacao',1],['kdp',1]],archief:[record('i1'),record('i2','kdp')],leerkaarten:[card('i1'),card('i2','kdp',{titel:'Een Boeken-voorbeeld'})]}), {currentWeek:'2026-11-30',onWeek: w => calls.push(w)});
+  renderInstructies(D, target, data({aantal:3,projecten:[['curacao',1],['kdp',1],['',1],['zonder project',1]],archief:[record('i0',''),record('i1'),record('i2','kdp')],leerkaarten:[card('i1'),card('i2','kdp',{titel:'Een Boeken-voorbeeld'})]}), {currentWeek:'2026-11-30',onWeek: w => calls.push(w)});
   const nav = byClass(target,'instructie-weeknav')[0];
   assert.equal(nav.children[2].disabled, true);
   nav.children[0].onclick();
   assert.deepEqual(calls, ['2026-11-23']);
   const filter = all(target,n => n.tagName === 'SELECT')[0];
   assert.match(filter.textContent, /Boeken/);
+  assert.equal(filter.children.filter(x => x.textContent === 'Zonder project').length,1);
   filter.value = 'kdp'; filter.onchange();
   assert.equal(byClass(target,'instructie-kaart').length, 1);
   assert.match(target.textContent, /Een Boeken-voorbeeld/);

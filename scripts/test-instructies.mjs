@@ -32,8 +32,33 @@ test('gegenereerde Outcome-regie-prompts blijven apart, ook als via toestel of c
  records.push(row('eigen',audio));const s=weekAnalyse(records,week,nu);
  assert.equal(s.aantal,1);assert.equal(s.gegenereerdAantal,40);assert.equal(s.herhaald.length,0);assert.equal(s.leerkaarten.length,1);assert.equal(s.leerkaarten[0].citaat,audio);assert.equal(s.archiefAantal,41);
 });
+test('het specifieke AI-bouwplan blijft gegenereerd zonder gewone bouwplaninstructies uit te sluiten',()=>{
+ const tekst="BOUWPLAN GEVONDEN (Henkjan 2 dec: 'Maak het zoals het moet zijn'). Geldt voor taken cvzmct (named.now), kkt46y (myway.chat)...";
+ const s=weekAnalyse([row('a',tekst),row('b',tekst,{soort:'taak',via:'toestel'}),row('c','Maak een bouwplan voor Gevonden.')],week,nu);
+ assert.equal(s.gegenereerdAantal,2);assert.equal(s.aantal,1);assert.equal(s.archief.find(x=>x.id==='c').bronstatus,'eigenwoorden');assert.ok(s.archief.filter(x=>['a','b'].includes(x.id)).every(x=>x.bronstatus==='gegenereerd'&&x.rawTekst===tekst));assert.equal(s.leerkaarten.length,0);
+});
 test('de opdracht om zonder muziek te maken wordt niet uitgelegd als ontbrekend audiogeluid',()=>{
  const s=weekAnalyse([row('a','Maak een variant zonder muziek.')],week,nu);assert.equal(s.leerkaarten.length,0);
+});
+test('de echte begrensde Todayin-inventarisatie zonder wijzigingen wordt geen ambitiekaart',()=>{
+ const tekst="Controleer uitsluitend, wijzig nog niets. Ik bereid de invoer voor van 23 goedgekeurde ONO's onder het bestaande Todayin-project. Geef de actuele projectstructuur (Todayin lijkt project-id curacao), alle bestaande relevante ONO's met hun vaste ID, titel, status, herhaling, project, output/outcome/meetmoment, en mogelijke matches voor M01-M12, G01.1-G01.6 en G02.1-G02.5. Zoek ook naar Mailmind, red";
+ const s=weekAnalyse([row('c95d933e6d6cc',tekst,{project:'curacao'})],week,nu);assert.equal(s.leerkaarten.length,0);assert.equal(s.archief[0].tekst,tekst);
+});
+test('resultaatadvies vraagt een nabij verband tussen handeling en doel, geen losse woorden elders',()=>{
+ const unrelated=weekAnalyse([row('a','Controleer de faseknoppen. In een andere toelichting staat het woord outcome.')],week,nu);assert.equal(unrelated.leerkaarten.length,0);
+ for(const tekst of ['Toon de werkelijke omzet met meetdatum.','Verhoog het doel naar vijftien verkopen.']){
+  const s=weekAnalyse([row('b',tekst)],week,nu);assert.equal(s.leerkaarten[0]?.thema,'resultaat',tekst);
+ }
+});
+test('een wens om pills weg te halen wordt nooit als terugvraag of ontbrekende bediening uitgelegd',()=>{
+ for(const tekst of ['Alles pill kan weg bij hnkjn.me','Haal de knoppen weg.','Verwijder deze pill.','Deze knoppen mogen weg.','Schrap de ontbrekende knop.']){
+  const s=weekAnalyse([row('weg',tekst)],week,nu);assert.equal(s.leerkaarten.some(x=>x.thema==='bediening'),false,tekst);assert.equal(s.archief[0].tekst,tekst);
+ }
+});
+test('expliciet terugvragen of melden dat bediening ontbreekt levert wel een gerichte bedieningkaart',()=>{
+ for(const tekst of ['Zet de faseknoppen terug.','Haal de knoppen terug.','De knoppen zijn weg.','Die pill is weg.','De faseknoppen ontbreken.','De knoppen zijn verdwenen.']){
+  const s=weekAnalyse([row('terug',tekst)],week,nu);assert.equal(s.leerkaarten[0]?.thema,'bediening',tekst);assert.equal(s.leerkaarten[0].citaat,tekst);assert.match(s.leerkaarten[0].interpretatie.tekst,/lijkt/);
+ }
 });
 test('een losse niet of waarom is geen correctiepercentage en bewijst geen slechte opdracht',()=>{
  const s=weekAnalyse([row('a','Maak een variant zonder muziek.'),row('b','Waarom is de omzet hoger?'),row('c','Ik wil niet dat je iets aan het budget verandert.')],week,nu);
