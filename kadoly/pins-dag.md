@@ -1,0 +1,37 @@
+# Kadoly pins: elke dag minstens 20, lerend
+
+Henkjan 2 dec 2026: "Ga weer pinnen en optimaliseer per dag maak ONO daarvoor minimaal 20 pins taktisch lerend per dag dus iedere dag NIEUWE ONO lerend van de vorige dagen."
+
+Dit vervangt de oude regel "week 1 en 2 hooguit 3 pins per dag" uit OVERDRACHT-KADOLY-SOCIAL.md. De ronde `kadoly-pins` (lib/rondes.js, 06:17 Curaçao) volgt dit bestand.
+
+## Vast
+
+- Account: Pinterest kadolyshop, Zernio account_id `6afb8a5d86e8bb18f844fc95`. Borden: Sieraden 271060540011940606, Wonen en decoratie 271060540011940607, Cadeau-ideeën 271060540011940609, Hobby en creatief 271060540011940610.
+- Alleen Nederlandse Kadoly-pins. Nooit boekpins of iets van stockingbooks.com of lastingchange.works op dit account (schakelaar `/api/bs?op=pinschakel` staat op uit; staat er toch een Engelse pin, haal hem weg met Zernio `posts_unpublish_post` en meld het in het werklog).
+- Link direct naar de pagina, geen doorstuurlink: product `https://kadoly.com/product/<pid>?lang=nl&utm_source=pinterest&utm_medium=social&utm_campaign=pin-<JJMMDD>-<nr>&utm_content=<pid>`, gids `https://gids.kadoly.com/<pad>?utm_source=pinterest&utm_medium=social&utm_campaign=pin-<JJMMDD>-<nr>`. cm.js meet de landing.
+- Beeld 1000x1500: `https://go.kadoly.com/api/shop/beeld/<pid>/g.jpg?s=gids` (product) of het eigen gidsbeeld. Elk beeld uniek; nooit hetzelfde product binnen 14 dagen.
+- Titel hooguit 100 tekens, zoekterm voorop (Pinterest is een zoekmachine), geen hashtags, geen gedachtestreepjes. Beschrijving 1 tot 2 zinnen: voor wie, waarom, één feit (maat, materiaal, levertijd voor kerst).
+- Posten: Zernio `call_tool` `posts_create_post` met `platformSpecificData` {boardId, title, link}, gepland over de dag (07:00 tot 23:00 Curaçao, ongeveer elk uur één), niet allemaal tegelijk.
+- Producten alleen uit de lijst met minstens €8 marge per order (actie b51nye) en leverbaar; liefst met levering vóór kerst.
+
+## Mix per dag (start; het leren verschuift dit)
+
+- 12 productpins (sieraden, wonen, cadeau), elk een ander product.
+- 6 gidspins naar gids.kadoly.com (vergelijkingen: bijzettafel, lantaarn, parelketting, tafellamp, enz.).
+- 2 seizoenspins (kerstcadeau voor haar, hem, collega; laatste besteldag).
+
+## Elke ochtend
+
+1. Lees de 3 lessen: `/api/mm/dashboard?vorm=onolessen&project=kadoly&onderwerp=pinterest%20pins`.
+2. Meet de pins van de laatste 14 dagen per pin: vertoningen, bewaard, uitgaande kliks (Zernio analytics of `metrics_get_post_metrics` met account_id) en landingen per `utm_campaign` (Clickmind, `/api/shop?op=orgstand`). Groepeer per soort (product, gids, seizoen), per bord, per titelvorm en per uur.
+3. Beoordeel de actie van 7 dagen terug (outputregie actie evalueer): voorspelling tegen werkelijk, les. Een les noemt een getal ("gidspins geven 3x zoveel uitgaande kliks per vertoning als productpins").
+4. Maak de nieuwe actie van vandaag (zet output, project kadoly) met titel "Pinterest <datum>: 20 pins, <wat er anders is dan gisteren>", wat (de mix en de proef van vandaag, één ding tegelijk veranderen), intentie, link https://www.pinterest.com/kadolyshop/, werkMinuten, facilitair ["distributie","clickmind"], situatie (binnen: de cijfers van stap 2; buiten: wat Pinterest zelf adviseert, met bron), les met onderzoek en 2 bronnen. Daarna de voorspelling (outputregie actie voorspel) met meetmoment over 7 dagen, eenheid "uitgaande kliks naar kadoly", en een tweede getal in de onderbouwing: verwachte aankopen.
+5. Maak en plan de 20 pins. Lees ze terug in Zernio (status Scheduled of Published).
+6. Werklog `/api/mm/handover?wie=kadoly-pins&log=<pins gisteren, vertoningen en uitgaande kliks per soort, les, wat vandaag anders>`.
+
+## Beslisregels
+
+- Een soort, bord of titelvorm die na 60 pins minder dan de helft van het gemiddelde aan uitgaande kliks per vertoning haalt: aandeel halveren.
+- Een vorm die na 40 pins 2x het gemiddelde haalt: aandeel verdubbelen (binnen de 20 tot 30 per dag).
+- Meldt Pinterest spam, een blokkade of een sterke daling van vertoningen na het opvoeren: terug naar 10 per dag en melden.
+- Geen geld, geen advertenties, geen nieuwe borden zonder eerst tonen.

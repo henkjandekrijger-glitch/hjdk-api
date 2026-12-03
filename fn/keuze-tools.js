@@ -51,6 +51,11 @@ export default async function handler(req, res) {
     if (h === 'keuzehulp.best' && /^(GET|HEAD)$/.test(req.method || 'GET')) { const B = [['googlebot', /Googlebot|Google-InspectionTool|GoogleOther/i], ['bingbot', /bingbot/i], ['oai-searchbot', /OAI-SearchBot/i], ['chatgpt-user', /ChatGPT-User/i], ['gptbot', /GPTBot/i], ['claude-user', /Claude-User|Claude-SearchBot/i], ['claudebot', /ClaudeBot|anthropic-ai/i], ['perplexity-user', /Perplexity-User/i], ['perplexitybot', /PerplexityBot/i]].find(([, re]) => re.test(ua));
       if (B) { try { await kv.incrMany([['c:hjdk6-kz-botd-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + B[0], 1]]); } catch {} } }
   }
+  { // opschoonlijst uitgevoerd (taak piyogr 3 dec 2026): gap-blokken of noindex op dienstgidsen en de energiegids van keuzehulp.best; vóór de huisstijl, zodat dit de eindpagina ziet
+    const h = String(req.headers.host || '').replace(/^www\./, ''), tl = q.get('tool') || '';
+    const gs = h === 'keuzehulp.best' && !op ? (tl === 'dienstgids' ? String(q.get('g') || '').replace(/[^a-z0-9-]/g, '') : tl === 'energy' && (q.get('market') || 'nl') === 'nl' ? 'energieleverancier-vergelijken' : '') : '';
+    if (gs) await import('../lib/gappagina.js').then(G => G.gapOmhulsel(req, res, 'kz', gs, 'nl', q)).catch(() => {});
+  }
   { // huisstijl van alle keuzehulpen (lib/huisstijl.js, 18 nov 2026): elke HTML-pagina van deze rekenhulpen en gidsen krijgt dezelfde kop, voet en opmaak
     const tl = q.get('tool') || '', mk = String(q.get('market') || q.get('m') || 'nl');
     if (!/^(cur|tsc|voorkant)$/.test(tl)) { const H = await import('../lib/huisstijl.js'); const st = tl === 'nexy' || /nexy\.help/.test(String(req.headers.host || '')) ? 'nexy' : mk === 'us' || mk === 'en' ? 'us' : mk === 'de' ? 'de' : 'nl';

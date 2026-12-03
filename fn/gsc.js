@@ -255,12 +255,36 @@ export default async function handler(req, res) {
       for (const m of maps) uit[m] = await submitSitemap(prop, m, oidc);
       return res.status(200).json({ ok: true, eigendom: prop, sitemaps: uit });
     }
+    if (op === 'todayingap') { // Todayin x Gevonden (taak usk58f, lib/todayin-gevonden.js): stand en links per editie lezen (vorm=tekst|json);
+      // POST lezersvragen (geaggregeerd, alleen tekst en aantal) met de team-sleutel (x-hjdk-token of Bearer, zoals handoverzet); &temeten=1 geeft de volgende 2 om te meten;
+      // uitslag van Demand Radar: &uitslag=<JSON {editie,q,level,zonderKeus,pick,pagina}> (beschermde host of token). Schrijven via beschermde host of sleutel.
+      const TG = await import('../lib/todayin-gevonden.js');
+      const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, ''); const given = [req.headers['x-hjdk-token'], bearer].filter(Boolean);
+      const sleutel = given.some(g => [process.env.ZICHT_TOKEN, process.env.GADS_TOKEN, process.env.HJDK_TOKEN].filter(Boolean).includes(g));
+      const beschermd = /\.vercel\.app$/i.test(String(req.headers.host || '')) || isToken || sleutel;
+      if (req.method === 'POST') { if (!sleutel && !isToken) return res.status(401).json({ ok: false, fout: 'sleutel' });
+        let body = req.body; if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
+        return res.status(200).json(await TG.zetVragen(body)); }
+      if (!beschermd) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });
+      if (url.searchParams.get('uitslag')) { let u = null; try { u = JSON.parse(url.searchParams.get('uitslag')); } catch (e) {} return res.status(u ? 200 : 400).json(u ? await TG.zetUitslag(u) : { ok: false, fout: 'uitslag is geen JSON' }); }
+      if (url.searchParams.get('temeten') === '1') return res.status(200).json({ ok: true, teMeten: await TG.teMeten(2), regel: 'hooguit 2 keer /api/check per ronde, nooit in een lus' });
+      const S = await TG.stand(); if (url.searchParams.get('vorm') === 'json') return res.status(200).json(Object.assign({ ok: true }, S));
+      res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(TG.standTekst(S));
+    }
     if (op === 'gapopschoon') { // opschoonlijst keuzehulpen en AI-gaten (lib/gappagina.js, taak t6ekbc 2 dec 2026): lezen als pagina (vorm=html) of JSON; &nu=1 maakt hem opnieuw. Alleen via de beschermde host. Voert niets uit.
       if (!/\.vercel\.app$/i.test(String(req.headers.host || '')) && !isToken && !isCron) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });
       res.setHeader('cache-control', 'no-store'); let ronde0 = null; if (url.searchParams.get('nu') === '1') ronde0 = await gapRonde(oidc, true);
       const L = await kv.get('kz:gap:opschoon').catch(() => null); const G = await import('../lib/gappagina.js');
       if (url.searchParams.get('vorm') === 'html') { res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(L ? G.opschoonHtml(L) : '<!doctype html><meta charset="utf-8"><p>Nog geen lijst. Maak hem met &amp;nu=1.</p>'); }
       return res.status(200).json({ ok: !!L, ronde: ronde0, lijst: L ? Object.assign({}, L, { sites: L.sites.map(s => Object.assign({}, s, url.searchParams.get('rijen') === '1' ? {} : { rijen: undefined })) }) : null });
+    }
+    if (op === 'gapuitvoer') { // opschoonlijst uitvoeren (Henkjan 2 dec 2026: "NU realiseren", taak piyogr): bevriest de huidige lijst als uitvoering in kv kz:gap:uitgevoerd
+      // (gap-pagina's krijgen hun blokken, 301 naar de gap-pagina, de 410-kandidaten op noindex en uit de sitemap; niets weg). &terug=1 zet alles terug. Alleen via de beschermde host.
+      if (!/\.vercel\.app$/i.test(String(req.headers.host || '')) && !isToken) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });
+      if (url.searchParams.get('terug') === '1') { const oud = await kv.get('kz:gap:uitgevoerd').catch(() => null); if (oud) await kv.set('kz:gap:uitgevoerd:terug', oud); await kv.del(['kz:gap:uitgevoerd']); return res.status(200).json({ ok: true, terug: true, was: oud && oud.telling }); }
+      const L = await kv.get('kz:gap:opschoon').catch(() => null); if (!L) return res.status(200).json({ ok: false, fout: 'geen opschoonlijst; maak hem met op=gapopschoon&nu=1' });
+      const G = await import('../lib/gappagina.js'); const U = G.maakUitvoering(L); if (url.searchParams.get('proef') !== '1') await kv.set('kz:gap:uitgevoerd', U);
+      return res.status(200).json({ ok: true, proef: url.searchParams.get('proef') === '1', telling: U.telling, gaten: U.gaten.map(g => g.url), nieuw: U.nieuw, r301: U.r301 });
     }
     if (op === 'paginas') { // 27 nov 2026 (Henkjan: "kijk ook naar airfryer en batterijen en chirurgie want daar was verkeer"): vertoningen en kliks per pagina per week over hoogstens 180 dagen, gefilterd op een stukje van het adres; alleen lezen, alleen via de beschermde host
       if (!/\.vercel\.app$/i.test(String(req.headers.host || '')) && !isToken) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });
