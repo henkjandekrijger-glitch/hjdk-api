@@ -1,0 +1,39 @@
+name: SenseCheck verification
+on:
+  push:
+    branches:
+      - oversight-sensecheck-20261203
+      - main
+    paths:
+      - 'lib/sensecheck.js'
+      - 'lib/radar.js'
+      - 'lib/dashboard.js'
+      - 'lib/executive.js'
+      - 'lib/rondes.js'
+      - 'lib/executive-client.js'
+      - 'scripts/test-sensecheck.mjs'
+      - '.github/workflows/sensecheck-tests.yml'
+  pull_request:
+    paths:
+      - 'lib/sensecheck.js'
+      - 'lib/radar.js'
+      - 'lib/dashboard.js'
+      - 'lib/executive.js'
+      - 'lib/rondes.js'
+      - 'lib/executive-client.js'
+      - 'scripts/test-sensecheck.mjs'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Syntax and SenseCheck regression tests
+        run: |
+          node --version
+          for f in lib/sensecheck.js lib/radar.js lib/dashboard.js lib/executive.js lib/rondes.js lib/executive-client.js; do node --check "$f"; done
+          node scripts/test-sensecheck.mjs

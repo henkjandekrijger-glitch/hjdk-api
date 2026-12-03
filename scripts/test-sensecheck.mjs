@@ -9,6 +9,7 @@ let d=await leesSensecheck(kv,['demo','nieuw'],now);
 assert.equal(d.compleet,0);assert.equal(d.projecten[0].ontbreekt,12);
 let r=await meld('reviewer-a',[{id:'mobiel',status:'fout',url:url+'?token=secret',bewijs:'390px: CTA valt buiten het scherm',impact:'Gebruiker kan niet verder',herstel:'Knop zichtbaar maken',prioriteit:'kritiek'}]);
 assert.equal(r.stand.kritiek,1);assert.equal(r.stand.taak,'fix-1');assert.equal(r.stand.checks.find(c=>c.id==='mobiel').url,url);assert.equal(taken.length,1);
+d=await leesSensecheck(kv,['demo'],now+864e5);assert.equal(d.projecten[0].kritiek,1);assert.equal(d.projecten[0].ontbreekt,12);assert.equal(d.compleet,0);
 r=await meld('reviewer-a',[{id:'mobiel',status:'ok',url,bewijs:'Knop zichtbaar op 390px',hertest:true}]);assert.equal(r.stand.kritiek,1);
 r=await meld('reviewer-b',[{id:'mobiel',status:'niet-getest',bewijs:'Geen browser beschikbaar'}]);assert.equal(r.stand.kritiek,1);
 r=await meld('reviewer-b',[{id:'mobiel',status:'ok',url,bewijs:'Op 390x844 CTA zichtbaar en tikbaar',hertest:true}]);assert.equal(r.stand.kritiek,0);
