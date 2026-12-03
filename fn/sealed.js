@@ -23,6 +23,7 @@ import { gwStap, gwStand, gwProef, gwPagina, gwVoorstelProef, gwDeelvoorstelProe
 import { helperStand, helperActie, helperPagina, ontwerpPagina } from '../lib/sealed-helper.js';
 import { agentActie, agentPagina, AGENT_PROTOCOL, lokaleAntwoordlink } from '../lib/sealed-agent.js';
 import { GROWTH_SCRIPT } from '../lib/sealed.js';
+import * as MW from '../lib/myway-keuze.js';
 import { sitemap, ROBOTS, llms, zichtJson, LOGO_SVG, INDEXNOW_KEY, BASE, HOST, url } from '../lib/sealed.js';
 
 const anonymous = anonymousService(kv);
@@ -118,6 +119,20 @@ export default async function handler(req, res) {
     if(req.method==='GET')return stuur(res,200,'application/json; charset=utf-8',JSON.stringify(AGENT_PROTOCOL,null,1),'no-store');
     if(req.method!=='POST')return stuur(res,405,'application/json','{"ok":false}','no-store');
     try{const b=await leesBody(req);if(JSON.stringify(b).length>12000)return stuur(res,400,'application/json','{"ok":false,"fout":"te groot"}','no-store');const r=await agentActie(kv,b);return stuur(res,r.ok?200:400,'application/json; charset=utf-8',JSON.stringify(r),'private, no-store');}catch{return stuur(res,400,'application/json','{"ok":false,"fout":"ongeldige aanvraag"}','no-store');}
+  }
+  // MyWay keuzechat (lib/myway-keuze.js, taak kkt46y): preview tot Henkjans ja; tellers per keuze in kv mw:kies bepalen de volgorde.
+  if (op === 'myway') {
+    let tel = {}; try { const r = await kv.raw(['HGETALL', 'mw:kies']); for (let i = 0; i + 1 < (r || []).length; i += 2) tel[r[i]] = +r[i + 1] || 0; } catch {}
+    const t = MW.taalVan(req, q), api = u.pathname.startsWith('/api/sealed') ? '/api/sealed?op=mwtik' : '/?op=mwtik';
+    res.setHeader('Vary', 'Accept-Language');
+    return stuur(res, 200, 'text/html; charset=utf-8', MW.mywayPagina(t, tel, { api, noindex: !MW.MYWAY_LIVE }), 'private, no-store', t, MW.MYWAY_LIVE ? 'index, follow' : 'noindex, nofollow');
+  }
+  if (op === 'mwtik') {
+    if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
+    try { const b = await leesBody(req), id = String(b.id || '').slice(0, 40), basis = id.split(':')[0], geldig = MW.ids();
+      if (!/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || '')) && (geldig.has(basis) || basis === 'zelf') && /^[a-z]+(:(open|raak|mis))?$/.test(id)) await kv.raw(['HINCRBY', 'mw:kies', id, 1]);
+    } catch {}
+    return stuur(res, 200, 'application/json', '{"ok":true}', 'no-store', '', 'noindex, nofollow');
   }
   if (op === 'gwontwerp') return stuur(res, 200, 'text/html; charset=utf-8', ontwerpPagina(), 'private, no-store', 'nl', 'noindex, nofollow');
   if(op==='localsupply'){
