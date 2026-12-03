@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { mwPills, mwPilWaarde, mwKandidaten, gwPagina } from '../lib/sealed-gw.js';
 import { gidsen } from '../lib/myway-keuze.js';
-const h = {}, kv = { raw: async ([cmd, , f, n]) => { if (cmd === 'HGETALL') return Object.entries(h).flat(); if (cmd === 'HINCRBY' || cmd === 'HINCRBYFLOAT') { h[f] = (h[f] || 0) + Number(n); return h[f]; } return null; } };
+const h = {}, gw = { 's|Advice or an expert': 1000, 't|Advice or an expert': 900 }, kv = { raw: async ([cmd, k, f, n]) => { if (cmd === 'HGETALL') return Object.entries(k === 'gw:open:en' ? gw : k.startsWith('gw:') ? {} : h).flat(); if (cmd === 'HINCRBY' || cmd === 'HINCRBYFLOAT') { h[f] = (h[f] || 0) + Number(n); return h[f]; } return null; } };
 for (const taal of ['nl', 'en']) {
   const p = await mwPills(kv, taal, 5);
   assert.equal(p.length, 6, 'vijf lerende pills plus Weet ik nog niet');
@@ -20,4 +20,6 @@ for (const taal of ['nl', 'en']) {
   assert.ok(html.includes('noindex, nofollow'), 'preview niet indexeren');
   assert.ok(!/#E5E7EB|#111113/.test(html.split('</style>').slice(-2).join('')) || html.includes('--line:#000'), 'zwart-wit');
 }
+let vaak = 0; for (let i = 0; i < 50; i++) if ((await mwPills(kv, 'en', 5, { tel: false })).slice(0, 5).includes('Advice or an expert')) vaak++;
+assert.ok(vaak >= 35, 'wat de startchat al leerde telt mee');
 console.log('ALLES OK');
