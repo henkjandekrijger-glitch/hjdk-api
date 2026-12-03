@@ -265,6 +265,8 @@ export default async function handler(req, res) {
     if (!BOEK_ASIN.has(a)) { res.statusCode = 302; res.setHeader('Location', echt ? '/' : '/api/bs?p='); res.setHeader('Cache-Control', 'no-store'); return res.end(); }
     const bot = /bot|crawler|spider|headless|preview|facebookexternalhit|slurp/i.test(String(req.headers['user-agent'] || ''));
     if (!bot) { const dg = new Date().toISOString().slice(0, 10), k = 'bs:klik:' + dg, bron = BRON_OK.test(q.get('s') || '') ? q.get('s') : 'onbekend'; try { await kv.raw(['HINCRBY', k, a, '1']); await kv.raw(['EXPIRE', k, String(60 * 864e2)]); await kv.raw(['HINCRBY', 'bs:gosrc:' + dg, (isLc(req) || q.get('site') === 'lc' ? 'lc' : 'bs') + '|' + bron, '1']); await kv.raw(['EXPIRE', 'bs:gosrc:' + dg, String(60 * 864e2)]); } catch (e) {} }
+    // Per artikel (OnO y9iwei): pad van de pagina waar de klik vandaan kwam (alleen eigen host in Referer), bs:art:<dag> hash site|pad -> n, 60 dagen.
+    if (!bot) { try { const dg = new Date().toISOString().slice(0, 10), rf = String(req.headers.referer || ''); let pad = 'onbekend'; try { const u = new URL(rf); if (/(^|\.)(stockingbooks\.com|lastingchange\.works|vercel\.app)$/.test(u.hostname)) pad = (u.pathname.replace(/\/+$/, '') || '/').slice(0, 120); } catch (e) {} const k = 'bs:art:' + dg; await kv.raw(['HINCRBY', k, (isLc(req) || q.get('site') === 'lc' ? 'lc' : 'bs') + '|' + pad, '1']); await kv.raw(['EXPIRE', k, String(60 * 864e2)]); } catch (e) {} }
     res.statusCode = 302; res.setHeader('Location', amz(a)); res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex, nofollow'); res.setHeader('Referrer-Policy', 'no-referrer');
     return res.end();
   }
@@ -273,6 +275,23 @@ export default async function handler(req, res) {
     const i = String(q.get('i') || ''); const b = [...BOEKEN, ...ANDER, LC].find(x => x.i === i);
     if (!b) return stuur(res, 404, 'text/plain', 'nee', { cache: 'no-store' });
     res.statusCode = 302; res.setHeader('Location', omslag(i, 600)); res.setHeader('Cache-Control', 'public, max-age=86400'); return res.end();
+  }
+  // Meting per artikel (OnO y9iwei): kliks naar Amazon per pagina (bron bs:art, Clickmind-/go) naast verdiende provisie per pagina (bron bs:prov:<maand>,
+  // alleen met een echte Associates-rij die Henkjans browser levert: ?op=provisie&zet={"maand":"2026-12","rijen":[{"pad":"/x","usd":1.2}]}). Geen provisiebron = null, nooit 0.
+  if (op === 'provisie' || op === 'artikelmeting') {
+    if (!beschermd(req)) return stuur(res, 403, 'application/json', '{"ok":false,"fout":"alleen via de beschermde host"}', { cache: 'no-store' });
+    if (op === 'provisie') {
+      let z = null; try { z = JSON.parse(q.get('zet') || 'null'); } catch (e) {}
+      if (!z || !/^\d{4}-\d{2}$/.test(z.maand || '') || !Array.isArray(z.rijen)) return stuur(res, 400, 'application/json', '{"ok":false,"fout":"zet={maand:JJJJ-MM,rijen:[{pad,usd}]}"}', { cache: 'no-store' });
+      const rijen = z.rijen.filter(r => r && typeof r.pad === 'string' && Number.isFinite(+r.usd)).map(r => ({ pad: r.pad.slice(0, 120), usd: Math.round(+r.usd * 100) / 100 }));
+      await kv.set('bs:prov:' + z.maand, { t: new Date().toISOString(), bron: String(z.bron || 'Associates-rapport').slice(0, 80), rijen });
+      return stuur(res, 200, 'application/json', JSON.stringify({ ok: true, rijen: rijen.length }), { cache: 'no-store' });
+    }
+    const dagen = Math.min(60, Math.max(1, +q.get('dagen') || 30)), art = {};
+    for (let d = 0; d < dagen; d++) { const dag = new Date(Date.now() - d * 864e5).toISOString().slice(0, 10); try { const r = await kv.raw(['HGETALL', 'bs:art:' + dag]); for (let j = 0; r && j < r.length; j += 2) art[r[j]] = (art[r[j]] || 0) + (+r[j + 1] || 0); } catch (e) {} }
+    const maand = new Date().toISOString().slice(0, 7), pv = (await kv.get('bs:prov:' + maand).catch(() => null)) || null, pm = {}; if (pv) for (const r of pv.rijen || []) pm[r.pad] = (pm[r.pad] || 0) + r.usd;
+    const lijst = Object.entries(art).map(([sl, n]) => { const [site, pad] = sl.split('|'); return { site, pad, kliks: n, provisieUsd: pv ? (pm[pad] != null ? pm[pad] : null) : null }; }).sort((x, y) => y.kliks - x.kliks);
+    return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify({ dagen, kliksBron: 'bs:art (eigen /go, bots uitgesloten, ruwe doorkliks, geen verkoop)', provisieBron: pv ? { maand, t: pv.t, bron: pv.bron } : null, provisieOpmerking: pv ? 'null = geen rij in het rapport voor dit pad' : 'onbekend: nog geen Associates-rapport vastgelegd (account niet bewezen)', totaalKliks: lijst.reduce((x, y) => x + y.kliks, 0), artikelen: lijst }), { cache: 'no-store', robots: 'noindex' });
   }
   // Doorkliks per boek, laatste 14 dagen (voor de rondes en de overdracht)
   if (op === 'kliks') {
