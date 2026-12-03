@@ -760,6 +760,7 @@ export default async function handler(req, res) {
     if (op === 'motorbeheer') { // beschermde host: sjablonen naar kv, ontvangen aanzetten, beloftes waar/uit, kerstdag, nieuw project, testmail
       res.setHeader('cache-control', 'no-store'); if (!beschermd(req)) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde vercel.app-host' });
       const MT = await import('../lib/modalmotor.js'), p = String(q('p') || 'kadoly').toLowerCase();
+      if (q('weekmail') === 'voorbeeld') { res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(await MT.weekVoorbeeld(p)); } // 3 dec 2026 (OnO xn6nm4): voorbeeld van de wekelijkse cadeautipmail
       if (q('cfg')) return res.status(200).json(await MT.zetProject(p, leesJson(q('cfg'))));
       if (q('zet') === '1') return res.status(200).json(await MT.zetModals(p));
       if (q('ontvang') === '1') return res.status(200).json(await MT.ontvangAan(p, q('haak') || undefined));
