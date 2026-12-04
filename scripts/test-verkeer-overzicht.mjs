@@ -13,7 +13,7 @@ assert.equal(telCmds({ D: '2026-12-04', pg: 'kadoly.com', net: 'pinterest', nieu
 
 const NU = Date.parse('2026-12-04T22:00:00Z');
 const rij = (n, j, m, b, nV, mV, v = '', mt = '') => [n, j, m, b, nV, mV, v, mt];
-const verkeer = { t: '2026-12-04T21:58:00Z', dagen: 14, uur: '2026-12-04T22:00Z', uurGemeten: '2026-12-04T10:00Z',
+const verkeer = { t: '2026-12-04T21:58:00Z', dagen: 14, gemeten: Array.from({ length: 14 }, (_, i) => '2026-11-' + String(21 + i)), uur: '2026-12-04T22:00Z', uurGemeten: '2026-12-04T10:00Z',
   p: {
     kadoly: { pinterest: rij(591, 591, 414, 0, 40, 32, '2026-12-04T21:00:00Z', '2026-12-04T21:00:00Z'), propeller: rij(900, 800, 52, 0, 100, 10, '2026-12-04T20:00:00Z', '2026-12-04T20:00:00Z'), instagram: rij(0, 0, 0, 0, 0, 0), gads: rij(22, 22, 3, 0, 0, 0, '2026-12-02T10:00:00Z', '2026-12-02T10:00:00Z'), site: rij(43, 0, 0, 43, 0, 0, '2026-12-04T10:00:00Z') },
     tk: { propeller: rij(5000, 4000, 2000, 0, 300, 88, '2026-12-04T21:30:00Z', '2026-12-04T21:30:00Z'), onbekend: rij(9369, 9000, 677, 0, 0, 0, '2026-12-04T21:00:00Z', '2026-12-04T21:00:00Z') },
@@ -57,7 +57,7 @@ assert.ok(th && th.activeer && /Account maken \(@kadoly\.shop\)/.test(th.activee
 assert.match(th.activeer.bouwt, /PropellerAds: 52|Pinterest: 414/, 'Bouwt op het beste werkende kanaal van dit project');
 assert.equal(th.activeer.jijDoet.length, 3, 'hooguit 3 stappen');
 const ga = K.uit.find(x => x.id === 'pinterest-ads');
-assert.ok(!K.uit.some(x => x.id === 'pinterest') && (!ga || ga.activeer), 'niet zinvol zonder reden blijft weg; anders met Activeer');
+assert.ok(!K.uit.some(x => x.id === 'pinterest') && !ga, 'niet zinvol krijgt geen Activeer');
 assert.ok(m.p.nexy.niets.length === 1 && m.p.nexy.bots.length === 1, 'nexy: threads geen verkeer, x alleen bots');
 // Uurtelling onbekend zolang er niet geteld is.
 const m0 = verkeerOverzicht({ ...verkeer, uurGemeten: null, u: {}, h: {} }, kaart, NU);
@@ -76,4 +76,12 @@ assert.ok(hk.includes('vk-uren'), 'uurbalken bij een kanaal met uurdata');
 assert.match(hk, />Pinterest<\/strong><span class="vk-getal">414 echte mensen/);
 assert.equal(verkeerOverzichtHtml(m, 'bestaatniet'), '<p>Voor dit project is nog geen verkeer gemeten.</p>');
 assert.ok(!/<script|<img/i.test(verkeerOverzichtHtml({ ...m, p: { x: { ...m.p.kadoly, zin: '<script>x</script>', werkt: [{ ...m.p.kadoly.werkt[0], naam: '<img src=x onerror=1>' }] } } }, 'x')), 'alles wordt ontsmet');
+// Dagen die gemeten zijn: zolang er minder dan 14 zijn, zegt de zin dat eerlijk.
+const m1 = verkeerOverzicht({ ...verkeer, gemeten: ['2026-12-04'] }, kaart, NU);
+assert.match(m1.totaal.zin, /echte mensen in 1 dag\./); assert.equal(m1.dagen, 1); assert.match(verkeerOverzichtHtml(m1, ''), /waarvan nu 1 dag gemeten/);
+assert.ok(!/Eigen links/.test(T.zin.split('Gratis')[1] || ''), 'eigen links zijn geen gratis kanaal in de zin');
+// Niet zinvol krijgt geen Activeer; wat wel kan (account maken, klaar, geblokkeerd) wel.
+assert.ok(K.nietZinvol.some(x => x.id === 'pinterest-ads') && !K.uit.some(x => x.id === 'pinterest-ads'), 'niet zinvol: geen Activeer');
+assert.ok(K.uit.every(x => ['o', 'i', 'b', 'x'].includes(x.code)));
+assert.ok(hk.includes('Niet zinvol · ') && !hk.includes('data-vk-activeer="pinterest-ads"'));
 console.log('ok: verkeer-overzicht (' + T.tellers.werkt + ' werkt, ' + T.tellers.bots + ' bots, ' + T.tellers.niets + ' geen verkeer, ' + T.tellers.meting + ' meting, ' + T.tellers.uit + ' niet actief)');
