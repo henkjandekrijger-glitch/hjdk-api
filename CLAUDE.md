@@ -37,6 +37,8 @@ Henkjan (4 dec 2026): "Het doel is al deze projecten intelligent lerende self he
 
 Een voorstel bestaat alleen met een les uit eerdere acties (met onderzoek en bronnen), de situatie binnen en buiten, de inzet van de facilitaire diensten (Clickmind, campagnes, Mailmind, Videomind, distributie, ZICHT, DemandRadar) en de werktijd. Een start ligt nooit na de meetdatum.
 
+Een plan of nieuw voorstel begint altijd bij de **hefboomcontext** (`?vorm=hefboomcontext&project=<id>`, `lib/hefboomcontext.js`; Henkjan 4 dec 2026: "We moeten echt met alle context die we hebben vinden wat max leverage is voor project want alle variabelen zijn er"): doel en gat, knelpunt uit de radar, echte mensen per kanaal, geld, alles wat hier en in andere projecten gemeten is met de hefboom per uur werk, de rij, wat vastzit, wat Henkjan zei, de grenzen en de formule. Werkwijze: minstens 10 kandidaten, voor elk de hefboom uitgerekend, de set met de hoogste hefboom gekozen, minstens één neemt het knelpunt of een blokkade weg.
+
 Een nieuwe actie is altijd compleet en nooit een herhaling (Henkjan 4 dec 2026: "een nieuwe moet altijd volledig ono worden dus compleet en wel niet repetered"). De chat maakt hem samen met Henkjan compleet: titel in gewone taal, voorspelling van minstens 1 hele eenheid met meetdatum, en de les. Bestaat zoiets al, dan werkt de chat dat bij; `geef_opdracht` in `lib/assistent.js` geeft anders niets door.
 
 **Focus en plank (Rust, 4 dec 2026).**
@@ -84,8 +86,8 @@ Een leeg blok verdwijnt.
 **Elk item** (Henkjan 4 dec 2026: "Ik vind er nog steeds te veel niets zeggends op staan", "Ja"):
 - Op de kaart: een vette titel in gewone taal, **Levert op** (de voorspelling), **Stand** (één zin), na de meting **Geleerd**, en de knoppen die nu iets doen (Start, Nu doen, Gedaan, Bekijk).
 - Achter **Meer**: fase en soort, **Bouwt op** (de les, uit welk project, hoe vaak die klopte), **Hefboom**, **Volgende** (hoe hij de volgende groter maakt en hoe vaak dat eerder uitkwam), **Stopt als**, **Vroeg signaal**, **Output** (Opgepakt · Gedaan · Live · Gemeten), **Evaluatie**, Aanpassen en Herhaal.
-- De kleine pill **Weg** (heette Onzin; Henkjan 4 dec 2026: "ONZIN vind ik hele rare knop"): weg, wat eraan hangt stopt, en de zinpoort leert ervan (`mm:onzin`).
-- De planknop in de Stand zegt waar het plan is: Plan wordt gemaakt, Plan wacht, of Plan klaar: zie de rij.
+- De kleine pill **Weg** (heette Onzin; Henkjan 4 dec 2026: "ONZIN vind ik hele rare knop") staat op elke actie, ook op acties uit een plan ("Maak overal verwijderknop bij", "Onzin ONOs bedoel ik"): weg, wat eraan hangt stopt, en de zinpoort leert ervan (`mm:onzin`).
+- De planknop in de Stand zegt waar het plan is: Plan wordt gemaakt, Plan wacht op uitvoerder, of Plan klaar: zie de rij. Eronder staat één zin wanneer het gevraagd is, wie eraan werkt en wat er nog moet gebeuren (Henkjan 4 dec 2026: "niet duidelijk wanneer plan").
 
 Vaste woorden voor de stand zijn: Wacht op jou, Werkt nu, Wacht op een uitvoerder, Vast, Live, Gemeten, Op de plank.
 
@@ -117,7 +119,7 @@ Daarnaast:
 ## 5. De chat is het stuur
 
 - Alles wat Henkjan typt gaat naar de assistent (`lib/assistent.js`). Die antwoordt binnen seconden via de AI Gateway, met het goedkoopste model dat het aankan: Haiku, Sonnet of Opus.
-- Een vraag naar de stand krijgt hooguit 3 regels. Een opdracht ontstaat alleen als hij vraagt iets te doen. Een reactie op een item werkt dat item bij.
+- Een vraag naar de stand krijgt hooguit 3 regels. Een opdracht ontstaat alleen als hij vraagt iets te doen. Een reactie op een item werkt dat item bij, ook bij een actie uit een plan. Zegt hij dat iets al gedaan is, dan staat die actie als gedaan en sluiten de taken die eraan hingen (Henkjan 4 dec 2026: "Allang gedaan : Pauzeer de 10 Pinterest-campagnes ...").
 - Elke tik op een blok zet dat hele blok, met plaatje, in het chatveld. Knoppen en links blijven gewoon werken.
 - Het gesprek hoort bij het gekozen project. Het blijft bewaard als de pagina zichzelf ververst; een nieuw tabblad begint leeg.
 - Elke instructie van Henkjan gaat letterlijk in het instructieregister (`?zet={"instructie":{...}}`), met elke week een analyse.
