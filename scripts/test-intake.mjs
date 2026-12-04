@@ -1,6 +1,6 @@
 // INTAKE-POORT (Henkjan 4 dec 2026): een project staat pas goed met doel, meting van deze week, overdracht en een complete actie
 import assert from 'node:assert/strict';
-import { intakeTekort, intakeZin, intakeOpdracht } from '../lib/intake.js';
+import { intakeTekort, intakeZin, intakeOpdracht, intakeAlles } from '../lib/intake.js';
 const nu = Date.parse('2026-12-04T18:00:00Z');
 const goed = { id: 'todayin', naam: 'Todayin', doel: { waarde: 100, eenheid: 'abonnees', datum: '2026-12-31' }, nu: { waarde: 12, datum: '2026-12-03' } };
 const p = { id: 'todayin', overdracht: [['Overdracht', 'https://x']] }, hef = { rij: [{ project: 'todayin', ref: 'output:a' }] };
@@ -12,4 +12,6 @@ assert.deepEqual(intakeTekort(goed, { ...p, onderdelen: [{ id: 'wam' }] }, { rij
 assert.deepEqual(intakeTekort(goed, { ...p, pauze: { t: 'x' } }, { rij: [] }, nu), [], 'op pauze: geen intake');
 assert.equal(intakeZin(['een overdracht', 'een complete actie']), 'Staat nog niet goed in hnkjn.me: een overdracht en een complete actie ontbreken.');
 assert.match(intakeOpdracht(goed, ['een overdracht'], 'https://h'), /^Intake \(NoNo/);
+const stand = { projecten: [{ id: 'dashboard', onderdelen: [{ id: 'kosten' }] }, { id: 'todayin' }, { id: 'kosten' }, { id: 'omzet' }], sturing: { rijen: [{ id: 'todayin', doel: {} }, { id: 'kosten', doel: {} }, { id: 'omzet', rol: 'facilitair', doel: {} }] }, hefboom: { rij: [] } };
+assert.deepEqual(Object.keys(intakeAlles(stand, nu)), ['todayin'], 'geen intake voor diensten en onderdelen van Regie');
 console.log('ok: intake');
