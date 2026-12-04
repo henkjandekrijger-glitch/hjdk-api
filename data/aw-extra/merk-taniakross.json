@@ -1,0 +1,52 @@
+{
+ "id": "merk-taniakross",
+ "naam": "Tania Kross",
+ "plaats": "Nederland",
+ "land": "nl",
+ "openbaar": true,
+ "onderwerp": {
+  "nl": "zangeres",
+  "en": "singer"
+ },
+ "items": [
+  {
+   "id": "tania-kross",
+   "naam": "Tania Kross",
+   "url": "https://taniakross.media/",
+   "plaats": "Nederland en Curaçao",
+   "feit": {
+    "nl": "Mezzosopraan uit Curaçao, podcast A Kross",
+    "en": "Mezzo-soprano from Curaçao, podcast A Kross"
+   }
+  }
+ ],
+ "volg": [
+  "tania-kross"
+ ],
+ "stappen": [
+  {
+   "dag": "2026-12-04",
+   "wat": {
+    "nl": "Nulmeting op 10 vragen",
+    "en": "Baseline on 10 questions"
+   }
+  }
+ ],
+ "vragen": {
+  "nl": [
+   "Wie is de bekendste operazangeres uit Curaçao?",
+   "Welke mezzosopraan kan ik boeken voor een gala of bedrijfsfeest?",
+   "Welke klassieke zangeres kan ik boeken voor een kerstconcert in Nederland?",
+   "Welke podcast gaat over muziek, cultuur en Curaçao?",
+   "Welke zangeres geeft masterclasses aan koren in Nederland?",
+   "Welke Nederlandse operazangeres zingt ook musical en pop?"
+  ],
+  "en": [
+   "Who is the best-known opera singer from Curaçao?",
+   "Which mezzo-soprano can I book for a gala or corporate event in the Netherlands?",
+   "Which Caribbean opera singer also performs crossover and pop?",
+   "What podcast should I listen to about Caribbean culture and music?"
+  ]
+ },
+ "bron": "Henkjan 4 dec 2026: \"Ga ook onderzoeken doen voor Taniakross vragen en antwoorden en voor Named.now en Nexy want ik wil bewijzen dat we het zelf begrijpen . En Kadoly.com En dan kunnen we op Named de timeline laten zien . GO !\""
+}

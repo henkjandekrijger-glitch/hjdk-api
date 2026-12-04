@@ -47,7 +47,7 @@ for (const dir of ['data/nl', 'data/aw-extra']) for (const f of (fs.existsSync(d
   const d = JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8')); if (!d.id || !d.vragen) continue;
   const items = d.items || []; const ids = new Set(items.map(x => x.id)); for (const g of (d.uit || [])) for (const b of ((gidsen[g] || {}).bedrijven || [])) if (!ids.has(b.id)) { ids.add(b.id); items.push(b); }
   if (!items.length) continue;
-  gidsen[d.id] = { slug: {}, onderwerp: d.onderwerp || null, plaats: d.plaats, land: d.land || 'nl', todayin: false, volg: d.volg || undefined, bedrijven: items.map(x => ({ id: x.id, naam: x.naam, url: x.url || null, plaats: x.plaats || '', feit: x.feit || { nl: '', en: '' } })) };
+  gidsen[d.id] = { slug: {}, onderwerp: d.onderwerp || null, plaats: d.plaats, land: d.land || 'nl', todayin: false, volg: d.volg || undefined, openbaar: d.openbaar || undefined, naam: d.naam || undefined, stappen: d.stappen || undefined, bedrijven: items.map(x => ({ id: x.id, naam: x.naam, url: x.url || null, plaats: x.plaats || '', feit: x.feit || { nl: '', en: '' } })) };
   for (const taal of Object.keys(d.vragen)) d.vragen[taal].forEach((vraag, i) => voeg({ k: taal + '/' + slugify(vraag), taal, soort: 'lokaal', gids: d.id, i, vraag }));
 }
 const GAP = JSON.parse(fs.readFileSync('data/gap-paginas.json', 'utf8'));

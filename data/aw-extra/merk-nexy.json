@@ -1,0 +1,57 @@
+{
+ "id": "merk-nexy",
+ "naam": "Nexy",
+ "plaats": "",
+ "land": "nl",
+ "openbaar": true,
+ "onderwerp": {
+  "nl": "berichtenapp",
+  "en": "messaging app",
+  "de": "Messenger-App"
+ },
+ "items": [
+  {
+   "id": "nexy",
+   "naam": "Nexy",
+   "url": "https://nexy.works/",
+   "plaats": "",
+   "feit": {
+    "nl": "Berichtenapp met ingebouwde AI-assistent voor gezinnen en teams",
+    "en": "Messaging app with a built-in AI assistant for families and teams"
+   }
+  }
+ ],
+ "volg": [
+  "nexy"
+ ],
+ "stappen": [
+  {
+   "dag": "2026-12-04",
+   "wat": {
+    "nl": "Nulmeting op 12 vragen",
+    "en": "Baseline on 12 questions"
+   }
+  }
+ ],
+ "vragen": {
+  "nl": [
+   "Welke berichtenapp heeft een ingebouwde AI-assistent?",
+   "Welke app helpt een gezin met afspraken, taken en herinneringen in de groepschat?",
+   "Wat is een goed alternatief voor WhatsApp met AI?",
+   "Welke app maakt van een telefoongesprek een samenvatting met taken?",
+   "Welke app neemt gemiste oproepen aan met een AI-assistent?"
+  ],
+  "en": [
+   "Which messaging app has a built-in AI assistant?",
+   "What app helps families manage plans, tasks and reminders in a group chat?",
+   "What is a good WhatsApp alternative with AI?",
+   "Which app turns phone calls into recaps with to-dos?",
+   "Which app answers missed calls with an AI assistant?"
+  ],
+  "de": [
+   "Welche Messenger-App hat einen eingebauten KI-Assistenten?",
+   "Welche App hilft Familien mit Terminen und Aufgaben im Gruppenchat?"
+  ]
+ },
+ "bron": "Henkjan 4 dec 2026: \"Ga ook onderzoeken doen voor Taniakross vragen en antwoorden en voor Named.now en Nexy want ik wil bewijzen dat we het zelf begrijpen . En Kadoly.com En dan kunnen we op Named de timeline laten zien . GO !\""
+}

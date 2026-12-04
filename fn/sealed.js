@@ -148,6 +148,10 @@ export default async function handler(req, res) {
     try { const b = await leesBody(req); if (JSON.stringify(b).length > 1000 || /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store');
       const A = await import('../lib/antwoord.js'); const r = await A.volg(kv, b, String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()); return stuur(res, r.ok || r.bedoel ? 200 : 400, 'application/json', JSON.stringify(r), 'no-store', '', 'noindex, nofollow'); }
     catch { return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store'); } }
+  if (op === 'awtijdlijn') { // openbare tijdlijn eigen merken, voor op named.now (Henkjan 4 dec 2026); &json=1 voor de data, &embed=1 zonder kop en voet
+    const A = await import('../lib/antwoord.js'); res.setHeader('access-control-allow-origin', '*');
+    if (q.get('json')) return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.tijdlijn(kv)), 'public, max-age=600, s-maxage=1800');
+    const taal = q.get('taal') === 'en' ? 'en' : 'nl'; return stuur(res, 200, 'text/html; charset=utf-8', await A.tijdlijnPagina(kv, taal, q.get('embed') === '1'), 'public, max-age=600, s-maxage=1800', taal, 'noindex, follow'); }
   if (op === 'awplek') { if (String(req.headers.host || '').toLowerCase() !== 'hjdk-api-henq.vercel.app') return stuur(res, 404, 'application/json', '{}', 'no-store'); // volgen van één bedrijf in AI (Henkjan 4 dec 2026)
     const A = await import('../lib/antwoord.js'); if (q.get('json')) return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.plekMonitor(kv, q.get('g') || 'duikverblijf', q.get('b') || 'wederfoort-apartments'), null, 1), 'no-store');
     const h = await A.monitorPagina(kv, q.get('g') || 'duikverblijf', q.get('b') || 'wederfoort-apartments'); return stuur(res, h ? 200 : 404, 'text/html; charset=utf-8', h || 'Onbekend', 'private, no-store', 'nl', 'noindex, nofollow'); }

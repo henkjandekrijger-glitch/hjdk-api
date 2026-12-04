@@ -60,3 +60,12 @@ mem['aw:m:' + dv.k] = { ai: { perplexity: mw }, historie: [{ dag: '2026-12-04', 
 const mon = await A.plekMonitor(kv, 'duikschool', 'dive-wederfoort');
 assert.equal(mon.vragen.find(v => v.k === dv.k).per[1].plek, 1, 'Perplexity plek 1'); assert.equal(mon.reeks[0].eerste, 1); assert.ok((await A.monitorPagina(kv, 'duikschool', 'dive-wederfoort')).includes('plek 1'));
 console.log('VOLGEN OK');
+// tijdlijn eigen merken: alleen openbare onderwerpen, nooit een bedrijf van een ander, geen nul-tellers
+const tl = await A.tijdlijn(kv);
+assert.deepEqual(tl.map(x => x.naam).sort(), ['Kadoly', 'Named.now', 'Nexy', 'Tania Kross']);
+assert.ok(!tl.some(x => /wederfoort/i.test(x.naam)), 'Dive Wederfoort niet openbaar');
+const tk = A.PAGINAS.find(x => x.gids === 'merk-taniakross' && x.taal === 'nl');
+mem['aw:m:' + tk.k] = { ai: { perplexity: Object.assign({ gemeten: new Date().toISOString(), bronnen: [] }, A.leesAntwoord('Tania Kross is the best-known.\nNamed: Tania Kross | Izaline Calister')) }, historie: [{ dag: '2026-12-04', eerst: [null, 'Tania Kross', null, null], namen: [[], ['Tania Kross', 'Izaline Calister'], [], []] }] };
+const tp = await A.tijdlijnPagina(kv, 'nl');
+assert.ok(tp.includes('Tania Kross') && tp.includes('1 van ') && !/ 0 van /.test(tp), 'tijdlijn toont genoemd zonder nul-tellers');
+console.log('TIJDLIJN OK');

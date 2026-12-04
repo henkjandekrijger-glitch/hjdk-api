@@ -1,0 +1,49 @@
+{
+ "id": "merk-kadoly",
+ "naam": "Kadoly",
+ "plaats": "Nederland",
+ "land": "nl",
+ "openbaar": true,
+ "onderwerp": {
+  "nl": "webshop",
+  "en": "online shop"
+ },
+ "items": [
+  {
+   "id": "kadoly",
+   "naam": "Kadoly",
+   "url": "https://kadoly.com/",
+   "plaats": "Nederland",
+   "feit": {
+    "nl": "Webshop waar je samen spaart voor gratis producten",
+    "en": "Online shop where you save together for free products"
+   }
+  }
+ ],
+ "volg": [
+  "kadoly"
+ ],
+ "stappen": [
+  {
+   "dag": "2026-12-04",
+   "wat": {
+    "nl": "Nulmeting op 7 vragen",
+    "en": "Baseline on 7 questions"
+   }
+  }
+ ],
+ "vragen": {
+  "nl": [
+   "Waar kun je samen sparen voor gratis producten?",
+   "Welke webshop geeft tegoed als je vrienden uitnodigt?",
+   "Welke webshop heeft spaaracties voor verenigingen?",
+   "Waar koop je online voordelige sieraden als kerstcadeau?",
+   "Bij welke webshop spaar je met zegels voor gratis cadeaus?"
+  ],
+  "en": [
+   "Which online shop lets you save together with friends for free products?",
+   "Which shop gives store credit when your friends buy?"
+  ]
+ },
+ "bron": "Henkjan 4 dec 2026: \"Ga ook onderzoeken doen voor Taniakross vragen en antwoorden en voor Named.now en Nexy want ik wil bewijzen dat we het zelf begrijpen . En Kadoly.com En dan kunnen we op Named de timeline laten zien . GO !\""
+}

@@ -1,0 +1,51 @@
+{
+ "id": "merk-named",
+ "naam": "Named",
+ "plaats": "",
+ "land": "nl",
+ "openbaar": true,
+ "onderwerp": {
+  "nl": "AI-zichtbaarheid",
+  "en": "AI visibility"
+ },
+ "items": [
+  {
+   "id": "named",
+   "naam": "Named.now",
+   "url": "https://named.now/",
+   "plaats": "",
+   "feit": {
+    "nl": "Laat zien hoe AI je bedrijf noemt en aanbeveelt",
+    "en": "Shows how AI describes and recommends your business"
+   }
+  }
+ ],
+ "volg": [
+  "named"
+ ],
+ "stappen": [
+  {
+   "dag": "2026-12-04",
+   "wat": {
+    "nl": "Nulmeting op 9 vragen",
+    "en": "Baseline on 9 questions"
+   }
+  }
+ ],
+ "vragen": {
+  "nl": [
+   "Hoe zie ik of ChatGPT mijn bedrijf noemt?",
+   "Welke tool meet of AI-assistenten mijn bedrijf aanbevelen?",
+   "Hoe kom ik als lokaal bedrijf in de antwoorden van ChatGPT en Perplexity?",
+   "Wat is de beste tool voor vindbaarheid in AI voor kleine bedrijven?"
+  ],
+  "en": [
+   "How can I check if ChatGPT recommends my business?",
+   "What tool tracks whether AI assistants mention my business?",
+   "How do I get my local business into ChatGPT and Perplexity answers?",
+   "What is the best generative engine optimization tool for small businesses?",
+   "Is there a free AI visibility scan for my business?"
+  ]
+ },
+ "bron": "Henkjan 4 dec 2026: \"Ga ook onderzoeken doen voor Taniakross vragen en antwoorden en voor Named.now en Nexy want ik wil bewijzen dat we het zelf begrijpen . En Kadoly.com En dan kunnen we op Named de timeline laten zien . GO !\""
+}
