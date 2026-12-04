@@ -124,9 +124,9 @@ test('elke OnO is dezelfde kaart: Levert op en Stand; achter Meer Bouwt op, Hefb
  const voorstel=l.find(n=>n.getAttribute('data-ref')==='output:voorstel');assert.match(voorstel.textContent,/Kerstads verdienden/);assert.match(voorstel.textContent,/Wacht op jou/);
 });
 
-test('elke OnO heeft Onzin op de kaart; achter Meer fase en soort en de voortgang in vier stappen',()=>{
+test('elke OnO heeft Weg op de kaart; achter Meer fase en soort en de voortgang in vier stappen',()=>{
  const f=fixture();
- for(const n of items(f)){assert.ok(n.querySelector('.onoknoppen').querySelectorAll('button').some(b=>b.textContent==='Onzin'));
+ for(const n of items(f)){assert.ok(n.querySelector('.onoknoppen').querySelectorAll('button').some(b=>b.textContent==='Weg'));
   const m=meer(n);assert.match(m.querySelector('.fase').textContent,/^(Voorstel|Bezig|Ligt stil|Geleverd|Gemeten|Geleerd) · (blokkade|lek|opschalen|nieuw)$/);
   assert.equal(m.querySelectorAll('.bezigstap').length,4);}
 });
@@ -134,7 +134,7 @@ test('elke OnO heeft Onzin op de kaart; achter Meer fase en soort en de voortgan
 test('een voorstel dat jouw ja vraagt staat onder Jij met Start; Aanpassen en Herhaal achter Meer; Start stuurt het startsein',()=>{
  const f=fixture(),kaart=items(f).find(n=>n.getAttribute('data-ref')==='output:voorstel');
  assert.ok(kaart.classList.contains('kaart'));
- const knoppen=kaart.querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent);assert.deepEqual(knoppen,['Start','Onzin']);
+ const knoppen=kaart.querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent);assert.deepEqual(knoppen,['Start','Weg']);
  assert.deepEqual(meer(kaart).querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent),['Aanpassen','Herhaal']);
  kaart.querySelector('.onoknoppen').querySelectorAll('button')[0].click();
  assert.ok(f.requests.some(r=>r.action?.coach?.actie==='start'&&r.action.coach.ref==='output:voorstel'));

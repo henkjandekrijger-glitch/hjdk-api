@@ -64,7 +64,7 @@ Een nieuwe actie is altijd compleet en nooit een herhaling (Henkjan 4 dec 2026: 
 
 **Intake-poort (4 dec 2026).** Henkjan: "als ik bijv van een complex project als today in naar hnkjn.me ga voor operationeel dan moet hnkjn.me afdwingen dat het er goed in komt te staan". Een project staat pas goed met een doel (getal, eenheid, datum), een meting van deze week, een overdracht en minstens één complete actie in de rij. Mist er iets, dan krijgt het elk uur hooguit één intaketaak per 24 uur, en de Stand toont één regel wat ontbreekt (`lib/intake.js`). Dit geldt alleen voor echte projecten, niet voor facilitaire diensten (Clickmind, Distributie, Omzet) en niet voor onderdelen van Regie.
 
-**Self-cleaning en zinpoort.** `lib/opruim.js` ruimt elke nacht op wat dubbel is, niet kan starten of 14 dagen over zijn meting is. Elk uur gaat ook naar Opgeruimd wat nergens op slaat (Henkjan 4 dec 2026: "Staan nu nog veel dingen in die nergens op slaan", koos "Ja, alles doen"): na een dag nog geen voorspelling, een voorspelling onder 1 hele eenheid, geen eerdere les, of het lijkt op wat Henkjan met **Onzin** wegtikte. Wachtende taken daarvan stoppen mee; wat een uitvoerder nu doet, loopt door. Alles blijft terug te zetten (Regie → Opgeruimd).
+**Self-cleaning en zinpoort.** `lib/opruim.js` ruimt elke nacht op wat dubbel is, niet kan starten of 14 dagen over zijn meting is. Elk uur gaat ook naar Opgeruimd wat nergens op slaat (Henkjan 4 dec 2026: "Staan nu nog veel dingen in die nergens op slaan", koos "Ja, alles doen"): na een dag nog geen voorspelling, een voorspelling onder 1 hele eenheid, geen eerdere les, of het lijkt op wat Henkjan met **Weg** wegtikte. Wachtende taken daarvan stoppen mee; wat een uitvoerder nu doet, loopt door. Alles blijft terug te zetten (Regie → Opgeruimd).
 
 **Pauze en archief.**
 - Een project op pauze doet niets, tot Hervat.
@@ -84,7 +84,7 @@ Een leeg blok verdwijnt.
 **Elk item** (Henkjan 4 dec 2026: "Ik vind er nog steeds te veel niets zeggends op staan", "Ja"):
 - Op de kaart: een vette titel in gewone taal, **Levert op** (de voorspelling), **Stand** (één zin), na de meting **Geleerd**, en de knoppen die nu iets doen (Start, Nu doen, Gedaan, Bekijk).
 - Achter **Meer**: fase en soort, **Bouwt op** (de les, uit welk project, hoe vaak die klopte), **Hefboom**, **Output** (Opgepakt · Gedaan · Live · Gemeten), **Evaluatie**, Aanpassen en Herhaal.
-- De kleine pill **Onzin**: weg, wat eraan hangt stopt, en de zinpoort leert ervan (`mm:onzin`).
+- De kleine pill **Weg** (heette Onzin; Henkjan 4 dec 2026: "ONZIN vind ik hele rare knop"): weg, wat eraan hangt stopt, en de zinpoort leert ervan (`mm:onzin`).
 - De planknop in de Stand zegt waar het plan is: Plan wordt gemaakt, Plan wacht, of Plan klaar: zie de rij.
 
 Vaste woorden voor de stand zijn: Wacht op jou, Werkt nu, Wacht op een uitvoerder, Vast, Live, Gemeten, Op de plank.
@@ -94,6 +94,7 @@ Vaste woorden voor de stand zijn: Wacht op jou, Werkt nu, Wacht op een uitvoerde
 - **Waarom**: welk doel komt hoeveel dichterbij.
 - **Jij doet**: hooguit 3 stappen.
 - Pills met de aanbevolen keuze voorop, met Wijzig.
+- Een keuze valt nooit stil weg (Henkjan 4 dec 2026: "Ik heb ja geklikt en komt dan toch weer terug"): hij wacht zijn beurt af, een beantwoorde vraag blijft 15 minuten weg ook als een oudere stand binnenkomt, en lukt opslaan niet, dan zegt de kaart dat met de keuze om opnieuw te tikken.
 
 Daarnaast:
 - Een handeling die alleen in zijn browser kan, begint met **Nu doen**. Dat opent een klaargezette Claude-chat in de desktopapp die met de klus begint, en die chat meldt de klus zelf klaar. De klik staat meteen en blijvend op Werkt nu, **Gedaan** sluit de klus, en na 2 uur volgt de vraag of het gelukt is (Henkjan 4 dec 2026: "Die loop moet sluiten !!"). Waar Claude niet mag (Amazon, sleutels, betalen), staat: dit doe je zelf.
