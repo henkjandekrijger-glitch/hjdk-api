@@ -171,10 +171,18 @@ export default async function handler(req, res) {
       const uit = wat === 'autofeed_uit' ? await M.autofeed(tk, acc, false) : wat === 'autofeed_aan' ? await M.autofeed(tk, acc, true) : wat === 'levertijd' ? await M.levertijd(tk, acc, { minVerwerking: n('vmin', 1), maxVerwerking: n('vmax', 2), minOnderweg: n('omin', 3), maxOnderweg: n('omax', 4) }) : { fout: 'wat=autofeed_uit|autofeed_aan|levertijd' };
       return res.status(200).json({ wat, uit });
     }
+    if (op === 'mcdata') { // 4 dec 2026 (OnO jgfp7o, Kadoly gratis vermeldingen op orde): vorm=lijst (standaard: GTIN/identifier_exists per merk en alle id's bij meldingen), vorm=retour (beleid lezen), vorm=retourzet&json=<beleid> (droge run; &uitvoeren=1 schrijft, idempotent). Alleen beschermde host.
+      if (!/vercel\.app$/.test(String(req.headers.host || ''))) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde host' });
+      const M = await import('../lib/merchant.js'); const { token } = await import('../lib/gsc.js'); const tk = await token(oidc, 'https://www.googleapis.com/auth/content'); const acc = url.searchParams.get('account') || '5876502305'; const vorm = url.searchParams.get('vorm') || 'lijst';
+      if (vorm === 'retour') return res.status(200).json(await M.retourLees(tk, acc));
+      if (vorm === 'retourzet') { let g = null; try { g = JSON.parse(url.searchParams.get('json') || ''); } catch (e) {} return res.status(200).json(await M.retourZet(tk, acc, g, { uitvoeren: url.searchParams.get('uitvoeren') === '1' })); }
+      return res.status(200).json(await M.productData(tk, acc));
+    }
     if (op === 'mclabels') { // 22 nov 2026: labelbron in Merchant Center Kadoly maken, koppelen en ophalen (&proef=1 alleen kijken), of &id=<offerId> de labels van één product teruglezen
       if (!/vercel\.app$/.test(String(req.headers.host || ''))) return res.status(403).json({ ok: false, fout: 'alleen via de beschermde host' });
       const M = await import('../lib/merchant.js'); const { token } = await import('../lib/gsc.js'); const tk = await token(oidc, 'https://www.googleapis.com/auth/content'); const acc = url.searchParams.get('account') || '5876502305';
       const id = url.searchParams.get('id'); if (id) return res.status(200).json(await M.productLabels(tk, acc, id));
+      if (url.searchParams.get('bron') === 'identifiers') return res.status(200).json(await M.labelBron(tk, acc, { proef: url.searchParams.get('proef') === '1', naam: 'Kadoly identifiers', uri: 'https://keuzehulp.best/api/shop/gmcident.csv', voorop: false })); // 4 dec 2026 (OnO jgfp7o): identifier_exists=no voor eigen en merkloze producten zonder GTIN (fn/shop.js op=gmcident.csv), na de hoofdfeed: de hoofdfeed gaat voor
       if (url.searchParams.get('bron') === 'titels') return res.status(200).json(await M.labelBron(tk, acc, { proef: url.searchParams.get('proef') === '1', naam: 'Kadoly titels', uri: 'https://keuzehulp.best/api/shop/gmctitels.csv', voorop: true })); // 28 nov 2026: titelproef gratis vermeldingen (lib/gmctitel.js); vóór de hoofdfeed, want de hoofdfeed heeft al een titel
       return res.status(200).json(await M.labelBron(tk, acc, { proef: url.searchParams.get('proef') === '1' }));
     }
