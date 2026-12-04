@@ -28,8 +28,8 @@ ok((await D.dashData(kv)).projecten.find(p=>p.id==='kdp').verder.startsWith('htt
 ok(D.dashHtml(d).includes('Verder in Claude'),'knop');
 // kiezen waar het opent (Henkjan 27 nov 2026): Claude browser, ChatGPT of Claude desktop
 const dk=await D.dashData(kv), pk=dk.projecten.find(p=>p.id==='tk'), hb=D.dashHtml(dk), hc=D.dashHtml(dk,null,'chatgpt'), hd=D.dashHtml(dk,null,'desktop');
-ok(hb.includes('Opent in <b>Claude browser</b>')&&hb.includes('href="?ai=chatgpt"')&&hb.includes('href="?ai=desktop"')&&!hb.includes('claude.ai/code/new'),'keuze standaard');
-ok(D.dashHtml(dk,null,'constructor').includes('<b>Claude browser</b>')&&D.aiKeuze('x')==='browser'&&!D.isAi('toString'),'keuze onbekend');
+ok(hb.includes('Opent in <a href="?ai=browser">Claude browser</a>')&&hb.includes('<b>Claude desktop</b></p>')&&hb.includes('href="?ai=chatgpt"')&&hb.includes('href="?ai=browser"')&&!hb.includes('claude.ai/code/new'),'keuze standaard'); // Henkjan 4 dec 2026: standaard de desktopapp
+ok(D.dashHtml(dk,null,'constructor').includes('<b>Claude desktop</b>')&&D.aiKeuze('x')==='desktop'&&!D.isAi('toString'),'keuze onbekend');
 ok(hc.includes('<b>ChatGPT</b>')&&hc.includes('Verder in ChatGPT')&&hc.includes('href="https://chatgpt.com/?q=')&&hc.includes('Vraag in ChatGPT')&&hc.includes('var AIK="chatgpt"')&&!hc.includes('href="https://claude.ai/new'),'keuze chatgpt');
 ok(hd.includes('<b>Claude desktop</b>')&&hd.includes('Verder in Claude desktop')&&hd.includes('href="claude://claude.ai/new?q=')&&hd.includes('var AIK="desktop"'),'keuze desktop');
 const ug=D.aiUrl(pk,'chatgpt'), tg=decodeURIComponent(ug.split('?q=')[1]);ok(ug.length<3100&&tg.includes('Doel: ')&&tg.includes('Je kunt mijn dashboard niet zelf lezen')&&!tg.includes('web_fetch_vercel_url'),'chatgpt opdracht '+ug.length);
@@ -47,7 +47,7 @@ m.set('mm:wachtuur:laatst',{eigen:{projecten:{todayin:{kliks:1894,aanmelding:48,
 let dg=await D.dashData(kv);const us=dg.geld.perMunt[0];ok(us&&us.munt==='USD'&&us.totaal.kosten===25.07&&us.totaal.opbrengst===61.95,'geld totaal '+JSON.stringify(us&&us.totaal));
 ok(us.projecten.find(x=>x.id==='curacao').kosten===6.2&&us.dagen.find(x=>x.dag===gd).saldo===43.72,'geld per project en dag');
 ok(dg.opvallend.some(o=>o.id==='curacao'&&o.verder.includes('INGRIJPEN')),'opvallend kosten zonder opbrengst');ok(!dg.opvallend.some(o=>o.id==='kdp'&&/kosten/.test(o.tekst)),'kdp niet opvallend');
-const hg=D.dashHtml(dg);ok(hg.includes('Laat Claude ingrijpen')&&hg.includes('<h2>Geld, laatste 7 dagen</h2>'),'geld html');ok(D.dashTekst(dg).includes('GELD laatste 7 dagen')&&D.dashTekst(dg,'kdp').includes('opbrengst: royalty'),'geld tekst');
+const hg=D.dashHtml(dg);ok(hg.includes('Laat Claude desktop ingrijpen')&&hg.includes('<h2>Geld, laatste 7 dagen</h2>'),'geld html');ok(D.dashTekst(dg).includes('GELD laatste 7 dagen')&&D.dashTekst(dg,'kdp').includes('opbrengst: royalty'),'geld tekst');
 ok((await D.zetDash(kv,{project:'kdp',geld:{dag:gd,kosten:{'Amazon Ads':0}}})).ok&&(await D.dashData(kv)).geld.perMunt[0].totaal.kosten===6.84,'geld weghalen');
 ok(D.LEERPROMPT.includes('RANGORDE')&&D.LEERPROMPT.includes('WAARDE ALS ER NOG GEEN OMZET IS'),'leerprompt rangorde en waarde');
 ok(!(await D.zetDash(kv,{project:'curacao',waarde:{bedrag:0.5}})).ok,'waarde zonder waarom');ok((await D.zetDash(kv,{project:'curacao',waarde:{bedrag:0.5,per:'aanmelding',waarom:'proefschatting voor de test, lager dan de inkoopprijs'}})).ok,'waarde zet');
