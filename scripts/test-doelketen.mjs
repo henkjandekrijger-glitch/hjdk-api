@@ -30,3 +30,13 @@ console.log(process.exitCode?'doelketen FOUT':'doelketen ok');
   const kvm={raw:async a=>a[1]==='gw:goalo:hour:2026-12-01T19'?['uk:started','21','ad:uk:12215375:27859734:started','20','ad:uk:12215375:27859734:used','8','cm:12205961:27846537:zichtbaar','6','local:zichtbaar','6']:[]};
   const m=await mywayDag(kvm,'2026-12-01'); ok(m['12215375'].start===20&&m['12215375'].vervolg===8&&!m['12215375'].zichtbaarGemeten&&m['12205961'].zichtbaar===6&&m['12205961'].zichtbaarGemeten,'mywayDag '+JSON.stringify(m)); }
 console.log(process.exitCode?'myway FOUT':'myway ok');
+// 4 dec 2026: herhaald lek (dagkopie zonder witte lijst, elke dag weer kliks zonder uitkomst)
+{ const { herhaaldLek, doelBewaar: db, doelDag: dd } = await import('../lib/doelketen.js');
+  const kz=doelKeten([c('[In-Page] KADOLYWIN ZEGEL spaarkaart | NL iOS | 4dec','overig',207,181,18,0,0,1.4),c('[In-Page] KADOLYWIN ZEGEL PLUS goede plekken | 4dec','overig',34,52,7,1,2,.43),c('TK ADRES NL | 4dec','overig',202,351,86,58,1,.45)]);
+  const H2=new Map(),kv3={raw:async a=>a[0]==='HSET'?(H2.set(a[2],a[3]),1):H2.get(a[2])??null};
+  ok(await db(kv3,'2026-12-04',kz),'bewaar nul'); const g=await dd(kv3,'2026-12-04'); ok(g.nul.length===1&&g.nul[0].lijn==='KADOLYWIN ZEGEL spaarkaart'&&g.nul[0].kliks===207,'nul '+JSON.stringify(g.nul));
+  const h=herhaaldLek(kz,{nul:[{lijn:'KADOLYWIN ZEGEL spaarkaart',kliks:308}]}); ok(h.length===1&&h[0].kliks===207&&h[0].gisterenKliks===308,'herhaald '+JSON.stringify(h));
+  ok(herhaaldLek(kz,{grootste:'KADOLYWIN ZEGEL spaarkaart'}).length===1,'oude dagstand via grootste');
+  ok(herhaaldLek(kz,{nul:[]}).length===0&&herhaaldLek(kz,null).length===0&&herhaaldLek(kz,{nul:[{lijn:'TK ADRES NL'}]}).length===0,'geen vals herhaald');
+  kz.herhaald=h; const t2=ketenTekst(kz); ok(t2.some(z=>/^Herhaald lek: KADOLYWIN ZEGEL spaarkaart kreeg vandaag weer 207 kliks \(\$1,4\) zonder uitkomst, en lekte gisteren ook \(308 kliks\)/.test(z))&&!/[—–]/.test(t2.join()),'tekst herhaald'); }
+console.log(process.exitCode?'herhaald FOUT':'herhaald ok');
