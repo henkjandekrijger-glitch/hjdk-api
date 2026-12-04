@@ -142,12 +142,14 @@ export default async function handler(req, res) {
     try { const b = await leesBody(req); if (JSON.stringify(b).length > 2000 || /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store');
       const A = await import('../lib/antwoord.js'); const r = await A.claim(kv, b, String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()); return stuur(res, r.ok ? 200 : 400, 'application/json', JSON.stringify(r), 'no-store', '', 'noindex, nofollow'); }
     catch { return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store'); } }
-  if (op === 'awmeet' || op === 'awstand' || op === 'antwoorden') { const A = await import('../lib/antwoord.js'); const beschermd = String(req.headers.host || '').toLowerCase() === 'hjdk-api-henq.vercel.app';
+  if (op === 'awmeet' || op === 'awstand' || op === 'antwoorden' || op === 'awmail' || op === 'awmailzoek') { const A = await import('../lib/antwoord.js'); const beschermd = String(req.headers.host || '').toLowerCase() === 'hjdk-api-henq.vercel.app';
     if (op === 'antwoorden') return stuur(res, 200, 'text/html; charset=utf-8', await A.overzichtPagina(kv, { claims: beschermd }), 'private, no-store', 'nl', 'noindex, nofollow');
     if (!beschermd) return stuur(res, 404, 'application/json', '{}', 'no-store');
     if (op === 'awstand') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.stand(kv), null, 1), 'no-store');
+    if (op === 'awmail') return stuur(res, 200, 'text/html; charset=utf-8', await A.mailPagina(kv), 'private, no-store', 'nl', 'noindex, nofollow');
+    if (op === 'awmailzoek') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.mailRonde(kv, Number(q.get('n')) || 60), null, 1), 'no-store');
     const oidc = String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '');
-    return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(q.get('k') ? await A.meet(kv, q.get('k'), oidc) : await A.meetVolgende(kv, Number(q.get('n')) || 30, oidc, q.get('soort') || ''), null, 1), 'no-store'); }
+    return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(q.get('k') ? await A.meet(kv, q.get('k'), oidc) : await A.meetVolgende(kv, Number(q.get('n')) || 30, oidc, q.get('soort') || '', q.get('gaten') === '1'), null, 1), 'no-store'); }
   const mywayPagina = async t => {
     const bot = /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''));
     let open; try { open = await mwPills(kv, t, 4, { tel: !bot && q.get('proef') !== '1' }); } catch { open = await openPills(kv, t); }
