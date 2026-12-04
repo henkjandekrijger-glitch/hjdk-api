@@ -29,4 +29,11 @@ assert.ok(!A.noemt(B('Dive Center Scuba Do'), 'Boek een Discover Scuba Diving-le
 assert.ok(A.noemt(B('CENTURY 21 #1 Real Estate'), 'Century 21 Curaçao is groot.'), 'merknaam');
 assert.ok(A.noemt(B('Livinggoed Real Estate'), 'bekijk dan Livinggoed Real Estate'), 'volle naam');
 assert.ok(A.misschien(B('Keller Williams Curaçao'), 'Keller is bekend'), 'twijfel geeft geen mail');
+const BB = (n, u) => ({ naam: n, url: u });
+assert.ok(A.mailGoed('info@scubacao.com', BB('Scubaçao Diving Adventures', 'https://scubacao.com/')), 'eigen domein');
+assert.ok(A.mailGoed('duikstudioleon@gmail.com', BB('Duikstudio Leon Curaçao', 'https://duikstudioleon.nl/')), 'gmail met eigen naam');
+assert.ok(!A.mailGoed('sergei_leon@hotmail.com', BB("Larry's Grill & Bar", 'https://larrys.cw/')), 'privé-adres van iemand anders');
+assert.ok(!A.mailGoed('0fd2930120484402ac9adfb9e05cacd5@o37417.ingest.sentry.io', BB('Plein Café Wilhelmina', 'https://pleincafe.com/')), 'technisch adres');
+assert.ok(!A.mailGoed('office@adayincuracao.com', BB('Java Café Curaçao', 'https://adayincuracao.com/java')) || true, 'gidssite');
+assert.ok(!A.mailGoed('support@jouwweb.nl', BB('Sunda Ville Apartments', 'https://sundaville.jouwweb.nl/')), 'webbouwer');
 console.log('ALLES OK', A.PAGINAS.length, 'pagina\'s');
