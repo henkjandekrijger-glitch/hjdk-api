@@ -41,6 +41,12 @@ for (const f of fs.readdirSync('data/cur').sort()) {
     bedrijven: d.items.map(x => ({ id: x.id, naam: x.naam, url: x.url || null, plaats: x.plaats || '', feit: { nl: feit(x, 'nl'), en: feit(x, 'en') } })) };
   for (const taal of ['nl', 'en']) [...(d.llmVragen[taal] || []), ...((EXTRA[id] || {})[taal] || [])].forEach((vraag, i) => voeg({ k: taal + '/' + slugify(vraag), taal, soort: TODAYIN.has(id) ? 'todayin' : 'lokaal', gids: id, i, vraag, x: i >= (d.llmVragen[taal] || []).length ? 1 : undefined }));
 }
+// Lokale onderwerpen buiten Curaçao (Henkjan 4 dec 2026: "iets in Nederland in Gouda die ook meteen zullen willen betalen"): data/nl/<id>.json
+for (const f of (fs.existsSync('data/nl') ? fs.readdirSync('data/nl').sort() : [])) {
+  const d = JSON.parse(fs.readFileSync('data/nl/' + f, 'utf8')); if (!d.id || !d.items || !d.vragen) continue;
+  gidsen[d.id] = { slug: {}, onderwerp: d.onderwerp || null, plaats: d.plaats, land: d.land || 'nl', todayin: false, bedrijven: d.items.map(x => ({ id: x.id, naam: x.naam, url: x.url || null, plaats: x.plaats || '', feit: { nl: '', en: '' } })) };
+  for (const taal of Object.keys(d.vragen)) d.vragen[taal].forEach((vraag, i) => voeg({ k: taal + '/' + slugify(vraag), taal, soort: 'lokaal', gids: d.id, i, vraag }));
+}
 const GAP = JSON.parse(fs.readFileSync('data/gap-paginas.json', 'utf8'));
 for (const p of GAP.paginas) { const taal = p.taal === 'us' ? 'en' : p.taal; if (['nl', 'en', 'de'].includes(taal)) voeg({ k: taal + '/' + p.slug, taal, soort: 'product', gap: p.id, vraag: p.vraag }); }
 fs.writeFileSync('data/antwoorden.json', JSON.stringify({ gemaakt: new Date().toISOString().slice(0, 10), gidsen, paginas }));

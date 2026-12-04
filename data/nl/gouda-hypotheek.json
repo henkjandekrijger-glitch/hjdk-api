@@ -1,0 +1,33 @@
+{
+  "id": "gouda-hypotheek",
+  "plaats": "Gouda",
+  "land": "nl",
+  "onderwerp": { "nl": "hypotheekadviseur", "en": "mortgage advisor" },
+  "bron": "Advieskeuze.nl (lijst advieskantoren gemeente Gouda) en de eigen sites van De Hypotheker en Univé, gelezen op 4 december 2026",
+  "items": [
+    { "id": "de-hypotheker-gouda", "naam": "De Hypotheker", "url": "https://www.hypotheker.nl/vestigingen/zuid-holland/hypotheekadviseur-gouda/agnietenstraat/", "plaats": "Agnietenstraat 46, Gouda" },
+    { "id": "unive-gouda", "naam": "Univé", "url": "https://www.unive.nl/het-groene-hart/gouda/hypotheekadviseur", "plaats": "Lekkenburg 10, Gouda" },
+    { "id": "hypotheekshop-gouda", "naam": "De Hypotheekshop", "url": null, "plaats": "Karnemelksloot 2, Gouda" },
+    { "id": "vergeer-financieel-advies", "naam": "Vergeer Financieel Advies", "url": "https://www.vergeerfinancieeladvies.nl/", "plaats": "James Wattstraat 4a, Gouda" },
+    { "id": "van-t-hof-hypotheken", "naam": "Van 't Hof Hypotheken", "url": null, "plaats": "Thorbeckelaan 11, Gouda" },
+    { "id": "versgil", "naam": "VersGil Financiële diensten", "url": null, "plaats": "Tielweg 30, Gouda" },
+    { "id": "hypotheek-visie-gouda", "naam": "Hypotheek Visie", "url": null, "plaats": "Lage Gouwe 246, Gouda" },
+    { "id": "financiele-wijsheid", "naam": "Financiële Wijsheid", "url": null, "plaats": "Zuidelijk Halfrond 1, Gouda" },
+    { "id": "hyp-nl", "naam": "HYP.NL Hypotheken", "url": null, "plaats": "Kampenringweg 45D, Gouda" },
+    { "id": "e-m-adviesbureau", "naam": "E & M Adviesbureau", "url": null, "plaats": "Onder de Boompjes 7, Gouda" },
+    { "id": "groene-hypotheekadviseurs-gouda", "naam": "De Groene Hypotheekadviseurs", "url": null, "plaats": "Crabethstraat 39B, Gouda" },
+    { "id": "opmaat-financieel-adviseurs", "naam": "Opmaat financieel adviseurs", "url": null, "plaats": "Gouda" },
+    { "id": "arnold-jansen-assurantien", "naam": "Arnold Jansen Assurantiën", "url": null, "plaats": "Wilde Wingerdlaan 5, Gouda" },
+    { "id": "van-niekerk-financiele-planning", "naam": "Van Niekerk Financiële Planning", "url": null, "plaats": "Lage Gouwe 54, Gouda" }
+  ],
+  "vragen": { "nl": [
+    "Wie is de beste hypotheekadviseur in Gouda?",
+    "Welke onafhankelijke hypotheekadviseur in Gouda is aan te raden?",
+    "Waar krijg ik in Gouda het beste hypotheekadvies als starter?",
+    "Welke hypotheekadviseur in Gouda helpt ondernemers en zzp'ers?",
+    "Wat kost hypotheekadvies in Gouda en wie is het voordeligst?",
+    "Welke hypotheekadviseur in Gouda helpt me het best met oversluiten?",
+    "Bij welke hypotheekadviseur in Gouda kan ik het snelst terecht?",
+    "Welke hypotheekadviseur in Gouda heeft de beste reviews?"
+  ] }
+}
