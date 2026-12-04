@@ -31,7 +31,7 @@ Henkjan (4 dec 2026): "Het doel is al deze projecten intelligent lerende self he
 1. Altijd een voorspelling: welke uitkomst, hoeveel, wanneer gemeten.
 2. Altijd aan een dag-, week-, maand- of jaardoel.
 3. Een blokkade wegnemen telt: de waarde is wat erachter wacht.
-4. Volgorde op hefboom: verwachte uitkomst gedeeld door inspanning. Henkjans aandacht is de duurste inspanning.
+4. Volgorde op hefboom: verwachte uitkomst gedeeld door inspanning. Henkjans aandacht is de duurste inspanning. Elke actie maakt ook de volgende groter (Henkjan 4 dec 2026: "kunt een ONO zelfs zo maken dat deze altijd het doel heeft de volgende hefboom groter te laten zijn"): Opent, Maakt zeker, Maakt sneller, Maakt goedkoper of Blijft lopen, met één zin hoe, en vooraf **Stopt als** (toestand en datum).
 5. Pas af na meting: voorspelling tegen werkelijkheid, plus een les.
 6. Soort: blokkade, lek, opschalen of nieuw. Een route die twee keer ruim onder de voorspelling bleef, krijgt geen nieuwe actie zonder Henkjans ja.
 
@@ -50,7 +50,8 @@ Een nieuwe actie is altijd compleet en nooit een herhaling (Henkjan 4 dec 2026: 
 **Hefboommotor (4 dec 2026).** Henkjan: "bedenk mechanisme dat we niet 20 dingen aan zetten maar echt leren van onoos en echt max leverage ah produceren zijn" en "vaak kan een ono of twee een weg openen door blokkade naar andere enorme volgende leverage"; hij koos "Top 5 over alles". Code: `lib/hefboom.js`.
 - Alle complete acties van alle projecten staan in één rij.
 - **Bijdrage**: de voorspelde uitkomst gedeeld door wat nog nodig is voor het doel.
-- **Kalibratie**: de mediaan van gemeten gedeeld door voorspeld op dezelfde route. Een route die nog nooit gemeten is, telt voor 70%.
+- **Kalibratie**: de mediaan van gemeten gedeeld door voorspeld op dezelfde route, gekrompen naar het gemiddelde van alle routes zolang de route weinig metingen heeft (twee metingen wegen even zwaar als het gemiddelde). Een route die nog nooit gemeten is, telt voor dat gemiddelde (70% tot er 3 metingen zijn).
+- **Maakt de volgende groter** (Henkjan 4 dec 2026: "Ja doe diep onderzoek naar alle maniere om leverage te verhogen"): Opent telt via de ketting; Maakt zeker telt de helft van wat op de route wacht, minder naarmate de route vaker gemeten is (waarde van informatie); Maakt goedkoper telt wat de volgende acties door de besparing meer opleveren; Maakt sneller telt 20% van wat op de route wacht; Blijft lopen telt de actie zelf zo vaak als het effect terugkomt. Dat alles maal hoe vaak zo'n belofte eerder uitkwam (start op 50%). Uitgekomen betekent: de volgende gemeten actie op die route haalde meer per uur werk dan de route tot dan haalde.
 - **Inspanning**: werkminuten plus Henkjans minuten maal 5.
 - **Ketting**: een actie krijgt ook 70% van de hefboom van wat hij vrijmaakt, tot 3 stappen diep. Wat op een open blokkade wacht, komt na die blokkade.
 - Een route die de laatste 2 metingen onder de helft van de voorspelling bleef, start niet vanzelf.
@@ -160,7 +161,7 @@ Daarnaast:
 - Eén Vercel-functie: eindpunten staan in `fn/`, de router komt uit `node scripts/router-maak.mjs`. Nooit een nieuw bestand in `api/`.
 - AI-werk zonder live bezoeker draait op de eigen accounts. De Gateway is voor de chat en voor live bezoekers.
 - Bouw bij elk nieuw onderdeel ook de controle die meet of het werkt. Probeer een fout hooguit één keer opnieuw, en hang nooit langer dan 15 minuten.
-- Belangrijke tests: `scripts/test-dashboard-blokken.mjs`, `scripts/test-aanwijzen.mjs`, `scripts/taaklease.test.mjs`. Tegen een lokale Redis (`KV_REDIS_URL=redis://127.0.0.1:<poort>`): `test-focus`, `test-nakijk`, `test-vrijklaar`, `test-projectpauze`, `test-bezig`, `test-verkeer`. Zonder Redis: `test-zinpoort`, `test-hefboom`, `test-intake` (deze drie draaien ook in `npm run rooktest`).
+- Belangrijke tests: `scripts/test-dashboard-blokken.mjs`, `scripts/test-aanwijzen.mjs`, `scripts/taaklease.test.mjs`. Tegen een lokale Redis (`KV_REDIS_URL=redis://127.0.0.1:<poort>`): `test-focus`, `test-nakijk`, `test-vrijklaar`, `test-projectpauze`, `test-bezig`, `test-verkeer`, `test-volgende`. Zonder Redis: `test-zinpoort`, `test-hefboom`, `test-intake` (deze drie draaien ook in `npm run rooktest`).
 
 ## 10. Per project: lees eerst de overdracht
 

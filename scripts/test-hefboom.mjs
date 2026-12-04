@@ -1,6 +1,6 @@
 // Hefboommotor (Henkjan 4 dec 2026, koos "Top 5 over alles"): één rij over alle projecten, ketting telt mee, metingen corrigeren, 2x ruim mis stopt.
 import assert from 'node:assert/strict';
-import { hefboomRij, hefboomTekst, MAX_TEGELIJK } from '../lib/hefboom.js';
+import { hefboomRij, hefboomTekst, MAX_TEGELIJK, volgendeVan } from '../lib/hefboom.js';
 
 const doel = { waarde: 100, eenheid: 'aankopen' };
 const it = (ref, o) => ({ ref, status: 'voorstel', werkMinuten: 60, verwachting: { waarde: 5, eenheid: 'aankopen' }, ...o });
@@ -29,10 +29,32 @@ assert.ok(plek('output:blok').plek < plek('output:groot').plek, 'blokkade staat 
 assert.equal(h.rij[0].ref, 'output:blok', 'de blokkade die de grote route opent staat bovenaan');
 assert.equal(plek('output:lek3').stopt, true, 'route 2 keer ruim mis: stopt');
 assert.equal(plek('output:lek3').ketting, 0);
-assert.ok(Math.abs(plek('output:lek3').factor - 0.25) < 1e-9, 'kalibratie is de mediaan van gemeten gedeeld door voorspeld');
+assert.ok(Math.abs(plek('output:lek3').factor - (2 * 0.25 + 2 * 0.7) / 4) < 1e-9, 'kalibratie: mediaan van de route, gekrompen naar het gemiddelde zolang er weinig metingen zijn');
 assert.equal(plek('output:a').factor, 0.7, 'nog nooit gemeten telt voor 70%');
 assert.equal(h.lopend, 1);
 assert.equal(h.rij[0].plek, 1);
 assert.match(hefboomTekst(plek('output:blok')), /^Plek \d+ in de rij · .* · opent: Grote campagne starten · route nog niet gemeten/);
 assert.match(hefboomTekst(plek('output:lek3')), /2 keer ruim onder/);
+// MAAKT DE VOLGENDE GROTER (Henkjan 4 dec 2026)
+assert.equal(volgendeVan({ soort: 'goedkoper', zin: 'Sjabloon maakt elke volgende landingspagina in 20 minuten', besparing: 2 }).besparing, 0.9);
+assert.equal(volgendeVan({ soort: 'wilde', zin: 'iets heel anders dan toegestaan' }), null);
+const r2 = [{ id: 'p', doel: { waarde: 100, eenheid: 'x' }, tekort: 100, output: { inzet: [
+  it('output:s', { titel: 'Sjabloon bouwen', verwachting: { waarde: 2, eenheid: 'x' }, volgende: { soort: 'goedkoper', zin: 'volgende pagina kost de helft', besparing: 0.5 } }),
+  it('output:z', { titel: 'Zonder volgende', verwachting: { waarde: 2, eenheid: 'x' } }),
+  it('output:n1', { titel: 'Pagina een', verwachting: { waarde: 5, eenheid: 'x' } }),
+] } }];
+const h2 = hefboomRij(r2), p2 = r => h2.rij.find(i => i.ref === r);
+assert.ok(p2('output:s').ketting > p2('output:z').ketting, 'wie de volgende goedkoper maakt gaat voor dezelfde actie zonder');
+assert.match(hefboomTekst(p2('output:s')), /maakt de volgende goedkoper/);
+// gemeten: na een 'goedkoper' haalde de volgende actie op die route meer per uur: de belofte telt zwaarder
+const nu = Date.parse('2026-12-04T12:00:00Z'), d = n => new Date(nu - n * 864e5).toISOString();
+const m = (ref, e, t, o = {}) => ({ ref, status: 'klaar', werkMinuten: 60, verwachting: { waarde: 5 }, evaluatie: { waarde: e, gezien: t }, ...o });
+const r3 = [{ id: 'q', doel: { waarde: 100, eenheid: 'x' }, tekort: 100, output: { inzet: [
+  m('output:g1', 2, d(10), { volgende: { soort: 'goedkoper', zin: 'sjabloon voor de volgende' } }), m('output:g2', 6, d(9)),
+  m('output:g3', 3, d(3)), m('output:g4', 5, d(2)),
+] } }];
+const h3 = hefboomRij(r3, nu);
+assert.deepEqual([h3.volgendeUitkomst.goedkoper.n, h3.volgendeUitkomst.goedkoper.gehouden], [1, 1]);
+assert.ok(h3.volgendeUitkomst.goedkoper.kans > 0.5 && h3.volgendeUitkomst.zeker.kans === 0.5);
+assert.equal(h3.groei.nDeze, 2); assert.equal(h3.groei.nVorige, 2); assert.ok(h3.groei.deze > 0 && h3.groei.vorige > 0);
 console.log('ok: hefboommotor', h.rij.map(i => i.ref.slice(7) + ':' + i.ketting.toFixed(3)).join(' '));
