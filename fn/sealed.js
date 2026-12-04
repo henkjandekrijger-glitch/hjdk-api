@@ -150,12 +150,12 @@ export default async function handler(req, res) {
     if (op === 'awmailzoek') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.mailRonde(kv, Number(q.get('n')) || 60), null, 1), 'no-store');
     const oidc = String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '');
     return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(q.get('k') ? await A.meet(kv, q.get('k'), oidc) : await A.meetVolgende(kv, Number(q.get('n')) || 30, oidc, q.get('soort') || '', q.get('gaten') === '1'), null, 1), 'no-store'); }
-  const mywayPagina = async t => {
+  const mywayPagina = async (t, canon) => {
     const bot = /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''));
     let open; try { open = await mwPills(kv, t, 4, { tel: !bot && q.get('proef') !== '1' }); } catch { open = await openPills(kv, t); }
     res.setHeader('Vary', 'Accept-Language');
     const robots = MW.MYWAY_LIVE ? 'index, follow' : 'noindex, nofollow';
-    return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(t, { zoek: q, open, schoon: true, gidsen: MW.gidsen(t), robots }), 'private, no-store', t, robots);
+    return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(t, { zoek: q, open, schoon: true, gidsen: MW.gidsen(t), robots, canon }), 'private, no-store', t, robots);
   };
   if (op === 'myway') return mywayPagina(MW.taalVan(req, q));
   if (op === 'mwpil') {
@@ -350,7 +350,7 @@ export default async function handler(req, res) {
   const opts = { gscMeta: GSC_META };
   // myway.chat: de voordeur is de schone MyWay-chat (Henkjan 3 dec 2026: "Ik wil morgen myway goed gaan trainen met echte mensen").
   const mwHost = /(^|\.)myway\.chat$/i.test(String(req.headers.host || '').split(':')[0]);
-  if (mwHost && !slug && (!taal || ['nl', 'en', 'de'].includes(taal))) return mywayPagina(['nl', 'en', 'de'].includes(taal) ? taal : MW.taalVan(req, q));
+  if (mwHost && !slug && (!taal || ['nl', 'en', 'de'].includes(taal))) return mywayPagina(['nl', 'en', 'de'].includes(taal) ? taal : MW.taalVan(req, q), taal ? 'https://myway.chat/' + taal : undefined);
   if (slug && ['nl', 'en', 'de'].includes(taal)) { const A = await import('../lib/antwoord.js'); const ap = A.zoek(taal, slug);
     if (ap) return stuur(res, 200, 'text/html; charset=utf-8', await A.render(kv, ap, { zicht: !/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || '')) }), 'private, no-store', taal, A.AW_LIVE ? '' : 'noindex, follow'); }
   if (!taal) {

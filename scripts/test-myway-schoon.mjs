@@ -21,6 +21,9 @@ for (const taal of ['nl', 'en']) {
   assert.ok(html.includes(taal === 'nl' ? 'Waarmee kan ik je helpen?' : 'What can I help you with?'), 'chatveld met vraag');
   assert.ok(html.indexOf('id="typ"') < html.indexOf('id="pills"'), 'pills onder het chatveld');
   assert.ok(html.includes('noindex, nofollow'), 'preview niet indexeren');
+  assert.ok(/<title>MyWay: [^<]{25,}<\/title>/.test(html), 'titel zegt wat MyWay doet, niet alleen MyWay');
+  assert.ok(html.includes('<link rel="canonical" href="https://myway.chat/">'), 'canonical naar de voordeur');
+  assert.ok(gwPagina(taal, { zoek: new URLSearchParams(''), open: p, schoon: true, gidsen: gidsen(taal), canon: 'https://myway.chat/' + taal }).includes('<link rel="canonical" href="https://myway.chat/' + taal + '">'), 'taalroute heeft eigen canonical');
   assert.ok(html.includes('named.now') && html.includes('"bedrijfTak"'), 'bedrijfstak naar Named');
   if (taal === 'nl') assert.ok(html.includes('/nl/luizenalarm'), 'vraagpagina wijst naar zijn antwoordpagina op myway.chat');
   if (taal === 'nl') assert.ok(!html.includes('Onafhankelijke keuzehulp'), 'het woord keuzehulp staat niet meer in de chat');
