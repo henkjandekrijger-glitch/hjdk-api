@@ -67,5 +67,15 @@ if(/127\.0\.0\.1|localhost/.test(String(process.env.KV_REDIS_URL||''))){
   assert.ok((await B.uurDispatch(kv,n,{token:'x',fetch:f})).ok);assert.ok((await B.uurDispatch(kv,n+60e3,{token:'x',fetch:f})).al);assert.equal(calls,1);
   const mis=await B.uurDispatch(kv,n+3600e3,{token:'x',fetch:async()=>({status:500})});assert.equal(mis.ok,false);
   assert.ok((await B.uurDispatch(kv,n+3600e3+60e3,{token:'x',fetch:f})).ok,'mislukte start mag hetzelfde uur opnieuw');
+  // Zonder CRON_SECRET herkent de uurcontrole de Vercel-cron aan zijn agent; niets anders telt.
+  assert.equal(B.uurCronAgent({headers:{'user-agent':'vercel-cron/1.0'}}),true);
+  assert.equal(B.uurCronAgent({headers:{'user-agent':'Mozilla/5.0 vercel-cron/1.0'}}),false);
+  assert.equal(B.uurCronAgent({headers:{}}),false);
+  // Vangnet uit het rooster: vóór minuut 10 wacht het op de cron; daarna één start per uur, gedeeld slot met de cron.
+  const c0=calls,n2=Date.parse('2026-12-04T09:03:00Z');
+  assert.ok((await B.uurVangnet(kv,n2,{token:'x',fetch:f})).wacht);assert.equal(calls,c0);
+  assert.ok((await B.uurVangnet(kv,n2+8*60e3,{token:'x',fetch:f})).ok);assert.equal(calls,c0+1);
+  assert.equal((await kv.get('mm:sensebrowser:uur')).via,'rooster');
+  assert.ok((await B.uurVangnet(kv,n2+20*60e3,{token:'x',fetch:f})).al);assert.ok((await B.uurDispatch(kv,n2+25*60e3,{token:'x',fetch:f})).al);assert.equal(calls,c0+1);
   console.log('SenseBrowser fase 2: privé beelden, visuele regressie, reis, gelijktijdige rapporten en uurdispatch OK');process.exit(0);
 }

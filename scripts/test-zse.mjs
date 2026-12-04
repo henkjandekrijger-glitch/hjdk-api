@@ -29,6 +29,11 @@ const browser = { getest: 3, verwacht: 6, kritiek: 0, fouten: 0, projecten: [{ p
 const z = await Z.leesZse(kv, sense, browser, ['kadoly', 'dashboard'], nu + 7200e3);
 assert.equal(z.bewijsdekking.sensecheck, 4); assert.equal(z.bewijsdekking.browser, 50); assert.equal(z.bewijsdekking.totaal, Math.round(100 * 4 / 30));
 assert.deepEqual(z.zonderEersteRun, ['dashboard']); assert.equal(z.eersteRun[1].domeinenZonderBewijs[0], 'https://hnkjn.me/');
+assert.deepEqual(z.zonderSensecheck, ['dashboard']); assert.deepEqual(z.zonderBrowser, ['dashboard']); assert.equal(z.eersteRunGedekt, 1); assert.equal(z.eersteRunTotaal, 2);
+// Project zonder eigen pagina: eerlijk 'geen pagina', geen browsergat en nooit gedekt zonder bewijs.
+const zp = Z.zseBereken({ projecten: [] }, { projecten: [{ project: 'henri', targets: 0, rows: [] }] }, [], [], ['henri'], nu);
+assert.deepEqual(zp.zonderPagina, ['henri']); assert.deepEqual(zp.zonderBrowser, []); assert.deepEqual(zp.zonderEersteRun, ['henri']);
+assert.ok(Z.zseTekst(zp).includes('geen eigen pagina voor de browsercontrole: henri'));
 assert.equal(z.oplostijdMetingen, 1); assert.ok(z.oplostijdMediaanUur > 0); assert.equal(z.geverifieerd30d, 1);
 assert.equal(z.regelsMeerdereProjecten >= 1, true); assert.ok(Z.zseTekst(z).includes('ZERO STUPID ERRORS'));
 // Terugkerende fout gaat weer open (regressie) en telt terug.

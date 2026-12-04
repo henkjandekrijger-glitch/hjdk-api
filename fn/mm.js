@@ -566,7 +566,11 @@ export default async function handler(req, res) {
       const O = await import('../lib/oversight.js'); res.setHeader('cache-control', 'no-store');
       // Forecast cron only with the real cron secret. Account data and manual runs retain the existing protected host gate.
       const forecastCron = !!process.env.CRON_SECRET && req.headers.authorization === 'Bearer ' + process.env.CRON_SECRET;
-      if ((q('voorspel') || q('voorspelcheck')) && forecastCron && req.method === 'GET') {
+      // Uurcontrole :05 (taak mvuicd, 4 dec 2026): dit project heeft geen CRON_SECRET, dus Vercel stuurt geen
+      // Authorization-header en de uurlijkse browserdispatch startte nooit. De controle leest alleen en start
+      // hooguit één read-only browserronde per uur (kv-slot), dus de Vercel-cron-agent volstaat hier, net als in mailmind/dagkans.
+      const uurCron = forecastCron || (await import('../lib/sensebrowser.js')).uurCronAgent(req);
+      if (((q('voorspel') && forecastCron) || (q('voorspelcheck') && uurCron)) && req.method === 'GET') {
         const V = await import('../lib/kdp-voorspel.js');
         if (q('voorspelcheck')) { const s = await V.voorspelStand(kv); const check = { t: new Date().toISOString(), ok: !!s && !s.oud && s.status === 'ok', dag: s?.dag || null, alarmen: s?.alarmen || ['Voorspelling ontbreekt'] }; await kv.set('kdp:voorspel:controle', check); try { const SB = await import('../lib/sensebrowser.js'); check.browser = await SB.uurDispatch(kv); } catch (e) { check.browser = { ok: false }; } return res.status(200).json(check); }
         const s = await V.voorspelRonde(kv); return res.status(200).json({ ok: s.status === 'ok', dag: s.dag, status: s.status, alarmen: s.alarmen });
