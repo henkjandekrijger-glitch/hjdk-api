@@ -104,6 +104,23 @@ test('kanalenkaart: status uit meting en inventaris, telling, lessen niet toegep
   const t = K.kaartTekst(k); assert.match(t, /KANALENKAART/); assert.match(t, /ACCOUNTS VOORBEREID/); assert.ok(!/undefined|NaN/.test(t));
 });
 
+test('Named en MyWay (Henkjan 3 dec 2026): Sealed Intent vervalt, Named krijgt eigen accounts, oude MyWay-OnO\'s blijven dezelfde', async () => {
+  const K = await import('../lib/kanalen-kaart.js'); const INV = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/kanalen.json', import.meta.url), 'utf8'));
+  const x = distributieData({ d: {}, agg: {}, stand: {}, nu: NU }); const k = K.bouwKaart({ x, d14: {}, toepassing: {}, nu: NU });
+  const P = id => k.p.find(p => p.id === id);
+  assert.equal(P('sealed').naam, 'MyWay'); assert.ok(!/sealed/i.test(DIST_PROJECTEN.find(p => p.id === 'sealed').landing), 'landing is myway.chat');
+  assert.equal(P('sealed').c.x[0], 'n', '@sealedintent vervalt'); assert.equal(P('sealed').c.linkedin[0], 'i');
+  assert.equal(P('aisentme').naam, 'Named'); assert.equal(P('aisentme').c.x[0], 'o'); assert.equal(P('aisentme').c.bluesky[0], 'o'); assert.equal(P('aisentme').c.site[0], 'i');
+  assert.ok(!INV.nieuw.some(a => a.project === 'sealed' || /sealedintent/i.test(a.handle + ' ' + (a.link || ''))), 'geen voorbereid sealedintent-account meer');
+  assert.deepEqual(INV.nieuw.filter(a => a.project === 'aisentme').map(a => a.kanaal).sort(), ['bluesky', 'facebook', 'linkedin', 'x', 'youtube']);
+  assert.ok(INV.nieuw.filter(a => a.project === 'aisentme').every(a => a.zernio === 'Named'));
+  const m = new Map([['mm:dash:out:sealed', [{ id: 'wdajs8', titel: 'Kanaal LinkedIn-pagina, X inrichten en testen voor MyWay (Sealed Intent)', voorspeld: true }, { id: 'vz9eiv', titel: 'Distributie leert: MyWay (Sealed Intent)', voorspeld: true }]]]);
+  const kv = { get: async key => m.get(key) ?? null, set: async (key, v) => m.set(key, structuredClone(v)) };
+  const d = { sturing: { rijen: [{ id: 'sealed', doel: { versie: 'v1', eenheid: 'contacten' } }] } };
+  const uit = (await K.registreerOnOs(kv, k, d, 'test', NU, { output: { zetOutput: async () => { throw new Error('geen nieuwe OnO verwacht'); } }, regie: {} })).filter(u => u.project === 'sealed');
+  assert.equal(uit.length, 2); assert.ok(uit.every(u => u.bestaand), 'oude OnO\'s met (Sealed Intent) in de titel blijven dezelfde');
+});
+
 test('lerende OnO\'s: kanaal (max 3 kanalen) en leert per project, één voor heel hnkjn.me, idempotent', async () => {
   const K = await import('../lib/kanalen-kaart.js');
   const x = distributieData({ d: {}, agg: {}, stand: {}, nu: NU });
