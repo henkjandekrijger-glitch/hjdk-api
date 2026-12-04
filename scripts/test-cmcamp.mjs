@@ -213,5 +213,9 @@ ok(stMg.some(s => s.medium === 'mgid' && s.tekst === 'Tekst van de advertentie')
   w = await C.labelWacht({ open: async () => 3, taken: { leesTaken: async () => ({ taken: [] }), zetTaken: async () => ({ ok: false, fout: 'geweigerd' }) } }); ok(w.taak === null && w.fout === 'geweigerd' && (await kv.raw(['EXISTS', 'cm:crl:taakslot'])) == 0, 'L: takenlijst weigert de taak: fout in de uitvoer, slot weer weg zodat de volgende ronde het opnieuw probeert');
   w = await C.labelWacht({ open: async () => 3, taken: { leesTaken: async () => ({ taken: [] }), zetTaken: async () => { throw new Error('zet stuk'); } } }); ok(w.taak === null && /zet stuk/.test(w.fout) && (await kv.raw(['EXISTS', 'cm:crl:taakslot'])) == 0, 'L: takenlijst gooit een fout bij zetten: geen exception, slot weer weg');
   await kv.raw(['DEL', 'cm:crl:todo', 'cm:crl:taakslot']); }
+// Y: bevestigde You and AI-abonnees (mm:cy) tellen mee als aanmelding, hoogste van cu+cx en cy, nooit dubbel (dagronde 3 dec 2026)
+{ const d = '2026-01-07'; await kv.raw(['HSET', 'mm:cy:' + d, 'propeller|900|aanmelding', '2', 'propeller|901|aanmelding', '1']); await kv.raw(['HSET', 'mm:cu:' + d, 'propeller|901|aanmelding', '3']);
+  const u = await C.B.uitkomsten(d); ok(u['propeller|900'] && u['propeller|900'].aanmelding === 2, 'Y: alleen mm:cy telt als aanmelding'); ok(u['propeller|901'].aanmelding === 3, 'Y: hoogste van cu+cx en cy, niet opgeteld');
+  await kv.raw(['DEL', 'mm:cy:' + d, 'mm:cu:' + d]); }
 console.log(process.exitCode ? 'GEFAALD' : 'GESLAAGD');
 await kv.raw(['FLUSHDB']); process.exit(process.exitCode || 0);
