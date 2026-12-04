@@ -44,10 +44,27 @@ jobs:
           H=$(date -u +%H)
           if [ -d "$GITHUB_WORKSPACE/.sense" ] && { [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$H" = 08 ]; }; }; then echo "nodig=true" >> "$GITHUB_OUTPUT"; else echo "nodig=false" >> "$GITHUB_OUTPUT"; fi
       - uses: anthropics/claude-code-action@v1
+        id: claude1
         if: ${{ !cancelled() && steps.sense.outputs.nodig == 'true' }}
         continue-on-error: true
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: "--model opus --allowedTools Read,Glob,Write --max-turns 400"
+          prompt: |
+            Je bent de onafhankelijke SenseCheck-controleur van Henkjans projecten (Regie → Health op hnkjn.me). Je hebt GEEN netwerk en GEEN shell: alleen lezen en schrijven in de map .sense.
+            In .sense/zse.txt staan de regressieregels en open bevindingen. Per project staat in .sense/<project>/observaties.json de echte browsermeting van deze ronde op productie (mobiel 390x844, ipad 768x1024, desktop 1440x900: tests per regel met status en bewijs) en de schermbeelden (.jpg, bestandsnaam staat bij de observatie).
+            Doe voor ELK project (geen enkele overslaan, ook als het geen beelden heeft):
+            1. Lees observaties.json en bekijk de beelden met Read. Beoordeel als een nieuwe bezoeker: begrijp ik in vijf seconden wat dit is, is de belangrijkste actie zichtbaar, klopt de naam en het merk bij het project, is er lege, dubbele, verouderde of onafgemaakte inhoud, overlapt of loopt iets buiten beeld, is tekst leesbaar? Toets ook elke regel uit zse.txt die op deze soort pagina past.
+            2. Schrijf .sense/<project>/sensecheck.json als {"checks":[...]} met precies deze twaalf ids, elk één keer: logica, ux, mobiel, ipad, desktop, werking, identiteit, conversie, inhoud, consistentie, compleet, regressie.
+               Elke check: {"id","status":"ok|fout|niet-getest|nvt","url":"<geteste https-URL uit observaties>","bewijs":"<wat je concreet zag: pagina, toestel, beeld>"}; bij fout ook "prioriteit":"kritiek|hoog|laag","impact","herstel".
+            Eerlijk: ok alleen met een beeld of browsermeting die het laat zien. Geen beeld of meting voor die check = niet-getest met de reden. Knoppen, formulieren en de gebruikersreis (werking) alleen ok als de browsermeting de reis echt testte (test reis of links ok); jij klikt zelf niets. nvt alleen met een expliciete reden (bijvoorbeeld: geen eigen pagina). Een browsertest met status fout is een fout tenzij het beeld duidelijk iets anders laat zien; leg dan uit waarom. Verzin niets, geen scores.
+            Schrijf geen andere bestanden. Sluit af met één regel: aantal projecten beoordeeld.
+      # Eerste account op zijn limiet (weekly limit): zelfde controle met het tweede bestaande Claude-account.
+      - uses: anthropics/claude-code-action@v1
+        if: ${{ !cancelled() && steps.sense.outputs.nodig == 'true' && steps.claude1.outcome == 'failure' }}
+        continue-on-error: true
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 }}
           claude_args: "--model opus --allowedTools Read,Glob,Write --max-turns 400"
           prompt: |
             Je bent de onafhankelijke SenseCheck-controleur van Henkjans projecten (Regie → Health op hnkjn.me). Je hebt GEEN netwerk en GEEN shell: alleen lezen en schrijven in de map .sense.
