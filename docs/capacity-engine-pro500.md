@@ -12,7 +12,7 @@ De voorraad voor beide uitvoerders wordt in één Redis-write opgeslagen. De bes
 
 ## Gebruik vastleggen
 
-Gebruik de bestaande beschermde `voorraad`-route. `normaliseerVoorraad` valideert en bewaart de meting; bij een gedeelde pool bewaart de bestaande route dezelfde waarneming bij ChatGPT en Codex. Alleen werkelijk waargenomen gegevens invullen. Een bron bevat `soort` (`ui`, `cli` of `handmatig`), `locatie` en het echte ISO-meetmoment `gecontroleerd`.
+Gebruik de bestaande beschermde `voorraad`-route. `normaliseerVoorraad` valideert en bewaart de meting; bij een gedeelde pool bewaart de bestaande route dezelfde waarneming bij ChatGPT en Codex. Alleen werkelijk waargenomen gegevens invullen. Een bron bevat `soort` (`ui`, `cli`, `app` of `handmatig`), `locatie` en het echte ISO-meetmoment `gecontroleerd`.
 
 De ondersteunde gebruikspagina is `https://chatgpt.com/settings/usage?tab=overview`. Codex CLI `/status` kan als aparte `resetBron` dienen. Een door CLI als onbekend gemeld plan bewijst geen abonnement; het abonnement krijgt zijn eigen verificatiebron. Een persoonlijke POST of aanmelding blijft persoonlijk.
 
@@ -33,7 +33,7 @@ Bij de eerste controle op 3 december 2026 zag de eigenaarinterface ChatGPT Pro50
 
 ## Meting, planning en veroudering
 
-Een ondersteunde UI- of CLI-waarneming geldt maximaal 24 uur als actueel. Na het resetmoment is een nieuwe meting nodig; de oude week wordt niet automatisch op nul gezet. Handmatige meldingen blijven zichtbaar als meldingen en leveren geen geverifieerde exacte meter op. Onbekend of verouderd gebruik maakt een bestaand gezond account niet automatisch onbeschikbaar of op quota; de gewone dispatchercontroles blijven beslissend.
+Een ondersteunde UI-, CLI- of app-waarneming geldt maximaal 24 uur als actueel. Na het resetmoment is een nieuwe meting nodig; de oude week wordt niet automatisch op nul gezet. Handmatige meldingen blijven zichtbaar als meldingen en leveren geen geverifieerde exacte meter op. Onbekend of verouderd gebruik maakt een bestaand gezond account niet automatisch onbeschikbaar of op quota; de gewone dispatchercontroles blijven beslissend.
 
 Een ondersteunde meting van minstens 90% in het huidige bekende weekvenster blijft de reserve beschermen tot het waargenomen resetmoment, ook wanneer de meting ouder dan 24 uur wordt. Veroudering bewijst geen aangevulde voorraad. De exacte actuele meter blijft dan onbekend en urgent herstel blijft mogelijk. Na reset wordt geen nieuwe voorraad verzonnen.
 
@@ -46,3 +46,11 @@ De streefstand is een planning op basis van het zevendaagse venster dat eindigt 
 Voor de echte opslag-, claim- en concurrentiecontrole: `REDIS_TEST_SERVER=<lokaal redis-server-programma> node --test scripts/test-capacity-dispatch.mjs scripts/taaklease.test.mjs scripts/test-todayin-nacht.mjs`. De tests starten zelf een tijdelijke Redis zonder netwerkpoort en gebruiken geen productiedatabase of credentials.
 
 De tests controleren onbekende waarden, afgeronde 100%, gedeelde voorraad zonder dubbeltelling, bron en resetprecisie, veroudering, reserve, taakvoorkeuren, behoud van onbekende accounttoegang, afwijzing van ongeldige gegevens en veilige weergave in de bestaande interface. Een geslaagde lokale test bewijst geen live publicatie of actieve cloudworker; dat vereist afzonderlijk productie- en leasebewijs.
+
+
+
+## Ondersteunde Codex-appmeting
+
+De bestaande voorraadroute accepteert ook `bron.soort: app` voor een werkelijk uitgevoerde eerste-partijmeting via `Codex desktop get_usage_limits`. Leg die locatienaam, het echte meetmoment en waar relevant `rateLimitsByLimitId.codex.primary` vast; noem deze bron niet UI of CLI. Geef `rateLimitsByLimitId` voorrang op de legacy `rateLimits`-weergave. `usedPercent` is het gerapporteerde gebruikte percentage en resterend is 100 min dat percentage, begrensd tot0–100. Ontbrekende/null-velden blijven onbekend. `windowDurationMins:10080` is een week; `resetsAt` is Unix-tijd in seconden en wordt met behoud van seconden omgezet naar ISO. Zo is1796939868 gelijk aan2026-12-10T21:57:48.000Z. Een gerapporteerde5% gebruikt/95% resterend maakt de onbekende procentprecisie niet exact: bewaar `precisie:onbekend`, terwijl een werkelijk gegeven seconde-reset `resetPrecisie:exact` mag houden. Dit document maakt geen live voorraadrecord.
+
+Appmeting en -reset zijn ondersteunde meetbronnen voor actualiteit en de bestaande reservegrens; stale90%-waarnemingen blijven tot hun reset beschermd. Het telemetryveld `planType:promax` bewijst niet de commerciële abonnementnaam of maandprijs. Behoud daarvoor de afzonderlijke eerder werkelijk UI-geverifieerde Pro500/€510-bron; zonder zo'n bron blijven naam/bedrag ongeverifieerd of onbekend. Een appbron kan geen `abonnement.geverifieerd:true` claimen. Aankooptegoed, een beschikbare gratis reset en gebruiksruimte zijn verschillende gegevens: het lezen gebruikt of koopt geen reset/credits. Er komt geen automatische collector, cron, extra API-uitgave of persoonlijke authenticatieomweg bij.

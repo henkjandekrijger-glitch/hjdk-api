@@ -124,3 +124,27 @@ test('Existing capacity page renders standalone, escapes evidence and separates 
   assert.equal(c.capacityEngine.measurement.usedPercent, null);
   assert.equal(CAPACITY_POLICY.targetPercent, 90);
 });
+
+
+
+test('supported Codex app observation preserves reported usage, unknown precision and exact seconds without changing the UI-verified plan',()=>{
+ const app={soort:'app',locatie:'Codex desktop get_usage_limits · rateLimitsByLimitId.codex.primary',gecontroleerd:bron.gecontroleerd};
+ const v=record({gebruikt:5,resterend:95,precisie:'onbekend',bron:app,resetBron:app,reset:new Date(1796939868*1000).toISOString(),resetPrecisie:'exact'}),e=capacityEngine(state(v),nu);
+ assert.equal(v.bron.soort,'app');assert.equal(e.measurement.verified,true);assert.equal(e.measurement.reportedUsedPercent,5);assert.equal(e.measurement.reportedRemainingPercent,95);assert.equal(e.measurement.precision,'onbekend');assert.equal(e.measurement.usedPercent,null);assert.equal(e.planning.remainingToTargetPercent,null);assert.equal(e.measurement.resetAt,'2026-12-10T21:57:48.000Z');assert.equal(e.measurement.resetPrecision,'exact');assert.equal(e.measurement.resetSource.soort,'app');assert.equal(e.subscriptionVerified,true);assert.equal(e.subscription.naam,'ChatGPT Pro500');assert.equal(e.subscription.bron.soort,'ui');assert.equal(e.subscription.perMaand,510);assert.match(e.description,/95% resterend.*precisie onbekend/);
+ const rendered=capaciteit(state(v),nu);assert.equal(rendered.capacityEngine.measurement.source.soort,'app');assert.equal(rendered.capacityEngine.measurement.verified,true);
+});
+test('app telemetry planType cannot invent a verified Pro500 subscription or price',()=>{
+ const app={soort:'app',locatie:'Codex desktop get_usage_limits',gecontroleerd:bron.gecontroleerd};
+ const v=record({bron:app,abonnement:null,planType:'promax'}),e=capacityEngine(state(v),nu);assert.equal(e.subscription,null);assert.equal(e.subscriptionVerified,false);assert.equal(Object.hasOwn(v,'planType'),false);
+ assert.throws(()=>record({abonnement:{naam:'promax',geverifieerd:true,bron:app}}),/voorraad-abonnement/);
+ const unverified=record({abonnement:{naam:'promax',geverifieerd:false,bron:app}});assert.equal(unverified.abonnement.perMaand,null);assert.equal(capacityEngine(state(unverified),nu).subscriptionVerified,false);
+});
+test('reported app usage protects reserve through staleness until its actual reset, without creating an exact meter',()=>{
+ const app={soort:'app',locatie:'Codex desktop get_usage_limits',gecontroleerd:bron.gecontroleerd},v=record({gebruikt:91,resterend:9,precisie:'onbekend',bron:app,resetBron:app}),later=nu+25*36e5;
+ const fresh=capacityEngine(state(v),nu),stale=capacityEngine(state(v),later);assert.equal(fresh.state,'reserve-protected');assert.equal(fresh.measurement.usedPercent,null);assert.equal(stale.state,'reserve-protected');assert.equal(stale.measurement.verified,false);assert.equal(stale.measurement.usedPercent,null);assert.equal(beoordeelCapacityTaak({project:'curacao'},'codex',state(v).accounts,later).toegestaan,false);assert.equal(beoordeelCapacityTaak({project:'curacao',fix:true,tekst:'Herstel productiestop'},'codex',state(v).accounts,later).toegestaan,true);const after=capacityEngine(state(v),Date.parse(v.reset)+1000);assert.equal(after.state,'reset-needs-measurement');assert.equal(after.measurement.usedPercent,null);assert.equal(after.planning.reserveProtected,false);
+});
+test('missing app values remain unknown and future app evidence remains invalid',()=>{
+ const app={soort:'app',locatie:'Codex desktop get_usage_limits',gecontroleerd:bron.gecontroleerd};
+ const e=capacityEngine(state(record({gebruikt:null,resterend:null,reset:null,bron:app,resetBron:null,precisie:'onbekend'})),nu);assert.equal(e.measurement.reportedUsedPercent,null);assert.equal(e.measurement.reportedRemainingPercent,null);assert.equal(e.measurement.usedPercent,null);assert.equal(e.measurement.resetAt,null);assert.equal(e.planning.targetNowPercent,null);
+ assert.throws(()=>record({bron:{...app,gecontroleerd:'2026-12-04T22:00:00Z'}}),/voorraad-bron/);
+});
