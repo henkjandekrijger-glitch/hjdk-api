@@ -42,7 +42,7 @@ jobs:
           const dir = path.join(process.env.RUNNER_TEMP, 'hnkjn-worker');
           fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
           const file = name => path.join(dir, name);
-          const capabilities = ['dashboard', 'repo:henkjandekrijger-glitch/hjdk-api'];
+          const capabilities = ['dashboard', 'repo:henkjandekrijger-glitch/hjdk-api', 'browser:publiek']; // browser:publiek = alleen openbare pagina's zonder inlog (scripts/kijk.mjs)
           const read = name => JSON.parse(fs.readFileSync(file(name), 'utf8'));
           const save = (name, value) => fs.writeFileSync(file(name), JSON.stringify(value), { mode: 0o600 });
           async function api(zet) {
@@ -93,7 +93,7 @@ jobs:
               if (!task) return;
               if (!task.id || !task.pakT || task.fence == null) throw new Error('fenced_claim_required');
               save('claim.json', task);
-              fs.appendFileSync(process.env.GITHUB_OUTPUT, 'has_task=true\n');
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, 'has_task=true\n' + ((task.nodig || []).includes('browser') ? 'browser=true\n' : ''));
               await heartbeat();
               return;
             }
@@ -183,6 +183,13 @@ jobs:
           S2=$(printf '%s' "$T2" | tr -d '\r\n\t ')
           if [ -n "$S2" ]; then echo "::add-mask::$S2"; echo "CC_TOKEN2=$S2" >> "$GITHUB_ENV"; echo "HAS2=1" >> "$GITHUB_ENV"; fi
           echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+      # Cloudbrowser (Henkjan 4 dec 2026: "Ja regel dat"): alleen als de geclaimde taak openbare pagina's moet bekijken
+      - name: Cloudbrowser klaarzetten
+        if: steps.worker.outputs.browser == 'true'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kijk" --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.2
+          "$RUNNER_TEMP/kijk/node_modules/.bin/playwright" install --with-deps chromium
+          node --check scripts/kijk.mjs
       - uses: anthropics/claude-code-action@v1
         id: claude1
         continue-on-error: true
@@ -200,7 +207,7 @@ jobs:
             De workflow vernieuwt de lease iedere minuut. Voer daarnaast vóór iedere muterende handeling, externe side effect, commit of push uit: node "$RUNNER_TEMP/hnkjn-worker.mjs" check. Controle mislukt, of dashboard antwoordt ok:false, gestopt:true of leaseVerloren:true: stop direct, voer geen side effects meer uit en meld niet meer klaar. Een geldige lease is geen vervanging van toestemming voor de handeling. Gebruik dezelfde taak-id als idempotencykenmerk en controleer bestaande resultaten vóór herhalen na een onzekere uitkomst.
             Model: je draait op ${{ steps.worker.outputs.model }}. Vraagt de taak een sterker model, geef hem guarded terug met terug:true,zwaarte:"zwaar" en reden:"vraagt het sterkste model". Meld alleen een echte quota-/rate-limit-/authfout als die aantoonbaar door de provider is gemeld; neem geen limiet aan op basis van een algemene fout.
             Je zit in een checkout van henkjandekrijger-glitch/hjdk-api: werk aan hnkjn.me doe je hier, test (node scripts/rooktest.mjs en de passende test), commit met expliciete bestandsnamen en push naar main (git pull --rebase eerst).
-            Je capabilities zijn uitsluitend dashboard en repo:henkjandekrijger-glitch/hjdk-api: geen browser, koppelingen of andere repo. Ontbrekende toegang: geef guarded terug met terug:true,niet:true en een concrete reden. Verwerf geen extra rechten en wissel geen provideraccount om beperkingen te omzeilen. Taken en resultaten blijven centraal op hnkjn.me.
+            Je capabilities zijn uitsluitend dashboard, repo:henkjandekrijger-glitch/hjdk-api en browser:publiek: openbare pagina's bekijken met node scripts/kijk.mjs <https-url> (mobiel en desktop, schermafdruk en tekst in .kijk/, bekijk de beelden met Read). Nooit inloggen, geen formulieren versturen, niets plaatsen of kopen; zet .kijk/ nooit in een commit. Geen koppelingen of andere repo; vraagt de taak toch een inlog of een platform, geef hem terug. Ontbrekende toegang: geef guarded terug met terug:true,niet:true en een concrete reden. Verwerf geen extra rechten en wissel geen provideraccount om beperkingen te omzeilen. Taken en resultaten blijven centraal op hnkjn.me.
       # Faalt Claude op het eerste account binnen een minuut (limiet of verlopen aanmelding, er is dan nog niets gedaan), probeer dan het tweede account
       - name: Tweede account nodig?
         id: gate
@@ -224,7 +231,7 @@ jobs:
             De workflow vernieuwt de lease iedere minuut. Voer daarnaast vóór iedere muterende handeling, externe side effect, commit of push uit: node "$RUNNER_TEMP/hnkjn-worker.mjs" check. Controle mislukt, of dashboard antwoordt ok:false, gestopt:true of leaseVerloren:true: stop direct, voer geen side effects meer uit en meld niet meer klaar. Een geldige lease is geen vervanging van toestemming voor de handeling. Gebruik dezelfde taak-id als idempotencykenmerk en controleer bestaande resultaten vóór herhalen na een onzekere uitkomst.
             Model: je draait op ${{ steps.worker.outputs.model }}. Vraagt de taak een sterker model, geef hem guarded terug met terug:true,zwaarte:"zwaar" en reden:"vraagt het sterkste model". Meld alleen een echte quota-/rate-limit-/authfout als die aantoonbaar door de provider is gemeld; neem geen limiet aan op basis van een algemene fout.
             Je zit in een checkout van henkjandekrijger-glitch/hjdk-api: werk aan hnkjn.me doe je hier, test (node scripts/rooktest.mjs en de passende test), commit met expliciete bestandsnamen en push naar main (git pull --rebase eerst).
-            Je capabilities zijn uitsluitend dashboard en repo:henkjandekrijger-glitch/hjdk-api: geen browser, koppelingen of andere repo. Ontbrekende toegang: geef guarded terug met terug:true,niet:true en een concrete reden. Verwerf geen extra rechten en wissel geen provideraccount om beperkingen te omzeilen. Taken en resultaten blijven centraal op hnkjn.me.
+            Je capabilities zijn uitsluitend dashboard, repo:henkjandekrijger-glitch/hjdk-api en browser:publiek: openbare pagina's bekijken met node scripts/kijk.mjs <https-url> (mobiel en desktop, schermafdruk en tekst in .kijk/, bekijk de beelden met Read). Nooit inloggen, geen formulieren versturen, niets plaatsen of kopen; zet .kijk/ nooit in een commit. Geen koppelingen of andere repo; vraagt de taak toch een inlog of een platform, geef hem terug. Ontbrekende toegang: geef guarded terug met terug:true,niet:true en een concrete reden. Verwerf geen extra rechten en wissel geen provideraccount om beperkingen te omzeilen. Taken en resultaten blijven centraal op hnkjn.me.
       - name: Lease vrijgeven en uitval melden
         if: always() && steps.worker.outputs.has_task == 'true'
         env:

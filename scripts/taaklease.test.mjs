@@ -228,3 +228,13 @@ test('Todayin ontbrekende repository wordt aan bestaande canonieke code gekoppel
   accounts['worker|codex'].capabilities=['dashboard'];
   assert.deepEqual(geschikteAccounts(t,accounts,[],nu),[]);
 });
+
+// Henkjan 4 dec 2026 ("Ja regel dat"): openbare pagina's kan de cloudbrowser van de GitHub-oppakker bekijken; alles met inlog blijft bij een ingelogde browser
+{
+  const L = await import('../lib/taaklease.js');
+  const acc = { 'worker|github': { status: 'ready', t: new Date().toISOString(), capabilities: ['dashboard', 'browser:publiek'], capacity: 1 } };
+  const wie = x => L.geschikteAccounts(x, acc, [], Date.now()).map(w => w.id);
+  assert.deepEqual(wie({ tekst: 'Bekijk curacao.day op mobiel; werkwijze https://hjdk-api-henq.vercel.app/api/mm/dashboard', capabilities: ['browser'] }), ['github'], 'openbare pagina: cloudbrowser');
+  assert.deepEqual(wie({ tekst: 'Plaats 5 reacties op TikTok', capabilities: ['browser'] }), [], 'platform met inlog: niet de cloudbrowser');
+  assert.deepEqual(wie({ tekst: 'Zet in Amazon Ads een budgetregel' }), [], 'Amazon Ads: niet de cloudbrowser');
+}
