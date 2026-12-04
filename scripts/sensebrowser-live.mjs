@@ -169,7 +169,20 @@ async function inspect(browser,target,device,repeat=false){
               const telling=()=>page.evaluate(()=>[...document.querySelectorAll('dialog,[role=dialog],form,input:not([type=hidden]),iframe')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'}).length).catch(()=>-1);
               const voor=await telling(),url0=page.url(),buiten0=outside;let popup=null;context.once('page',p=>{popup=p});
               const verstuurt=el?await el.evaluate(e=>!!e.closest('form')||String(e.getAttribute('type')||'').toLowerCase()==='submit').catch(()=>true):false;
-              if(verstuurt){el=null;tests.reis=result('nvt','Primaire actie verstuurt een formulier; de reistest vult en verstuurt niets.')}
+              if(verstuurt){
+                // Formulierknop (bv. Send in een chat): niets versturen, wel de echte reis tot aan versturen toetsen:
+                // het invoerveld van dat formulier is zichtbaar, bewerkbaar en krijgt focus bij een tik. Zo sluit een
+                // eerder valse reisfout met bewijs (ok) in plaats van eeuwig open te blijven (nvt sluit niets).
+                const veld=await el.evaluateHandle(e=>{const f=e.form||e.closest('form');if(!f)return null;return [...f.querySelectorAll('textarea,input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio]),[contenteditable=true]')].find(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(x).visibility!=='hidden'})||null}).catch(()=>null);
+                const v=veld?.asElement?.()||null;el=null;
+                if(!v)tests.reis=result('nvt','Primaire actie verstuurt een formulier zonder eigen invoerveld; de reistest vult en verstuurt niets.');
+                else{
+                  const bewerkbaar=await v.isEditable().catch(()=>false);
+                  if(bewerkbaar)await v.click({timeout:3000}).catch(()=>null);
+                  const focus=bewerkbaar&&await v.evaluate(x=>document.activeElement===x).catch(()=>false);
+                  tests.reis=focus?result('ok','Primaire actie verstuurt een formulier; invoerveld zichtbaar, bewerkbaar en krijgt focus bij tik op '+device+'. Niets ingevuld of verstuurd.'):result('fout','Primaire actie verstuurt een formulier, maar het invoerveld is op '+device+' niet bewerkbaar of krijgt geen focus bij tik.');
+                }
+              }
               if(el){await el.click({timeout:3000});await page.waitForTimeout(1800);
                 const na=page.url()!==url0?-2:await telling(),tekst=page.url()!==url0?await page.evaluate(()=>(document.body?.innerText||'').trim().length).catch(()=>0):0;
                 tests.reis=outside&&!buiten0||popup?result('ok','Primaire actie getikt; leidt naar een externe bestemming (niet gevolgd, geen transactie).'):page.url()!==url0?(tekst>=12?result('ok','Primaire actie getikt; volgende pagina '+new URL(page.url()).pathname+' laadt met '+tekst+' teksttekens.'):result('fout','Primaire actie getikt; volgende pagina '+new URL(page.url()).pathname+' blijft leeg.')):na>voor?result('ok','Primaire actie getikt; venster of formulier verschijnt ('+voor+' → '+na+' elementen). Niets verstuurd.'):result('fout','Primaire actie getikt op '+device+', maar er gebeurt niets zichtbaars: geen nieuwe pagina, venster of formulier.');
