@@ -691,6 +691,7 @@ async function alleProducten(kans) {
 const llmRegel = (i, metNieuw) => '- ' + i.t + (i.b ? ' (' + i.b + ')' : '') + ': ' + euro(thuis(i)) + ' inclusief btw en verzending' + (leveringsBeperking(i) ? ', ' + leveringsBeperking(i) : N(i.lt) ? ', ' + N(i.lt) + ' werkdagen' : '') + (nieuwProductAdvies(i) ? ', ' + nieuwProductAdvies(i).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim() : '') + (metNieuw && N(i.l) >= Date.now() - NIEUW_DAGEN * 864e5 ? ', winkelcatalogusdatum ' + dagVan(i.l) : '') + ', https://kadoly.com/product/' + i.id;
 
 async function home(kans) {
+  await catalogus(); // 4 dec 2026 (taak yp941n): LEVEND moet gevuld zijn vóór de lijst; na een koude start linkte de startpagina anders naar gidsen die 410 geven
   // Ook zoekgidsen uit de aparte modules horen in dezelfde gewone navigatie, net als in de sitemap.
   const gidsen = [...LEVENDE().filter(id => !GIDSEN[id].radar).map(id => GIDSEN[id]), ...ZOEK_NIEUW.filter(slug => !GIDSEN[slug]).map(slug => ZGS.nieuweGids(slug) || ZGS.bolGids(slug)), ...INDEXBAAR().filter(id => GIDSEN[id].radar && (GIDSEN[id].keuze || []).length >= 4).map(id => GIDSEN[id])].filter(Boolean); // radargidsen achteraan (1 dec 2026)
   const R = await rubrieken(); const alle = R.reduce((t, r) => t + r.n, 0); const med = mediaan(R.flatMap(r => r.lts)); const NF = await nieuwFeiten();
@@ -1052,7 +1053,7 @@ export default async function handler(req, res) {
       const { gidsenPerPid } = await import('../lib/openaifeed.js');
       const tvSlug = TV_PAD.slice(1);
       const m = gidsenPerPid({ [tvSlug]: { h1: TV_TITEL, keuze: TV_MEUBELS }, ...GIDSEN });
-      const lev = LEVENDE(); const ok = new Set([...lev, tvSlug]);
+      await catalogus(); const lev = LEVENDE(); const ok = new Set([...lev, tvSlug]);
       for (const k of Object.keys(m)) { m[k] = m[k].filter(x => ok.has(x.slug)); if (!m[k].length) delete m[k]; }
       res.setHeader('cache-control', 'public, max-age=900, s-maxage=3600'); res.setHeader('access-control-allow-origin', '*');
       return res.status(200).json({ ok: true, bijgewerkt: new Date().toISOString(), gidsen: lev.length, hulpmiddelen: 1, producten: Object.keys(m).length, perProduct: m }); }
@@ -1065,7 +1066,7 @@ export default async function handler(req, res) {
       // inhoudsblok uit de gids (waarom dit product, kort antwoord, 3 vragen met FAQPage) dat kadoly.com serverkant onder de productomschrijving zet (TAAK C, lib/shopprompt.js).
       // ?pid=<id> = één product (JSON met html), ?vorm=html&pid= = alleen het blok, zonder pid = alle producten { pid: { url, html } }.
       const { gidsenPerPid } = await import('../lib/openaifeed.js');
-      const lev = new Set(LEVENDE()); const m = gidsenPerPid(GIDSEN);
+      await catalogus(); const lev = new Set(LEVENDE()); const m = gidsenPerPid(GIDSEN);
       const blok = pid => { const l = (m[pid] || []).filter(x => lev.has(x.slug)); if (!l.length) return null; const g = GIDSEN[l[0].slug]; if (!g) return null;
         const k = (g.keuze || []).find(x => x.pid === pid) || {}; const faq = (g.faq || []).filter(f => f && f.v && f.a).slice(0, 3); const url = 'https://gids.kadoly.com/' + l[0].slug;
         const ld = faq.length ? '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.v, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }).replace(/</g, '\\u003c') + '</script>' : '';
