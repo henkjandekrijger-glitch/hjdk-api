@@ -46,6 +46,15 @@ Een nieuwe actie is altijd compleet en nooit een herhaling (Henkjan 4 dec 2026: 
 - Vaste rondes, nakijktaken en geplande metingen tellen niet mee.
 - Er zijn geen automatische voorstelrondes meer. Een voorstel start vanzelf alleen als het project plek heeft en het voorstel compleet is. Geld boven de grenzen, mail naar mensen of nieuw publiek start nooit zonder zijn ja.
 
+**Hefboommotor (4 dec 2026).** Henkjan: "bedenk mechanisme dat we niet 20 dingen aan zetten maar echt leren van onoos en echt max leverage ah produceren zijn" en "vaak kan een ono of twee een weg openen door blokkade naar andere enorme volgende leverage"; hij koos "Top 5 over alles". Code: `lib/hefboom.js`.
+- Alle complete acties van alle projecten staan in één rij.
+- **Bijdrage**: de voorspelde uitkomst gedeeld door wat nog nodig is voor het doel.
+- **Kalibratie**: de mediaan van gemeten gedeeld door voorspeld op dezelfde route. Een route die nog nooit gemeten is, telt voor 70%.
+- **Inspanning**: werkminuten plus Henkjans minuten maal 5.
+- **Ketting**: een actie krijgt ook 70% van de hefboom van wat hij vrijmaakt, tot 3 stappen diep. Wat op een open blokkade wacht, komt na die blokkade.
+- Een route die de laatste 2 metingen onder de helft van de voorspelling bleef, start niet vanzelf.
+- Over alle projecten lopen hooguit **5** acties tegelijk. De volgende start pas als er plek is, altijd de hoogste ketting eerst (`startVoorstellen` in `lib/output.js`).
+
 **Self-healing.**
 - De radar controleert elke ochtend per project of het werkt, of het stroomt, of het gemeten wordt en of het werk draait (`lib/radar.js`). Iets kapot wordt een herstel, een lek of kans wordt een actie.
 - Valt een taak stil, dan start hij hooguit 1 keer per 24 uur opnieuw (`lib/bezig.js`).
@@ -62,8 +71,8 @@ Een nieuwe actie is altijd compleet en nooit een herhaling (Henkjan 4 dec 2026: 
 
 **Elk project en Alles** hebben dezelfde blokken, in deze volgorde:
 1. **Stand**: één zin of het doel gehaald wordt, een balk en Doel · Nu · Verwacht · Nog nodig. Onder Alles staat de doelentabel.
-2. **Jij**: alleen wat zijn ja of zijn eigen browser nodig heeft, plus één regel Toegang nodig (alleen de toegang die geen enkele uitvoerder heeft, hooguit 3 genoemd). Hooguit 3 zichtbaar, de rest onder één dichte regel (Rust, 4 dec 2026).
-3. **Loopt**: hooguit 3 per project, en daaronder één dichte regel Op de plank.
+2. **Jij**: alleen wat zijn ja of zijn eigen browser nodig heeft, plus één regel Toegang nodig (alleen de toegang die geen enkele uitvoerder heeft, hooguit 3 genoemd). Hooguit 3 zichtbaar, de rest onder één dichte regel (Rust, 4 dec 2026). Een vraag zonder wat Ja oplevert en zonder hefboom staat onder één dichte regel Nog niet compleet (Henkjan 4 dec 2026: "alle ONOS helemaal ingevuld ... duidelijk wat het gaat opleveren en dus kunnen we ranken"). Termijnen, geld en zelf doen blijven gewoon staan.
+3. **Loopt**: hooguit 3 per project, en daaronder één dichte regel Op de plank. Onder Alles staat **Hoogste hefboom nu**: de top 5 van de rij, met één regel Daarna in de rij.
 4. **Klaar**: de laatste 24 uur, alleen echte resultaten: gemeten tegen een voorspelling, of een opdracht van Henkjan die af is. Opgeleverd zonder meting staat onder één dichte regel Opgeleverd, meting volgt (4 dec 2026).
 
 Een leeg blok verdwijnt.
@@ -85,7 +94,7 @@ Vaste woorden voor de stand zijn: Wacht op jou, Werkt nu, Wacht op een uitvoerde
 - Pills met de aanbevolen keuze voorop, met Wijzig.
 
 Daarnaast:
-- Een handeling die alleen in zijn browser kan, begint met **Nu doen**. Dat opent een klaargezette Claude-chat in de desktopapp die met de klus begint, en die chat meldt de klus zelf klaar.
+- Een handeling die alleen in zijn browser kan, begint met **Nu doen**. Dat opent een klaargezette Claude-chat in de desktopapp die met de klus begint, en die chat meldt de klus zelf klaar. De klik staat meteen en blijvend op Werkt nu, **Gedaan** sluit de klus, en na 2 uur volgt de vraag of het gelukt is (Henkjan 4 dec 2026: "Die loop moet sluiten !!"). Waar Claude niet mag (Amazon, sleutels, betalen), staat: dit doe je zelf.
 - Gewone taal: geen codes, geen interne woorden en geen techniek (repo, api, deploy, token).
 
 **Stijl**:
@@ -150,7 +159,7 @@ Daarnaast:
 - Eén Vercel-functie: eindpunten staan in `fn/`, de router komt uit `node scripts/router-maak.mjs`. Nooit een nieuw bestand in `api/`.
 - AI-werk zonder live bezoeker draait op de eigen accounts. De Gateway is voor de chat en voor live bezoekers.
 - Bouw bij elk nieuw onderdeel ook de controle die meet of het werkt. Probeer een fout hooguit één keer opnieuw, en hang nooit langer dan 15 minuten.
-- Belangrijke tests: `scripts/test-dashboard-blokken.mjs`, `scripts/test-aanwijzen.mjs`, `scripts/taaklease.test.mjs`. Tegen een lokale Redis (`KV_REDIS_URL=redis://127.0.0.1:<poort>`): `test-focus`, `test-nakijk`, `test-vrijklaar`, `test-projectpauze`, `test-bezig`, `test-verkeer`. Zonder Redis: `test-zinpoort`.
+- Belangrijke tests: `scripts/test-dashboard-blokken.mjs`, `scripts/test-aanwijzen.mjs`, `scripts/taaklease.test.mjs`. Tegen een lokale Redis (`KV_REDIS_URL=redis://127.0.0.1:<poort>`): `test-focus`, `test-nakijk`, `test-vrijklaar`, `test-projectpauze`, `test-bezig`, `test-verkeer`. Zonder Redis: `test-zinpoort`, `test-hefboom`.
 
 ## 10. Per project: lees eerst de overdracht
 
