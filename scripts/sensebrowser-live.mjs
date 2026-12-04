@@ -1,6 +1,7 @@
 // Dedicated read-only browser runner. No AI tokens, no purchases/forms, no credentials on public sites.
 import {createRequire} from 'node:module';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 const require=createRequire(path.join(process.env.RUNNER_TEMP||process.cwd(),'oversight','runner.cjs'));
 const {chromium,webkit}=require('playwright');
 const HOST='hjdk-api-henq.vercel.app',API='https://'+HOST+'/api/mm/dashboard?sensebrowser=';
@@ -10,8 +11,30 @@ const host=u=>new URL(u).hostname.toLowerCase().replace(/^www\./,'');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const CHECKS={mobiel:{width:390,height:844},ipad:{width:768,height:1024},desktop:{width:1440,height:900}};
 const event=process.env.GITHUB_EVENT_NAME||'';
-const full=event!=='schedule'||new Date().getUTCHours()===8;
-const version='2026-12-03.2';
+const hourly=event==='schedule'||event==='repository_dispatch';
+const full=!hourly||new Date().getUTCHours()===8;
+// Na een uitrol (push naar main): pas meten als precies deze commit live staat; dan visuele regressie tegen het basisbeeld van vóór de uitrol.
+const deploy=event==='push';
+const SHA=(process.env.GITHUB_SHA||'').toLowerCase();
+const version='2026-12-04.1';
+const slotVan=(url,device)=>createHash('sha256').update(url+'|'+device).digest('hex').slice(0,32);
+let cmpPage=null;
+async function basisBeeld(slot){
+  try{const r=await fetch(API+'basis&slot='+slot,{headers:{'x-vercel-protection-bypass':SECRET},redirect:'error',signal:AbortSignal.timeout(20000)});
+    if(r.status!==200)return null;return {b64:Buffer.from(await r.arrayBuffer()).toString('base64'),t:r.headers.get('x-basis-t')||''};
+  }catch{return null}
+}
+// Pixelvergelijking in een aparte lege pagina (geen code in de gecontroleerde site), alleen bij gelijke afmetingen.
+async function verschil(a,b){
+  return cmpPage.evaluate(async([a,b])=>{
+    const load=s=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='data:image/jpeg;base64,'+s});
+    const [x,y]=await Promise.all([load(a),load(b)]);
+    if(x.width!==y.width||x.height!==y.height)return 1;
+    const w=Math.max(1,Math.round(x.width/4)),h=Math.max(1,Math.round(x.height/4)),px=im=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0,w,h);return g.getImageData(0,0,w,h).data};
+    const p=px(x),q=px(y);let d=0;for(let i=0;i<p.length;i+=4)if(Math.max(Math.abs(p[i]-q[i]),Math.abs(p[i+1]-q[i+1]),Math.abs(p[i+2]-q[i+2]))>48)d++;
+    return d/(w*h);
+  },[a,b]);
+}
 async function api(mode,body){
   if(!SECRET)throw Error('Vercel toegang ontbreekt');
   const r=await fetch(API+mode,{method:body?'POST':'GET',headers:{'x-vercel-protection-bypass':SECRET,...(body?{'content-type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),redirect:'error',signal:AbortSignal.timeout(45000)});
@@ -63,7 +86,7 @@ async function inspect(browser,target,device,repeat=false){
     return route.continue();
   });
   const page=await context.newPage();
-  let tests={},jpeg='';
+  let tests={},jpeg='',capture=null;
   try{
     const res=await page.goto(target.url,{waitUntil:'domcontentloaded',timeout:22000});
     if(!res)throw Error('no_response');
@@ -109,6 +132,34 @@ async function inspect(browser,target,device,repeat=false){
             }
             tests.links=broken?result('fout',broken+' van '+chosen.length+' veilige interne links geeft HTTP-fout. Bekijk pagina en screenshot.'):chosen.length&&blockedN===0?result('ok',seen+' veilige interne navigatielinks gecontroleerd.'):result('niet-getest','Geen volledige veilige navigatiesteekproef mogelijk.');
           }else tests.links=result('niet-getest','Navigatiesteekproef alleen tijdens volledige desktopronde.');
+          if(!target.private&&tests.render?.status==='ok'){
+            // Duurzaam beeld + visuele regressie (vóór = basisbeeld, na = dit beeld na de uitrol).
+            try{
+              const shot=(await page.screenshot({type:'jpeg',quality:40,timeout:6000})).toString('base64');
+              if(shot.length<=200000){
+                const slot=slotVan(target.url,device),basis=await basisBeeld(slot);
+                const diff=basis?await verschil(basis.b64,shot).catch(()=>null):null;
+                if(deploy&&basis&&diff!=null){
+                  const pct=Math.round(diff*100);
+                  tests.visueel=diff>=0.35?result('fout','Na uitrol '+SHA.slice(0,7)+' wijkt '+pct+'% van het beeld af van het basisbeeld van '+basis.t.slice(0,16)+' UTC ('+device+').'):result('ok','Na uitrol '+SHA.slice(0,7)+' '+pct+'% afwijking tegen basisbeeld van '+basis.t.slice(0,16)+' UTC; onder grens 35%.');
+                  if(diff>=0.35)capture={na:shot,commit:SHA};else capture={basis:shot,commit:SHA};
+                }else if(!basis||diff==null||diff>=0.02||Date.now()-Date.parse(basis.t)>20*3600e3)capture={basis:shot,commit:deploy?SHA:''};
+              }
+            }catch{}
+          }
+          if(target.cta&&tests.cta?.status==='ok'){
+            // Snelle gebruikersreis: echte tik op de primaire actie; alleen GET-navigatie mag (safeRequest blokkeert POST, betalen, afmelden).
+            try{
+              const rx=new RegExp(target.cta,'i'),c=page.getByRole('button',{name:rx}).or(page.getByRole('link',{name:rx}));
+              let el=null;for(let i=0;i<Math.min(await c.count(),15);i++){if(await c.nth(i).isVisible().catch(()=>false)){el=c.nth(i);break}}
+              const telling=()=>page.evaluate(()=>[...document.querySelectorAll('dialog,[role=dialog],form,input:not([type=hidden]),iframe')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'}).length).catch(()=>-1);
+              const voor=await telling(),url0=page.url(),buiten0=outside;let popup=null;context.once('page',p=>{popup=p});
+              if(el){await el.click({timeout:3000});await page.waitForTimeout(1800);
+                const na=page.url()!==url0?-2:await telling(),tekst=page.url()!==url0?await page.evaluate(()=>(document.body?.innerText||'').trim().length).catch(()=>0):0;
+                tests.reis=outside&&!buiten0||popup?result('ok','Primaire actie getikt; leidt naar een externe bestemming (niet gevolgd, geen transactie).'):page.url()!==url0?(tekst>=12?result('ok','Primaire actie getikt; volgende pagina '+new URL(page.url()).pathname+' laadt met '+tekst+' teksttekens.'):result('fout','Primaire actie getikt; volgende pagina '+new URL(page.url()).pathname+' blijft leeg.')):na>voor?result('ok','Primaire actie getikt; venster of formulier verschijnt ('+voor+' → '+na+' elementen). Niets verstuurd.'):result('fout','Primaire actie getikt op '+device+', maar er gebeurt niets zichtbaars: geen nieuwe pagina, venster of formulier.');
+              }else tests.reis=result('niet-getest','Primaire actie niet zichtbaar voor de reistest.');
+            }catch{tests.reis=result('niet-getest','Reistest kon de actie niet betrouwbaar tikken.')}
+          }
         }
       }
     }
@@ -125,20 +176,21 @@ async function inspect(browser,target,device,repeat=false){
       const b=await page.screenshot({type:'jpeg',quality:42,timeout:4000});
       if(b.length<=118000)jpeg=b.toString('base64');
     }
-    return {url:target.url,device,tests,...(jpeg?{jpeg}:{})};
+    return {url:target.url,device,tests,...(jpeg?{jpeg}:{}),...(capture&&!repeat?capture:{})};
   }finally{await context.close().catch(()=>{})}
 }
 async function main(){
   let plan=null;
   // A push can start before Vercel has promoted the code. Require the current endpoint.
   for(let i=0;i<18;i++){
-    try{const v=await api('versie');if(v.version===version){plan=await api('plan');break}}catch{}
+    try{const v=await api('versie');if(v.version===version&&(!deploy||!SHA||String(v.commit||'').toLowerCase()===SHA)){plan=await api('plan');break}}catch{}
     await wait(10000);
   }
   if(!plan)throw Error('Productieversie niet bevestigd');
   const chrome=await chromium.launch({headless:true}),safari=full?await webkit.launch({headless:true}):null;
+  cmpPage=await (await chrome.newContext()).newPage();await cmpPage.setContent('<!doctype html><title>cmp</title>');
   const ds=full?Object.keys(CHECKS):['mobiel'];const projects=plan.projecten||[];
-  let reports=0,observations=0,errors=0,index=0;
+  let reports=0,observations=0,errors=0,index=0,shots=0;
   try{
     await Promise.all(Array.from({length:3},async()=>{
       while(index<projects.length){
@@ -149,12 +201,13 @@ async function main(){
             try{rows.push(await inspect(d==='ipad'&&safari?safari:chrome,target,d))}catch{rows.push({url:target.url,device:d,tests:skipAll('Browsercontrole afgebroken; geen betrouwbaar resultaat.')})}
           }
         }
-        try{for(let i=0;i<rows.length;i+=6){await api('meld',{project:p.project,rows:rows.slice(i,i+6)});observations+=Math.min(6,rows.length-i)}reports++}catch{errors++}
+        shots+=rows.filter(r=>r.basis||r.na).length;
+        try{for(let i=0;i<rows.length;i+=3){await api('meld',{project:p.project,rows:rows.slice(i,i+3)});observations+=Math.min(3,rows.length-i)}reports++}catch{errors++}
         console.log('Project '+p.project+': '+rows.length+' browserobservaties; '+rows.filter(r=>Object.values(r.tests).some(t=>t.status==='fout')).length+' met reproduceerbare fout.');
       }
     }));
   }finally{await chrome.close();if(safari)await safari.close()}
-  console.log('SenseBrowser: '+reports+'/'+projects.length+' projecten gerapporteerd; '+observations+' observaties; '+errors+' meldfouten; '+(full?'volledige':'uurlijkse mobiele')+' ronde.');
+  console.log('SenseBrowser: '+reports+'/'+projects.length+' projecten gerapporteerd; '+observations+' observaties; '+errors+' meldfouten; '+(full?'volledige':'uurlijkse mobiele')+' ronde'+(deploy?' na uitrol '+SHA.slice(0,7):'')+'; '+shots+' beelden bewaard.');
   if(errors||!reports)process.exitCode=1;
 }
 main().catch(e=>{console.error('SenseBrowser niet afgerond: '+(e.message||'onbekende fout').replace(/https?:\/\/\S+/g,'[url]'));process.exitCode=1});

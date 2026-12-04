@@ -568,7 +568,7 @@ export default async function handler(req, res) {
       const forecastCron = !!process.env.CRON_SECRET && req.headers.authorization === 'Bearer ' + process.env.CRON_SECRET;
       if ((q('voorspel') || q('voorspelcheck')) && forecastCron && req.method === 'GET') {
         const V = await import('../lib/kdp-voorspel.js');
-        if (q('voorspelcheck')) { const s = await V.voorspelStand(kv); const check = { t: new Date().toISOString(), ok: !!s && !s.oud && s.status === 'ok', dag: s?.dag || null, alarmen: s?.alarmen || ['Voorspelling ontbreekt'] }; await kv.set('kdp:voorspel:controle', check); return res.status(200).json(check); }
+        if (q('voorspelcheck')) { const s = await V.voorspelStand(kv); const check = { t: new Date().toISOString(), ok: !!s && !s.oud && s.status === 'ok', dag: s?.dag || null, alarmen: s?.alarmen || ['Voorspelling ontbreekt'] }; await kv.set('kdp:voorspel:controle', check); try { const SB = await import('../lib/sensebrowser.js'); check.browser = await SB.uurDispatch(kv); } catch (e) { check.browser = { ok: false }; } return res.status(200).json(check); }
         const s = await V.voorspelRonde(kv); return res.status(200).json({ ok: s.status === 'ok', dag: s.dag, status: s.status, alarmen: s.alarmen });
       }
       if (req.method === 'POST' && !beschermd(req)) { const bearer = String(req.headers.authorization || '').replace(/^Bearer\s+/i, ''); const given = [req.headers['x-hjdk-token'], bearer].filter(Boolean);
