@@ -12,6 +12,7 @@ assert.equal(zinReden({ ...goed, verwachting: { waarde: null } }, [], nu).reden.
 assert.equal(zinReden({ ...goed, verwachting: { waarde: 0.3, eenheid: 'bevestigde organische aankopen' } }, [], nu).reden, 'Voorspelt minder dan 1 hele bevestigde organische aankopen: dat beweegt het doel niet.');
 assert.equal(zinReden({ ...goed, les: null, bouwtOp: null }, [], nu).reden, 'Bouwt op geen eerdere les.');
 assert.equal(zinReden({ ...goed, verwachting: { waarde: null }, geregistreerd: vandaag }, [], nu), null, 'een dag om compleet te worden');
+assert.match(zinReden({ ...goed, verwachting: { waarde: 0.2, eenheid: 'aankopen' }, geregistreerd: vandaag }, [], nu).reden, /minder dan 1 hele/, 'te klein meteen weg');
 assert.equal(heeftLes({ bouwtOp: { lessen: [{ les: 'x' }] } }), true);
 assert.equal(zinReden({ ...goed, status: 'geregistreerd', verwachting: { waarde: null } }, [], nu), null, 'geleverd werk wacht op zijn meting');
 
