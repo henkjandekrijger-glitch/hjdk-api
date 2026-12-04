@@ -64,7 +64,7 @@ Een nieuwe actie is altijd compleet en nooit een herhaling (Henkjan 4 dec 2026: 
 1. **Stand**: één zin of het doel gehaald wordt, een balk en Doel · Nu · Verwacht · Nog nodig. Onder Alles staat de doelentabel.
 2. **Jij**: alleen wat zijn ja of zijn eigen browser nodig heeft, plus één regel Toegang nodig (alleen de toegang die geen enkele uitvoerder heeft, hooguit 3 genoemd). Hooguit 3 zichtbaar, de rest onder één dichte regel (Rust, 4 dec 2026).
 3. **Loopt**: hooguit 3 per project, en daaronder één dichte regel Op de plank.
-4. **Klaar**: de laatste 24 uur, alleen echte resultaten.
+4. **Klaar**: de laatste 24 uur, alleen echte resultaten: gemeten tegen een voorspelling, of een opdracht van Henkjan die af is. Opgeleverd zonder meting staat onder één dichte regel Opgeleverd, meting volgt (4 dec 2026).
 
 Een leeg blok verdwijnt.
 
