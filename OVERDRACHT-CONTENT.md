@@ -1,5 +1,7 @@
 # OVERDRACHT CONTENT EN DISTRIBUTIE
 
+Actueel 4 december: de boeken hebben een eigen Pinterest-account @stockingbooks; nieuwe boekpins gaan daarheen (zie Pinterest en het logboek).
+
 Actueel 1 december: Lasting Change staat op stockingbooks.com/lasting-change; lastingchange.works stuurt met een 301 per pad daarheen (zie 3 en het logboek).
 
 Actueel 28 november: dagelijks content/video en verkeer onder KDP op hnkjn.me; zie de nieuwe sectie onderaan en het gedeelde dagritme op codex/content-dagboek. Bestaande eerst-zien-regels en Kadoly-boekpinstop blijven gelden.
@@ -80,8 +82,9 @@ Elke link naar Amazon gaat via /go/<ASIN>. Die redirect wordt geteld per boek en
 - PDF-verkoop via Paddle ($9). De knop staat uit tot PADDLE_API_KEY in Vercel (hjdk-api) staat. Mail aan kopers via Resend: de sleutel staat nog niet in hjdk-api.
 
 ### Pinterest
-- Account kadolyshop (Kadoly), via Zernio. Zernio account-id 6afb8a5d86e8bb18f844fc95. Sinds 27 nov 2026 met schakelaar (Henkjan: geen boekpins meer op het Kadoly-account): lees vóór elke pinronde `op=pinplan`; staat daar `boekpinsUit: true`, plaats dan niets en kies geen ander account. Stand en omzetten: `/api/bs?op=pinschakel` (beschermde host). De boeken hebben nog geen eigen Pinterest-account.
-- Borden (lib/bspin.js BORD): we (white elephant), sok (stocking stuffers), lc (Lasting Change), bijbel.
+- Sinds 4 dec 2026 een eigen account: https://www.pinterest.com/stockingbooks/ (Stocking Books, zakelijk account met een eigen Gmail-alias van Henkjan als inlog, in Pinterest te wisselen vanaf het Kadoly-account). Zernio account-id 6b12d08096f4275e42744f6a, Zernio-profiel Lasting Change. `op=pinplan` geeft dit account mee als `account`; de ronde plaatst altijd op dat account, nooit op een ander. Schakelaar: staat in `op=pinplan` `boekpinsUit: true`, plaats dan niets. Stand en omzetten: `/api/bs?op=pinschakel` (beschermde host).
+- Tot 4 dec 2026 stonden de boekpins op @kadolyshop (Zernio 6afb8a5d86e8bb18f844fc95, lib/bspin.js KADOLY_ACCOUNT en KADOLY_BORD). Die pins blijven daar staan (Henkjan 3 dec: "27 boekenpins doen we weer wel"); `op=pinlijst` toont alleen die oude Kadoly-pins. Nieuwe regels in het pinlogboek krijgen `acc`.
+- Borden (lib/bspin.js BORD, op @stockingbooks, zelfde namen en teksten als eerst op Kadoly): we = White Elephant Gift Ideas Under $10 (258042322339018747), sok = Stocking Stuffer Books (258042322339018748, standaardbord in Zernio), lc = New Year's Resolutions That Stick (258042322339018749), bijbel = Book of Enoch and the Apocrypha (258042322339018750).
 - 17 haken (lib/bspin.js HAKEN). Elke haak is een invalshoek met een eigen beeld van 1000x1500 (/pin/<ASIN>-<haak>.png).
 - Lerend: pinPlan kiest op kliks plus 0,3 keer saves per pin, met wat toeval voor nieuwe haken.
 
@@ -253,6 +256,8 @@ Plak dit als eerste bericht:
 "Lees eerst de overdracht content en distributie: https://hjdk-api-henq.vercel.app/api/bs?op=content (Vercel-tool web_fetch_vercel_url) en de repo henkjandekrijger-glitch/hjdk-api (OVERDRACHT-CONTENT.md, CLAUDE.md). Jij doet vanaf nu alleen content en distributie voor stockingbooks.com, lastingchange.works en Pinterest, met de dagelijkse leerlus uit hoofdstuk 7 en de strategie uit hoofdstuk 7b. Maak de twee geplande taken uit hoofdstuk 6 opnieuw aan in dit account. Begin met het grootste lek uit het rapport van vandaag en laat me alles eerst zien voor het live gaat."
 
 ## Logboek (nieuwste bovenaan)
+
+- 2026-12-04, chat bookstuffers-pin, taak 33ulp7 (Henkjan: "Ja maak account en richt helemaal in ."): eigen Pinterest-account voor de boeken gemaakt in zijn Chrome (zakelijk, Stocking Books, @stockingbooks, website stockingbooks.com, bio), gekoppeld in Zernio op profiel Lasting Change (6b12d08096f4275e42744f6a) en vier borden gemaakt met dezelfde namen als op Kadoly. lib/bspin.js ACCOUNT en BORD omgezet; Kadoly-waarden bewaard als KADOLY_ACCOUNT/KADOLY_BORD; pinlog bewaart `acc`; op=pinlijst toont alleen de oude Kadoly-pins. Schakelaar bs:pinuit stond al uit (pinnen aan). De 3 boekpins die vandaag op Kadoly ingepland stonden (10:30, 13:30, 16:30 Curaçao) zijn niet verplaatst. Nog open: profielfoto. Meten: vertoningen, saves en uitgaande kliks per pin na 48 uur en 7 dagen (pinuitkomst). Terug: deze commit terugdraaien.
 
 - 2026-12-03, oppakker taak rf5kpm (OnO d7ulw1): nieuwe pagina stockingbooks.com/last-minute-christmas-gifts met tien eigen boeken van $15 of minder (prijzen van 22 nov uit bs-data) en de laatste besteldag. Amazon heeft voor 2026 geen landelijke deadline gepubliceerd: de pagina noemt 22 of 23 dec als schatting van derden (bronnen op de pagina) en verwijst naar de Arrives by-datum. Geen partner-tag: `PARTNER_TAG` in lib/bs.js blijft leeg tot een geldig Associates-account bewezen is (yoors01-20 beeindigd; verificatie loopt tot 4 dec), dan in /go/<ASIN> zetten. BIJGEWERKT 2026-12-03. Meten: /go-kliks vanaf deze pagina na 7 dagen. Terug: deze commit terugdraaien.
 

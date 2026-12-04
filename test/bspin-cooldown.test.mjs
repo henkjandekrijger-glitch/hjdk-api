@@ -88,5 +88,7 @@ test('pinlogboek bewijst geen publicatie, ook niet met een Zernio-ID of een oude
  assert.equal(provider.find(x=>x.id==='oud').status,'published');
  assert.equal(provider.find(x=>x.id==='gepland').status,'scheduled');
  assert.ok(provider.every(x=>x.statusBron==='aangeleverde providerstatus'));
+ // Eigen boekenaccount sinds 4 dec 2026: regels met acc van @stockingbooks horen niet in de Kadoly-lijst.
+ assert.equal(pinLijst([{id:'sb',haak:HAKEN[0].id,a:HAKEN[0].boeken[0],acc:'6b12d08096f4275e42744f6a',t:'2026-12-05T12:00:00Z'}]).length,0);
  assert.equal(log[0].id,'oud');assert.equal(Object.hasOwn(log[0],'status'),false);
 });
