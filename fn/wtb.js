@@ -149,12 +149,13 @@ async function page(m, it, all, req) {
     const geld = p => p.price != null ? (p.priceText || m.money(p.price)) : '';
     const prods = ps.slice(0, 3).map((p, i) => ({ naam: SJ.kortNaam(p.title), rol: i === 0 ? m.s.pick : m.s.alt, prijs: geld(p), sterren: p.rating != null ? String(p.rating) : '', url: p.url }));
     const k0 = ps[0]; const q0s = q0 ? q0.options.map(o => o.label).slice(0, 3) : [];
+    const PK = await import('../lib/prijsknop.js'); // prijsknop met echte score bij de eerste keus (register data/keuzehulpen-prijsknop.json, 4 dec 2026)
     const gtxt = Array.isArray(it.guide) ? it.guide.join(' ') : typeof it.guide === 'string' ? it.guide : '';
     const letop = SJ.zinLijst(gtxt).filter(x => x.length > 25 && x.length < 170 && !/^(That|This|These|Then|Also|And|But|So|Das|Dies|Dann|Auch|Und|Aber|So)\b/.test(x)).slice(0, 3);
     return { sj: SJ.sjabloonHtml({ taal: T, host: m.host, logo: m.id === 'us' ? 'whichtobuy' : 'kaufberater', winkel: 'Amazon', slug: it.slug, term: it.term || it.title, h1: it.title || it.h1, title: it.seoTitle || it.h1, desc: it.metaDesc, canonical: base + '/' + (DUN && DUN.naar ? DUN.naar : it.slug), noindex: sjQ === '2' || !!(DUN && !DUN.naar), jsonld: ld,
       crumbs: [[m.name, '/'], [it.cat, catPad(m, it.cat)]], bijgewerkt: upd, zoekUrl: adv.link,
       kortKop: k0 ? SJ.KEUS_LABEL[T] + ': ' + SJ.kortNaam(k0.title) + '.' : '', kort: SJ.zinnen(Array.isArray(it.kort) ? it.kort.join(' ') : it.kort, 2), keus: k0 ? { naam: SJ.kortNaam(k0.title), prijs: geld(k0), url: k0.url } : null,
-      prods, pills: q0s, pillVraag: q0 ? q0.q : '', situaties: [], letop, faq: faqZonderDubbel(it.faq || []), verder: SJ.verderVerwant(it, all.filter(x => !(KW.dun || {})[x.slug])),
+      prods, prijsknop: PK.prijsknopData(T, it.slug, k0), pills: q0s, pillVraag: q0 ? q0.q : '', situaties: [], letop, faq: faqZonderDubbel(it.faq || []), verder: SJ.verderVerwant(it, all.filter(x => !(KW.dun || {})[x.slug])),
       meet: { site: m.id === 'us' ? 'whichtobuy' : 'kaufberater', hitPage: 'wtb-' + m.id + '-' + it.slug + '-page', hitClk: 'wtb-' + m.id + '-' + it.slug + '-clk', hitClkAll: 'wtb-' + m.id + '-clk', hitVraag: 'wtb-' + m.id + '-sj-vraag', hitVolg: 'wtb-' + m.id + '-sj-volg', hitMail: 'wtb-' + m.id + '-sj-mail', proef: 'kzvw' } }) };
   }
   const KZ = await import('./kz.js'); // opmaak van outname.now, zelfde als keuzehulp.best (18 nov 2026)

@@ -1,0 +1,363 @@
+{
+ "versie": 1,
+ "gezet": "2026-12-04",
+ "taak": "dxwj4c",
+ "actie": "ftt9z0",
+ "projectId": "keuzehulpen",
+ "doel": "Bij de eerste keus een zichtbare beoordeling (echte score uit de productbron) vlak boven één knop Bekijk actuele prijs, met een terugverwijzing naar de vergelijking, op de 10 best bezochte keuzehulpen.",
+ "les": "Een beoordeling vlak boven de prijsknop plus een knop die terugwijst naar de vergelijking gaf op affiliatepagina's meer kliks per bezoeker; alleen de plaats van de knop beslist niet.",
+ "regels": [
+  "De beoordeling komt alleen uit de productbron van de eerste keus op de pagina zelf (bol of Amazon, score 0 tot 5). Geen score bij de bron: de pagina blijft zoals ze was.",
+  "Het aantal reviews staat niet in de productbron en wordt daarom niet getoond en nooit geschat.",
+  "De knop gebruikt dezelfde partnerlink en dezelfde meting als de oude knop (data-sj keus, teller <klik>-keus). De terugverwijzing is een tekstlink, geen tweede knop.",
+  "Terugdraaien per pagina: zet \"uit\": true bij die pagina (dan staat de oude tekst er weer). Meten: knop-klikken per 100 bezoeken tegen de basislijn hieronder."
+ ],
+ "rangorde": {
+  "gemeten": "2026-12-04",
+  "bron": "Bestaande tellers van Clickmind/hjdk (/api/hjdk/stats): keuzehulp.best c:hjdk6-kz-<slug>-page; whichtobuy.best en kaufberater.best c:wtb-<us|de>-<slug>-view (de eerste telt het sjabloon-script, de tweede de server). Totaal sinds het begin van de teller, inclusief betaald verkeer; er is geen teller per pagina per week.",
+  "overgeslagen": [
+   {
+    "site": "us",
+    "slug": "stocking-stuffers-for-teens",
+    "rangtal": 884,
+    "reden": "boekgids met eigen opzet, niet via het sjabloon"
+   },
+   {
+    "site": "us",
+    "slug": "bible-coloring-books-for-kids",
+    "rangtal": 824,
+    "reden": "boekgids met eigen opzet, niet via het sjabloon"
+   },
+   {
+    "site": "de",
+    "slug": "adventskalender-fuer-maenner",
+    "rangtal": 156,
+    "reden": "boekgids met eigen opzet, niet via het sjabloon"
+   },
+   {
+    "site": "us",
+    "slug": "funny-stocking-stuffers-for-adults",
+    "rangtal": 155,
+    "reden": "boekgids met eigen opzet, niet via het sjabloon"
+   },
+   {
+    "site": "us",
+    "slug": "massage-near-me-where-to-book-and-how-much-it-costs",
+    "rangtal": 133,
+    "reden": "dienstgids zonder productkeus, geen prijsknop"
+   }
+  ]
+ },
+ "voor": {
+  "nl": {
+   "kop": "Onze keuze: <product>.",
+   "knop": "Bekijk bij bol",
+   "knopId": "keus",
+   "beoordeling": null,
+   "terugverwijzing": null
+  },
+  "us": {
+   "kop": "Our pick: <product>.",
+   "knop": "See on Amazon",
+   "knopId": "keus",
+   "beoordeling": null,
+   "terugverwijzing": null
+  },
+  "de": {
+   "kop": "Unsere Wahl: <produkt>.",
+   "knop": "Ansehen bei Amazon",
+   "knopId": "keus",
+   "beoordeling": null,
+   "terugverwijzing": null
+  }
+ },
+ "na": {
+  "nl": {
+   "knop": "Bekijk actuele prijs",
+   "beoordeling": "★ <score> van 5 bij bol",
+   "terugverwijzing": "Vergelijk met de andere keuzes ↓"
+  },
+  "us": {
+   "knop": "See current price",
+   "beoordeling": "★ <score> out of 5 on Amazon",
+   "terugverwijzing": "Compare with the other picks ↓"
+  },
+  "de": {
+   "knop": "Aktuellen Preis ansehen",
+   "beoordeling": "★ <score> von 5 bei Amazon",
+   "terugverwijzing": "Mit den anderen Empfehlungen vergleichen ↓"
+  }
+ },
+ "paginas": [
+  {
+   "rang": 1,
+   "site": "kz",
+   "host": "keuzehulp.best",
+   "slug": "airfryer",
+   "url": "https://keuzehulp.best/airfryer",
+   "winkel": "bol",
+   "knopId": "keus",
+   "tellers": {
+    "bezoek": "hjdk6-kz-airfryer-page",
+    "klik": "hjdk6-kz-airfryer-clk",
+    "knop": "hjdk6-kz-airfryer-clk-keus",
+    "vergelijk": "hjdk6-kz-airfryer-clk-vergelijk"
+   },
+   "rangtal": {
+    "teller": "hjdk6-kz-airfryer-page",
+    "aantal": 4860
+   },
+   "basislijn": {
+    "gemeten": "2026-12-04T11:38Z",
+    "bezoek": 4860,
+    "klik": 230,
+    "knop": 0,
+    "vergelijk": 0
+   },
+   "uit": false
+  },
+  {
+   "rang": 2,
+   "site": "kz",
+   "host": "keuzehulp.best",
+   "slug": "matras",
+   "url": "https://keuzehulp.best/matras",
+   "winkel": "bol",
+   "knopId": "keus",
+   "tellers": {
+    "bezoek": "hjdk6-kz-matras-page",
+    "klik": "hjdk6-kz-matras-clk",
+    "knop": "hjdk6-kz-matras-clk-keus",
+    "vergelijk": "hjdk6-kz-matras-clk-vergelijk"
+   },
+   "rangtal": {
+    "teller": "hjdk6-kz-matras-page",
+    "aantal": 2599
+   },
+   "basislijn": {
+    "gemeten": "2026-12-04T11:38Z",
+    "bezoek": 2599,
+    "klik": 50,
+    "knop": 0,
+    "vergelijk": 0
+   },
+   "uit": false
+  },
+  {
+   "rang": 3,
+   "site": "kz",
+   "host": "keuzehulp.best",
+   "slug": "robotstofzuiger",
+   "url": "https://keuzehulp.best/robotstofzuiger",
+   "winkel": "bol",
+   "knopId": "keus",
+   "tellers": {
+    "bezoek": "hjdk6-kz-robotstofzuiger-page",
+    "klik": "hjdk6-kz-robotstofzuiger-clk",
+    "knop": "hjdk6-kz-robotstofzuiger-clk-keus",
+    "vergelijk": "hjdk6-kz-robotstofzuiger-clk-vergelijk"
+   },
+   "rangtal": {
+    "teller": "hjdk6-kz-robotstofzuiger-page",
+    "aantal": 2578
+   },
+   "basislijn": {
+    "gemeten": "2026-12-04T11:38Z",
+    "bezoek": 2578,
+    "klik": 29,
+    "knop": 0,
+    "vergelijk": 0
+   },
+   "uit": false
+  },
+  {
+   "rang": 4,
+   "site": "kz",
+   "host": "keuzehulp.best",
+   "slug": "halloween-kostuum-kind",
+   "url": "https://keuzehulp.best/halloween-kostuum-kind",
+   "winkel": "bol",
+   "knopId": "keus",
+   "tellers": {
+    "bezoek": "hjdk6-kz-halloween-kostuum-kind-page",
+    "klik": "hjdk6-kz-halloween-kostuum-kind-clk",
+    "knop": "hjdk6-kz-halloween-kostuum-kind-clk-keus",
+    "vergelijk": "hjdk6-kz-halloween-kostuum-kind-clk-vergelijk"
+   },
+   "rangtal": {
+    "teller": "hjdk6-kz-halloween-kostuum-kind-page",
+    "aantal": 2562
+   },
+   "basislijn": {
+    "gemeten": "2026-12-04T11:38Z",
+    "bezoek": 2562,
+    "klik": 62,
+    "knop": 0,
+    "vergelijk": 0
+   },
+   "uit": false
+  },
+  {
+   "rang": 5,
+   "site": "kz",
+   "host": "keuzehulp.best",
+   "slug": "thuisbatterij",
+   "url": "https://keuzehulp.best/thuisbatterij",
+   "winkel": "bol",
+   "knopId": "keus",
+   "tellers": {
+    "bezoek": "hjdk6-kz-thuisbatterij-page",
+    "klik": "hjdk6-kz-thuisbatterij-clk",
+    "knop": "hjdk6-kz-thuisbatterij-clk-keus",
+    "vergelijk": "hjdk6-kz-thuisbatterij-clk-vergelijk"
+   },
+   "rangtal": {
+    "teller": "hjdk6-kz-thuisbatterij-page",
+    "aantal": 425
+   },
+   "basislijn": {
+    "gemeten": "2026-12-04T11:38Z",
+    "bezoek": 425,
+    "klik": 8,
+    "knop": 0,
+    "vergelijk": 0
+   },
+   "uit": false
+  },
+  {
+   "rang": 6,
+   "site": "us",
+   "host": "whichtobuy.best",
+   "slug": "best-portable-power-stations-for-home-backup-2026",
+   "url": "https://whichtobuy.best/best-portable-power-stations-for-home-backup-2026",
+   "winkel": "Amazon",
+   "knopId": "keus",
+   "tellers": {
+    "bezoek": "wtb-us-best-portable-power-stations-for-home-backup-2026-page",
+    "klik": "wtb-us-best-portable-power-stations-for-home-backup-2026-clk",
+    "knop": "wtb-us-best-portable-power-stations-for-home-backup-2026-clk-keus",
+    "vergelijk": "wtb-us-best-portable-power-stations-for-home-backup-2026-clk-vergelijk"
+   },
+   "rangtal": {
+    "teller": "wtb-us-best-portable-power-stations-for-home-backup-2026-view",
+    "aantal": 9665
+   },
+   "basislijn": {
+    "gemeten": "2026-12-04T11:38Z",
+    "bezoek": 850,
+    "klik": 162,
+    "knop": 0,
+    "vergelijk": 0
+   },
+   "uit": false
+  },
+  {
+   "rang": 7,
+   "site": "de",
+   "host": "kaufberater.best",
+   "slug": "balkonkraftwerk-speicher-2026-vergleich-anker-zendure-ecoflow-marstek",
+   "url": "https://kaufberater.best/balkonkraftwerk-speicher-2026-vergleich-anker-zendure-ecoflow-marstek",
+   "winkel": "Amazon",
+   "knopId": "keus",
+   "tellers": {
+    "bezoek": "wtb-de-balkonkraftwerk-speicher-2026-vergleich-anker-zendure-ecoflow-marstek-page",
+    "klik": "wtb-de-balkonkraftwerk-speicher-2026-vergleich-anker-zendure-ecoflow-marstek-clk",
+    "knop": "wtb-de-balkonkraftwerk-speicher-2026-vergleich-anker-zendure-ecoflow-marstek-clk-keus",
+    "vergelijk": "wtb-de-balkonkraftwerk-speicher-2026-vergleich-anker-zendure-ecoflow-marstek-clk-vergelijk"
+   },
+   "rangtal": {
+    "teller": "wtb-de-balkonkraftwerk-speicher-2026-vergleich-anker-zendure-ecoflow-marstek-view",
+    "aantal": 7629
+   },
+   "basislijn": {
+    "gemeten": "2026-12-04T11:38Z",
+    "bezoek": 451,
+    "klik": 70,
+    "knop": 0,
+    "vergelijk": 0
+   },
+   "uit": false
+  },
+  {
+   "rang": 8,
+   "site": "de",
+   "host": "kaufberater.best",
+   "slug": "powerstation-kaufen-2026-test-anker-ecoflow-jackery-bluetti",
+   "url": "https://kaufberater.best/powerstation-kaufen-2026-test-anker-ecoflow-jackery-bluetti",
+   "winkel": "Amazon",
+   "knopId": "keus",
+   "tellers": {
+    "bezoek": "wtb-de-powerstation-kaufen-2026-test-anker-ecoflow-jackery-bluetti-page",
+    "klik": "wtb-de-powerstation-kaufen-2026-test-anker-ecoflow-jackery-bluetti-clk",
+    "knop": "wtb-de-powerstation-kaufen-2026-test-anker-ecoflow-jackery-bluetti-clk-keus",
+    "vergelijk": "wtb-de-powerstation-kaufen-2026-test-anker-ecoflow-jackery-bluetti-clk-vergelijk"
+   },
+   "rangtal": {
+    "teller": "wtb-de-powerstation-kaufen-2026-test-anker-ecoflow-jackery-bluetti-view",
+    "aantal": 129
+   },
+   "basislijn": {
+    "gemeten": "2026-12-04T11:38Z",
+    "bezoek": 12,
+    "klik": 0,
+    "knop": 0,
+    "vergelijk": 0
+   },
+   "uit": false
+  },
+  {
+   "rang": 9,
+   "site": "us",
+   "host": "whichtobuy.best",
+   "slug": "glass-air-fryer",
+   "url": "https://whichtobuy.best/glass-air-fryer",
+   "winkel": "Amazon",
+   "knopId": "keus",
+   "tellers": {
+    "bezoek": "wtb-us-glass-air-fryer-page",
+    "klik": "wtb-us-glass-air-fryer-clk",
+    "knop": "wtb-us-glass-air-fryer-clk-keus",
+    "vergelijk": "wtb-us-glass-air-fryer-clk-vergelijk"
+   },
+   "rangtal": {
+    "teller": "wtb-us-glass-air-fryer-view",
+    "aantal": 95
+   },
+   "basislijn": {
+    "gemeten": "2026-12-04T11:38Z",
+    "bezoek": 0,
+    "klik": 1,
+    "knop": 0,
+    "vergelijk": 0
+   },
+   "uit": false
+  },
+  {
+   "rang": 10,
+   "site": "us",
+   "host": "whichtobuy.best",
+   "slug": "best-portable-jump-starters-for-winter-car-batteries",
+   "url": "https://whichtobuy.best/best-portable-jump-starters-for-winter-car-batteries",
+   "winkel": "Amazon",
+   "knopId": "keus",
+   "tellers": {
+    "bezoek": "wtb-us-best-portable-jump-starters-for-winter-car-batteries-page",
+    "klik": "wtb-us-best-portable-jump-starters-for-winter-car-batteries-clk",
+    "knop": "wtb-us-best-portable-jump-starters-for-winter-car-batteries-clk-keus",
+    "vergelijk": "wtb-us-best-portable-jump-starters-for-winter-car-batteries-clk-vergelijk"
+   },
+   "rangtal": {
+    "teller": "wtb-us-best-portable-jump-starters-for-winter-car-batteries-view",
+    "aantal": 84
+   },
+   "basislijn": {
+    "gemeten": "2026-12-04T11:38Z",
+    "bezoek": 51,
+    "klik": 3,
+    "knop": 0,
+    "vergelijk": 0
+   },
+   "uit": false
+  }
+ ]
+}
