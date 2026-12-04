@@ -255,3 +255,18 @@ test('a mixed-project goal and its button retain their own project scope over th
   f.slot.children[0].children[0].onclick();
   assert.equal(f.b.row.scrolled, true, 'the Reageer reference returns to the matching OnO');
 });
+
+// Henkjan 4 dec 2026: "Aanwijzen kan er ook uit ik moet gewoon op ieder blok kunnen klikken en dan stuur ik meteen dat hele blok de chat in."
+test('a tap on a block (not a control) puts the whole block in the chat field; a second tap removes it', () => {
+  const f = fixture();
+  f.fire('click', f.a.heading);
+  const sel = f.api.selecties();
+  assert.equal(sel.length, 1, 'block lands in the chat field without pointing mode');
+  assert.equal(sel[0].ref, 'output:a11ce1'); assert.equal(sel[0].project, 'curacao');
+  assert.match(sel[0].tekst, /Bevestigingsmail/);
+  f.fire('click', f.a.nested);
+  assert.equal(f.ordinaryClicks(), 1, 'buttons inside a block keep working');
+  assert.equal(f.api.selecties().length, 1, 'a button tap does not add or remove the block');
+  f.fire('click', f.a.heading);
+  assert.equal(f.api.selecties().length, 0, 'second tap takes the block out again');
+});
