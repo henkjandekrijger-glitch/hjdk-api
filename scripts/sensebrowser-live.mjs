@@ -154,10 +154,12 @@ async function inspect(browser,target,device,repeat=false){
               let el=null;for(let i=0;i<Math.min(await c.count(),15);i++){if(await c.nth(i).isVisible().catch(()=>false)){el=c.nth(i);break}}
               const telling=()=>page.evaluate(()=>[...document.querySelectorAll('dialog,[role=dialog],form,input:not([type=hidden]),iframe')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'}).length).catch(()=>-1);
               const voor=await telling(),url0=page.url(),buiten0=outside;let popup=null;context.once('page',p=>{popup=p});
+              const verstuurt=el?await el.evaluate(e=>!!e.closest('form')||String(e.getAttribute('type')||'').toLowerCase()==='submit').catch(()=>true):false;
+              if(verstuurt){el=null;tests.reis=result('nvt','Primaire actie verstuurt een formulier; de reistest vult en verstuurt niets.')}
               if(el){await el.click({timeout:3000});await page.waitForTimeout(1800);
                 const na=page.url()!==url0?-2:await telling(),tekst=page.url()!==url0?await page.evaluate(()=>(document.body?.innerText||'').trim().length).catch(()=>0):0;
                 tests.reis=outside&&!buiten0||popup?result('ok','Primaire actie getikt; leidt naar een externe bestemming (niet gevolgd, geen transactie).'):page.url()!==url0?(tekst>=12?result('ok','Primaire actie getikt; volgende pagina '+new URL(page.url()).pathname+' laadt met '+tekst+' teksttekens.'):result('fout','Primaire actie getikt; volgende pagina '+new URL(page.url()).pathname+' blijft leeg.')):na>voor?result('ok','Primaire actie getikt; venster of formulier verschijnt ('+voor+' → '+na+' elementen). Niets verstuurd.'):result('fout','Primaire actie getikt op '+device+', maar er gebeurt niets zichtbaars: geen nieuwe pagina, venster of formulier.');
-              }else tests.reis=result('niet-getest','Primaire actie niet zichtbaar voor de reistest.');
+              }else if(!tests.reis)tests.reis=result('niet-getest','Primaire actie niet zichtbaar voor de reistest.');
             }catch{tests.reis=result('niet-getest','Reistest kon de actie niet betrouwbaar tikken.')}
           }
         }
