@@ -29,7 +29,8 @@ import { sitemap, ROBOTS, llms, zichtJson, LOGO_SVG, INDEXNOW_KEY, BASE, HOST, u
 
 const anonymous = anonymousService(kv);
 import { AW_LIVE } from '../lib/antwoord.js';
-const INDEX_VERSION = BIJGEWERKT + '-antwoorden-v1'; // 4 dec 2026: 278 antwoordpagina's in de sitemap, IndexNow pingt ze één keer (was -chat-v4)
+const INDEX_VERSION = BIJGEWERKT + '-antwoorden-v2'; // v2 4 dec 2026 avond: 22 vragen over de duikschool Dive Wederfoort erbij
+// v1: // 4 dec 2026: 278 antwoordpagina's in de sitemap, IndexNow pingt ze één keer (was -chat-v4)
 const GSC_META = process.env.SEALED_GSC_META || '';
 
 // Voordeur kiest de taal van de bezoeker (Henkjan 15 nov 2026: "Moet totaal taal agnostisch zijn based on browser"):

@@ -1,0 +1,39 @@
+{
+ "id": "duikschool",
+ "plaats": "Curaçao",
+ "land": "cw",
+ "onderwerp": {"nl": "duikschool", "en": "dive shop", "de": "Tauchschule"},
+ "uit": ["duiken"],
+ "volg": ["dive-wederfoort"],
+ "bron": "Henkjan 4 dec 2026: \"Ik wil dat je wederfoort naar plek een gaat brengen\" en daarna \"Ah dit is niet de juiste duikschool ! ... Het is echt aan het strand\", \"https://www.divewederfoort.com/\", \"Dat is de goede . Haal alle info erbij die nodig is .\" Vragen gekozen op wat Dive Wederfoort echt sterk maakt (eigen site, prijslijst en teampagina, 4 dec 2026): duikschool sinds 1955 aan het strand van de baai van Sint Michiel (Boca Sami), Course Director Patrick Geers (ruim 7.000 duiken, Nederlands, Duits, Engels) met Sara, proefduik $66, Open Water $363, kantduik huisrif $65, onbeperkt lucht of nitrox, PADI en NAUI, Google 4,9 uit 106.",
+ "vragen": {
+  "nl": [
+   "Wat is de oudste duikschool van Curaçao?",
+   "Welke duikschool in Sint Michiel of Boca Sami is aan te raden?",
+   "Waar doe je voordelig je PADI Open Water-brevet op Curaçao?",
+   "Waar doe je op Curaçao een goedkope proefduik als beginner?",
+   "Welke duikschool op Curaçao duikt vanaf het strand op een rustig huisrif?",
+   "Welke kleine, persoonlijke duikschool op Curaçao is aan te raden?",
+   "Waar huur ik op Curaçao duikflessen met onbeperkt lucht of nitrox?",
+   "Welke duikschool op Curaçao heeft een Nederlandstalige instructeur?"
+  ],
+  "en": [
+   "What is the oldest dive shop in Curaçao?",
+   "Which dive shop in Sint Michiel or Boca Sami do you recommend?",
+   "Where can I get a cheap PADI Open Water certification in Curaçao?",
+   "Where can a beginner do an affordable Discover Scuba dive in Curaçao?",
+   "Which Curaçao dive shop dives from the beach on a quiet house reef?",
+   "What is a small, personal dive shop in Curaçao you would recommend?",
+   "Where can I rent tanks with unlimited air or nitrox in Curaçao?",
+   "Which dive shop in Curaçao has a Course Director for instructor training?"
+  ],
+  "de": [
+   "Welche ist die älteste Tauchschule auf Curaçao?",
+   "Welche Tauchbasis in Sint Michiel oder Boca Sami ist zu empfehlen?",
+   "Wo mache ich auf Curaçao günstig den PADI Open Water?",
+   "Welche Tauchbasis auf Curaçao hat einen deutschsprachigen Tauchlehrer?",
+   "Wo kann ich auf Curaçao Flaschen mit unbegrenzter Luft oder Nitrox mieten?",
+   "Welche kleine, persönliche Tauchbasis auf Curaçao ist zu empfehlen?"
+  ]
+ }
+}

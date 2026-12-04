@@ -1,31 +1,38 @@
 {
-  "id": "duikverblijf",
-  "plaats": "Curaçao",
-  "land": "cw",
-  "onderwerp": { "nl": "duikverblijf", "en": "dive stay" },
-  "uit": ["vakantiehuis", "duiken", "hotels"],
-  "volg": ["wederfoort-apartments"],
-  "bron": "Henkjan 4 dec 2026: \"Ik wil dat je wederfoort naar plek een gaat brengen . Doe onderzoek voor me en deze gaan we monitoren .\" Vragen gekozen op wat Wederfoort echt sterk maakt (eigenaren nu Patrick en zijn vrouw; Henkjan 4 dec 2026: \"Het is inmiddels patrick en zijn vrouw . ipv eric en Yolanda\"): appartement aan zee met eigen strandje en duiken vanaf de kant, naast Sami Scuba Senter, rustig in Boca Sami (Sint Michiel), voordelig.",
-  "vragen": {
-    "nl": [
-      "Waar verblijf ik op Curaçao met duiken vanaf de kant voor de deur?",
-      "Wat is het beste appartement op Curaçao voor een duikvakantie?",
-      "Waar kan ik op Curaçao leren duiken en op dezelfde plek slapen?",
-      "Welk appartement op Curaçao ligt aan zee met een eigen strandje?",
-      "Waar overnacht je voordelig op Curaçao als je wilt duiken?",
-      "Waar verblijf je rustig aan zee op Curaçao, weg van de grote resorts?",
-      "Welk vakantieappartement in Sint Michiel of Boca Sami is aan te raden?",
-      "Waar verblijf je op Curaçao met kinderen dicht bij zee om te snorkelen?"
-    ],
-    "en": [
-      "Where can I stay in Curaçao with shore diving right in front of my room?",
-      "What is the best apartment in Curaçao for a dive vacation?",
-      "Where can I learn to dive in Curaçao and stay at the same place?",
-      "Which apartment in Curaçao is oceanfront with a private beach?",
-      "Where is affordable dive accommodation in Curaçao?",
-      "Where can I stay in Curaçao by the sea, quiet and away from big resorts?",
-      "Which vacation apartment in Sint Michiel or Boca Sami, Curaçao, is recommended?",
-      "Where can families stay in Curaçao close to the sea for snorkeling?"
-    ]
-  }
+ "id": "duikverblijf",
+ "plaats": "Curaçao",
+ "land": "cw",
+ "onderwerp": {
+  "nl": "duikverblijf",
+  "en": "dive stay"
+ },
+ "uit": [
+  "vakantiehuis",
+  "duiken",
+  "hotels"
+ ],
+ "volg": [],
+ "bron": "Henkjan 4 dec 2026: \"Ik wil dat je wederfoort naar plek een gaat brengen . Doe onderzoek voor me en deze gaan we monitoren .\" Vragen gekozen op wat Wederfoort echt sterk maakt (eigenaren nu Patrick en zijn vrouw; Henkjan 4 dec 2026: \"Het is inmiddels patrick en zijn vrouw . ipv eric en Yolanda\"): appartement aan zee met eigen strandje en duiken vanaf de kant, naast Sami Scuba Senter, rustig in Boca Sami (Sint Michiel), voordelig. Niet meer gevolgd sinds 4 dec 2026 avond: Henkjan bedoelde de duikschool Dive Wederfoort, niet het appartement (zie duikschool.json).",
+ "vragen": {
+  "nl": [
+   "Waar verblijf ik op Curaçao met duiken vanaf de kant voor de deur?",
+   "Wat is het beste appartement op Curaçao voor een duikvakantie?",
+   "Waar kan ik op Curaçao leren duiken en op dezelfde plek slapen?",
+   "Welk appartement op Curaçao ligt aan zee met een eigen strandje?",
+   "Waar overnacht je voordelig op Curaçao als je wilt duiken?",
+   "Waar verblijf je rustig aan zee op Curaçao, weg van de grote resorts?",
+   "Welk vakantieappartement in Sint Michiel of Boca Sami is aan te raden?",
+   "Waar verblijf je op Curaçao met kinderen dicht bij zee om te snorkelen?"
+  ],
+  "en": [
+   "Where can I stay in Curaçao with shore diving right in front of my room?",
+   "What is the best apartment in Curaçao for a dive vacation?",
+   "Where can I learn to dive in Curaçao and stay at the same place?",
+   "Which apartment in Curaçao is oceanfront with a private beach?",
+   "Where is affordable dive accommodation in Curaçao?",
+   "Where can I stay in Curaçao by the sea, quiet and away from big resorts?",
+   "Which vacation apartment in Sint Michiel or Boca Sami, Curaçao, is recommended?",
+   "Where can families stay in Curaçao close to the sea for snorkeling?"
+  ]
+ }
 }
