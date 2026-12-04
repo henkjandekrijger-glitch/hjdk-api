@@ -11,7 +11,7 @@ import * as LCF from '../lib/lcfunnel.js';
 import * as LCW from '../lib/lcwaarom.js';
 import { ImageResponse } from '@vercel/og';
 import { INTER_500, INTER_800 } from '../lib/pinfont.js';
-import { pinPlan, pinLijst, haakVan, vind, HAKEN, BORD as PIN_BORD, ACCOUNT as PIN_ACCOUNT } from '../lib/bspin.js';
+import { pinPlan, pinLijst, pinProviderbewijs, KADOLY_ACCOUNT, haakVan, vind, HAKEN, BORD as PIN_BORD, ACCOUNT as PIN_ACCOUNT } from '../lib/bspin.js';
 import { dagRapport, rapportTekst, rapportData, BRON_OK } from '../lib/bsorganisch.js';
 const FONTS = [{ name: 'Inter', data: Buffer.from(INTER_500, 'base64'), weight: 500, style: 'normal' }, { name: 'Inter', data: Buffer.from(INTER_800, 'base64'), weight: 800, style: 'normal' }];
 const el = (type, style, children) => ({ type, props: { style: Object.assign({ display: 'flex' }, style), children } });
@@ -226,6 +226,24 @@ export default async function handler(req, res) {
   }
   if (op === 'pinlog' || op === 'pinuitkomst') {
     if (!beschermd(req)) return stuur(res, 403, 'application/json', '{"ok":false,"fout":"alleen via de beschermde host"}', { cache: 'no-store' });
+    // Alleen statusbewijs: bestaande cijfers en pinstand nooit als nul overschrijven.
+    if (op === 'pinuitkomst' && q.has('status')) {
+      let raw, log;
+      try { raw = await kv.raw(['GET', 'bs:pinlog']); log = JSON.parse(raw); if (!Array.isArray(log)) throw Error('historie'); }
+      catch { return stuur(res, 503, 'application/json', JSON.stringify({ ok: false, fout: 'pinhistorie niet leesbaar' }), { cache: 'no-store' }); }
+      const x = log.find(p => p.id === q.get('id'));
+      if (!x) return stuur(res, 404, 'application/json', '{"ok":false}', { cache: 'no-store' });
+      let bewijs;
+      try { bewijs = pinProviderbewijs(x, Object.fromEntries(q)); }
+      catch (e) { return stuur(res, 400, 'application/json', JSON.stringify({ ok: false, fout: e.message }), { cache: 'no-store' }); }
+      if (JSON.stringify(x.provider) === JSON.stringify(bewijs)) return stuur(res, 200, 'application/json', JSON.stringify({ ok: true, ongewijzigd: true, bewijs }), { cache: 'no-store' });
+      if (x.provider) x.providerHistorie = [...(x.providerHistorie || []), x.provider].slice(-10);
+      x.provider = bewijs;
+      // Vergelijk de ruwe gelezen waarde: een tussentijdse registratie gaat nooit verloren.
+      const script = "if redis.call('GET',KEYS[1]) ~= ARGV[1] then return 0 end redis.call('SET',KEYS[1],ARGV[2]); return 1";
+      const ok = await kv.raw(['EVAL', script, '1', 'bs:pinlog', raw, JSON.stringify(log)]);
+      return stuur(res, Number(ok) === 1 ? 200 : 409, 'application/json', JSON.stringify({ ok: Number(ok) === 1, bewijs, ...(Number(ok) === 1 ? {} : { fout: 'pinhistorie gewijzigd; opnieuw lezen' }) }), { cache: 'no-store' });
+    }
     const log = (await kv.get('bs:pinlog').catch(() => null)) || [], stand = (await kv.get('bs:pinstand').catch(() => null)) || {};
     if (op === 'pinlog') {
       const x = { id: String(q.get('id') || ''), haak: String(q.get('haak') || ''), a: String(q.get('a') || ''), post: String(q.get('post') || ''), acc: String(q.get('acc') || PIN_ACCOUNT), t: new Date().toISOString() };
@@ -250,7 +268,7 @@ export default async function handler(req, res) {
   if (op === 'pinlijst') {
     if (!beschermd(req)) return stuur(res, 403, 'application/json', '{"ok":false,"fout":"alleen via de beschermde host"}', { cache: 'no-store' });
     const log = (await kv.get('bs:pinlog').catch(() => null)) || [], lijst = pinLijst(log), uit = !!((await kv.get('bs:pinuit').catch(() => null)) || {}).t;
-    if (q.get('vorm') === 'json') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify({ account: PIN_ACCOUNT, boekpinsUit: uit, aantal: lijst.length, pins: lijst }), { cache: 'no-store', robots: 'noindex' });
+    if (q.get('vorm') === 'json') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify({ account: KADOLY_ACCOUNT, planningAccount: PIN_ACCOUNT, boekpinsUit: uit, aantal: lijst.length, pins: lijst }), { cache: 'no-store', robots: 'noindex' });
     const e = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const bordNaam = { we: 'White elephant', sok: 'Stocking stuffers', lc: 'Lasting Change', bijbel: 'Bijbel' };
     const tot = lijst.reduce((s, p) => p.klik == null ? s : { n: s.n + 1, klik: s.klik + (+p.klik || 0), saves: s.saves + (+p.saves || 0), imp: s.imp + (+p.imp || 0) }, { n: 0, klik: 0, saves: 0, imp: 0 });

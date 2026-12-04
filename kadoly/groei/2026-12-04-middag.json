@@ -1,0 +1,101 @@
+{
+  "dag": "2026-12-04",
+  "ronde": "middag",
+  "gezien": "2026-12-04T17:39:00.000Z",
+  "verwachting": {
+    "aantal": 3,
+    "eenheid": "gedateerde providerstatussen",
+    "bron": "zernio get_post",
+    "ref": "plan:2026-12-04:pin-statusbewijs",
+    "koopbijdrage": "onbekend; geen extra verspreiding"
+  },
+  "provider": [
+    {
+      "post": "6b1252740661d3ac86627c12",
+      "status": "scheduled",
+      "acc": "6afb8a5d86e8bb18f844fc95",
+      "url": "",
+      "scheduled": "2026-12-04T20:30:00.000Z",
+      "published": null
+    },
+    {
+      "post": "6b1252746a8fb8c39e234fb6",
+      "status": "published",
+      "acc": "6afb8a5d86e8bb18f844fc95",
+      "url": "https://www.pinterest.com/pin/271060471319960839/",
+      "scheduled": "2026-12-04T17:30:00.000Z",
+      "published": "2026-12-04T17:31:28.707Z"
+    },
+    {
+      "post": "6b1252670661d3ac86627bcf",
+      "status": "published",
+      "acc": "6afb8a5d86e8bb18f844fc95",
+      "url": "https://www.pinterest.com/pin/271060471319956957/",
+      "scheduled": "2026-12-04T14:30:00.000Z",
+      "published": "2026-12-04T14:31:05.727Z"
+    }
+  ],
+  "verkeer": {
+    "sinds": "2026-11-16",
+    "kanalen": {
+      "facebook": {
+        "kliks": 54,
+        "echt": 22,
+        "actie": 2,
+        "mandje": 3
+      },
+      "pinterest": {
+        "kliks": 3
+      },
+      "youtube": {
+        "kliks": 11
+      },
+      "gids": {
+        "kliks": 7824,
+        "echt": 222,
+        "actie": 2,
+        "mandje": 2
+      }
+    },
+    "vandaagRedirects": {
+      "yt|gids": 6,
+      "fb|voorbeeld": 5,
+      "fb|gids": 5
+    },
+    "uniekeOrganischeBezoekers": null,
+    "adressenPerOrganischeBron": null
+  },
+  "koop": {
+    "dagen": 8,
+    "bestellingen": 1,
+    "bevestigdOrganisch": 0,
+    "werkelijkOrganisch": null,
+    "bestaandeOrder": {
+      "datum": "2026-11-29",
+      "euro": 75.6,
+      "bron": "Google Ads"
+    },
+    "volledigeToerekening": false
+  },
+  "werk": {
+    "bestaandeEigenaren": "Eigen Stockingbooks-account, pinronde, gidsredactie, video en margelijst al uitgevoerd of toegewezen; niet verdubbeld.",
+    "actie": "Beschermde pinuitkomst kan gedateerd providerbewijs vastleggen bij dezelfde pin; pinlijst geeft status, bron, meettijd en publicatielink. Cijfers/andere pins behouden; conflict weigert schrijf.",
+    "test": "19 gerichte regressies en volledige rooktest inclusief commentaarcheck en routercheck geslaagd. 3 bestaande KDP Redis-integratietests overgeslagen wegens ontbrekende REDIS_TEST_SERVER; eigen tests niet overgeslagen.",
+    "uitrol": "Nog te bevestigen na commit. Geen provider-mutatie uitgevoerd."
+  },
+  "leren": {
+    "bewijs": "Twee bestaande posts published, één scheduled op hetzelfde Kadoly-account.",
+    "afwijking": "Registratiedatum en post-ID geven geen publicatiebewijs; oud account versus nieuw planningsaccount apart.",
+    "les": "Datering en identiteit naast de status bewaren. Een technische reparatie is geen verkoop.",
+    "volgendeToets": "Na deploy drie receipts vastleggen en teruglezen. Volgende bestaande ronde hercontroleert geplande pin; bestaande kooptoets 11 december blijft."
+  },
+  "grenzen": {
+    "nieuweDienstenEUR": 0,
+    "bouwModelKosten": null,
+    "mobieleUX": null,
+    "volledigePinbestemming": null,
+    "pushmelding": null,
+    "nieuweTaken": 0,
+    "providerMutaties": 0
+  }
+}
