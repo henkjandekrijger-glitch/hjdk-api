@@ -85,7 +85,8 @@ function client({search='?project=kdp',prepare=()=>{},delayInstructions=false}={
 }
 
 // Henkjan 3 dec 2026 ("schoon het op", ontwerp https://claude.ai/artifact/214jcPjvGA1xo93ciGou3h, "Alles doorvoeren"):
-// elk scherm heeft de vaste blokken Stand, Jij, Loopt, Klaar; elk item heeft Bouwt op, Voorspelling en Stand, na de meting ook Uitkomst en Geleerd.
+// elk scherm heeft de vaste blokken Stand, Jij, Loopt, Klaar. Elke OnO is dezelfde kaart volgens de definitie (Henkjan 3 dec 2026: "Waar zijn dan de progressies van wat bezig is ? ... Volgens mij weet je helemaal niet meer de definitie van een ONO"):
+// titel, fase · soort met Verwijder, Bouwt op, Voorspelling, Hefboom, Output met voortgang, Evaluatie met balk; na de meting ook Geleerd.
 const now=new Date().toISOString();
 const output=(project,id,status,extra={})=>({project,ref:'output:'+id,titel:'Actie '+id,wat:'Controleer en lever '+id,status,werkMinuten:10,facilitair:['clickmind'],verwachting:{waarde:2,eenheid:project==='kdp'?'USD nettowinst':'verkopen',meetmoment:'2026-12-20T12:00:00Z'},...extra});
 function data(s){
@@ -113,25 +114,33 @@ test('een project toont de vaste blokken in vaste volgorde, zonder faseknoppen',
  assert.ok(!f.nodes.conversation.textContent.includes('verborgen'));assert.ok(!f.nodes.conversation.textContent.includes('ander-'));
 });
 
-test('elk item heeft Bouwt op meteen vooraan, dan Voorspelling en Stand; na de meting Uitkomst en Geleerd',()=>{
+test('elke OnO is dezelfde kaart: Bouwt op vooraan, Voorspelling, Hefboom, Output en Evaluatie; na de meting Geleerd',()=>{
  const f=fixture(),l=items(f);assert.ok(l.length>=5);
- for(const n of l)assert.deepEqual(labels(n).slice(0,3),['Bouwt op','Voorspelling','Stand']);
- const geleerd=l.find(n=>n.getAttribute('data-ref')==='output:geleerd');assert.deepEqual(labels(geleerd),['Bouwt op','Voorspelling','Stand','Uitkomst','Geleerd']);
+ for(const n of l)assert.deepEqual(labels(n).slice(0,5),['Bouwt op','Voorspelling','Hefboom','Output','Evaluatie']);
+ const geleerd=l.find(n=>n.getAttribute('data-ref')==='output:geleerd');assert.deepEqual(labels(geleerd),['Bouwt op','Voorspelling','Hefboom','Output','Evaluatie','Geleerd']);
  assert.match(geleerd.textContent,/getoetst nuleffect/);assert.match(geleerd.textContent,/Gemeten/);
  const voorstel=l.find(n=>n.getAttribute('data-ref')==='output:voorstel');assert.match(voorstel.textContent,/Kerstads verdienden/);assert.match(voorstel.textContent,/Wacht op jou/);
 });
 
-test('een voorstel dat jouw ja vraagt staat onder Jij met Start, Niet doen en Aanpassen; Start stuurt het startsein',()=>{
+test('elke OnO toont fase en soort met Verwijder, en de voortgang in vier stappen',()=>{
+ const f=fixture();
+ for(const n of items(f)){assert.match(n.querySelector('.fase').textContent,/^(Voorstel|Bezig|Ligt stil|Geleverd|Gemeten|Geleerd) · (blokkade|lek|opschalen|nieuw)$/);
+  assert.ok(n.querySelector('.actiekop').querySelectorAll('button').some(b=>b.textContent==='Verwijder'));
+  assert.equal(n.querySelectorAll('.bezigstap').length,4);}
+});
+
+test('een voorstel dat jouw ja vraagt staat onder Jij met Start, Aanpassen en Herhaal; Start stuurt het startsein',()=>{
  const f=fixture(),kaart=items(f).find(n=>n.getAttribute('data-ref')==='output:voorstel');
  assert.ok(kaart.classList.contains('kaart'));
- const knoppen=kaart.querySelectorAll('button').map(b=>b.textContent);assert.deepEqual(knoppen,['Start','Niet doen','Aanpassen']);
- kaart.querySelectorAll('button')[0].click();
+ const knoppen=kaart.querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent);assert.deepEqual(knoppen,['Start','Aanpassen','Herhaal']);
+ kaart.querySelector('.onoknoppen').querySelectorAll('button')[0].click();
  assert.ok(f.requests.some(r=>r.action?.coach?.actie==='start'&&r.action.coach.ref==='output:voorstel'));
 });
 
-test('de stand gebruikt alleen de vaste woorden',()=>{
+test('de stand onder Output gebruikt alleen de vaste woorden; Evaluatie zegt wanneer de uitkomst zichtbaar is',()=>{
  const f=fixture(),vast=/^(Wacht op jou|Werkt nu|Wacht op een uitvoerder|Vast|Live|Gemeten|Klaar)/;
- for(const n of items(f)){const r=n.querySelector('.actie-rijen').children,i=r.findIndex(c=>c.textContent==='Stand');assert.match(r[i+1].textContent,vast);}
+ for(const n of items(f))assert.match(n.querySelector('.outputstand').textContent,vast);
+ const voorstel=items(f).find(n=>n.getAttribute('data-ref')==='output:voorstel');assert.match(voorstel.querySelector('.evalblok').textContent,/uitkomst zichtbaar op|meten is nu aan de beurt/);
 });
 
 // Henkjan 4 dec 2026: hnkjn.me/<project-id> opent /dashboard?project=<id>; een onderdeel opent zijn project, een onbekend id het overzicht van alles.
