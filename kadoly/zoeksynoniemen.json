@@ -1,7 +1,7 @@
 {
   "gezet": "2026-12-04",
-  "versie": 1,
-  "bron": "Zoekopdrachten zonder producten op kadoly.com (noodpakket, kookboekrek, adventskalender, 2 dec 2026) en de echte lijst van de winkel over 30 dagen op 4 dec 2026 (scheerspullen, enigma, kleurplaten) en het aanbod in de shopcatalogus op 4 dec 2026 (fn/shop.js op=zoek). Vul aan met de echte termen uit fn/shop.js op=zoektermen zodra de winkel ze levert; nooit een synoniem of link zonder dat de catalogus of de winkelpagina er echt iets bij heeft.",
+  "versie": 2,
+  "bron": "Zoekopdrachten zonder producten op kadoly.com (noodpakket, kookboekrek, adventskalender, 2 dec 2026) en de echte lijst van de winkel over 30 dagen op 4 dec 2026 (scheerspullen, enigma, kleurplaten) en het aanbod in de shopcatalogus op 4 dec 2026 (fn/shop.js op=zoek). Vul aan met de echte termen uit fn/shop.js op=zoektermen zodra de winkel ze levert; nooit een synoniem of link zonder dat de catalogus of de winkelpagina er echt iets bij heeft. Aangevuld op 4 dec 2026 (versie 2) met wol en telefoon: echte zoektermen uit op=zoektermen (de winkel gaf 0 resultaten) waarvoor fn/shop.js op=zoek wel producten vindt.",
   "regel": "ook = spelling- en samenstellingsvarianten die dezelfde zoekvraag zijn. zoek = extra woorden die de winkel mee mag zoeken als de term zelf niets geeft. categorie = bestaande categorie in de winkel (slug onder /categorie/), alleen als die pagina bestaat; link = vaste winkelpagina. aanbod = aantal beschikbare producten dat hierbij past op de gezetdatum; 0 betekent aanbodgat: de lege-resultatenpagina toont dan populaire producten en categorieen en het gat gaat als vraagsignaal naar de assortimentskeuze.",
   "items": [
     {
@@ -67,6 +67,37 @@
       "link": null,
       "aanbod": 0,
       "opmerking": "Geen product met noodpakket, survival, ehbo of zaklamp in de catalogus (4 dec). Geen synoniem dat producten oplevert: lege-resultatenpagina en aanbodgat."
+    },
+    {
+      "term": "wol",
+      "ook": [
+        "wollen",
+        "woldeken",
+        "wollen deken"
+      ],
+      "zoek": [
+        "wollen",
+        "woldeken",
+        "plaid"
+      ],
+      "categorie": null,
+      "link": null,
+      "aanbod": 57,
+      "opmerking": "Gemeten in de winkel (1 zoekactie, 0 resultaten). Catalogus op 4 dec: 57 producten met wol in titel of categorie, vooral wollen dekens, plaids, beddekens en bedlopers van MoST Blankets (merino en Nieuw-Zeelandse wol), ook alpaca sokken en een wollen broek; enkele treffers zijn wolkproducten. De zoekopdracht zelf vindt 'wol' niet in 'wollen' of 'woldeken': de winkel mag op woordstam zoeken."
+    },
+    {
+      "term": "telefoon",
+      "ook": [],
+      "zoek": [
+        "telefoontasje",
+        "telefoonstandaard",
+        "telefoonhouder",
+        "oplaaddock"
+      ],
+      "categorie": null,
+      "link": null,
+      "aanbod": 6,
+      "opmerking": "Gemeten in de winkel (6 zoekacties, 0 resultaten). Catalogus op 4 dec: 6 producten op voorraad waarvan 4 echt voor een telefoon (kurk telefoontasje, bureauplank met telefoonhouder, houten telefoonstandaard, oplaaddock) en 2 hoofdtelefoonstandaards. Geen aparte categorie of pagina voor telefoons gevonden, dus geen link."
     }
   ],
   "leeg": {
