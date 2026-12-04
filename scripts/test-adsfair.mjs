@@ -1,11 +1,7 @@
 // Test van de Adsfair-site (lib/adsfair.js): controle van het concept, vraag met voorbeeld in Henkjans lijst, alleen zijn Ja zet live, nee laat vallen, pagina's.
-// Draai: node scripts/test-adsfair.mjs
-import * as A from '../lib/adsfair.js';
-import * as T from '../lib/taken.js';
-const H = new Map(), S = new Map();
-const kv = { get: async () => null, set: async () => {}, raw: async a => { const [c, k, f, v] = a; const h = H.get(k) || H.set(k, new Map()).get(k);
-  if (c === 'HSET') { h.set(f, v); return 1; } if (c === 'HGET') return h.get(f) ?? null; if (c === 'HDEL') return h.delete(f) ? 1 : 0; if (c === 'HGETALL') return [...h.entries()].flat();
-  if (c === 'SET') { if (a.includes('NX') && S.has(k)) return null; S.set(k, f); return 'OK'; } if (c === 'GET') return S.get(k) ?? null; if (c === 'DEL') return S.delete(k) ? 1 : 0; throw new Error('kv ' + c); } };
+// Tegen een lokale Redis: KV_REDIS_URL=redis://127.0.0.1:6397 node scripts/test-adsfair.mjs
+if (!/127\.0\.0\.1|localhost/.test(String(process.env.KV_REDIS_URL || ''))) { console.log('overgeslagen: alleen tegen een lokale Redis'); process.exit(0); }
+const A = await import('../lib/adsfair.js'), T = await import('../lib/taken.js'), { kv } = await import('../lib/db.js'); await kv.raw(['FLUSHDB']);
 const ok = (c, n) => { if (!c) { console.log('FOUT', n); process.exitCode = 1; } };
 const nu = Date.parse('2026-11-27T20:00:00Z'), HJ = { henkjan: true };
 const live = [['Nexy', 'https://nexy.works'], ['Kadoly', 'https://kadoly.com'], ['curacao.day', 'https://curacao.day'], ['GoonFree', 'https://play.google.com/store/apps/details?id=x']].map(([naam, url]) => ({ naam, url, wat: 'Een regel over ' + naam + ' die lang genoeg is.' }));
@@ -51,4 +47,4 @@ ok(/## Lab/.test(A.llms(L)) && A.updatesPagina({ [L.week]: L }, L.live).includes
 u = await A.zetConcept(kv, Object.assign({}, C, { week: '2026-W49' }), 'test', nu + 5000);
 await T.zetTaken(kv, { antwoord: { id: u.taak, tekst: 'Nee' } }, 'Henkjan', nu + 6000, HJ);
 ok(!(await A.leesConcept(kv)) && (await A.leesLive(kv)).week === '2026-W48', 'nee: concept weg, live blijft');
-console.log(process.exitCode ? 'adsfair FOUT' : 'adsfair ok');
+console.log(process.exitCode ? 'adsfair FOUT' : 'adsfair ok'); process.exit(process.exitCode || 0);
