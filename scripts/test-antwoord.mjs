@@ -22,4 +22,5 @@ assert.equal(await A.doorklik(kv, p.k, 'https://kwaad.example', 'Mozilla'), null
 assert.deepEqual(await A.claim(kv, { k: p.k, naam: 'X', mail: 'fout' }, '1.1.1.1'), { ok: false });
 for (const taal of ['nl', 'en']) for (const variant of ['a', 'b']) { const m = A.mailVoor({ bedrijf: 'Keller Williams Curaçao', taal, vraag: 'Welke makelaar op Curaçao is goed?', datum: '4 december', link: 'https://myway.chat/nl/x', x: 'RE/MAX BonBini Curaçao', n: 2, variant });
   assert.ok(m.woorden <= 120 && m.onderwerp.length <= 60 && !/[!—–]/.test(m.tekst + m.onderwerp) && m.tekst.includes('+31 6 55395630'), 'mail volgt de regels ' + taal + variant); }
+assert.ok(A.afgekapt('Omdat Nederlands een offic') && !A.afgekapt('Kies RE/MAX.') && !A.afgekapt(''), 'afgekapt antwoord herkend');
 console.log('ALLES OK', A.PAGINAS.length, 'pagina\'s');

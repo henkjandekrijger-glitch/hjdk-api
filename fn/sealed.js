@@ -264,7 +264,11 @@ export default async function handler(req, res) {
     } catch { return stuur(res, 503, 'application/json', '{"ok":false,"error":"unavailable"}', 'no-store'); }
   }
   if (op === 'chatstand') { const st = await chatStand(kv); return q.get('format') === 'json' ? stuur(res, 200, 'application/json', JSON.stringify(st, null, 1), 'no-store', '', 'noindex') : stuur(res, 200, 'text/plain; charset=utf-8', chatStandTekst(st) + '\n', 'no-store'); }
-  if (op === 'chatleer') { const bewaking = await gwBewaking(kv); const r = await chatLeer(kv, { ai: o => berichten({ ...o, model: HAIKU }) }); return stuur(res, 200, 'application/json', JSON.stringify({ ...r, ingang: bewaking }, null, 1), 'no-store'); }
+  if (op === 'chatleer') { const bewaking = await gwBewaking(kv); const r = await chatLeer(kv, { ai: o => berichten({ ...o, model: HAIKU }) });
+    // Antwoordpagina's: elk uur hooguit 12 pagina's waarvan de meting ouder is dan 7 dagen, plus 6 met een ontbrekend of afgekapt antwoord (slot: één keer per 50 minuten).
+    let antwoorden = null; try { if (await kv.raw(['SET', 'aw:meet:slot', '1', 'NX', 'EX', '3000'])) { const A = await import('../lib/antwoord.js'), oidc = String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '');
+      const w = await A.meetVolgende(kv, 12, oidc, '', false), g = await A.meetVolgende(kv, 6, oidc, '', true); antwoorden = { ververst: w.gemeten, hersteld: g.gemeten }; } } catch (e) { antwoorden = { fout: String(e.message || e).slice(0, 80) }; }
+    return stuur(res, 200, 'application/json', JSON.stringify({ ...r, ingang: bewaking, antwoorden }, null, 1), 'no-store'); }
   if (op === 'koper') {
     if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
