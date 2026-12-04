@@ -73,6 +73,9 @@ test('only explicit missing-access reasons add capabilities to legacy tasks', ()
   assert.deepEqual(benodigdeCapabilities({project:'test',reden:'Dit project staat in een andere repo; toegang ontbreekt.'}), ['repo:project:test']);
   assert.deepEqual(benodigdeCapabilities({reden:'Geen toegang tot repo owner/project'}), ['repo:owner/project']);
   assert.deepEqual(benodigdeCapabilities({tekst:'Open de browser en bekijk de repo',reden:'Werk is klaar'}), []);
+  // Henkjan 4 dec 2026: werk dat alleen in zijn ingelogde browser kan, gaat meteen naar een uitvoerder met browser
+  assert.deepEqual(benodigdeCapabilities({tekst:'Stel in Amazon Ads een budgetregel in'}), ['browser']);
+  assert.deepEqual(benodigdeCapabilities({tekst:'Controleer in jouw Chrome dat PIT BOSS koopbaar is'}), ['browser']);
 });
 
 live('100 simultaneous claims yield exactly one lease and complete snapshot CAS protects edits', async () => {
