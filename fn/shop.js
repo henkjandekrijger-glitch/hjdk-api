@@ -53,6 +53,7 @@ import { kiesPakketten, pakketTekst, PAKKET_SOORTEN, pakketOpenbaar, soortVan } 
 import { htmlStrip, htmlLijst, htmlDetail, htmlProduct, htmlMand, metaVan } from '../lib/pakketux.js';
 import { videoPlan, vormPlan, vormVerdeling, uitschieters, VIDEO_REGEL } from '../lib/kadolyvideoplan.js';
 import zoektermenKadoly from '../kadoly/zoektermen.json' with { type: 'json' };
+import zoekSynoniemen from '../kadoly/zoeksynoniemen.json' with { type: 'json' };
 import reels from '../kadoly/reels.json' with { type: 'json' };
 import trendKadoly from '../kadoly/trend.json' with { type: 'json' };
 import bewezenKadoly from '../kadoly/bewezen.json' with { type: 'json' };
@@ -1913,6 +1914,17 @@ export default async function handler(req, res) {
       if (!pid) { res.statusCode = 302; res.setHeader('location', kaal); res.setHeader('cache-control', 'no-store'); return res.end(); }
       const clickid = 'org-' + k + '-' + (post || 'x') + '-' + randomBytes(6).toString('hex');
       return await direct(req, res, { net: 'x', clickid, zone: 'o' + k, cr: '', camp: post, pid, pakket: pk ? pk.slug : null, code: shortId('x:' + clickid), bot, vrij: true, bron: { source: KAN[k], medium: 'social', campaign: post || KAN[k] } }); } // zone = kanaal, camp = post: Clickmind telt de hele keten (klik, echt mens, actie, mandje, koop) per kanaal en per post (sh-x-zo<k>-<stap>, sh-x-k<post>-<stap>)
+    if (op === 'zoeksyn') { // 4 dec 2026 (OnO ivzsia): zoeksynoniemen en lege-resultatenpagina voor de zoekpagina van de winkel. Openbaar voor de winkel (header X-Lus-Key = SHOP_FEED_KEY) of via de beschermde host; alleen woorden, geen cijfers, geen persoonsgegevens
+      const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0], sk = String(req.headers['x-lus-key'] || req.headers['x-shop-sleutel'] || ''), s0 = await geheim();
+      if (!(/\.vercel\.app$/i.test(host) || (process.env.SHOP_FEED_KEY && sk === process.env.SHOP_FEED_KEY) || (s0 && sk === s0))) return res.status(404).send('Niet gevonden');
+      res.setHeader('cache-control', 'no-store'); return res.status(200).json(Object.assign({ ok: true }, zoekSynoniemen)); }
+    if (op === 'zoektermen') { // 4 dec 2026 (OnO ivzsia): zoektermen van kadoly.com (laatste ?dagen=30), welke geen resultaat geven, en wat de catalogus erbij heeft. Alleen lezen, alleen via de beschermde vercel.app-host (lib/zoekterm.js)
+      const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0]; if (!/\.vercel\.app$/i.test(host)) return res.status(404).send('Niet gevonden');
+      const Z = await import('../lib/zoekterm.js'), dagen = Math.max(1, Math.min(90, Number(url.searchParams.get('dagen')) || 30)); let status = null, fout = null, lijst = null;
+      try { const r = await fetch(SHOP + '/api/search-terms?days=' + dagen, { headers: shopKop(), signal: AbortSignal.timeout(15000) }); status = r.status; if (r.ok) lijst = Z.leesLijst(await r.json()); } catch (e) { fout = String(e && e.message || e).slice(0, 120); }
+      const cat = await catalog(); res.setHeader('cache-control', 'no-store');
+      return res.status(200).json(Object.assign({ ok: true, at: new Date().toISOString(), dagen, shop: { adres: '/shop/api/search-terms', status, fout, metSleutel: !!process.env.SHOP_FEED_KEY, ontvangen: lijst ? lijst.length : null }, opgeslagenZeven: Array.isArray(cat.zoek) ? cat.zoek.length : null, catalogus: cat.items.length,
+        lijst: zoekSynoniemen.versie, regels: Z.regelsControle(zoekSynoniemen, cat.items) }, lijst ? Z.overzicht(lijst, cat.items, zoekSynoniemen) : { termen: null, reden: status === 404 ? 'de winkel heeft het adres /shop/api/search-terms nog niet (taak ZK)' : status ? 'winkel antwoordde ' + status : 'winkel niet bereikt' })); }
     if (op === 'producttekst') { // 2 dec 2026 (OnO sgu3tr): eigen titel en omschrijving voor de top 100 op echte mensen, lib/producttekst.js. Openbaar: de teksten; ?vorm=top (beschermde host): de rangorde met nulmeting en feed-gegevens
       const PT = await import('../lib/producttekst.js'); const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0]; res.setHeader('cache-control', 'no-store');
       if (url.searchParams.get('vorm') !== 'top') { const t = PT.teksten(), ok = {}; for (const [pid, x] of Object.entries(t)) if (!PT.tekstOk(x)) ok[pid] = x; return res.status(200).json({ ok: true, aantal: Object.keys(ok).length, teksten: ok }); }

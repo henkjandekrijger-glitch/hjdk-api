@@ -1,0 +1,43 @@
+{
+  "gezet": "2026-12-04",
+  "versie": 1,
+  "bron": "Zoekopdrachten zonder producten op kadoly.com (noodpakket, kookboekrek, adventskalender, 2 dec 2026) en het aanbod in de shopcatalogus op 4 dec 2026 (fn/shop.js op=zoek). Vul aan met de echte termen uit fn/shop.js op=zoektermen zodra de winkel ze levert; nooit een synoniem of link zonder dat de catalogus of de winkelpagina er echt iets bij heeft.",
+  "regel": "ook = spelling- en samenstellingsvarianten die dezelfde zoekvraag zijn. zoek = extra woorden die de winkel mee mag zoeken als de term zelf niets geeft. categorie = bestaande categorie in de winkel (slug onder /categorie/), alleen als die pagina bestaat; link = vaste winkelpagina. aanbod = aantal beschikbare producten dat hierbij past op de gezetdatum; 0 betekent aanbodgat: de lege-resultatenpagina toont dan populaire producten en categorieen en het gat gaat als vraagsignaal naar de assortimentskeuze.",
+  "items": [
+    {
+      "term": "adventskalender",
+      "ook": ["advent kalender", "adventkalender", "adventskalenders"],
+      "zoek": ["advent", "kerst"],
+      "categorie": null,
+      "link": null,
+      "aanbod": 1,
+      "opmerking": "Catalogus op 4 dec: een Vilt Kerstboom Adventskalender (uitverkocht) en een teelichthouder voor Advent. Tot er een categorie bestaat toont de lege-resultatenpagina de kerstproducten; de adventstijd loopt tot kerst, dus dit is alleen tot dan van belang."
+    },
+    {
+      "term": "kookboekrek",
+      "ook": ["kookboekenrek", "kookboekstandaard", "kookboekenstandaard", "kookboekhouder", "kookboekenhouder"],
+      "zoek": [],
+      "categorie": null,
+      "link": null,
+      "aanbod": 0,
+      "opmerking": "Geen enkel product met kookboek, boekenrek of boekenstandaard in de catalogus (4 dec). Geen synoniem dat producten oplevert: lege-resultatenpagina en aanbodgat."
+    },
+    {
+      "term": "noodpakket",
+      "ook": ["noodpakketten", "nood pakket", "survival kit", "survivalkit", "ehbo set"],
+      "zoek": [],
+      "categorie": null,
+      "link": null,
+      "aanbod": 0,
+      "opmerking": "Geen product met noodpakket, survival, ehbo of zaklamp in de catalogus (4 dec). Geen synoniem dat producten oplevert: lege-resultatenpagina en aanbodgat."
+    }
+  ],
+  "leeg": {
+    "titel": "Geen resultaat voor <term>",
+    "uitleg": "Geen producten gevonden. Hier zijn cadeaus die veel mensen kiezen.",
+    "populair": 8,
+    "categorieen": 6,
+    "populairBron": "producten die op voorraad zijn, gesorteerd op echte bezoeken en winkelwagens van de laatste 30 dagen (de winkel kent die zelf); zonder cijfers de beste verkoop",
+    "meting": { "weergave": "nulzoek", "klik": "nulzoek-klik" }
+  }
+}
