@@ -159,7 +159,7 @@ Elke chat leest bij het begin `?vorm=bij&project=<id>` en schrijft na elke beurt
 | Samen sparen | `/api/gids?op=ss&overdracht=1` | — |
 | Keuzehulpen | `/api/kz?op=overdracht` | skills keuzehulp-bouw, keuzehulpen-groei, zicht-seo-llm |
 | Curaçao Day bedrijfspagina's | `/curacao-gids?op=bzoverdracht` | OVERDRACHT-CURACAO-BEDRIJFSPAGINAS.md; vaste regels in het archief, onder "curacao.day bedrijfspagina's" |
-| Sealed Intent | sealedintent.com/overdracht | — |
+| MyWay (heette Sealed Intent; Henkjan 4 dec 2026: "gaat helemaal Myway worden en zijn dus niet meer zo noemen") | sealedintent.com/overdracht | project-id `sealed` |
 | Content en distributie | `/api/bs?op=content` | — |
 | AdsFair | `/api/mm/adsfair?vorm=werkwijze` | live alleen na zijn ja |
 | Clickmind | `/api/mm/overdracht` | — |
@@ -168,6 +168,6 @@ Elke chat leest bij het begin `?vorm=bij&project=<id>` en schrijft na elke beurt
 | Mail namens Henkjan | skill mail-lerend | — |
 | Todayin-overzicht | `?vorm=todayin-overzicht` | lib/todayin-overview.js |
 
-Opgeheven of in het archief (Henkjan 4 dec 2026: "Yoors shop kan er helemaal uit en helemaal stoppen . Chirurgie ook helemaal uitfaseren valt onder keuzehulpen . En die vallen allemaal onder GEVONDEN . WAM komt onder Todayin"): Yoors Shop is opgeheven (de winkelcode in `fn/shop.js` draait door, want dat is nu de winkel van Kadoly). Chirurgie staat in het archief en valt onder Keuzehulpen. De keuzehulpen vallen onder Gevonden. We Are Many staat in het archief als eigen project en valt onder Todayin.
+Opgeheven of in het archief (Henkjan 4 dec 2026: "Yoors shop kan er helemaal uit en helemaal stoppen . Chirurgie ook helemaal uitfaseren valt onder keuzehulpen . En die vallen allemaal onder GEVONDEN . WAM komt onder Todayin"): Yoors Shop is opgeheven (de winkelcode in `fn/shop.js` draait door, want dat is nu de winkel van Kadoly). Chirurgie staat in het archief en valt onder Keuzehulpen. De keuzehulpen vallen onder Gevonden. We Are Many staat in het archief als eigen project en valt onder Todayin. Sealed Intent heet voortaan alleen MyWay, onder Gevonden.
 
 Skills staan in `.claude/skills/` en zijn live te lezen met `?vorm=skill&naam=<naam>`.
