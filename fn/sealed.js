@@ -143,6 +143,10 @@ export default async function handler(req, res) {
     try { const b = await leesBody(req); if (JSON.stringify(b).length > 2000 || /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store');
       const A = await import('../lib/antwoord.js'); const r = await A.claim(kv, b, String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()); return stuur(res, r.ok ? 200 : 400, 'application/json', JSON.stringify(r), 'no-store', '', 'noindex, nofollow'); }
     catch { return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store'); } }
+  if (op === 'awvolg') { if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store'); // volgen van een antwoordpagina (Henkjan 4 dec 2026)
+    try { const b = await leesBody(req); if (JSON.stringify(b).length > 1000 || /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store');
+      const A = await import('../lib/antwoord.js'); const r = await A.volg(kv, b, String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()); return stuur(res, r.ok || r.bedoel ? 200 : 400, 'application/json', JSON.stringify(r), 'no-store', '', 'noindex, nofollow'); }
+    catch { return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store'); } }
   if (op === 'awmeet' || op === 'awstand' || op === 'antwoorden' || op === 'awmail' || op === 'awmailzoek') { const A = await import('../lib/antwoord.js'); const beschermd = String(req.headers.host || '').toLowerCase() === 'hjdk-api-henq.vercel.app';
     if (op === 'antwoorden') return stuur(res, 200, 'text/html; charset=utf-8', await A.overzichtPagina(kv, { claims: beschermd }), 'private, no-store', 'nl', 'noindex, nofollow');
     if (!beschermd) return stuur(res, 404, 'application/json', '{}', 'no-store');
@@ -353,7 +357,7 @@ export default async function handler(req, res) {
   const mwHost = /(^|\.)myway\.chat$/i.test(String(req.headers.host || '').split(':')[0]);
   if (mwHost && !slug && (!taal || ['nl', 'en', 'de'].includes(taal))) return mywayPagina(['nl', 'en', 'de'].includes(taal) ? taal : MW.taalVan(req, q), taal ? 'https://myway.chat/' + taal : undefined);
   if (slug && ['nl', 'en', 'de'].includes(taal)) { const A = await import('../lib/antwoord.js'); const ap = A.zoek(taal, slug);
-    if (ap) return stuur(res, 200, 'text/html; charset=utf-8', await A.render(kv, ap, { zicht: !/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || '')) }), 'private, no-store', taal, A.AW_LIVE ? '' : 'noindex, follow'); }
+    if (ap) return stuur(res, 200, 'text/html; charset=utf-8', await A.render(kv, ap, { zicht: !/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || '')), v2: q.get('v') === '2', voor: String(q.get('voor') || '').slice(0, 80) }), 'private, no-store', taal, A.AW_LIVE ? '' : 'noindex, follow'); }
   if (!taal) {
     res.setHeader('Vary', 'Accept-Language, Cookie');
     const k = kiesTaal(req);

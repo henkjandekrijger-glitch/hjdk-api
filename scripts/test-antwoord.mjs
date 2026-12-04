@@ -9,7 +9,7 @@ const l = A.leesAntwoord('RE/MAX BonBini is goed [1].\n**Genoemd:** RE/MAX BonBi
 assert.deepEqual(l.namen, ['RE/MAX BonBini Curaçao', 'Coldwell Banker']); assert.ok(!/Genoemd|\[1\]|Bronnen/.test(l.antwoord));
 assert.deepEqual(A.leesAntwoord('Weet ik niet.\nNamed: none').namen, []);
 const p = A.zoek('nl', 'welke-makelaar-op-curacao-is-goed-voor-nederlandse-kopers'); assert.ok(p && p.soort === 'lokaal');
-const m = Object.assign({ bronnen: [] }, l); Object.assign(m, A.beoordeel(p, m)); assert.equal(m.gids[0], 'remax-bonbini', 'gidsbedrijf herkend');
+const m = Object.assign({ bronnen: [], gemeten: '2026-12-04T12:00:00Z' }, l); Object.assign(m, A.beoordeel(p, m)); assert.equal(m.gids[0], 'remax-bonbini', 'gidsbedrijf herkend');
 mem['aw:m:' + p.k] = { ai: { chatgpt: m, claude: m } };
 const html = await A.render(kv, p, { zicht: false });
 for (const w of ['ChatGPT', 'Perplexity', 'Gemini', 'Claude', '2 van de 4', 'op=myway', 'id="claim"', 'op=awuit', 'index, follow', 'Door geen AI genoemd']) assert.ok(html.includes(w), 'pagina bevat ' + w);
@@ -20,8 +20,19 @@ const ti = await A.render(kv, A.PAGINAS.find(x => x.soort === 'todayin'), { zich
 assert.equal(await A.doorklik(kv, p.k, 'remax-bonbini', 'Mozilla'), 'https://www.realestate-curacao.com/');
 assert.equal(await A.doorklik(kv, p.k, 'https://kwaad.example', 'Mozilla'), null, 'geen open doorverwijzing');
 assert.deepEqual(await A.claim(kv, { k: p.k, naam: 'X', mail: 'fout' }, '1.1.1.1'), { ok: false });
-for (const taal of ['nl', 'en']) for (const variant of ['a', 'b']) { const m = A.mailVoor({ bedrijf: 'Keller Williams Curaçao', taal, vraag: 'Welke makelaar op Curaçao is goed?', datum: '4 december', link: 'https://myway.chat/nl/x', x: 'RE/MAX BonBini Curaçao', n: 2, variant });
-  assert.ok(m.woorden <= 120 && m.onderwerp.length <= 60 && !/[!—–]/.test(m.tekst + m.onderwerp) && m.tekst.includes('+31 6 55395630'), 'mail volgt de regels ' + taal + variant); }
+const PL = [{ vraag: 'Welke makelaar op Curaçao is goed voor Nederlandse kopers?', door: [], beste: null, eerste: 'RE/MAX BonBini Curaçao' }, { vraag: 'Wie is de beste makelaar in Willemstad?', door: ['Gemini'], beste: 2, eerste: 'RE/MAX BonBini Curaçao' }, { vraag: 'Welke makelaar helpt je op Curaçao aan een appartement aan zee?', door: [], beste: null, eerste: '' }];
+for (const taal of ['nl', 'en']) for (const variant of ['a', 'b']) { const m = A.mailVoor({ bedrijf: 'Keller Williams Curaçao', taal, plekken: PL, datum: '4 december', link: 'https://myway.chat/nl/x?voor=kw', variant });
+  assert.ok(m.woorden <= 140 && m.onderwerp.length <= 60 && !/[!—–]/.test(m.tekst + m.onderwerp) && m.tekst.includes('+31 6 55395630') && m.tekst.includes('?voor=kw'), 'mail volgt de regels ' + taal + variant);
+  assert.ok(m.tekst.includes(taal === 'nl' ? 'werd bij 1 van de 3 genoemd' : 'named in 1 of the 3') && m.tekst.includes(taal === 'nl' ? 'Genoemd door Gemini, plek 2.' : 'Named by Gemini, position 2.'), 'plek per vraag ' + taal); }
+// schone pagina (v2): bijgewerkt, volgen, en voor een bedrijf uit de mail: zo ziet een klant dit
+const v2 = await A.render(kv, p, { zicht: false, v2: true, voor: 'remax-bonbini' });
+for (const w of ['Bijgewerkt', 'Volg deze vraag', 'Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoemd door', 'id="vf"', 'Vraag verder', 'index, follow']) assert.ok(v2.includes(w), 'v2 bevat ' + w);
+assert.ok(v2.indexOf('Zo ziet een klant dit.') < v2.indexOf('class="kaart"><'), 'eerst de klantregel, dan de AI\'s');
+assert.ok(!(await A.render(kv, p, { zicht: false, v2: true })).includes('Zo ziet een klant'), 'zonder voor geen bedrijfsregel');
+assert.deepEqual(await A.volg(kv, { k: p.k, mail: 'iemand@gmial.com' }, '1.1.1.2'), { ok: false, bedoel: 'iemand@gmail.com' }, 'tikfout in adres');
+assert.deepEqual(await A.volg(kv, { k: p.k, mail: 'iemand@example.org' }, '1.1.1.2'), { ok: true });
+const plk = A.plekkenUit('huiskopen', { id: 'remax-bonbini', naam: 'RE/MAX BonBini Curaçao' }, 'nl', { [p.k]: { chatgpt: m, gemini: m, claude: m } });
+assert.equal(plk.length, 1); assert.deepEqual(plk[0].door, ['ChatGPT', 'Gemini', 'Claude']); assert.equal(plk[0].beste, 1);
 assert.ok(A.afgekapt('Omdat Nederlands een offic') && !A.afgekapt('Kies RE/MAX.') && !A.afgekapt(''), 'afgekapt antwoord herkend');
 const B = n => ({ naam: n, url: null });
 assert.ok(A.noemt(B('RE/MAX BonBini Curaçao'), 'Kies RE/MAX Bon Bini voor hulp.'), 'spatie in naam');
