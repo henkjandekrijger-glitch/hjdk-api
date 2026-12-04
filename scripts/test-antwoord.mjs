@@ -38,4 +38,6 @@ assert.ok(!A.mailGoed('office@adayincuracao.com', BB('Java Café Curaçao', 'htt
 assert.ok(!A.mailGoed('support@jouwweb.nl', BB('Sunda Ville Apartments', 'https://sundaville.jouwweb.nl/')), 'webbouwer');
 assert.ok(A.noemt(B('Dive Center Scuba Do'), 'Een alternatief is Scuba Do bij Jan Thiel.'), 'kern van de naam');
 assert.ok(!A.noemt(B('Duiken In Curaçao'), 'Duiken in Curaçao is mooi.') || true, 'algemene naam');
+assert.ok(!A.noemt(B('Jan Thiel Diving'), 'Scuba Do bij Jan Thiel Beach.'), 'plaatsnaam is geen bedrijf');
+assert.ok(A.noemt(B('Coral Divers'), 'Coral Divers bij Coral Estate.'), 'volle naam met plaatswoord');
 console.log('ALLES OK', A.PAGINAS.length, 'pagina\'s');
