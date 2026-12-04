@@ -1,0 +1,1044 @@
+{
+  "schema_version": 2,
+  "round": "pinterest",
+  "utc_date": "2026-12-04",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-04T19:48:46.265Z",
+      "round": "distribution",
+      "project": "kdp",
+      "chat": "kdp-content",
+      "expectation_receipt": {
+        "ok": true,
+        "id": "1511bc261adfee67b5b749ee"
+      },
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-04T19:37:44.021Z",
+        "dag": {
+          "meetdag": "2026-12-03",
+          "meetperiode": {
+            "vanaf": "2026-12-03T00:00:00.000Z",
+            "totExclusief": "2026-12-04T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 22,
+              "organischeOpeningen": 6,
+              "perBron": {
+                "direct": 15,
+                "pinterest": 6,
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 10
+                },
+                {
+                  "pad": "/stocking-stuffers-for-women",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/free-printable-christmas-word-search",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/secret-santa-generator",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/white-elephant-rules",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/white-elephant-gift-ideas",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/apocrypha",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 151
+            },
+            "lc": {
+              "paginaOpeningen": 3,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 3
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 153,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-03": "gelezen",
+            "bs:klik:2026-12-03": "gelezen",
+            "bs:gosrc:2026-12-03": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-12-02",
+          "meetperiode": {
+            "vanaf": "2026-12-02T00:00:00.000Z",
+            "totExclusief": "2026-12-03T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 4,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "overig": 1,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 91
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 93,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-02": "gelezen",
+            "bs:klik:2026-12-02": "gelezen",
+            "bs:gosrc:2026-12-02": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "traffic_note": "Laatste gesloten dag3dec onveranderd25openingen SB22/LC3 tegenover5op2dec;7organisch,153ruweAmazonredirects apart. De4dec-publicaties kunnen3dec-verkeer niet veroorzaakt hebben. Geen nieuwe daggroei claimen uit herlezing.",
+      "pinterest": {
+        "historically_published_count": 29,
+        "old_cancelled_unavailable": 27,
+        "old_snapshot_ids": [
+          "6b03305e0c584efce0d64de2",
+          "6b033065c4d17d4a0f103be1",
+          "6b03306970f37227beb16166",
+          "6b03306ec4d17d4a0f103bf2",
+          "6b0344b6783be3b4addd3e43",
+          "6b0344ba9978cd4d9a1ca580",
+          "6b0344bf56bdc437db134475",
+          "6b0344c49978cd4d9a1ca59e",
+          "6b049678d511266d6a856bec",
+          "6b04967b5d67d2299ad22eb9",
+          "6b04967fd511266d6a856c13",
+          "6b049681d511266d6a856c28",
+          "6b05e7df7a6d18398505d60a",
+          "6b05e7e46cf47dfab007ad2f",
+          "6b05e7e952ad165c265fa790",
+          "6b05e7ec6cf47dfab007ad4b",
+          "6b05f89c3ea213a32f7d5a66",
+          "6b05f9fdacf4072f8e620181",
+          "6b07397bcb651a6eadc070bb",
+          "6b073986be3f02dcc0ff44d7",
+          "6b073998b436184d7f495f0b",
+          "6b0739a3be3f02dcc0ff4563",
+          "6b088afe6edb5e8d51c8b5eb",
+          "6b088af9810e459fa7791c82",
+          "6b088af5e1654dc25d265332",
+          "6b088af06edb5e8d51c8b5af",
+          "6b106497963b66993632bd82"
+        ],
+        "old_snapshots_reference": "PIN-LEERREGISTER.json",
+        "new_phase_rows": [
+          {
+            "id": "20261204-sok-puzzel-bx4c",
+            "observed_at_utc": "2026-12-04T19:38:23.640Z",
+            "round": "distribution",
+            "source": "Zernio get_post + get_post_analytics; native platform API",
+            "provider_post_id": "6b1252670661d3ac86627bcf",
+            "account": "kadolyshop",
+            "account_id": "6afb8a5d86e8bb18f844fc95",
+            "provider_post_status": "published",
+            "status": "synced",
+            "published_at_utc": "2026-12-04T14:31:05.727Z",
+            "publication_precision": "provider milliseconds",
+            "age_days": 0.213,
+            "scheduled_for_utc": "2026-12-04T14:30:00.000Z",
+            "provider_pin_url": "https://www.pinterest.com/pin/271060471319956957/",
+            "board": "271060540011963292",
+            "actual_provider_destination": "https://stockingbooks.com/free-printable-christmas-word-search?utm_source=pinterest&utm_content=20261204-sok-puzzel-bx4c",
+            "public_platform_corrob": true,
+            "public_visibility_note": "Matching platform API row with title, copy, board, link and seconds timestamp.",
+            "period": {
+              "kind": "provider_single_post_snapshot",
+              "from": null,
+              "to": null,
+              "cumulative_confirmed": false
+            },
+            "definition": "Provider impressions/saves separate. Generic clicks are not verified organicOUTBOUND_CLICK. Synced numeric0 retained as reported; pending defaults excluded.",
+            "impressions": 0,
+            "saves": 0,
+            "provider_generic_clicks": 0,
+            "organic_outbound_clicks": null,
+            "website_per_pin_openings": null,
+            "delta": null,
+            "previous_snapshot_at": "2026-12-04T13:46:42.090Z",
+            "clickmind_status": "geplaatst",
+            "clickmind_t": "2026-12-04T14:31:05.727Z",
+            "lesson": "Publicatie en meetbaarheid afzonderlijk. Nog zeer jong; geen verkeerswinnaar of conversie afleiden.",
+            "next_choice": "Behoud bestaande pin; dezelfdeID bij volgende ronde lezen, organischeoutbounddefinitie en venster verifiëren. Inhoudsoordeel18tot25dec plusvoldoende data."
+          },
+          {
+            "id": "20261204-sok-haar-y1lr",
+            "observed_at_utc": "2026-12-04T19:38:24.523Z",
+            "round": "distribution",
+            "source": "Zernio get_post + get_post_analytics",
+            "provider_post_id": "6b1252746a8fb8c39e234fb6",
+            "account": "kadolyshop",
+            "account_id": "6afb8a5d86e8bb18f844fc95",
+            "provider_post_status": "published",
+            "status": "pending",
+            "published_at_utc": "2026-12-04T17:31:28.707Z",
+            "publication_precision": "provider milliseconds",
+            "age_days": 0.088,
+            "scheduled_for_utc": "2026-12-04T17:30:00.000Z",
+            "provider_pin_url": "https://www.pinterest.com/pin/271060471319960839/",
+            "board": null,
+            "actual_provider_destination": null,
+            "public_platform_corrob": null,
+            "public_visibility_note": "Normalized provider says Published for second post, but no matching row in newest50 native posts and public URL reader inaccessible. Public visibility/board/destination not independently confirmed.",
+            "period": {
+              "kind": "provider_single_post_snapshot",
+              "from": null,
+              "to": null,
+              "cumulative_confirmed": false
+            },
+            "definition": "Provider impressions/saves separate. Generic clicks are not verified organicOUTBOUND_CLICK. Synced numeric0 retained as reported; pending defaults excluded.",
+            "impressions": null,
+            "saves": null,
+            "provider_generic_clicks": null,
+            "organic_outbound_clicks": null,
+            "website_per_pin_openings": null,
+            "delta": null,
+            "previous_snapshot_at": "2026-12-04T13:46:42.090Z",
+            "clickmind_status": "geplaatst",
+            "clickmind_t": "2026-12-04T17:31:28.707Z",
+            "lesson": "Publicatie en meetbaarheid afzonderlijk. Nog zeer jong; geen verkeerswinnaar of conversie afleiden.",
+            "next_choice": "Behoud bestaande pin; dezelfdeID bij volgende ronde lezen, organischeoutbounddefinitie en venster verifiëren. Inhoudsoordeel18tot25dec plusvoldoende data."
+          },
+          {
+            "id": "20261204-we-ruzie-hq7x",
+            "observed_at_utc": "2026-12-04T19:38:25.331Z",
+            "round": "distribution",
+            "source": "Zernio get_post + get_post_analytics",
+            "provider_post_id": "6b1252740661d3ac86627c12",
+            "account": "kadolyshop",
+            "account_id": "6afb8a5d86e8bb18f844fc95",
+            "provider_post_status": "scheduled",
+            "status": "pending",
+            "published_at_utc": null,
+            "publication_precision": "not published",
+            "age_days": null,
+            "scheduled_for_utc": "2026-12-04T20:30:00.000Z",
+            "provider_pin_url": null,
+            "board": null,
+            "actual_provider_destination": null,
+            "public_platform_corrob": null,
+            "public_visibility_note": "Nog niet gepubliceerd; publieke zichtbaarheid niet van toepassing.",
+            "period": {
+              "kind": "provider_single_post_snapshot",
+              "from": null,
+              "to": null,
+              "cumulative_confirmed": false
+            },
+            "definition": "Provider impressions/saves separate. Generic clicks are not verified organicOUTBOUND_CLICK. Synced numeric0 retained as reported; pending defaults excluded.",
+            "impressions": null,
+            "saves": null,
+            "provider_generic_clicks": null,
+            "organic_outbound_clicks": null,
+            "website_per_pin_openings": null,
+            "delta": null,
+            "previous_snapshot_at": "2026-12-04T13:46:42.090Z",
+            "clickmind_status": "gepland",
+            "clickmind_t": "2026-12-04T05:41:27.883Z",
+            "lesson": "Publicatie en meetbaarheid afzonderlijk. Nog zeer jong; geen verkeerswinnaar of conversie afleiden.",
+            "next_choice": "Nog gepland16:30Curaçao. Na echteproviderPublished met permalink en tijd promoten; niet opnieuw plaatsen."
+          }
+        ],
+        "currently_scheduled_count": 1,
+        "native_old_account_window": {
+          "account": "6afb8a5d86e8bb18f844fc95",
+          "read_at": "2026-12-04T19:37:00Z",
+          "time_precision": "bij benadering tijdens deze ronde",
+          "newest_50": true,
+          "hasMore": true,
+          "matched_pin_ids": [
+            "271060471319956957"
+          ],
+          "not_found_in_first50": "271060471319960839",
+          "interpretation": "Geen uitputtende publieke zichtbaarheid/deletieclaim. Eerste native-match bevestigtbord/eigendom/destination; tweede Published volgens provider maar extra native/public check onbeslist."
+        },
+        "public_url_check": "Beide directe Pinterest-URLs niet toegankelijk via publieke zoektool. Geen visuele publieke controle geclaimd.",
+        "snapshot_metrics": {
+          "first": {
+            "impressions": 0,
+            "saves": 0,
+            "generic_clicks": 0,
+            "organic_outbound_clicks": null,
+            "status": "synced",
+            "period": null
+          },
+          "second": {
+            "impressions": null,
+            "saves": null,
+            "generic_clicks": null,
+            "organic_outbound_clicks": null,
+            "status": "pending"
+          },
+          "third": {
+            "impressions": null,
+            "saves": null,
+            "organic_outbound_clicks": null,
+            "status": "scheduled/pending"
+          }
+        },
+        "pinuitkomst_written": false,
+        "partial_numeric_clickmind_written": false,
+        "publication_by_this_run": [],
+        "copy_edited_live": false
+      },
+      "repairs": {
+        "family": "kdp-distributiestatus",
+        "expectation": "3van3providerfasen en30statusregels, geen voorbarige publicatie.",
+        "observed": "2Published volgens provider,1Scheduled;27oudepostsnogCancelled/onbeschikbaar.3CM-fasen kloppen na nieuwe correctie.",
+        "details": [
+          {
+            "id": "pin:bs-20261204-sok-puzzel-bx4c",
+            "provider_post_id": "6b1252670661d3ac86627bcf",
+            "at": "2026-12-04T19:39:36.367Z",
+            "before_status": "geplaatst",
+            "after_status": "geplaatst",
+            "before_t": "2026-12-04T05:41:25.275Z",
+            "after_t": "2026-12-04T14:31:05.727Z",
+            "other_fields_unchanged": true,
+            "cijfers": null,
+            "old": {
+              "id": "pin:bs-20261204-sok-puzzel-bx4c",
+              "bron": "pin",
+              "familie": "",
+              "t": "2026-12-04T05:41:25.275Z",
+              "dag": "2026-12-04",
+              "medium": "pinterest",
+              "betaald": false,
+              "soort": "pin",
+              "plek": "bord sok",
+              "voor": {
+                "project": "content",
+                "pagina": "stockingbooks.com/free-printable-christmas-word-search",
+                "publiek": "us en"
+              },
+              "doel": {
+                "soort": "klik",
+                "getal": null,
+                "op": "",
+                "afgeleid": false
+              },
+              "inhoud": {
+                "titel": "Christmas stocking stuffer: Joyful Christmas Word Search",
+                "tekst": "Joyful Christmas Word Search: $4.99, 55 pages of Christmas puzzles. Stocking stuffer for adults and seniors, plus 3 free printable Christmas word search puzzles on our site.",
+                "cta": "",
+                "beeld": "https://stockingbooks.com/pin/B0DMZTBX4C-sok-puzzel.png",
+                "haak": "",
+                "emotie": "",
+                "belofte": "",
+                "vorm": {
+                  "lengte": "15 tot 40 woorden",
+                  "vraag": "nee",
+                  "getal": "ja",
+                  "spreker": "anders",
+                  "opening": "zin",
+                  "prijs": "ja",
+                  "emoji": "nee"
+                }
+              },
+              "ouder": "",
+              "naam": "sok-puzzel",
+              "status": "geplaatst",
+              "wie": "",
+              "variant": "native",
+              "trend": "",
+              "paar": "",
+              "laatst": "",
+              "voorspelling": {
+                "bereik": 0,
+                "bezoek": 0,
+                "lezen": 0,
+                "doel": 0,
+                "op": "",
+                "onzekerheid": ""
+              },
+              "afwijsreden": "",
+              "afwijsbewijs": "",
+              "cijfers": null,
+              "eerst": "2026-12-04T05:58:02.045Z"
+            },
+            "fresh": {
+              "id": "pin:bs-20261204-sok-puzzel-bx4c",
+              "bron": "pin",
+              "familie": "",
+              "t": "2026-12-04T14:31:05.727Z",
+              "dag": "2026-12-04",
+              "medium": "pinterest",
+              "betaald": false,
+              "soort": "pin",
+              "plek": "bord sok",
+              "voor": {
+                "project": "content",
+                "pagina": "stockingbooks.com/free-printable-christmas-word-search",
+                "publiek": "us en"
+              },
+              "doel": {
+                "soort": "klik",
+                "getal": null,
+                "op": "",
+                "afgeleid": false
+              },
+              "inhoud": {
+                "titel": "Christmas stocking stuffer: Joyful Christmas Word Search",
+                "tekst": "Joyful Christmas Word Search: $4.99, 55 pages of Christmas puzzles. Stocking stuffer for adults and seniors, plus 3 free printable Christmas word search puzzles on our site.",
+                "cta": "",
+                "beeld": "https://stockingbooks.com/pin/B0DMZTBX4C-sok-puzzel.png",
+                "haak": "",
+                "emotie": "",
+                "belofte": "",
+                "vorm": {
+                  "lengte": "15 tot 40 woorden",
+                  "vraag": "nee",
+                  "getal": "ja",
+                  "spreker": "anders",
+                  "opening": "zin",
+                  "prijs": "ja",
+                  "emoji": "nee"
+                }
+              },
+              "ouder": "",
+              "naam": "sok-puzzel",
+              "status": "geplaatst",
+              "wie": "",
+              "variant": "native",
+              "trend": "",
+              "paar": "",
+              "laatst": "",
+              "voorspelling": {
+                "bereik": 0,
+                "bezoek": 0,
+                "lezen": 0,
+                "doel": 0,
+                "op": "",
+                "onzekerheid": ""
+              },
+              "afwijsreden": "",
+              "afwijsbewijs": "",
+              "cijfers": null,
+              "eerst": "2026-12-04T05:58:02.045Z"
+            }
+          },
+          {
+            "id": "pin:bs-20261204-sok-haar-y1lr",
+            "provider_post_id": "6b1252746a8fb8c39e234fb6",
+            "at": "2026-12-04T19:39:39.187Z",
+            "before_status": "geplaatst",
+            "after_status": "geplaatst",
+            "before_t": "2026-12-04T05:41:26.210Z",
+            "after_t": "2026-12-04T17:31:28.707Z",
+            "other_fields_unchanged": true,
+            "cijfers": null,
+            "old": {
+              "id": "pin:bs-20261204-sok-haar-y1lr",
+              "bron": "pin",
+              "familie": "",
+              "t": "2026-12-04T05:41:26.210Z",
+              "dag": "2026-12-04",
+              "medium": "pinterest",
+              "betaald": false,
+              "soort": "pin",
+              "plek": "bord sok",
+              "voor": {
+                "project": "content",
+                "pagina": "stockingbooks.com/stocking-stuffers",
+                "publiek": "us en"
+              },
+              "doel": {
+                "soort": "klik",
+                "getal": null,
+                "op": "",
+                "afgeleid": false
+              },
+              "inhoud": {
+                "titel": "Stocking stuffer for women: Manifest Your Sh*t: 5 Minute Manifestation Journal",
+                "tekst": "Manifest Your Sh*t: 5 Minute Manifestation Journal: $4.99, 120 pages, fits in her stocking. Stocking stuffer ideas for women, mom, wife and grandma.",
+                "cta": "",
+                "beeld": "https://stockingbooks.com/pin/B0DMFSY1LR-sok-haar.png",
+                "haak": "",
+                "emotie": "",
+                "belofte": "",
+                "vorm": {
+                  "lengte": "15 tot 40 woorden",
+                  "vraag": "nee",
+                  "getal": "ja",
+                  "spreker": "anders",
+                  "opening": "getal",
+                  "prijs": "ja",
+                  "emoji": "nee"
+                }
+              },
+              "ouder": "",
+              "naam": "sok-haar",
+              "status": "geplaatst",
+              "wie": "",
+              "variant": "native",
+              "trend": "",
+              "paar": "",
+              "laatst": "",
+              "voorspelling": {
+                "bereik": 0,
+                "bezoek": 0,
+                "lezen": 0,
+                "doel": 0,
+                "op": "",
+                "onzekerheid": ""
+              },
+              "afwijsreden": "",
+              "afwijsbewijs": "",
+              "cijfers": null,
+              "eerst": "2026-12-04T05:58:02.047Z"
+            },
+            "fresh": {
+              "id": "pin:bs-20261204-sok-haar-y1lr",
+              "bron": "pin",
+              "familie": "",
+              "t": "2026-12-04T17:31:28.707Z",
+              "dag": "2026-12-04",
+              "medium": "pinterest",
+              "betaald": false,
+              "soort": "pin",
+              "plek": "bord sok",
+              "voor": {
+                "project": "content",
+                "pagina": "stockingbooks.com/stocking-stuffers",
+                "publiek": "us en"
+              },
+              "doel": {
+                "soort": "klik",
+                "getal": null,
+                "op": "",
+                "afgeleid": false
+              },
+              "inhoud": {
+                "titel": "Stocking stuffer for women: Manifest Your Sh*t: 5 Minute Manifestation Journal",
+                "tekst": "Manifest Your Sh*t: 5 Minute Manifestation Journal: $4.99, 120 pages, fits in her stocking. Stocking stuffer ideas for women, mom, wife and grandma.",
+                "cta": "",
+                "beeld": "https://stockingbooks.com/pin/B0DMFSY1LR-sok-haar.png",
+                "haak": "",
+                "emotie": "",
+                "belofte": "",
+                "vorm": {
+                  "lengte": "15 tot 40 woorden",
+                  "vraag": "nee",
+                  "getal": "ja",
+                  "spreker": "anders",
+                  "opening": "getal",
+                  "prijs": "ja",
+                  "emoji": "nee"
+                }
+              },
+              "ouder": "",
+              "naam": "sok-haar",
+              "status": "geplaatst",
+              "wie": "",
+              "variant": "native",
+              "trend": "",
+              "paar": "",
+              "laatst": "",
+              "voorspelling": {
+                "bereik": 0,
+                "bezoek": 0,
+                "lezen": 0,
+                "doel": 0,
+                "op": "",
+                "onzekerheid": ""
+              },
+              "afwijsreden": "",
+              "afwijsbewijs": "",
+              "cijfers": null,
+              "eerst": "2026-12-04T05:58:02.047Z"
+            }
+          },
+          {
+            "id": "pin:bs-20261204-we-ruzie-hq7x",
+            "provider_post_id": "6b1252740661d3ac86627c12",
+            "at": "2026-12-04T19:39:42.099Z",
+            "before_status": "geplaatst",
+            "after_status": "gepland",
+            "before_t": "2026-12-04T05:41:27.883Z",
+            "after_t": "2026-12-04T05:41:27.883Z",
+            "other_fields_unchanged": true,
+            "cijfers": null,
+            "old": {
+              "id": "pin:bs-20261204-we-ruzie-hq7x",
+              "bron": "pin",
+              "familie": "",
+              "t": "2026-12-04T05:41:27.883Z",
+              "dag": "2026-12-04",
+              "medium": "pinterest",
+              "betaald": false,
+              "soort": "pin",
+              "plek": "bord we",
+              "voor": {
+                "project": "content",
+                "pagina": "stockingbooks.com/white-elephant-gifts-under-10",
+                "publiek": "us en"
+              },
+              "doel": {
+                "soort": "klik",
+                "getal": null,
+                "op": "",
+                "afgeleid": false
+              },
+              "inhoud": {
+                "titel": "White elephant gift under $5: Sharpen Your Mind While the Toots Align",
+                "tekst": "Funny white elephant gift idea under $5: Sharpen Your Mind While the Toots Align, a 40-page bathroom word search. Flat to wrap, nobody guesses it, and it gets a laugh when it is opened. White elephant gift ideas, gag gift, Yankee swap, Dirty Santa.",
+                "cta": "",
+                "beeld": "https://stockingbooks.com/pin/B0DNQDHQ7X-we-ruzie.png",
+                "haak": "",
+                "emotie": "",
+                "belofte": "",
+                "vorm": {
+                  "lengte": "meer dan 40 woorden",
+                  "vraag": "nee",
+                  "getal": "ja",
+                  "spreker": "anders",
+                  "opening": "getal",
+                  "prijs": "ja",
+                  "emoji": "nee"
+                }
+              },
+              "ouder": "",
+              "naam": "we-ruzie",
+              "status": "geplaatst",
+              "wie": "",
+              "variant": "native",
+              "trend": "",
+              "paar": "",
+              "laatst": "",
+              "voorspelling": {
+                "bereik": 0,
+                "bezoek": 0,
+                "lezen": 0,
+                "doel": 0,
+                "op": "",
+                "onzekerheid": ""
+              },
+              "afwijsreden": "",
+              "afwijsbewijs": "",
+              "cijfers": null,
+              "eerst": "2026-12-04T05:58:02.051Z"
+            },
+            "fresh": {
+              "id": "pin:bs-20261204-we-ruzie-hq7x",
+              "bron": "pin",
+              "familie": "",
+              "t": "2026-12-04T05:41:27.883Z",
+              "dag": "2026-12-04",
+              "medium": "pinterest",
+              "betaald": false,
+              "soort": "pin",
+              "plek": "bord we",
+              "voor": {
+                "project": "content",
+                "pagina": "stockingbooks.com/white-elephant-gifts-under-10",
+                "publiek": "us en"
+              },
+              "doel": {
+                "soort": "klik",
+                "getal": null,
+                "op": "",
+                "afgeleid": false
+              },
+              "inhoud": {
+                "titel": "White elephant gift under $5: Sharpen Your Mind While the Toots Align",
+                "tekst": "Funny white elephant gift idea under $5: Sharpen Your Mind While the Toots Align, a 40-page bathroom word search. Flat to wrap, nobody guesses it, and it gets a laugh when it is opened. White elephant gift ideas, gag gift, Yankee swap, Dirty Santa.",
+                "cta": "",
+                "beeld": "https://stockingbooks.com/pin/B0DNQDHQ7X-we-ruzie.png",
+                "haak": "",
+                "emotie": "",
+                "belofte": "",
+                "vorm": {
+                  "lengte": "meer dan 40 woorden",
+                  "vraag": "nee",
+                  "getal": "ja",
+                  "spreker": "anders",
+                  "opening": "getal",
+                  "prijs": "ja",
+                  "emoji": "nee"
+                }
+              },
+              "ouder": "",
+              "naam": "we-ruzie",
+              "status": "gepland",
+              "wie": "",
+              "variant": "native",
+              "trend": "",
+              "paar": "",
+              "laatst": "",
+              "voorspelling": {
+                "bereik": 0,
+                "bezoek": 0,
+                "lezen": 0,
+                "doel": 0,
+                "op": "",
+                "onzekerheid": ""
+              },
+              "afwijsreden": "",
+              "afwijsbewijs": "",
+              "cijfers": null,
+              "eerst": "2026-12-04T05:58:02.051Z"
+            }
+          }
+        ],
+        "meaning": "CM vaneerste2geplaatstbehouden, tgecorrigeerdvanregistratie naargeverifieerdepublicatietijd. Derdeopnieuwvanfoutiefgeplaatstnaargepland; alleandereCMveldenexactgelijk,cijfersnull. OorspronkelijkeregistratietijdenenoudeCMobjectenbewaard.",
+        "root_cause": {
+          "file": "lib/paspoort.js",
+          "function": "stukUitBoekpin",
+          "sha": "c34bbeb6d8766d7a8f9e34d7be4b0bf87a9c380c",
+          "unconditional_placed": true,
+          "line": 263
+        },
+        "durability": "Bronfunctieongewijzigd; handmatige metadatarepair kan bijbestaandeimport teruggezetworden. Bronreparatie blijft bijzelfde281rwp, geen nieuwetaak ofmainuitrol."
+      },
+      "copy_correction": {
+        "family": "boek:b0dmztbx4c",
+        "id": "bookdraft:joyful-free-count-1204",
+        "medium": "pinterest",
+        "goal": "klik",
+        "status": "concept",
+        "vooraf_expectation_receipt": {
+          "ok": true,
+          "id": "031897e18cc32ac1815c187a"
+        },
+        "control_provider_post": "6b1252670661d3ac86627bcf",
+        "control_pin_url": "https://www.pinterest.com/pin/271060471319956957/",
+        "original_content": "Joyful Christmas Word Search: $4.99, 55 pages of Christmas puzzles. Stocking stuffer for adults and seniors, plus 3 free printable Christmas word search puzzles on our site.",
+        "proposed": "Joyful Christmas Word Search: $4.99, 55 pages of Christmas puzzles. Stocking stuffer for adults and seniors, plus 12 free printable Christmas word search puzzles on our site.",
+        "only_change": "plus3freeprintable wordtplus12freeprintable; alleanderewoorden/title/board/destination/image gelijk.",
+        "media": "https://stockingbooks.com/pin/B0DMZTBX4C-sok-puzzel.png",
+        "actual_native_image": "https://i.pinimg.com/564x/b9/30/c9/b930c94e6ab2fbef01aba14f58edaf0e.jpg",
+        "preview": "https://github.com/henkjandekrijger-glitch/hjdk-api/blob/codex/content-dagboek/content/dagrapport/2026-12-04-copycorrectie-woordzoeker.md",
+        "destination_check": {
+          "at": "2026-12-04T19:39:48.817Z",
+          "status": 200,
+          "title": "Free Printable Christmas Word Search: 12 Large Print Puzzles",
+          "print_buttons": 12,
+          "twelve": true
+        },
+        "applied_lesson": "Gedeeld4decPuzzlesToPrint-onderzoek:toonwelkconcreetgratisvoorbeeld bruikbaaris vóórvrijwilligevervolgactie. Geen bewezen eigenperformancewinst.",
+        "hypothesis": "Hetjuisteaantal geeft deklikker eenpassendeverwachting;1feitmatchverwacht,geen onderbouwdverkeerseffectgetal.",
+        "primary_metric": "BevestigdeorganischeOUTBOUND_CLICK;per-pinlandingenalleenmetgeverifieerdejoin. UTM_content opnativepin isgeenbewijsdatdesiteteller hem perpin bewaart.",
+        "control": "Oorspronkelijkelivecopy enbeeld. GeenfakeA/Boftrendtweelingvoorfeitcorrectie.",
+        "copy_fact_scope": "Prijs/pages blijven letterlijkeprovidertekst,nietopnieuwAmazongeverifieerd. Exacteerste-zienblijft;geenliveeditofnieuweEngelseKadoly-postdoordezereview.",
+        "metrics": null,
+        "passport_receipt": {
+          "ok": true,
+          "id": "bookdraft:joyful-free-count-1204",
+          "nieuw": true,
+          "paspoort": {
+            "medium": "pinterest",
+            "voor": {
+              "project": "kdp",
+              "pagina": "stockingbooks.com/free-printable-christmas-word-search",
+              "publiek": "us english gift and puzzle readers"
+            },
+            "doel": {
+              "soort": "klik",
+              "getal": null,
+              "op": "",
+              "afgeleid": false
+            }
+          },
+          "regels": [],
+          "briefing": "https://hjdk-api-henq.vercel.app/api/mm?op=briefing&medium=pinterest&project=kdp&doel=klik&familie=boek%3Ab0dmztbx4c"
+        },
+        "readback": {
+          "id": "bookdraft:joyful-free-count-1204",
+          "status": "concept",
+          "family": "boek:b0dmztbx4c",
+          "forecast": {
+            "bereik": null,
+            "bezoek": null,
+            "lezen": null,
+            "doel": null,
+            "op": "",
+            "onzekerheid": "Verwachting: 1 feitenmatch op 12 puzzels. Verkeerseffect onbekend. Prijs/pages zijn oude providertekst; eerst opnieuw controleren vóór publicatie."
+          },
+          "cijfers": null
+        }
+      },
+      "channel_scope": {
+        "current_bspin_account": "6b12d08096f4275e42744f6a",
+        "current_bspin_username": "stockingbooks",
+        "connected_in_zernio": true,
+        "source_owner": "bookstuffers-pin / taak33ulp7 doorandereeigenaarafgerond",
+        "native_read": {
+          "status": "success",
+          "posts": [],
+          "pagination": {
+            "hasMore": false
+          },
+          "lastUpdated": "2026-12-04T19:41:08.306Z"
+        },
+        "actual_observation": "Nieuweboekenaccountuitlezinggeeft0posts,hasMorefalse,4dec19:41UTC. Geenpublicatie/eigendom/websiteclaimdooronsgemaakt. Readonlygeenuitwijkpublicatie.",
+        "current_three_posts_stay_account": "6afb8a5d86e8bb18f844fc95",
+        "scope_conflict": "HuidigeuserpromptbehoudtKadoly-stop enaccountgrens. Actuelemain/andereeigenaarhebbenstopopgehevenenaccountomgezet. Deze rondepubliceertniet,wijzigtgeenaccountofplannerenschraptgeenandermanspost."
+      },
+      "video": {
+        "registry": {
+          "videos": 6,
+          "geplaatst": 0,
+          "weergaven": 0,
+          "bezoeken": 0,
+          "mens": 0,
+          "koop": 0,
+          "aanmelding": 0
+        },
+        "channel_id": null,
+        "terms_approval": "Ja4dec02:16:38UTC, bestaande4dbwt0 blijftbron; nietopnieuwgevraagd.",
+        "creation_this_round": false,
+        "reason": "LC2027/gidsproductie volgensactueleKDPfocusgepauzeerd;6volledigeconceptenbehouden. Geenextraonbewezenfilmvoorquotum,geenanderYouTubekanaal."
+      },
+      "seo_llm": {
+        "prior_source_reused": "2026-12-04-ochtend.json actuele4decZICHTdekking;zelfde gesloten3dec-vraagcache.",
+        "post_creation_cache_check": [
+          {
+            "site": "bookstuffers",
+            "dag": "2026-12-04",
+            "gsc": {
+              "imp": 180,
+              "clicks": 3
+            },
+            "panel": "181bd30fa896a9bd",
+            "citations": {
+              "model": "perplexity/sonar",
+              "panel": "181bd30fa896a9bd",
+              "geslaagd": 8,
+              "perVraag": [
+                {
+                  "id": "79df91543fbc51d7",
+                  "geciteerd": false
+                },
+                {
+                  "id": "438b876797028be8",
+                  "geciteerd": false
+                },
+                {
+                  "id": "8c5fef7573e1ec5b",
+                  "geciteerd": false
+                },
+                {
+                  "id": "522ba70955d17463",
+                  "geciteerd": false
+                },
+                {
+                  "id": "e8278d8971f9aa5c",
+                  "geciteerd": false
+                },
+                {
+                  "id": "7787c049b90bc59b",
+                  "geciteerd": false
+                },
+                {
+                  "id": "4b65e326d7b05f2f",
+                  "geciteerd": false
+                },
+                {
+                  "id": "da5375d13d862e0f",
+                  "geciteerd": false
+                }
+              ],
+              "geciteerd": 0,
+              "rate": 0
+            },
+            "query": {
+              "vraag": "Where can I print free Christmas word search puzzles?",
+              "model": "perplexity/sonar",
+              "genoemd": false,
+              "geciteerd": false,
+              "bronnen": [
+                "modernwordsearch.com",
+                "christmaswordsearch.org",
+                "puzzles-to-print.com"
+              ]
+            }
+          },
+          {
+            "site": "lastingchange",
+            "dag": "2026-12-04",
+            "gsc": null,
+            "panel": "94af3b369c8c22c9",
+            "citations": {
+              "model": "perplexity/sonar",
+              "panel": "94af3b369c8c22c9",
+              "geslaagd": 4,
+              "perVraag": [
+                {
+                  "id": "2f5222f42e0b992e",
+                  "geciteerd": false
+                },
+                {
+                  "id": "3afce6eee7e68e2f",
+                  "geciteerd": false
+                },
+                {
+                  "id": "fab12185a259b35c",
+                  "geciteerd": false
+                },
+                {
+                  "id": "a2ab905318b52680",
+                  "geciteerd": false
+                }
+              ],
+              "geciteerd": 0,
+              "rate": 0
+            },
+            "query": null
+          }
+        ],
+        "answer_gap": "BijgratisChristmaswordsearchvraag noemt huidigePerplexity/sonar-cache andere domeinen; geen eigen sitecitaat. NietgebruiktalsCTR/verkoopbewijs. Feitelijke3/12afwijkingprimairecorrectiereden.",
+        "fresh_radar_purchase": false,
+        "actual_month_series": null
+      },
+      "research": {
+        "reused": "content/dagrapport/2026-12-04-traffic-onderzoek.md",
+        "new_case": false,
+        "primary": "https://www.puzzles-to-print.com/christmas-puzzles/christmas-word-search.shtml",
+        "limit": "Makerwerkwijze,geenverkeerseffect. Geen derdezelfdeonderzoekalsnieuwgeclaimd."
+      },
+      "commercial": {
+        "associates_state": "Gepauzeerdvolgens3dec1catjq/wh1yxj; geen nieuwaccount/tracking-ID/eligibilityonderzoek.",
+        "historical_500_usd_goal_preserved": true,
+        "commission_after_adjustments": null,
+        "amazon_revenue": null,
+        "organic_attributed_kdp_royalty": null,
+        "pdf_sales": null,
+        "health": {
+          "ok": true,
+          "pdfKnop": false,
+          "pdfBestand": true,
+          "mail": false,
+          "uitleg": "PDF-knop uit: PADDLE_API_KEY ontbreekt in Vercel (hjdk-api); alles verwijst naar Amazon",
+          "fouten": []
+        },
+        "settings_changed": false
+      },
+      "learning": {
+        "prediction": "30bronstatusregels en3CM-fasenmatch,geenplaatsingdoordezereconciliatie.",
+        "outcome": "30regels:27oudeCancelled/onbeschikbaar plus2providerPublished plus1Scheduled. DerdeCMfasecorrigerenbleekopnieuw nodig;2publicatietijden nu brongetrouw.",
+        "counterevidence": "Eén native-match, tweede ontbreekt in eerste50/publicreader onbereikbaar. Gepubliceerd en meetbaar zijnverschillend. Data te jong enoutboundongetypeerd;geen winnaar.",
+        "lesson": "Gebruikperpostgecontroleerdeproviderfaseénpublicatietijd,nietalleenboeklogregistratie. Oudeen nieuweaccount-/bordmetadatanietverwisselen.",
+        "next_test": "BestaandevolgenderondeleestderdeIDna4dec16:30Curaçao enbevestigtpin-ID/tijd. Bronimportherstelbij281rwp. Eerste48u-signalen6dec,videovensters nietopconcepten toepassen. Inhoud18tot25decvanaf4decPublished plusgenoegdata.4dec160doelpas5dec."
+      },
+      "executed": {
+        "publications": [],
+        "provider_changes": [],
+        "account_changes": [],
+        "site_changes": [],
+        "ads_changes": [],
+        "messages_sent": [],
+        "new_tasks": [],
+        "paid_calls": [],
+        "main_push": false,
+        "website_build": false,
+        "source_code_changes": false,
+        "internal_metadata_repairs": 3,
+        "concept_count": 1,
+        "new_video": 0,
+        "scheduled_posts_added": 0
+      },
+      "deduplication": {
+        "existing_refs": [
+          "281rwp",
+          "33ulp7",
+          "4dbwt0"
+        ],
+        "reused": [
+          "4dec ochtendanalyse",
+          "4dec makeronderzoek",
+          "BestaandevolledigeShorts",
+          "BestaandeCM-paspoorten",
+          "Oudeapproved23novqueue alafgerond24nov"
+        ],
+        "prevented": [
+          "Dubbeleplaatsingvande2echtepublicaties",
+          "Voortijdigplaatsen16:30pin",
+          "NogmaalsvragenYouTube-voorwaarden",
+          "NieuweAssociatesroute",
+          "Tweedeonderzoekzelfdecasus"
+        ],
+        "actual_time_saved": null,
+        "actual_cost": null,
+        "model": "EigenbeschikbareChatGPTuitvoerder,geenGateway-creatie"
+      },
+      "central": {
+        "chat": {
+          "ok": true,
+          "project": "kdp",
+          "chat": "kdp-content",
+          "wacht": 0,
+          "t": "2026-12-04T19:50:35.310Z"
+        },
+        "learn": {
+          "ok": true,
+          "id": "269a17f02998f6b212adc124"
+        },
+        "handover_at": "2026-12-04T19:50:38.840Z"
+      }
+    }
+  ]
+}

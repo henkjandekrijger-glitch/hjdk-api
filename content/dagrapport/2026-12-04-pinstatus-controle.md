@@ -78,3 +78,30 @@ Voor elk van deze27rijen: huidige vertoningen, saves, organische uitgaande kliks
 ## Toets in de bestaande opvolging
 
 Bestaande distributieronde4dec15:37Curaçao leest de drie IDs: verwacht3/3 bronbevestigde fasen, waarbij de laatste pin nog gepland kan staan. Daarna alleen daadwerkelijke plaatsingen registreren. Verkeer en verkoop apart; geen winnaar uit plaatsingsaantal. Dagelijks signalen, inhoudsoordeel14tot21dagen na echtepublicatie plus voldoende vergelijkbare data. Gesloten4dec-dag op5dec vergelijken met160openingen. Geen nieuwe taak of rooster.
+
+
+## Distributiecontrole 4 december, 2026-12-04T19:48:46.266Z
+
+De ochtendverwachting was drie bronbevestigde fasen. Nu bevestigt de provider twee publicaties en één nog toekomstige planning. Dit zijn geen drie nieuwe plaatsingen door deze ronde.
+
+| Boek | Providerfase | Werkelijk gepubliceerd UTC | Pinlink / volgende controle |
+|---|---|---|---|
+| Joyful Christmas Word Search | published / analytics synced | 2026-12-04T14:31:05.727Z | https://www.pinterest.com/pin/271060471319956957/ |
+| Manifest Your Sh*t | published / analytics pending | 2026-12-04T17:31:28.707Z | https://www.pinterest.com/pin/271060471319960839/ |
+| Sharpen Your Mind While the Toots Align | scheduled / pending | onbekend | Gepland20:30UTC/16:30Curaçao; bestaandevolgenderonde |
+
+De eerste pin is ook teruggevonden via de rechtstreekse platformuitlezing, met bord271060540011963292, eigenaar kadolyshop en de werkelijke woordzoekerbestemming met UTM. De tweede staat als Published bij Zernio met echte pinlink en tijd, maar ontbreekt in de nieuwste50 platformposts. Beide publieke URL's waren niet toegankelijk via de openbare lezer. Dus publieke zichtbaarheid van de tweede niet onafhankelijk bevestigd; geen verwijderings- of nulverkeerclaim.
+
+De eerste pin rapporteert synced0vertoningen/0saves/0genericclicks op een snapshot zonder bevestigd cumulatief venster. Organischeoutbound blijft onbekend. De tweede en derde hebben pendingstatistieken; standaardnullen uitgesloten. Geen gedeeltelijke cijfers naar Clickmind of pinuitkomst.
+
+De import had de derde opnieuw foutief als geplaatst geschreven. Alleen die fase is opnieuw naar gepland gezet. Bij de eerste twee is de CM-tijd gecorrigeerd van boeklogregistratie05:41UTC naar de echte hierboven genoemde publicatietijd. Alle overige velden blijven exact gelijk, cijfersnull. De eerdere tijden/volledige oudeCMobjecten zijn bewaard in het rondebestand.
+
+Precisering bronfunctie: de juiste naam is stukUitBoekpin, lib/paspoort.js:263; de ochtendnotitie noemde deze verkort stukUitPin. De bron zet onvoorwaardelijkgeplaatst en gebruikt x.t. Er is geen duurzame bronreparatie uitgerold. Dezelfde bestaande eigenaar281rwp houdt die opvolging; geen nieuwetaak.
+
+De twee bewezen providerpublicaties zijn in het leerregister gepromoveerd, met volledige oorspronkelijkeplanning als historie. Register nu29historischgepubliceerdeIDs (27oudeonbeschikbaar,2nieuwePublished) en1noggepland. Alle30statusregels blijven navolgbaar.
+
+Nieuwe@stockingbooks is door andereeigenaar ingericht en in Zernio verbonden; de rechtstreekse uitlezing gaf19:41UTCgeenposts enhasMorefalse. HoofdplannerwijstnaarhetzelfdegeverifieerdeaccountID6b12d08096f4275e42744f6a. Deze ronde gebruikt dat niet als uitwijkpublicatie en wijzigt geen account of bestaandeKadolyplanning.
+
+Alleen concept: [exacte correctie van3naar12 gratis puzzels](2026-12-04-copycorrectie-woordzoeker.md), met bestaand beeld, volledige copy en dezelfde echte bestemming. Niets aan de livecopy gewijzigd. Prijs/pages blijven oude letterlijketext, niet opnieuw Amazongeverifieerd. Geen nieuwevideo onder de actuelepauze; eerderevolledigeconcepten behouden.
+
+Volgend bij bestaande281rwp: na het tijdstip van de derde pin de bronfase/pin-ID/tijd bevestigen en importherstel bewaken. Gesloten4decverkeer op5dec; inhoudelijkevergelijking18tot25dec naechtepublicatieplusdata. Geen publicatieaantal als groeibewijs.
