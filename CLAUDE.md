@@ -37,6 +37,8 @@ Henkjan (4 dec 2026): "Het doel is al deze projecten intelligent lerende self he
 
 Een voorstel bestaat alleen met een les uit eerdere acties (met onderzoek en bronnen), de situatie binnen en buiten, de inzet van de facilitaire diensten (Clickmind, campagnes, Mailmind, Videomind, distributie, ZICHT, DemandRadar) en de werktijd. Een start ligt nooit na de meetdatum.
 
+Een nieuwe actie is altijd compleet en nooit een herhaling (Henkjan 4 dec 2026: "een nieuwe moet altijd volledig ono worden dus compleet en wel niet repetered"). De chat maakt hem samen met Henkjan compleet: titel in gewone taal, voorspelling van minstens 1 hele eenheid met meetdatum, en de les. Bestaat zoiets al, dan werkt de chat dat bij; `geef_opdracht` in `lib/assistent.js` geeft anders niets door.
+
 **Focus en plank (Rust, 4 dec 2026).**
 - Per project lopen hooguit **3** dingen tegelijk. De rest ligt **op de plank** en start vanzelf als er plek is (`focusRonde` in `lib/taken.js`, elke 5 minuten).
 - Henkjans eigen opdrachten gaan altijd voor. Een lopende uitvoering wordt nooit onderbroken.
@@ -49,7 +51,7 @@ Een voorstel bestaat alleen met een les uit eerdere acties (met onderzoek en bro
 - Valt een taak stil, dan start hij hooguit 1 keer per 24 uur opnieuw (`lib/bezig.js`).
 - Raakte een uitvoerder zijn beurt kwijt midden in een externe handeling, dan kijkt een andere uitvoerder bij de bron na of het gebeurd is. Dat is de nakijktaak (`nakijkTaken`). Nooit blind herhalen, en Henkjan ziet daar geen formulier van.
 
-**Self-cleaning.** Elke nacht ruimt `lib/opruim.js` acties op die dubbel zijn, niet kunnen starten of 14 dagen over hun meting zijn. Alles blijft terug te zetten (Regie → Opgeruimd).
+**Self-cleaning en zinpoort.** `lib/opruim.js` ruimt elke nacht op wat dubbel is, niet kan starten of 14 dagen over zijn meting is. Elk uur gaat ook naar Opgeruimd wat nergens op slaat (Henkjan 4 dec 2026: "Staan nu nog veel dingen in die nergens op slaan", koos "Ja, alles doen"): na een dag nog geen voorspelling, een voorspelling onder 1 hele eenheid, geen eerdere les, of het lijkt op wat Henkjan met **Onzin** wegtikte. Wachtende taken daarvan stoppen mee; wat een uitvoerder nu doet, loopt door. Alles blijft terug te zetten (Regie → Opgeruimd).
 
 **Pauze en archief.**
 - Een project op pauze doet niets, tot Hervat.
@@ -72,6 +74,7 @@ Een leeg blok verdwijnt.
 - **Voorspelling** en **Hefboom**.
 - **Output**: Opgepakt · Gedaan · Live · Gemeten.
 - **Evaluatie**, en na de meting ook **Geleerd**.
+- De pill **Onzin**: weg, wat eraan hangt stopt, en de zinpoort leert ervan (`mm:onzin`).
 
 Vaste woorden voor de stand zijn: Wacht op jou, Werkt nu, Wacht op een uitvoerder, Vast, Live, Gemeten, Op de plank.
 
@@ -147,7 +150,7 @@ Daarnaast:
 - Eén Vercel-functie: eindpunten staan in `fn/`, de router komt uit `node scripts/router-maak.mjs`. Nooit een nieuw bestand in `api/`.
 - AI-werk zonder live bezoeker draait op de eigen accounts. De Gateway is voor de chat en voor live bezoekers.
 - Bouw bij elk nieuw onderdeel ook de controle die meet of het werkt. Probeer een fout hooguit één keer opnieuw, en hang nooit langer dan 15 minuten.
-- Belangrijke tests: `scripts/test-dashboard-blokken.mjs`, `scripts/test-aanwijzen.mjs`, `scripts/taaklease.test.mjs`. Tegen een lokale Redis (`KV_REDIS_URL=redis://127.0.0.1:<poort>`): `test-focus`, `test-nakijk`, `test-vrijklaar`, `test-projectpauze`, `test-bezig`, `test-verkeer`.
+- Belangrijke tests: `scripts/test-dashboard-blokken.mjs`, `scripts/test-aanwijzen.mjs`, `scripts/taaklease.test.mjs`. Tegen een lokale Redis (`KV_REDIS_URL=redis://127.0.0.1:<poort>`): `test-focus`, `test-nakijk`, `test-vrijklaar`, `test-projectpauze`, `test-bezig`, `test-verkeer`. Zonder Redis: `test-zinpoort`.
 
 ## 10. Per project: lees eerst de overdracht
 

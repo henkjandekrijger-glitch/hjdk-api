@@ -125,7 +125,7 @@ test('elke OnO is dezelfde kaart: Bouwt op vooraan, Voorspelling, Hefboom, Outpu
 test('elke OnO toont fase en soort met Verwijder, en de voortgang in vier stappen',()=>{
  const f=fixture();
  for(const n of items(f)){assert.match(n.querySelector('.fase').textContent,/^(Voorstel|Bezig|Ligt stil|Geleverd|Gemeten|Geleerd) · (blokkade|lek|opschalen|nieuw)$/);
-  assert.ok(n.querySelector('.actiekop').querySelectorAll('button').some(b=>b.textContent==='Verwijder'));
+  assert.ok(n.querySelector('.actiekop').querySelectorAll('button').some(b=>b.textContent==='Onzin'));
   assert.equal(n.querySelectorAll('.bezigstap').length,4);}
 });
 
