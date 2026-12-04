@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked_at": "2026-12-03",
+  "checked_at": "2026-12-04",
   "note": "Source inventory and published-price snapshots. No complete market, licence, suitability, outcome or guaranteed-savings claim. Provider groups can span locations. Brand availability is explicitly sourced and may vary by practice. Amounts retain currency, unit, treatment scope and known omissions; no synthetic FX or country averages.",
   "providers": [
     {
@@ -786,14 +786,14 @@
       "stad": "Antwerp",
       "kind": "clinic",
       "scope": "organization",
-      "checked_at": "2026-11-22",
+      "checked_at": "2026-12-04",
       "artsen": [],
       "reviews": [],
       "offers": {
         "dental-implants": {
-          "source_url": "https://www.darc.be/prices",
+          "source_url": "https://www.darc.be/services/implantology",
           "source_type": "provider_website",
-          "checked_at": "2026-11-22"
+          "checked_at": "2026-12-04"
         },
         "veneers": {
           "source_url": "https://www.darc.be/prices",
@@ -806,9 +806,12 @@
           "checked_at": "2026-11-22"
         },
         "aligners": {
-          "source_url": "https://www.darc.be/prices",
+          "source_url": "https://www.darc.be/services/orthodontics",
           "source_type": "provider_website",
-          "checked_at": "2026-11-22"
+          "checked_at": "2026-12-04",
+          "brands": [
+            "Invisalign"
+          ]
         }
       }
     },
@@ -1641,15 +1644,72 @@
       "currency": "EUR",
       "scope": "implant_placement",
       "unit": "implant",
-      "source_url": "https://www.darc.be/prices",
-      "checked_at": "2026-11-22",
+      "source_url": "https://www.darc.be/services/implantology",
+      "checked_at": "2026-12-04",
       "includes": [
         "implant_placement"
       ],
       "unknown": [
         "abutment",
+        "diagnostics",
+        "follow_up"
+      ],
+      "separate": [
         "crown",
-        "bone_graft",
+        "bone_graft"
+      ]
+    },
+    {
+      "provider": "darc-antwerp",
+      "topic": "dental-implants",
+      "from": 400,
+      "currency": "EUR",
+      "scope": "bone_graft",
+      "unit": "procedure",
+      "source_url": "https://www.darc.be/services/implantology",
+      "checked_at": "2026-12-04",
+      "includes": [
+        "bone_graft"
+      ],
+      "unknown": [
+        "extent",
+        "material",
+        "follow_up"
+      ]
+    },
+    {
+      "provider": "darc-antwerp",
+      "topic": "dental-implants",
+      "from": 850,
+      "currency": "EUR",
+      "scope": "soft_tissue_graft",
+      "unit": "procedure",
+      "source_url": "https://www.darc.be/services/implantology",
+      "checked_at": "2026-12-04",
+      "includes": [
+        "soft_tissue_graft"
+      ],
+      "unknown": [
+        "extent",
+        "material",
+        "follow_up"
+      ]
+    },
+    {
+      "provider": "darc-antwerp",
+      "topic": "dental-implants",
+      "from": 200,
+      "to": 1000,
+      "currency": "EUR",
+      "scope": "surgical_guide",
+      "unit": "guide",
+      "source_url": "https://www.darc.be/services/implantology",
+      "checked_at": "2026-12-04",
+      "includes": [
+        "surgical_guide"
+      ],
+      "unknown": [
+        "planning",
         "diagnostics"
       ]
     },
@@ -1693,15 +1753,36 @@
       "currency": "EUR",
       "scope": "aligner_course",
       "unit": "treatment",
-      "source_url": "https://www.darc.be/prices",
-      "checked_at": "2026-11-22",
-      "includes": [],
-      "unknown": [
-        "brand",
-        "diagnostics",
-        "retainers",
-        "extra_aligners",
+      "source_url": "https://www.darc.be/services/orthodontics",
+      "checked_at": "2026-12-04",
+      "includes": [
+        "aligners",
         "follow_up"
+      ],
+      "unknown": [
+        "brand_for_price",
+        "retainers",
+        "extra_aligners"
+      ],
+      "separate": [
+        "consultation_study"
+      ]
+    },
+    {
+      "provider": "darc-antwerp",
+      "topic": "aligners",
+      "from": 300,
+      "currency": "EUR",
+      "scope": "consultation_and_study",
+      "unit": "consultation",
+      "source_url": "https://www.darc.be/services/orthodontics",
+      "checked_at": "2026-12-04",
+      "includes": [
+        "consultation_study"
+      ],
+      "unknown": [
+        "diagnostics_detail",
+        "treatment_plan"
       ]
     },
     {
