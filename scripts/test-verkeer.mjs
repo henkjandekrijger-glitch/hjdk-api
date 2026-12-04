@@ -32,5 +32,31 @@ assert.equal(s.p.kadoly.pinterest[7], '2026-12-04T15:00:00.000Z'.replace('.000',
 assert.deepEqual(s.p.kadoly.x.slice(0, 4), [1, 1, 0, 1], 'x: één bezoek, server');
 assert.deepEqual(s.p.nexy.mastodon.slice(0, 4), [1, 0, 0, 1], 'mastodon via /go: bot');
 assert.deepEqual(s.p.keuzehulpen.propeller.slice(0, 4), [1, 0, 0, 0], 'amazon-doel valt terug op de host');
+// Uurtelling (Henkjan 4 dec 2026): de dag van de terugvulling is per uur opgebouwd, live tellingen tellen in hun eigen uur, en het startuur blijft de vroegste.
+for (const cmd of V.telCmds({ D: '2026-12-04', pg: 'kadoly.com/z', net: 'pinterest', nieuw: true, js: true, mens: 1, t: '2026-12-04T15:30:00Z' })) await kv.raw(cmd);
+const s2 = await V.verkeerStand(kv, { nu, vers: true });
+assert.equal(s2.uur, '2026-12-04T16:00Z', 'dit uur');
+assert.equal(s2.uurGemeten, '2026-12-03T00:00Z', 'de terugvulling zet het startuur op het begin van die dag');
+assert.deepEqual(s2.u.kadoly.pinterest, [0, 0, 2, 2, 0], 'pinterest: 2 mensen en 2 bezoeken in 24 uur (live 15:00 en 15:30), niets in het lopende uur');
+assert.equal(s2.h.kadoly.pinterest.length, 24); assert.equal(s2.h.kadoly.pinterest[22], 2, 'uur 15 telt 2 mensen');
+const uur = async u => Object.fromEntries((((await kv.raw(['HGETALL', 'mm:pu:' + u])) || []).reduce((a, x, i, r) => (i % 2 ? a : a.concat([[x, r[i + 1]]])), [])));
+assert.equal((await uur('2026-12-03T10'))['kadoly|pinterest|m'], '1', 'de terugvulling bouwt de uren van gisteren op: 10:00 een echte mens');
+assert.equal((await uur('2026-12-03T11'))['kadoly|x|b'], '1', '11:00 een server op X');
+assert.equal((await uur('2026-12-03T12'))['nexy|mastodon|b'], '1', '12:00 mastodon via /go is een bot');
+assert.ok(Number(await kv.raw(['TTL', 'mm:pu:2026-12-03T10'])) > 0, 'uren verlopen vanzelf (72 uur)');
+// Nu doen bij Activeer (Henkjan 4 dec 2026): één taak per kanaal en project, de tweede tik maakt er geen tweede van.
+{
+  const K = await import('../lib/kanalen-kaart.js'), E = await import('../lib/executive.js'), T = await import('../lib/taken.js');
+  await kv.set(K.KAART_KEY, { t: '2026-12-04T20:00:00Z', k: [['threads', 'Threads', 'organisch', 1], ['pinterest-ads', 'Pinterest Ads', 'betaald', 1]], p: [{ id: 'kadoly', naam: 'Kadoly', c: { threads: ['o', 'Nog geen account', null, null], 'pinterest-ads': ['n', 'Uit tot betalen werkt', null, null] } }], nieuw: [] });
+  const a1 = await E.coachActie(kv, { actie: 'activeer', project: 'kadoly', kanaal: 'threads' }, 'test', nu, { henkjan: true });
+  assert.equal(a1.ok, true, JSON.stringify(a1)); assert.match(a1.bericht, /Threads voor Kadoly is gestart/);
+  const a2 = await E.coachActie(kv, { actie: 'activeer', project: 'kadoly', kanaal: 'threads' }, 'test', nu, { henkjan: true });
+  assert.match(a2.bericht, /wordt al opgepakt/, 'tweede tik maakt geen tweede taak');
+  const lijst = (await T.leesTaken(kv, nu)).taken.filter(x => String(x.tekst).startsWith('Activeer Threads voor Kadoly'));
+  assert.equal(lijst.length, 1); assert.equal(lijst[0].project, 'distributie'); assert.match(lijst[0].tekst, /meet na 7 dagen met Clickmind/);
+  const a3 = await E.coachActie(kv, { actie: 'activeer', project: 'kadoly', kanaal: 'pinterest-ads' }, 'test', nu, { henkjan: true });
+  assert.equal(a3.ok, true); assert.ok((await T.leesTaken(kv, nu)).taken.some(x => /^Activeer Pinterest Ads voor Kadoly/.test(x.tekst) && /hoogstens \$10 per dag/.test(x.tekst)), 'betaald krijgt de geldgrens mee');
+  assert.equal((await E.coachActie(kv, { actie: 'activeer', project: 'kadoly', kanaal: 'bestaatniet' }, 'test', nu, { henkjan: true })).ok, false);
+}
 console.log('ok: verkeer tellen en terugvullen');
 process.exit(0);

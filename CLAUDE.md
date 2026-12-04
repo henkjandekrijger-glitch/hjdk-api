@@ -112,7 +112,7 @@ Daarnaast:
 - Onbekend is onbekend, nooit 0.
 - Sociale sites openen in een nieuw tabblad, eigen pagina's in een venster op hnkjn.me.
 
-**Distributie en Omzet** combineren met één projectpill. Distributie toont per kanaal de echte mensen uit Clickmind en de laatste keer dat er iemand kwam (`lib/verkeer.js`). Omzet toont omzet, kosten en saldo per dag, week, maand en jaar.
+**Distributie en Omzet** combineren met één projectpill. Distributie toont wat werkt en het laatste verkeer uit Clickmind, totaal en per project (`lib/verkeer.js`, `lib/verkeer-overzicht.js`; Henkjan 4 dec 2026: "Ja" op het nieuwe distributie-overzicht, met uurlijkse telling per project en kanaal). Eén zin bovenaan en vijf groepen: **Werkt** (minstens één echt mens in 14 dagen, met laatste keer, 24 uur per uur en voor welke projecten), **Alleen bots**, **Geen verkeer** (er wordt geplaatst, er komt niemand), **Meting klopt niet** (herkomst onbekend, het platform telt veel meer kliks dan Clickmind, eigen links met alleen servers) en **Niet actief**. Bij een project staat bij elk niet-actief kanaal **Activeer** (wat klaarstaat, Bouwt op, Voorspelling bij activeren, Jij doet hooguit 3 stappen) met **Nu doen** (maakt één taak, nooit dubbel) en **Niet gebruiken**. De telling gaat elk uur mee in `mm:pu:<uur>` (72 uur bewaard); een uur dat niet geteld is blijft onbekend, nooit 0. Bots en servers tellen niet als verkeer. Omzet toont omzet, kosten en saldo per dag, week, maand en jaar.
 
 **Regie**: Health (per project groen, lichtgroen, oranje of rood, met waarom en herstel), Opgeruimd, Instructies, Kosten, AdsFair, Henri, Administratie, en **hnkjn.me wijzigen**.
 
