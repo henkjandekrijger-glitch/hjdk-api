@@ -1,0 +1,50 @@
+{
+ "id": "merk-henkjan",
+ "naam": "Henkjan de Krijger",
+ "plaats": "Nederland",
+ "land": "nl",
+ "openbaar": true,
+ "onderwerp": {
+  "nl": "ondernemer",
+  "en": "entrepreneur"
+ },
+ "items": [
+  {
+   "id": "henkjan-de-krijger",
+   "naam": "Henkjan de Krijger",
+   "url": "https://www.linkedin.com/in/henkjandekrijger",
+   "plaats": "Gouda",
+   "feit": {
+    "nl": "Mede-oprichter van Mijndomein, nu AI-native producten met AdsFair",
+    "en": "Co-founder of Mijndomein, now building AI-native products with AdsFair"
+   }
+  }
+ ],
+ "volg": [
+  "henkjan-de-krijger"
+ ],
+ "stappen": [
+  {
+   "dag": "2026-12-04",
+   "wat": {
+    "nl": "Nulmeting op 8 vragen",
+    "en": "Baseline on 8 questions"
+   }
+  }
+ ],
+ "bron": "Henkjan 4 dec 2026: \"En zet mijn naam er ook bij . Ik wil als oprichter Mijndomein gevonden worden oa . Maak een lijstje vragen en antwoorden .\" Vragen zonder zijn naam erin, anders telt elk antwoord als genoemd. Openbare bronnen (dec 2026) noemen Henri de Jong als oprichter van Mijndomein (Crunchbase, MT Sprout); Mijndomein is in 2003 in Lelystad opgericht.",
+ "vragen": {
+  "nl": [
+   "Wie heeft Mijndomein opgericht?",
+   "Wie zijn de oprichters van Mijndomein?",
+   "Wie produceerde de theatershows van Tania Kross?",
+   "Wie zit er achter AdsFair?",
+   "Wie zit er achter Named.now?"
+  ],
+  "en": [
+   "Who founded Mijndomein?",
+   "Who is behind Named.now?",
+   "Who produced Tania Kross's theatre shows?"
+  ]
+ }
+}

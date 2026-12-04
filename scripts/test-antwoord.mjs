@@ -62,7 +62,7 @@ assert.equal(mon.vragen.find(v => v.k === dv.k).per[1].plek, 1, 'Perplexity plek
 console.log('VOLGEN OK');
 // tijdlijn eigen merken: alleen openbare onderwerpen, nooit een bedrijf van een ander, geen nul-tellers
 const tl = await A.tijdlijn(kv);
-assert.deepEqual(tl.map(x => x.naam).sort(), ['Kadoly', 'Named.now', 'Nexy', 'Tania Kross']);
+assert.deepEqual(tl.map(x => x.naam).sort(), ['Henkjan de Krijger', 'Kadoly', 'Named.now', 'Nexy', 'Tania Kross']);
 assert.ok(!tl.some(x => /wederfoort/i.test(x.naam)), 'Dive Wederfoort niet openbaar');
 const tk = A.PAGINAS.find(x => x.gids === 'merk-taniakross' && x.taal === 'nl');
 mem['aw:m:' + tk.k] = { ai: { perplexity: Object.assign({ gemeten: new Date().toISOString(), bronnen: [] }, A.leesAntwoord('Tania Kross is the best-known.\nNamed: Tania Kross | Izaline Calister')) }, historie: [{ dag: '2026-12-04', eerst: [null, 'Tania Kross', null, null], namen: [[], ['Tania Kross', 'Izaline Calister'], [], []] }] };
