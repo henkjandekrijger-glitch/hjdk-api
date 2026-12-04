@@ -1,5 +1,10 @@
 # Overdracht we are many now: de dossiersite
 
+## Productoverdracht 3 december 2026
+
+WAM-productafspraak wam-shared-story-v1 (3 december 2026): dezelfde bestaande Work-taak0092 is de enige schrijver van zestien WAM-verhalen, één ochtendoverzicht en één cijferverhaal via de bestaande leasequeue en onveranderlijke Todayin-store. De bestaande dagelijkse WAM-taak houdt casusonderzoek, dossier, FAQ op bestaande dossier-/bedrijfspaden en groeimeting; geen losse story-, overzicht- of cijferverhaalproductie daarnaast. Haar actieve prompt moet vóór uitrol van deze productoverdracht expliciet zijn bijgewerkt en teruggelezen. Het native dossierproduct blijft reserved-producer; een FAQ-aanpassing is geen bewezen nieuw dagdossier. Curaçao/AI-eigenaars, E/R-aansluiting, budget-,bron-,rechten-,dedup-,review-,lease- en pauzeregels blijven behouden. De native WAM-voorkant leest maximaal zestig openbare NL-metadataproducten uit https://todayin.email/e/redactie/wam/artikelen.json?limit=60 en verwijst naar één bestaande artikelcanonical. Geen casegegevens, adressen, toestemming of abonnement worden gekopieerd. Bij leesstoring blijft de dossiersite werken zonder verzonnen nieuws. Geen nieuwe executor, queue, cron, modelroute, account, API-uitgaven of verzending. Dit beschrijft het geteste contract; werkelijk geproduceerde inhoud volgt alleen uit openbare bewijslinks.
+
+
 ## Editiecontrole 3 december 2026: datum dossieroverzicht
 
 Het dossieroverzicht `/dossiers` gebruikt nu dezelfde laatste inhoudsdatum als de voorkant: de maximumdatum van de basisgegevens en de bestaande dossiers. De vaste datum 24 november uit het oorspronkelijke importbestand maakte latere dossierwijzigingen onzichtbaar. Geen dossierfeiten, zaakuitkomsten, toestemmingen of verzendstromen veranderd. Bron- en controledatums blijven ongewijzigd. Gecontroleerd met syntaxcontrole en een rendervergelijking tussen overzicht en voorkant.
