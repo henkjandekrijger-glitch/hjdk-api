@@ -84,4 +84,5 @@ assert.ok(!/Eigen links/.test(T.zin.split('Gratis')[1] || ''), 'eigen links zijn
 assert.ok(K.nietZinvol.some(x => x.id === 'pinterest-ads') && !K.uit.some(x => x.id === 'pinterest-ads'), 'niet zinvol: geen Activeer');
 assert.ok(K.uit.every(x => ['o', 'i', 'b', 'x'].includes(x.code)));
 assert.ok(hk.includes('Niet zinvol · ') && !hk.includes('data-vk-activeer="pinterest-ads"'));
+assert.match(verkeerOverzicht({ ...verkeer, u: { kadoly: { pinterest: [0, 0, 1, 1, 0] } } }, kaart, NU).totaal.zin, /Uurtelling loopt sinds 06:00 Curaçao: 1 echt mens\./, 'één mens heet een echt mens');
 console.log('ok: verkeer-overzicht (' + T.tellers.werkt + ' werkt, ' + T.tellers.bots + ' bots, ' + T.tellers.niets + ' geen verkeer, ' + T.tellers.meting + ' meting, ' + T.tellers.uit + ' niet actief)');
