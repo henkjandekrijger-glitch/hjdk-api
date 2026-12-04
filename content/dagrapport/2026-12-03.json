@@ -216,6 +216,184 @@
       },
       "existing_control": "Alle live artikelen, concepten, pagina's, paspoorten en oude meetdagen ongewijzigd.",
       "next_test": "Gesloten4dec-dag op5dec vergelijken met werkdoel160 pagina-openingen. 30x-organische voortgang niet berekenbaar zonder geldige7dagenbaseline."
+    },
+    {
+      "observed_at_utc": "2026-12-04T13:39:33.660Z",
+      "round": "morning",
+      "source": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+      "period": {
+        "vanaf": "2026-12-03T00:00:00.000Z",
+        "totExclusief": "2026-12-04T00:00:00.000Z"
+      },
+      "definition": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-04T13:39:33.660Z",
+        "dag": {
+          "meetdag": "2026-12-03",
+          "meetperiode": {
+            "vanaf": "2026-12-03T00:00:00.000Z",
+            "totExclusief": "2026-12-04T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 22,
+              "organischeOpeningen": 6,
+              "perBron": {
+                "direct": 15,
+                "pinterest": 6,
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 10
+                },
+                {
+                  "pad": "/stocking-stuffers-for-women",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/free-printable-christmas-word-search",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/secret-santa-generator",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/white-elephant-rules",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/white-elephant-gift-ideas",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/apocrypha",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 151
+            },
+            "lc": {
+              "paginaOpeningen": 3,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 3
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 153,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-03": "gelezen",
+            "bs:klik:2026-12-03": "gelezen",
+            "bs:gosrc:2026-12-03": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-12-02",
+          "meetperiode": {
+            "vanaf": "2026-12-02T00:00:00.000Z",
+            "totExclusief": "2026-12-03T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 4,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "overig": 1,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 91
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 93,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-02": "gelezen",
+            "bs:klik:2026-12-02": "gelezen",
+            "bs:gosrc:2026-12-02": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "comparison": {
+        "total_current": 25,
+        "total_previous": 5,
+        "delta": 20,
+        "registered_organic_current": 7,
+        "registered_organic_previous": 1,
+        "definition": "Gesloten3dec versus2dec, gelijke bronopeningen, geen unieke mensen of causale contentwinst. Ochtend bevestigt nachtwaarneming; niet als tweede groei tellen.",
+        "week_average": null,
+        "seven_day_baseline": null
+      },
+      "limits": [
+        "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+        "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+        "Alleen bekende publieke paginapaden worden getoond."
+      ],
+      "round_reference": "2026-12-04-ochtend.json",
+      "actual_internal_repair": {
+        "ids": [
+          "pin:bs-20261204-sok-puzzel-bx4c",
+          "pin:bs-20261204-sok-haar-y1lr",
+          "pin:bs-20261204-we-ruzie-hq7x"
+        ],
+        "status_from": "geplaatst",
+        "status_to": "gepland",
+        "only_status_changed": true
+      },
+      "lesson": "Herbevestiging van bestaande gesloten dag, geen tweede groei. Nieuwe3providerplanningen kunnen3dec-verkeer niet veroorzaakt hebben."
     }
   ]
 }
