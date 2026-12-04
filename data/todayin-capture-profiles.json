@@ -1,0 +1,202 @@
+[
+  {
+    "id": "rotterdam",
+    "name": "Todayin Rotterdam",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-rotterdam"
+  },
+  {
+    "id": "energie",
+    "name": "Todayin Energie",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-energie"
+  },
+  {
+    "id": "nederland",
+    "name": "Todayin Nederland",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-nederland"
+  },
+  {
+    "id": "amsterdam",
+    "name": "Todayin Amsterdam",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-amsterdam"
+  },
+  {
+    "id": "utrecht",
+    "name": "Todayin Utrecht",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-utrecht"
+  },
+  {
+    "id": "gezondheid",
+    "name": "Todayin Gezondheid",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-gezondheid"
+  },
+  {
+    "id": "verzekeringen",
+    "name": "Todayin Verzekeringen",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-verzekeringen"
+  },
+  {
+    "id": "top2000",
+    "name": "Todayin Top 2000",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-top2000"
+  },
+  {
+    "id": "kerst",
+    "name": "Todayin Kerst",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-kerst"
+  },
+  {
+    "id": "new-york",
+    "name": "Todayin New York",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-new-york"
+  },
+  {
+    "id": "boeken",
+    "name": "Todayin Boeken",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-boeken"
+  },
+  {
+    "id": "books",
+    "name": "Todayin Books",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-books"
+  },
+  {
+    "id": "muziek",
+    "name": "Todayin Muziek",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-muziek"
+  },
+  {
+    "id": "music",
+    "name": "Todayin Music US",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-music"
+  },
+  {
+    "id": "journalism",
+    "name": "Todayin Journalism",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-journalism"
+  },
+  {
+    "id": "journalistiek",
+    "name": "Todayin Journalistiek",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-journalistiek"
+  },
+  {
+    "id": "startups-nl",
+    "name": "Todayin Startups NL",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-startups-nl"
+  },
+  {
+    "id": "startups",
+    "name": "Todayin Startups",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-startups"
+  },
+  {
+    "id": "film-en-tv",
+    "name": "Todayin Film, TV & Series",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-film-en-tv"
+  },
+  {
+    "id": "film-and-tv",
+    "name": "Todayin Film, TV & Series EN",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-film-and-tv"
+  },
+  {
+    "id": "music-uk",
+    "name": "Todayin Music UK",
+    "lang": "en",
+    "market": "UK",
+    "zone": "Europe/London",
+    "site": "ti-music-uk"
+  },
+  {
+    "id": "wetenschap",
+    "name": "Todayin Wetenschap",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-wetenschap"
+  },
+  {
+    "id": "science-us",
+    "name": "Todayin Science US",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-science-us"
+  },
+  {
+    "id": "science-uk",
+    "name": "Todayin Science UK",
+    "lang": "en",
+    "market": "UK",
+    "zone": "Europe/London",
+    "site": "ti-science-uk"
+  },
+  {
+    "id": "marketing",
+    "name": "Todayin Marketing",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-marketing"
+  }
+]
