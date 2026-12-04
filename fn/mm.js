@@ -748,6 +748,9 @@ export default async function handler(req, res) {
       if (q('zet')) { let b = null; try { b = JSON.parse(q('zet')); } catch (e) {} const u = b && typeof b === 'object' ? (T.isTaken(b) && !b.project ? await T.zetTaken(kv, b, q('wie') || '') : await D.zetDash(kv, b, q('wie') || '')) : { ok: false, fout: 'zet=<JSON> met project en de velden die veranderen' }; return res.status(u.ok ? 200 : 400).json(u); }
       let melding = null; // archiveren en terugzetten met één tik op de pagina (Henkjan 25 nov)
       if (q('archiveer') || q('terug')) { const id = q('archiveer') || q('terug'); const u = await D.zetDash(kv, { project: id, archief: !!q('archiveer') }, 'dashboard'); if (!u.ok) return res.status(400).json(u); melding = { id, aan: !!q('archiveer') }; }
+      if (q('vorm') === 'verkeer') { const V = await import('../lib/verkeer.js'); // verkeer per project en kanaal uit Clickmind (Henkjan 4 dec 2026); &vul=JJJJ-MM-DD vult een oude dag aan uit de ruwe regels
+        if (q('vul')) return res.status(200).json(await V.terugvullen(kv, String(q('vul'))));
+        return res.status(200).json(await V.verkeerStand(kv, { vers: q('vers') === '1' })); }
       if (q('vorm') === 'pakproef') { const acc=String(q('account')||''); if(!T.ACCOUNTS[acc]) return res.status(400).json({ok:false,fout:'account: '+Object.keys(T.ACCOUNTS).join('|')}); return res.status(200).json({ok:true,...await T.pakProef(kv,acc)}); } // waarom pakt een uitvoerder niets (4 dec 2026)
       if (q('vorm') === 'toestel') { const s=await DS.leesDashboardSessie(kv,req);return res.status(200).json({ok:true,toestel:!!s,sessie:!!s,telegram:false}); }
       if(q('vorm')==='sturing' && q('dag')) { const O=await import('../lib/outcome-regie.js');const u=await O.leesDagPrognoses(kv,String(q('dag')));const id=String(q('project')||'');return res.status(u.ok?200:400).json({...u,...(u.rijen?{rijen:id?u.rijen.filter(r=>r.id===id):u.rijen}:{})}); }
