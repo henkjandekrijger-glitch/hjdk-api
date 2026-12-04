@@ -9,6 +9,8 @@ on:
       - 'lib/sensebrowser.js'
       - 'scripts/sensebrowser-live.mjs'
       - 'scripts/test-sensebrowser.mjs'
+      - 'scripts/sensecheck-meld.mjs'
+      - '.github/workflows/sensebrowser.yml'
       - 'lib/radar.js'
       - 'lib/dashboard.js'
       - 'lib/executive.js'

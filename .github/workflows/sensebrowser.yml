@@ -10,6 +10,7 @@ on:
     types: [oversight-browser]
 permissions:
   contents: read
+  id-token: write
 concurrency:
   group: oversight-production-browser
   cancel-in-progress: false
@@ -17,7 +18,7 @@ jobs:
   audit:
     if: github.event_name != 'deployment_status' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -31,4 +32,35 @@ jobs:
       - name: Read-only production audit, evidence to protected Health
         env:
           VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+          SENSE_DIR: ${{ github.workspace }}/.sense
         run: node scripts/sensebrowser-live.mjs
+      # Dagelijkse cognitieve SenseCheck (taak mvuicd fase 2d): eenmaal per dag (08 UTC-ronde) of op handstart.
+      # Een eigen Claude-controleur op Henkjans bestaande abonnement beoordeelt de echte beelden van deze ronde;
+      # geen netwerk, geen shell, alleen lezen en een oordeelbestand per project schrijven.
+      - name: SenseCheck nodig vandaag?
+        id: sense
+        if: ${{ !cancelled() }}
+        run: |
+          H=$(date -u +%H)
+          if [ -d "$GITHUB_WORKSPACE/.sense" ] && { [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || { [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$H" = 08 ]; }; }; then echo "nodig=true" >> "$GITHUB_OUTPUT"; else echo "nodig=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: anthropics/claude-code-action@v1
+        if: ${{ !cancelled() && steps.sense.outputs.nodig == 'true' }}
+        continue-on-error: true
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: "--model opus --allowedTools Read,Glob,Write --max-turns 400"
+          prompt: |
+            Je bent de onafhankelijke SenseCheck-controleur van Henkjans projecten (Regie → Health op hnkjn.me). Je hebt GEEN netwerk en GEEN shell: alleen lezen en schrijven in de map .sense.
+            In .sense/zse.txt staan de regressieregels en open bevindingen. Per project staat in .sense/<project>/observaties.json de echte browsermeting van deze ronde op productie (mobiel 390x844, ipad 768x1024, desktop 1440x900: tests per regel met status en bewijs) en de schermbeelden (.jpg, bestandsnaam staat bij de observatie).
+            Doe voor ELK project (geen enkele overslaan, ook als het geen beelden heeft):
+            1. Lees observaties.json en bekijk de beelden met Read. Beoordeel als een nieuwe bezoeker: begrijp ik in vijf seconden wat dit is, is de belangrijkste actie zichtbaar, klopt de naam en het merk bij het project, is er lege, dubbele, verouderde of onafgemaakte inhoud, overlapt of loopt iets buiten beeld, is tekst leesbaar? Toets ook elke regel uit zse.txt die op deze soort pagina past.
+            2. Schrijf .sense/<project>/sensecheck.json als {"checks":[...]} met precies deze twaalf ids, elk één keer: logica, ux, mobiel, ipad, desktop, werking, identiteit, conversie, inhoud, consistentie, compleet, regressie.
+               Elke check: {"id","status":"ok|fout|niet-getest|nvt","url":"<geteste https-URL uit observaties>","bewijs":"<wat je concreet zag: pagina, toestel, beeld>"}; bij fout ook "prioriteit":"kritiek|hoog|laag","impact","herstel".
+            Eerlijk: ok alleen met een beeld of browsermeting die het laat zien. Geen beeld of meting voor die check = niet-getest met de reden. Knoppen, formulieren en de gebruikersreis (werking) alleen ok als de browsermeting de reis echt testte (test reis of links ok); jij klikt zelf niets. nvt alleen met een expliciete reden (bijvoorbeeld: geen eigen pagina). Een browsertest met status fout is een fout tenzij het beeld duidelijk iets anders laat zien; leg dan uit waarom. Verzin niets, geen scores.
+            Schrijf geen andere bestanden. Sluit af met één regel: aantal projecten beoordeeld.
+      - name: SenseCheck-oordelen melden in Health
+        if: ${{ !cancelled() && steps.sense.outputs.nodig == 'true' }}
+        env:
+          VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
+          SENSE_DIR: ${{ github.workspace }}/.sense
+        run: node scripts/sensecheck-meld.mjs

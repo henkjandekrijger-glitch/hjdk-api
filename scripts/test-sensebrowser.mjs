@@ -77,5 +77,21 @@ if(/127\.0\.0\.1|localhost/.test(String(process.env.KV_REDIS_URL||''))){
   assert.ok((await B.uurVangnet(kv,n2+8*60e3,{token:'x',fetch:f})).ok);assert.equal(calls,c0+1);
   assert.equal((await kv.get('mm:sensebrowser:uur')).via,'rooster');
   assert.ok((await B.uurVangnet(kv,n2+20*60e3,{token:'x',fetch:f})).al);assert.ok((await B.uurDispatch(kv,n2+25*60e3,{token:'x',fetch:f})).al);assert.equal(calls,c0+1);
+  // Fase 2d: dagelijkse Claude-SenseCheck op de runner meldt via ?sensebrowser=sense met vaste onafhankelijke controleur.
+  const M=await import('./sensecheck-meld.mjs');
+  const IDS=['logica','ux','mobiel','ipad','desktop','werking','identiteit','conversie','inhoud','consistentie','compleet','regressie'];
+  const ruw={checks:[...IDS.map(id=>({id,status:'ok',url:'https://kadoly.com/',bewijs:'Beeld '+id+' op mobiel bekeken, actie zichtbaar.'})),{id:'ux',status:'ok',url:'https://x/',bewijs:'dubbel'}]};
+  ruw.checks[5]={id:'werking',status:'fout',url:'https://kadoly.com/',bewijs:'knop doet niets'};
+  const sch=M.schoon(ruw);assert.equal(sch.checks.length,12,'dubbele check eruit');assert.equal(sch.checks[5].status,'niet-getest','fout zonder impact/herstel wordt niet-getest');
+  const res={c:0,b:null,setHeader(){},status(c){this.c=c;return this},json(b){this.b=b;return this},end(){return this}};
+  const lj=x=>typeof x==='string'?JSON.parse(x):x;
+  await B.browserRoute({method:'POST',body:{project:'kadoly',...sch}},res,kv,'sense',()=>'',lj);
+  assert.equal(res.c,200,JSON.stringify(res.b));assert.equal(res.b.ontbreekt,1,'werking eerlijk niet-getest');
+  await B.browserRoute({method:'POST',body:{project:'kadoly',checks:[{id:'werking',status:'ok',url:'https://kadoly.com/',bewijs:'Browsermeting: reis ok, venster verschijnt.'}]}},res,kv,'sense',()=>'',lj);
+  assert.equal(res.b.ontbreekt,0,'alle twaalf vandaag gemeld');
+  const S=await import('../lib/sensecheck.js');const st=(await S.leesSensecheck(kv,['kadoly'])).projecten[0];
+  assert.equal(st.compleet,true);assert.ok(st.checks.every(c=>/github-sensecheck/.test(c.controleur||'')),'vaste onafhankelijke controleur');
+  await B.browserRoute({method:'POST',body:{project:'bestaatniet',...sch}},res,kv,'sense',()=>'',lj);assert.equal(res.c,400,'onbekend project geweigerd');
+  console.log('SenseCheck runner-route: twaalf checks, eerlijk niet-getest, onafhankelijke controleur OK');
   console.log('SenseBrowser fase 2: privé beelden, visuele regressie, reis, gelijktijdige rapporten en uurdispatch OK');process.exit(0);
 }

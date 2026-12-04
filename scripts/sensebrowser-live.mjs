@@ -1,6 +1,7 @@
 // Dedicated read-only browser runner. No AI tokens, no purchases/forms, no credentials on public sites.
 import {createRequire} from 'node:module';
 import path from 'node:path';
+import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 const require=createRequire(path.join(process.env.RUNNER_TEMP||process.cwd(),'oversight','runner.cjs'));
 const {chromium,webkit}=require('playwright');
@@ -20,6 +21,17 @@ const SHA=(process.env.GITHUB_SHA||'').toLowerCase();
 const version='2026-12-04.1';
 const slotVan=(url,device)=>createHash('sha256').update(url+'|'+device).digest('hex').slice(0,32);
 let cmpPage=null;
+// Dagelijkse cognitieve SenseCheck (fase 2d): alleen op de runner, alleen bij een volledige ronde. Beelden blijven
+// lokaal in RUNNER_TEMP voor de Claude-controleur; duurzame opslag blijft de privé Blob via de beschermde route.
+const SENSE_DIR=process.env.SENSE_DIR&&full?process.env.SENSE_DIR:'';
+function bewaarLokaal(p,rows){
+  if(!SENSE_DIR)return;
+  try{
+    const dir=path.join(SENSE_DIR,p.project.replace(/[^a-z0-9-]/g,''));fs.mkdirSync(dir,{recursive:true});
+    const obs=rows.map((r,i)=>{let beeld='';if(r.lokaal){beeld=i+'-'+r.device+'.jpg';fs.writeFileSync(path.join(dir,beeld),Buffer.from(r.lokaal,'base64'))}return {url:r.url,device:r.device,beeld,tests:r.tests}});
+    fs.writeFileSync(path.join(dir,'observaties.json'),JSON.stringify({project:p.project,doel:p.doel||'',targets:(p.targets||[]).map(t=>t.url),observaties:obs},null,1));
+  }catch(e){console.log('Lokale SenseCheck-map niet geschreven: '+(e.message||'').slice(0,80))}
+}
 async function basisBeeld(slot){
   try{const r=await fetch(API+'basis&slot='+slot,{headers:{'x-vercel-protection-bypass':SECRET},redirect:'error',signal:AbortSignal.timeout(20000)});
     if(r.status!==200)return null;return {b64:Buffer.from(await r.arrayBuffer()).toString('base64'),t:r.headers.get('x-basis-t')||''};
@@ -87,7 +99,7 @@ async function inspect(browser,target,device,repeat=false){
     return route.continue();
   });
   const page=await context.newPage();
-  let tests={},jpeg='',capture=null;
+  let tests={},jpeg='',capture=null,lokaal='';
   try{
     const res=await page.goto(target.url,{waitUntil:'domcontentloaded',timeout:22000});
     if(!res)throw Error('no_response');
@@ -137,6 +149,7 @@ async function inspect(browser,target,device,repeat=false){
             // Duurzaam beeld + visuele regressie (vóór = basisbeeld, na = dit beeld na de uitrol).
             try{
               const shot=(await page.screenshot({type:'jpeg',quality:40,timeout:6000})).toString('base64');
+              if(SENSE_DIR&&!repeat)lokaal=shot;
               if(shot.length<=200000){
                 const slot=slotVan(target.url,device),basis=await basisBeeld(slot);
                 const diff=basis?await verschil(basis.b64,shot).catch(()=>null):null;
@@ -179,7 +192,7 @@ async function inspect(browser,target,device,repeat=false){
       const b=await page.screenshot({type:'jpeg',quality:42,timeout:4000});
       if(b.length<=118000)jpeg=b.toString('base64');
     }
-    return {url:target.url,device,tests,...(jpeg?{jpeg}:{}),...(capture&&!repeat?capture:{})};
+    return {url:target.url,device,tests,...(jpeg?{jpeg}:{}),...(capture&&!repeat?capture:{}),...(lokaal?{lokaal}:{})};
   }finally{await context.close().catch(()=>{})}
 }
 async function main(){
@@ -190,6 +203,7 @@ async function main(){
     await wait(10000);
   }
   if(!plan)throw Error('Productieversie niet bevestigd');
+  if(SENSE_DIR)try{fs.mkdirSync(SENSE_DIR,{recursive:true});const z=await fetch('https://'+HOST+'/api/mm/dashboard?vorm=zse',{headers:{'x-vercel-protection-bypass':SECRET},redirect:'error',signal:AbortSignal.timeout(30000)});if(z.ok)fs.writeFileSync(path.join(SENSE_DIR,'zse.txt'),await z.text())}catch{}
   const chrome=await chromium.launch({headless:true}),safari=full?await webkit.launch({headless:true}):null;
   cmpPage=await (await chrome.newContext()).newPage();await cmpPage.setContent('<!doctype html><title>cmp</title>');
   const ds=full?Object.keys(CHECKS):['mobiel'];const projects=plan.projecten||[];
@@ -198,14 +212,15 @@ async function main(){
     await Promise.all(Array.from({length:3},async()=>{
       while(index<projects.length){
         const p=projects[index++],rows=[];
-        if(!p.targets?.length)continue;
+        if(!p.targets?.length){bewaarLokaal(p,[]);continue}
         for(const target of p.targets){
           for(const d of ds){
             try{rows.push(await inspect(d==='ipad'&&safari?safari:chrome,target,d))}catch{rows.push({url:target.url,device:d,tests:skipAll('Browsercontrole afgebroken; geen betrouwbaar resultaat.')})}
           }
         }
         shots+=rows.filter(r=>r.basis||r.na).length;
-        try{for(let i=0;i<rows.length;i+=3){await api('meld',{project:p.project,rows:rows.slice(i,i+3)});observations+=Math.min(3,rows.length-i)}reports++}catch{errors++}
+        bewaarLokaal(p,rows);
+        try{for(let i=0;i<rows.length;i+=3){await api('meld',{project:p.project,rows:rows.slice(i,i+3).map(({lokaal,...r})=>r)});observations+=Math.min(3,rows.length-i)}reports++}catch{errors++}
         console.log('Project '+p.project+': '+rows.length+' browserobservaties; '+rows.filter(r=>Object.values(r.tests).some(t=>t.status==='fout')).length+' met reproduceerbare fout.');
       }
     }));
