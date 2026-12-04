@@ -42,9 +42,12 @@ for (const f of fs.readdirSync('data/cur').sort()) {
   for (const taal of ['nl', 'en']) [...(d.llmVragen[taal] || []), ...((EXTRA[id] || {})[taal] || [])].forEach((vraag, i) => voeg({ k: taal + '/' + slugify(vraag), taal, soort: TODAYIN.has(id) ? 'todayin' : 'lokaal', gids: id, i, vraag, x: i >= (d.llmVragen[taal] || []).length ? 1 : undefined }));
 }
 // Lokale onderwerpen buiten Curaçao (Henkjan 4 dec 2026: "iets in Nederland in Gouda die ook meteen zullen willen betalen"): data/nl/<id>.json
-for (const f of (fs.existsSync('data/nl') ? fs.readdirSync('data/nl').sort() : [])) {
-  const d = JSON.parse(fs.readFileSync('data/nl/' + f, 'utf8')); if (!d.id || !d.items || !d.vragen) continue;
-  gidsen[d.id] = { slug: {}, onderwerp: d.onderwerp || null, plaats: d.plaats, land: d.land || 'nl', todayin: false, bedrijven: d.items.map(x => ({ id: x.id, naam: x.naam, url: x.url || null, plaats: x.plaats || '', feit: { nl: '', en: '' } })) };
+// en samengestelde onderwerpen die een bedrijf volgen (data/aw-extra/<id>.json, "uit": bedrijven uit bestaande gidsen, "volg": bedrijven die we dagelijks meten)
+for (const dir of ['data/nl', 'data/aw-extra']) for (const f of (fs.existsSync(dir) ? fs.readdirSync(dir).sort() : [])) {
+  const d = JSON.parse(fs.readFileSync(dir + '/' + f, 'utf8')); if (!d.id || !d.vragen) continue;
+  const items = d.items || []; const ids = new Set(items.map(x => x.id)); for (const g of (d.uit || [])) for (const b of ((gidsen[g] || {}).bedrijven || [])) if (!ids.has(b.id)) { ids.add(b.id); items.push(b); }
+  if (!items.length) continue;
+  gidsen[d.id] = { slug: {}, onderwerp: d.onderwerp || null, plaats: d.plaats, land: d.land || 'nl', todayin: false, volg: d.volg || undefined, bedrijven: items.map(x => ({ id: x.id, naam: x.naam, url: x.url || null, plaats: x.plaats || '', feit: x.feit || { nl: '', en: '' } })) };
   for (const taal of Object.keys(d.vragen)) d.vragen[taal].forEach((vraag, i) => voeg({ k: taal + '/' + slugify(vraag), taal, soort: 'lokaal', gids: d.id, i, vraag }));
 }
 const GAP = JSON.parse(fs.readFileSync('data/gap-paginas.json', 'utf8'));

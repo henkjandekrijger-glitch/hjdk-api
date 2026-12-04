@@ -147,6 +147,9 @@ export default async function handler(req, res) {
     try { const b = await leesBody(req); if (JSON.stringify(b).length > 1000 || /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store');
       const A = await import('../lib/antwoord.js'); const r = await A.volg(kv, b, String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()); return stuur(res, r.ok || r.bedoel ? 200 : 400, 'application/json', JSON.stringify(r), 'no-store', '', 'noindex, nofollow'); }
     catch { return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store'); } }
+  if (op === 'awplek') { if (String(req.headers.host || '').toLowerCase() !== 'hjdk-api-henq.vercel.app') return stuur(res, 404, 'application/json', '{}', 'no-store'); // volgen van één bedrijf in AI (Henkjan 4 dec 2026)
+    const A = await import('../lib/antwoord.js'); if (q.get('json')) return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.plekMonitor(kv, q.get('g') || 'duikverblijf', q.get('b') || 'wederfoort-apartments'), null, 1), 'no-store');
+    const h = await A.monitorPagina(kv, q.get('g') || 'duikverblijf', q.get('b') || 'wederfoort-apartments'); return stuur(res, h ? 200 : 404, 'text/html; charset=utf-8', h || 'Onbekend', 'private, no-store', 'nl', 'noindex, nofollow'); }
   if (op === 'awmeet' || op === 'awstand' || op === 'antwoorden' || op === 'awmail' || op === 'awmailzoek') { const A = await import('../lib/antwoord.js'); const beschermd = String(req.headers.host || '').toLowerCase() === 'hjdk-api-henq.vercel.app';
     if (op === 'antwoorden') return stuur(res, 200, 'text/html; charset=utf-8', await A.overzichtPagina(kv, { claims: beschermd }), 'private, no-store', 'nl', 'noindex, nofollow');
     if (!beschermd) return stuur(res, 404, 'application/json', '{}', 'no-store');
@@ -272,7 +275,7 @@ export default async function handler(req, res) {
   if (op === 'chatleer') { const bewaking = await gwBewaking(kv); const r = await chatLeer(kv, { ai: o => berichten({ ...o, model: HAIKU }) });
     // Antwoordpagina's: elk uur hooguit 12 pagina's waarvan de meting ouder is dan 7 dagen, plus 6 met een ontbrekend of afgekapt antwoord (slot: één keer per 50 minuten).
     let antwoorden = null; try { if (await kv.raw(['SET', 'aw:meet:slot', '1', 'NX', 'EX', '3000'])) { const A = await import('../lib/antwoord.js'), oidc = String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '');
-      const w = await A.meetVolgende(kv, 12, oidc, '', false), g = await A.meetVolgende(kv, 6, oidc, '', true); antwoorden = { ververst: w.gemeten, hersteld: g.gemeten }; } } catch (e) { antwoorden = { fout: String(e.message || e).slice(0, 80) }; }
+      const v = await A.meetMonitor(kv, oidc, 6), w = await A.meetVolgende(kv, 12, oidc, '', false), g = await A.meetVolgende(kv, 6, oidc, '', true); antwoorden = { gevolgd: v.gemeten, ververst: w.gemeten, hersteld: g.gemeten }; } } catch (e) { antwoorden = { fout: String(e.message || e).slice(0, 80) }; }
     return stuur(res, 200, 'application/json', JSON.stringify({ ...r, ingang: bewaking, antwoorden }, null, 1), 'no-store'); }
   if (op === 'koper') {
     if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');

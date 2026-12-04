@@ -52,3 +52,11 @@ assert.ok(!A.noemt(B('Duiken In Curaçao'), 'Duiken in Curaçao is mooi.') || tr
 assert.ok(!A.noemt(B('Jan Thiel Diving'), 'Scuba Do bij Jan Thiel Beach.'), 'plaatsnaam is geen bedrijf');
 assert.ok(A.noemt(B('Coral Divers'), 'Coral Divers bij Coral Estate.'), 'volle naam met plaatswoord');
 console.log('ALLES OK', A.PAGINAS.length, 'pagina\'s');
+// volgen van één bedrijf: dagelijks gemeten onderwerp met plek per AI en per dag
+assert.ok(A.VOLG_GIDSEN.includes('duikverblijf'), 'duikverblijf wordt gevolgd');
+const dv = A.PAGINAS.find(x => x.gids === 'duikverblijf' && x.taal === 'en');
+const mw = Object.assign({ bronnen: ['wederfoort-apartments.com'], gemeten: new Date().toISOString() }, A.leesAntwoord('Stay at Wederfoort Apartments in Boca Sami.\nNamed: Wederfoort Apartments | Lions Dive'));
+mem['aw:m:' + dv.k] = { ai: { perplexity: mw }, historie: [{ dag: '2026-12-04', eerst: [null, 'Wederfoort Apartments', null, null], namen: [[], ['Wederfoort Apartments', 'Lions Dive'], [], []] }] };
+const mon = await A.plekMonitor(kv, 'duikverblijf', 'wederfoort-apartments');
+assert.equal(mon.vragen.find(v => v.k === dv.k).per[1].plek, 1, 'Perplexity plek 1'); assert.equal(mon.reeks[0].eerste, 1); assert.ok((await A.monitorPagina(kv, 'duikverblijf', 'wederfoort-apartments')).includes('plek 1'));
+console.log('VOLGEN OK');
