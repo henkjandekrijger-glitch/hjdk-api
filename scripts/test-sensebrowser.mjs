@@ -1,5 +1,16 @@
 import assert from 'node:assert/strict';
-import {browserPlan,cleanUrl,mergeObservation} from '../lib/sensebrowser.js';
+import {browserPlan,cleanUrl,mergeObservation,beveiligdeInlog} from '../lib/sensebrowser.js';
+{
+  const t={private:true,hosts:['hnkjn.me','hjdk-api-henq.vercel.app']};
+  const ok='https://vercel.com/login?next=%2Fsso-api%3Furl%3Dhttps%253A%252F%252Fhjdk-api-henq.vercel.app%252Fdashboard%26nonce%3Dabc';
+  assert.equal(beveiligdeInlog(t,ok),true,'bedoelde Vercel-inlog van hnkjn.me is in orde');
+  assert.equal(beveiligdeInlog({...t,private:false},ok),false,'publieke merken krijgen geen uitzondering');
+  assert.equal(beveiligdeInlog(t,'https://vercel.com/'),false,'andere vercel.com-pagina blijft fout');
+  assert.equal(beveiligdeInlog(t,'https://vercel.com/login?next=%2Fsso-api%3Furl%3Dhttps%253A%252F%252Fevil.example%252F'),false,'inlog naar vreemde host blijft fout');
+  assert.equal(beveiligdeInlog(t,'https://vercel.com/login'),false,'inlog zonder terugweg blijft fout');
+  assert.equal(beveiligdeInlog(t,'https://hnkjn.me/'),false,'openbaar dashboard is geen inlog');
+  assert.equal(beveiligdeInlog(t,'https://evil.example/login?next=%2Fsso-api%3Furl%3Dhttps%253A%252F%252Fhnkjn.me%252F'),false);
+}
 const p=browserPlan([{id:'kadoly',site:'https://gids.kadoly.com/?token=do-not-copy'},{id:'nieuw',site:'https://example.com'},{id:'oud',site:'https://example.org',archief:true}]);
 assert.equal(p.length,2);
 assert.equal(p[0].targets.length,3);

@@ -4,6 +4,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 const require=createRequire(path.join(process.env.RUNNER_TEMP||process.cwd(),'oversight','runner.cjs'));
 const {chromium,webkit}=require('playwright');
+import {beveiligdeInlog} from '../lib/sensebrowser.js';
 const HOST='hjdk-api-henq.vercel.app',API='https://'+HOST+'/api/mm/dashboard?sensebrowser=';
 const SECRET=process.env.VERCEL_BYPASS||'';
 const ownHost=h=>h===HOST||h==='hnkjn.me';
@@ -111,7 +112,7 @@ async function inspect(browser,target,device,repeat=false){
           tests.layout=(over>24||metrics.width>viewport.width+24)?result('fout','Viewport '+viewport.width+'×'+viewport.height+'; layout '+metrics.width+'px, inhoud '+metrics.scroll+'px.'):result('ok','Viewport '+viewport.width+'×'+viewport.height+'; document '+metrics.scroll+'px, geen horizontale overschrijding.');
           let canonical='';try{canonical=metrics.canonical?host(new URL(metrics.canonical,page.url()).href):''}catch{}
           const actual=host(page.url());
-          tests.identity=!target.hosts.includes(actual)||canonical&&!target.hosts.includes(canonical)?result('fout','Domein of canonical buiten verwachte merkdomeinen: '+(canonical||actual)+'.'):!metrics.title?result('fout','Documenttitel ontbreekt op gebruikerspagina.'):result('ok','Bestemmingsdomein '+actual+' en documenttitel gecontroleerd; '+(canonical?'canonical toegestaan.':'canonical niet opgegeven; merknaam blijft cognitieve check.'));
+          tests.identity=beveiligdeInlog(target,page.url())?result('ok','Beveiligde Vercel-inlog zoals bedoeld: zonder sessie eindigt '+target.url+' op vercel.com/login met terugweg naar de eigen beschermde host.'):!target.hosts.includes(actual)||canonical&&!target.hosts.includes(canonical)?result('fout','Domein of canonical buiten verwachte merkdomeinen: '+(canonical||actual)+'.'):!metrics.title?result('fout','Documenttitel ontbreekt op gebruikerspagina.'):result('ok','Bestemmingsdomein '+actual+' en documenttitel gecontroleerd; '+(canonical?'canonical toegestaan.':'canonical niet opgegeven; merknaam blijft cognitieve check.'));
           if(target.cta){
             const rx=new RegExp(target.cta,'i');
             const candidates=page.getByRole('button',{name:rx}).or(page.getByRole('link',{name:rx}));
