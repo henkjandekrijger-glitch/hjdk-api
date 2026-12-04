@@ -19,7 +19,9 @@ ok(P.every(p => {
   const t = p.tellers; const pre = p.site === 'kz' ? 'hjdk6-kz-' + p.slug : 'wtb-' + p.site + '-' + p.slug;
   return t.bezoek === pre + '-page' && t.klik === pre + '-clk' && t.knop === pre + '-clk-keus' && t.vergelijk === pre + '-clk-vergelijk';
 }), 'knop-id en tellers volgen het meetpad van de pagina (hitClk-keus en hitClk-vergelijk)');
-ok(P.every(p => !p.uit), 'geen pagina uitgezet');
+ok(P.filter(p => p.uit).every(p => p.reden && p.live && p.live.status === 'overgeslagen'), 'een uitgezette pagina heeft altijd een reden en een live controle (overgeslagen)');
+ok(P.filter(p => !p.uit).length === 7 && P.filter(p => p.live.status === 'bevestigd').length === 2, 'zeven pagina\'s doen mee, twee daarvan live bevestigd, drie overgeslagen met reden');
+ok(P.every(p => p.live && ['bevestigd', 'overgeslagen', 'niet gecontroleerd'].includes(p.live.status)), 'elke pagina heeft een eerlijke live status');
 ok(PRIJSKNOP.voor && PRIJSKNOP.na && ['nl', 'us', 'de'].every(t => PRIJSKNOP.voor[t] && PRIJSKNOP.na[t]), 'het register zegt wat er voor stond en wat erna staat (nl, us, de)');
 ok(PRIJSKNOP.na.nl.knop === SJ_TEKST.nl.prijs && PRIJSKNOP.na.us.knop === SJ_TEKST.us.prijs && PRIJSKNOP.na.de.knop === SJ_TEKST.de.prijs, 'knoptekst in het register = knoptekst in de pagina');
 
@@ -30,7 +32,8 @@ const eerste = P[0];
 ok(prijsknopData(eerste.site, eerste.slug, { rating: 4.5 }) && prijsknopData(eerste.site, eerste.slug, { rating: 4.5 }).score === 4.5, 'pagina in het register met echte score doet mee');
 ok(prijsknopData(eerste.site, eerste.slug, { rating: null }) === null && prijsknopData(eerste.site, eerste.slug, {}) === null && prijsknopData(eerste.site, eerste.slug, null) === null, 'pagina zonder echte score blijft zoals ze was');
 ok(prijsknopData('kz', 'staat-niet-in-het-register', { rating: 4.8 }) === null, 'pagina buiten het register doet niet mee');
-ok(prijsknopVoor('us', 'glass-air-fryer') && prijsknopVoor('de', 'powerstation-kaufen-2026-test-anker-ecoflow-jackery-bluetti'), 'us- en de-pagina\'s herkend');
+ok(prijsknopVoor('us', 'best-portable-jump-starters-for-winter-car-batteries') && prijsknopVoor('de', 'powerstation-kaufen-2026-test-anker-ecoflow-jackery-bluetti'), 'us- en de-pagina\'s herkend');
+ok(prijsknopVoor('us', 'glass-air-fryer') === null && prijsknopData('us', 'glass-air-fryer', { rating: 4.8 }) === null, 'uitgezette pagina (eigen opzet) doet niet mee, ook niet met een score');
 
 // 3. pagina
 const basis = { taal: 'nl', host: 'keuzehulp.best', logo: 'keuzehulp', winkel: 'bol', slug: 'airfryer', term: 'airfryer', h1: 'Welke airfryer past bij jou?', title: 'Airfryer kiezen', desc: 'x', canonical: 'https://keuzehulp.best/airfryer', noindex: true,

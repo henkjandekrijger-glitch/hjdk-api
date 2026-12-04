@@ -114,7 +114,15 @@
     "knop": 0,
     "vergelijk": 0
    },
-   "uit": false
+   "uit": false,
+   "live": {
+    "status": "bevestigd",
+    "score": "4,5",
+    "winkel": "bol",
+    "knop": "Bekijk actuele prijs",
+    "partnerlink": "ongewijzigd",
+    "gemeten": "2026-12-04T11:47Z"
+   }
   },
   {
    "rang": 2,
@@ -141,7 +149,15 @@
     "knop": 0,
     "vergelijk": 0
    },
-   "uit": false
+   "uit": false,
+   "live": {
+    "status": "bevestigd",
+    "score": "4,7",
+    "winkel": "bol",
+    "knop": "Bekijk actuele prijs",
+    "partnerlink": "ongewijzigd",
+    "gemeten": "2026-12-04T11:48Z"
+   }
   },
   {
    "rang": 3,
@@ -168,7 +184,11 @@
     "knop": 0,
     "vergelijk": 0
    },
-   "uit": false
+   "uit": false,
+   "live": {
+    "status": "niet gecontroleerd",
+    "reden": "Live pagina niet gelezen; de code toont de knop alleen bij een echte score van de eerste keus, anders blijft de pagina zoals ze was."
+   }
   },
   {
    "rang": 4,
@@ -195,7 +215,11 @@
     "knop": 0,
     "vergelijk": 0
    },
-   "uit": false
+   "uit": false,
+   "live": {
+    "status": "niet gecontroleerd",
+    "reden": "Live pagina niet gelezen; de code toont de knop alleen bij een echte score van de eerste keus, anders blijft de pagina zoals ze was."
+   }
   },
   {
    "rang": 5,
@@ -222,7 +246,11 @@
     "knop": 0,
     "vergelijk": 0
    },
-   "uit": false
+   "uit": false,
+   "live": {
+    "status": "niet gecontroleerd",
+    "reden": "Live pagina niet gelezen; de code toont de knop alleen bij een echte score van de eerste keus, anders blijft de pagina zoals ze was."
+   }
   },
   {
    "rang": 6,
@@ -249,7 +277,16 @@
     "knop": 0,
     "vergelijk": 0
    },
-   "uit": false
+   "uit": true,
+   "live": {
+    "status": "overgeslagen",
+    "gemeten": "2026-12-04T11:48Z",
+    "werkelijk_voor": {
+     "knop": "See on Amazon",
+     "knopId": "zoek"
+    }
+   },
+   "reden": "Geen eerste keus met product: de pagina heeft een tekstantwoord en een Amazon-zoeklink (data-sj zoek), geen producten en dus geen echte score."
   },
   {
    "rang": 7,
@@ -276,7 +313,16 @@
     "knop": 0,
     "vergelijk": 0
    },
-   "uit": false
+   "uit": true,
+   "live": {
+    "status": "overgeslagen",
+    "gemeten": "2026-12-04T11:48Z",
+    "werkelijk_voor": {
+     "knop": "Ansehen bei Amazon",
+     "knopId": "zoek"
+    }
+   },
+   "reden": "Geen eerste keus met product: de pagina heeft een tekstantwoord en een Amazon-zoeklink (data-sj zoek), geen producten en dus geen echte score."
   },
   {
    "rang": 8,
@@ -303,7 +349,11 @@
     "knop": 0,
     "vergelijk": 0
    },
-   "uit": false
+   "uit": false,
+   "live": {
+    "status": "niet gecontroleerd",
+    "reden": "Live pagina niet gelezen; de code toont de knop alleen bij een echte score van de eerste keus, anders blijft de pagina zoals ze was."
+   }
   },
   {
    "rang": 9,
@@ -330,7 +380,12 @@
     "knop": 0,
     "vergelijk": 0
    },
-   "uit": false
+   "uit": true,
+   "live": {
+    "status": "overgeslagen",
+    "gemeten": "2026-12-04T11:44Z"
+   },
+   "reden": "Beslisgids met eigen opzet (decisionKind glass, lib/us-demand-guides.js), loopt niet via het sjabloon."
   },
   {
    "rang": 10,
@@ -357,7 +412,15 @@
     "knop": 0,
     "vergelijk": 0
    },
-   "uit": false
+   "uit": false,
+   "live": {
+    "status": "niet gecontroleerd",
+    "reden": "Live pagina niet gelezen; de code toont de knop alleen bij een echte score van de eerste keus, anders blijft de pagina zoals ze was."
+   }
   }
- ]
+ ],
+ "live": {
+  "gecontroleerd": "2026-12-04T11:48Z",
+  "hoe": "Live HTML van de pagina gelezen (Vercel-tool), zoeken op sj-beoord, data-sj keus en sj-vgl."
+ }
 }
