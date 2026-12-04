@@ -76,14 +76,14 @@ Een nieuwe actie is altijd compleet en nooit een herhaling (Henkjan 4 dec 2026: 
 **Elk project en Alles** hebben dezelfde blokken, in deze volgorde:
 1. **Stand**: één zin of het doel gehaald wordt, een balk en Doel · Nu · Verwacht · Nog nodig. Onder Alles staat de doelentabel.
 2. **Jij**: alleen wat zijn ja of zijn eigen browser nodig heeft, plus in een project één regel Toegang nodig (alleen de toegang die geen enkele uitvoerder heeft, hooguit 3 genoemd). Hooguit 3 zichtbaar, de rest onder één dichte regel (Rust, 4 dec 2026). Een vraag zonder wat Ja oplevert en zonder hefboom staat onder één dichte regel Nog niet compleet (Henkjan 4 dec 2026: "alle ONOS helemaal ingevuld ... duidelijk wat het gaat opleveren en dus kunnen we ranken") en gaat elk uur terug naar wie hem stelde om hem compleet te stellen (`vragenTerug` in `lib/taken.js`, Henkjan: "Ja doe dat"). Een nieuwe vraag zonder hefboom komt niet door de vraagpoort. Termijnen, geld en zelf doen blijven gewoon staan.
-3. **Loopt**: alleen wat nu echt werkt, hooguit 3 per project, en daaronder één dichte regel Op de plank. Werk dat vastzit op Henkjan staat onder Jij. Loopt er niets, dan zegt één zin dat het op hem wacht. Onder Alles staat **Hoogste hefboom nu**: de top 5 van de rij, met één regel Daarna in de rij.
+3. **Loopt**: alleen wat nu echt werkt, hooguit 3 per project, en daaronder één dichte regel Op de plank. Werk dat vastzit op Henkjan staat onder Jij. Loopt er niets, dan zegt één zin dat het op hem wacht. Onder Alles staat **Hoogste hefboom nu**: één zin of de gemeten hefboom per uur werk groeit (deze week tegen vorige week), de top 5 van de rij, en één regel Daarna in de rij.
 4. **Klaar**: de laatste 24 uur, alleen echte resultaten: gemeten tegen een voorspelling, of een opdracht van Henkjan die af is. Opgeleverd zonder meting staat onder één dichte regel Opgeleverd, meting volgt (4 dec 2026).
 
 Een leeg blok verdwijnt.
 
 **Elk item** (Henkjan 4 dec 2026: "Ik vind er nog steeds te veel niets zeggends op staan", "Ja"):
 - Op de kaart: een vette titel in gewone taal, **Levert op** (de voorspelling), **Stand** (één zin), na de meting **Geleerd**, en de knoppen die nu iets doen (Start, Nu doen, Gedaan, Bekijk).
-- Achter **Meer**: fase en soort, **Bouwt op** (de les, uit welk project, hoe vaak die klopte), **Hefboom**, **Output** (Opgepakt · Gedaan · Live · Gemeten), **Evaluatie**, Aanpassen en Herhaal.
+- Achter **Meer**: fase en soort, **Bouwt op** (de les, uit welk project, hoe vaak die klopte), **Hefboom**, **Volgende** (hoe hij de volgende groter maakt en hoe vaak dat eerder uitkwam), **Stopt als**, **Vroeg signaal**, **Output** (Opgepakt · Gedaan · Live · Gemeten), **Evaluatie**, Aanpassen en Herhaal.
 - De kleine pill **Weg** (heette Onzin; Henkjan 4 dec 2026: "ONZIN vind ik hele rare knop"): weg, wat eraan hangt stopt, en de zinpoort leert ervan (`mm:onzin`).
 - De planknop in de Stand zegt waar het plan is: Plan wordt gemaakt, Plan wacht, of Plan klaar: zie de rij.
 
