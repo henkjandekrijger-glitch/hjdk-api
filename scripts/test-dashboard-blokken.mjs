@@ -105,7 +105,8 @@ function data(s){
 }
 const fixture=()=>client({prepare:data});
 const koppen=f=>f.nodes.conversation.querySelectorAll('h2.blokkop').map(n=>n.textContent.split(' · ')[0]);
-const items=f=>f.nodes.conversation.querySelectorAll('div.actie').filter(n=>n.getAttribute('data-ref'));
+// 'Wacht op een uitvoerder' is een dichte regel (4 dec 2026); voor de kaarttests klappen we hem open
+const items=f=>{for(const d of f.nodes.conversation.querySelectorAll('details'))if(/^Wacht op een uitvoerder/.test(d.querySelector('summary')?.textContent||'')&&!d.open){d.open=true;(d.handlers?.toggle||[]).forEach(h=>h({target:d}))}return f.nodes.conversation.querySelectorAll('div.actie').filter(n=>n.getAttribute('data-ref'))};
 const labels=n=>n.querySelector('.actie-rijen').children.filter(c=>c.tag==='strong').map(c=>c.textContent);
 
 test('een project toont de vaste blokken in vaste volgorde, zonder faseknoppen',()=>{
