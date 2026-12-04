@@ -206,3 +206,15 @@ test('a late instruction response cannot replace a newer week response',async()=
  f.instructionRequests[1].resolve(instructionData('Verouderde respons','2026-11-30'));await tick();
  assert.match(f.nodes.conversation.textContent,/Nieuwste vorigeweekkaart/);assert.doesNotMatch(f.nodes.conversation.textContent,/Verouderde respons/);
 });
+
+// Henkjan 4 dec 2026: "Named hoeft nu niets te gebeuren ik werk daar nog aan . Dus moet een soort pauze knop zijn op hnkjn.me of pauze status ."
+test('pauze: Pauzeer in de Stand zet het project op pauze; op pauze staat een kaart met Hervat en elke open actie zegt Op pauze',()=>{
+ const f=fixture();const knop=f.button('Pauzeer');assert.ok(knop,'Pauzeer staat in de Stand');knop.click();
+ const keus=f.nodes.conversation.querySelector('.pauzekeus');if(keus)keus.querySelectorAll('button')[0].click();
+ assert.ok(f.requests.some(r=>r.action?.coach?.actie==='projectpauze'&&r.action.coach.aan===true));
+ const g=client({prepare:s=>{data(s);(s.projecten||[]).forEach(p=>{if(p.id==='kdp')p.pauze={t:now,reden:'Henkjan werkt er zelf aan'};(p.onderdelen||[]).forEach(o=>{if(o.id==='kdp')o.pauze={t:now,reden:'Henkjan werkt er zelf aan'}})})}});
+ assert.match(g.nodes.conversation.textContent,/staat op pauze/);assert.ok(!g.button('Pauzeer')||g.nodes.conversation.querySelector('.pauzekeus')==null);
+ const open=items(g).filter(n=>/^(Voorstel|Bezig|Ligt stil)/.test(n.querySelector('.actiekop .fase')?.textContent||'')&&n.getAttribute('data-ref').startsWith('output:')&&!/deelgestart/.test(n.getAttribute('data-ref')));
+ assert.ok(open.length>=1);open.forEach(n=>assert.match(n.querySelector('.outputstand').textContent,/^Op pauze/));
+ g.button('Hervat').click();assert.ok(g.requests.some(r=>r.action?.coach?.actie==='projectpauze'&&r.action.coach.aan===false));
+});
