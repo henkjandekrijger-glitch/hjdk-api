@@ -130,7 +130,7 @@ test('verwijder met één klik: OnO verdwijnt uit de lijsten, gekoppelde taken s
  await kv.raw(['HSET','mm:dash:taken','los999',JSON.stringify({id:'los999',project:'p',status:'wacht',tekst:'Iets anders'})]);
  const x=koppelOutputRegie(data(),{},NOW).sturing.rijen[0].output.inzet.find(i=>i.ref==='plan:2026-11-29:werk-1');
  const a=await coachActie(kv,{actie:'output',project:'p',ref:x.ref,versie:x.versie,wens:'verwijder'},'Henkjan',NOW,{henkjan:true});
- assert.equal(a.ok,true);assert.match(a.bericht,/Verwijderd/);
+ assert.equal(a.ok,true);assert.match(a.bericht,/^Weg\./);
  assert.equal(JSON.parse(kv.h.get('mm:dash:taken').get('abc123')).status,'weg');
  assert.equal(JSON.parse(kv.h.get('mm:dash:taken').get('los999')).status,'wacht');
  const stop=[...kv.h.get('mm:dash:taken').values()].map(v=>JSON.parse(v)).find(t=>t.regie==='outputsturing');assert.match(stop.tekst,/stop ALLES/);
