@@ -50,6 +50,7 @@ import fsRem from 'node:fs';
 { const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--test', new URL('../test/bspin-cooldown.test.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Boekpinstatuscontrole mislukt'); process.exit(1); } }
 // Nieuwe zoekgidsen mogen geen signalen verliezen doordat hun slug ontbreekt in de tellerroute.
 { const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--experimental-vm-modules', new URL('./test-gids-zoekmeting.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'zoekgidsmeting mislukt'); process.exit(1); } }
+{ const { spawnSync } = await import('node:child_process'); for (const naam of ['test-zinpoort.mjs', 'test-hefboom.mjs', 'test-intake.mjs']) { const r = spawnSync(process.execPath, [new URL('./' + naam, import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || naam + ' mislukt'); process.exit(1); } } }
 const PAG = [['keuzehulp.best', '/api/kz?slug=airfryer'], ['keuzehulp.best', '/api/kz?slug=matras'], ['keuzehulp.best', '/api/kz']];
 const kz = (await import('../fn/kz.js')).default;
 let fout = 0;

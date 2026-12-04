@@ -1,0 +1,15 @@
+// INTAKE-POORT (Henkjan 4 dec 2026): een project staat pas goed met doel, meting van deze week, overdracht en een complete actie
+import assert from 'node:assert/strict';
+import { intakeTekort, intakeZin, intakeOpdracht } from '../lib/intake.js';
+const nu = Date.parse('2026-12-04T18:00:00Z');
+const goed = { id: 'todayin', naam: 'Todayin', doel: { waarde: 100, eenheid: 'abonnees', datum: '2026-12-31' }, nu: { waarde: 12, datum: '2026-12-03' } };
+const p = { id: 'todayin', overdracht: [['Overdracht', 'https://x']] }, hef = { rij: [{ project: 'todayin', ref: 'output:a' }] };
+assert.deepEqual(intakeTekort(goed, p, hef, nu), [], 'compleet: niets mist');
+assert.deepEqual(intakeTekort({ id: 'todayin', doel: {}, nu: { waarde: null } }, { id: 'todayin' }, { rij: [] }, nu), ['een doel met getal, eenheid en datum', 'een meting van deze week', 'een overdracht', 'een complete actie']);
+assert.deepEqual(intakeTekort({ ...goed, nu: { waarde: 12, datum: '2026-11-20' } }, p, hef, nu), ['een meting van deze week'], 'oude meting telt niet');
+assert.deepEqual(intakeTekort(goed, p, { rij: [{ project: 'todayin', ref: 'output:a', stopt: true }] }, nu), ['een complete actie'], 'een route die stopt telt niet');
+assert.deepEqual(intakeTekort(goed, { ...p, onderdelen: [{ id: 'wam' }] }, { rij: [{ project: 'wam', ref: 'output:b' }] }, nu), [], 'een actie van een onderdeel telt mee');
+assert.deepEqual(intakeTekort(goed, { ...p, pauze: { t: 'x' } }, { rij: [] }, nu), [], 'op pauze: geen intake');
+assert.equal(intakeZin(['een overdracht', 'een complete actie']), 'Staat nog niet goed in hnkjn.me: een overdracht en een complete actie ontbreken.');
+assert.match(intakeOpdracht(goed, ['een overdracht'], 'https://h'), /^Intake \(NoNo/);
+console.log('ok: intake');

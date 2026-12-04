@@ -27,5 +27,12 @@ const a1 = await get('a1'); await kv.raw(['HSET', 'mm:dash:taken', 'a1', JSON.st
 await T.focusRonde(kv, nu + 1000);
 assert.equal(await st('a3'), 'wacht', 'plek vrij: de volgende komt van de plank');
 assert.equal(await st('a4'), 'later');
+// hefboom: a5 hoort bij plek 1 in de rij; hij ruilt met het lagere werk dat open staat (a2), lopend werk blijft
+await kv.raw(['SET', 'mm:hefboom:rij', JSON.stringify({ rij: [{ project: 'kadoly', ref: 'output:o5' }] })]);
+await kv.raw(['SET', 'mm:dash:out:kadoly', JSON.stringify([{ id: 'o5', taak: 'a5' }])]);
+await T.focusRonde(kv, nu + 2000);
+assert.equal(await st('a5'), 'wacht', 'hoogste hefboom komt van de plank');
+assert.equal(await st('a3'), 'later', 'het laagste open werk maakt plek'); assert.equal(await st('a2'), 'wacht');
+assert.equal(await st('h1'), 'wacht', 'Henkjans werk blijft');
 console.log('ok: focus', JSON.stringify(r.perProject));
 process.exit(0);

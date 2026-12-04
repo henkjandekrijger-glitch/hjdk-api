@@ -114,33 +114,36 @@ test('een project toont de vaste blokken in vaste volgorde, zonder faseknoppen',
  assert.ok(!f.nodes.conversation.textContent.includes('verborgen'));assert.ok(!f.nodes.conversation.textContent.includes('ander-'));
 });
 
-test('elke OnO is dezelfde kaart: Bouwt op vooraan, Voorspelling, Hefboom, Output en Evaluatie; na de meting Geleerd',()=>{
+// OPRUIM (Henkjan 4 dec 2026: "Ik vind er nog steeds te veel niets zeggends op staan"): op de kaart titel, Levert op en Stand; de rest achter Meer
+const meer=n=>{const d=n.querySelector('details.meer');d.open=true;(d.handlers.toggle||[]).forEach(f=>f({target:d}));return d;};
+test('elke OnO is dezelfde kaart: Levert op en Stand; achter Meer Bouwt op, Hefboom, Output en Evaluatie; na de meting Geleerd',()=>{
  const f=fixture(),l=items(f);assert.ok(l.length>=5);
- for(const n of l)assert.deepEqual(labels(n).slice(0,5),['Bouwt op','Voorspelling','Hefboom','Output','Evaluatie']);
- const geleerd=l.find(n=>n.getAttribute('data-ref')==='output:geleerd');assert.deepEqual(labels(geleerd),['Bouwt op','Voorspelling','Hefboom','Output','Evaluatie','Geleerd']);
+ for(const n of l){assert.deepEqual(labels(n).slice(0,2),['Levert op','Stand']);assert.deepEqual(labels(meer(n)),['Bouwt op','Hefboom','Output','Evaluatie']);}
+ const geleerd=l.find(n=>n.getAttribute('data-ref')==='output:geleerd');assert.deepEqual(labels(geleerd),['Levert op','Stand','Geleerd']);
  assert.match(geleerd.textContent,/getoetst nuleffect/);assert.match(geleerd.textContent,/Gemeten/);
  const voorstel=l.find(n=>n.getAttribute('data-ref')==='output:voorstel');assert.match(voorstel.textContent,/Kerstads verdienden/);assert.match(voorstel.textContent,/Wacht op jou/);
 });
 
-test('elke OnO toont fase en soort met Verwijder, en de voortgang in vier stappen',()=>{
+test('elke OnO heeft Onzin op de kaart; achter Meer fase en soort en de voortgang in vier stappen',()=>{
  const f=fixture();
- for(const n of items(f)){assert.match(n.querySelector('.fase').textContent,/^(Voorstel|Bezig|Ligt stil|Geleverd|Gemeten|Geleerd) · (blokkade|lek|opschalen|nieuw)$/);
-  assert.ok(n.querySelector('.actiekop').querySelectorAll('button').some(b=>b.textContent==='Onzin'));
-  assert.equal(n.querySelectorAll('.bezigstap').length,4);}
+ for(const n of items(f)){assert.ok(n.querySelector('.onoknoppen').querySelectorAll('button').some(b=>b.textContent==='Onzin'));
+  const m=meer(n);assert.match(m.querySelector('.fase').textContent,/^(Voorstel|Bezig|Ligt stil|Geleverd|Gemeten|Geleerd) · (blokkade|lek|opschalen|nieuw)$/);
+  assert.equal(m.querySelectorAll('.bezigstap').length,4);}
 });
 
-test('een voorstel dat jouw ja vraagt staat onder Jij met Start, Aanpassen en Herhaal; Start stuurt het startsein',()=>{
+test('een voorstel dat jouw ja vraagt staat onder Jij met Start; Aanpassen en Herhaal achter Meer; Start stuurt het startsein',()=>{
  const f=fixture(),kaart=items(f).find(n=>n.getAttribute('data-ref')==='output:voorstel');
  assert.ok(kaart.classList.contains('kaart'));
- const knoppen=kaart.querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent);assert.deepEqual(knoppen,['Start','Aanpassen','Herhaal']);
+ const knoppen=kaart.querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent);assert.deepEqual(knoppen,['Start','Onzin']);
+ assert.deepEqual(meer(kaart).querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent),['Aanpassen','Herhaal']);
  kaart.querySelector('.onoknoppen').querySelectorAll('button')[0].click();
  assert.ok(f.requests.some(r=>r.action?.coach?.actie==='start'&&r.action.coach.ref==='output:voorstel'));
 });
 
 test('de stand onder Output gebruikt alleen de vaste woorden; Evaluatie zegt wanneer de uitkomst zichtbaar is',()=>{
  const f=fixture(),vast=/^(Wacht op jou|Werkt nu|Wacht op een uitvoerder|Vast|Live|Gemeten|Klaar)/;
- for(const n of items(f))assert.match(n.querySelector('.outputstand').textContent,vast);
- const voorstel=items(f).find(n=>n.getAttribute('data-ref')==='output:voorstel');assert.match(voorstel.querySelector('.evalblok').textContent,/uitkomst zichtbaar op|meten is nu aan de beurt/);
+ for(const n of items(f))assert.match(meer(n).querySelector('.outputstand').textContent,vast);
+ const voorstel=items(f).find(n=>n.getAttribute('data-ref')==='output:voorstel');assert.match(meer(voorstel).querySelector('.evalblok').textContent,/uitkomst zichtbaar op|meten is nu aan de beurt/);
 });
 
 // Henkjan 4 dec 2026: hnkjn.me/<project-id> opent /dashboard?project=<id>; een onderdeel opent zijn project, een onbekend id het overzicht van alles.
@@ -214,7 +217,7 @@ test('pauze: Pauzeer in de Stand zet het project op pauze; op pauze staat een ka
  assert.ok(f.requests.some(r=>r.action?.coach?.actie==='projectpauze'&&r.action.coach.aan===true));
  const g=client({prepare:s=>{data(s);(s.projecten||[]).forEach(p=>{if(p.id==='kdp')p.pauze={t:now,reden:'Henkjan werkt er zelf aan'};(p.onderdelen||[]).forEach(o=>{if(o.id==='kdp')o.pauze={t:now,reden:'Henkjan werkt er zelf aan'}})})}});
  assert.match(g.nodes.conversation.textContent,/staat op pauze/);assert.ok(!g.button('Pauzeer')||g.nodes.conversation.querySelector('.pauzekeus')==null);
- const open=items(g).filter(n=>/^(Voorstel|Bezig|Ligt stil)/.test(n.querySelector('.actiekop .fase')?.textContent||'')&&n.getAttribute('data-ref').startsWith('output:')&&!/deelgestart/.test(n.getAttribute('data-ref')));
- assert.ok(open.length>=1);open.forEach(n=>assert.match(n.querySelector('.outputstand').textContent,/^Op pauze/));
+ const open=items(g).filter(n=>/^(Voorstel|Bezig|Ligt stil)/.test(meer(n).querySelector('.fase')?.textContent||'')&&n.getAttribute('data-ref').startsWith('output:')&&!/deelgestart/.test(n.getAttribute('data-ref')));
+ assert.ok(open.length>=1);open.forEach(n=>assert.match(meer(n).querySelector('.outputstand').textContent,/^Op pauze/));
  g.button('Hervat').click();assert.ok(g.requests.some(r=>r.action?.coach?.actie==='projectpauze'&&r.action.coach.aan===false));
 });
