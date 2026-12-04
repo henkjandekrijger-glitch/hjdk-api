@@ -756,7 +756,13 @@ export default async function handler(req, res) {
         res.setHeader('content-type', 'text/plain; charset=utf-8'); return res.status(200).send(kop + regels); }
       if (q('vorm') === 'verkeer') { const V = await import('../lib/verkeer.js'); // verkeer per project en kanaal uit Clickmind (Henkjan 4 dec 2026); &vul=JJJJ-MM-DD vult een oude dag aan uit de ruwe regels
         if (q('vul')) return res.status(200).json(await V.terugvullen(kv, String(q('vul'))));
-        return res.status(200).json(await V.verkeerStand(kv, { vers: q('vers') === '1' })); }
+        const stand = await V.verkeerStand(kv, { vers: q('vers') === '1' });
+        if (q('overzicht')) { // het overzicht op het scherm (lib/verkeer-overzicht.js): 1 = per scope de zin en de tellers, 2 = alles; uurGemeten is gevuld zodra de uurtelling loopt (radarcontrole)
+          const O = await import('../lib/verkeer-overzicht.js'), m = O.verkeerOverzicht(stand, await kv.get('mm:distributie:kaart').catch(() => null));
+          if (!m) return res.status(503).json({ ok: false, fout: 'Nog geen verkeer gemeten' });
+          if (q('overzicht') === '2') return res.status(200).json(m);
+          return res.status(200).json({ t: m.t, verkeerT: m.verkeerT, uurGemeten: m.uurGemeten, uur: m.uur, totaal: { zin: m.totaal.zin, tellers: m.totaal.tellers, echt14: m.totaal.echt14, echt24: m.totaal.echt24, projecten: m.totaal.projecten }, p: Object.fromEntries(Object.entries(m.p).map(([id, x]) => [id, { zin: x.zin, tellers: x.tellers }])) }); }
+        return res.status(200).json(stand); }
       if (q('vorm') === 'pakproef') { const acc=String(q('account')||''); if(!T.ACCOUNTS[acc]) return res.status(400).json({ok:false,fout:'account: '+Object.keys(T.ACCOUNTS).join('|')}); return res.status(200).json({ok:true,...await T.pakProef(kv,acc)}); } // waarom pakt een uitvoerder niets (4 dec 2026)
       if (q('vorm') === 'toestel') { const s=await DS.leesDashboardSessie(kv,req);return res.status(200).json({ok:true,toestel:!!s,sessie:!!s,telegram:false}); }
       if(q('vorm')==='sturing' && q('dag')) { const O=await import('../lib/outcome-regie.js');const u=await O.leesDagPrognoses(kv,String(q('dag')));const id=String(q('project')||'');return res.status(u.ok?200:400).json({...u,...(u.rijen?{rijen:id?u.rijen.filter(r=>r.id===id):u.rijen}:{})}); }
