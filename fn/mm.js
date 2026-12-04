@@ -715,6 +715,12 @@ export default async function handler(req, res) {
         const N=await import('../lib/todayin-redactieregie.js'),u=await N.leesTodayinNacht();
         res.setHeader('cache-control','no-store');return res.status(u.ok?200:503).json(u);
       }
+      if(q('vorm')==='todayin-overzicht'){
+        if(req.method!=='GET')return res.status(405).json({ok:false,fout:'GET vereist'});
+        const days=Number(q('dagen')||7);if(![7,14,28].includes(days))return res.status(400).json({ok:false,fout:'Kies 7, 14 of 28 volledige dagen'});
+        const T=await import('../lib/todayin-overview.js');res.setHeader('cache-control','private, no-store');
+        return res.status(200).json(await T.readTodayinOverview(kv,{days}));
+      }
       if(q('vorm')==='outputstatus'){
         const R=await import('../lib/output-regie.js');
         const u=await R.leesOutputKaarten(kv,leesJson(q('kaarten')||'null'));
@@ -1683,6 +1689,3 @@ async function modalKnop(req, res, q) {
     + '</main></body></html>';
   res.setHeader('content-type', 'text/html; charset=utf-8'); return res.status(200).send(html);
 }
-
-
-
