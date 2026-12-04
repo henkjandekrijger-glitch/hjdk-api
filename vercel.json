@@ -3471,7 +3471,7 @@
           "value": "hnkjn.me"
         }
       ],
-      "destination": "https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=bij&project=:project",
+      "destination": "https://hjdk-api-henq.vercel.app/dashboard?project=:project",
       "permanent": false
     },
     {

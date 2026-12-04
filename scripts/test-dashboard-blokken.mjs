@@ -134,6 +134,16 @@ test('de stand gebruikt alleen de vaste woorden',()=>{
  for(const n of items(f)){const r=n.querySelector('.actie-rijen').children,i=r.findIndex(c=>c.textContent==='Stand');assert.match(r[i+1].textContent,vast);}
 });
 
+// Henkjan 4 dec 2026: hnkjn.me/<project-id> opent /dashboard?project=<id>; een onderdeel opent zijn project, een onbekend id het overzicht van alles.
+const regieOnderdelen=s=>{s.projecten.find(p=>p.id==='dashboard').onderdelen=[{id:'dashboard',naam:'Regie'},{id:'administratie',naam:'Administratie'},{id:'kosten',naam:'Kosten'}];s.archief=[{id:'oudproject',naam:'Oud'}];};
+test('overzichtslink: een project opent zijn overzicht, een onderdeel zijn project, een onbekend id het overzicht van alles',()=>{
+ assert.equal(client({search:'?project=kadoly',prepare:data}).getSelected(),'kadoly');
+ assert.equal(client({search:'?project=content',prepare:data}).getSelected(),'kdp');
+ const a=client({search:'?project=administratie',prepare:s=>{data(s);regieOnderdelen(s)}});assert.equal(a.getSelected(),'dashboard');assert.equal(a.pills.dashboard.attrs['aria-pressed'],'true');
+ const x=client({search:'?project=bestaatniet',prepare:data});assert.equal(x.getSelected(),'');assert.equal(koppen(x)[0],'Stand');
+ const o=client({search:'?project=oudproject',prepare:s=>{data(s);regieOnderdelen(s)}});assert.equal(o.getSelected(),'');assert.equal(o.pills.__archief.attrs['aria-pressed'],'true');
+});
+
 test('Alles heeft dezelfde blokken, met de doelentabel als Stand',()=>{
  const f=client({search:'',prepare:data});const k=koppen(f);assert.equal(k[0],'Stand');assert.ok(k.includes('Loopt'));
  assert.ok(f.nodes.conversation.querySelector('table.doelentabel'));
