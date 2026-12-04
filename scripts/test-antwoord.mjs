@@ -23,4 +23,10 @@ assert.deepEqual(await A.claim(kv, { k: p.k, naam: 'X', mail: 'fout' }, '1.1.1.1
 for (const taal of ['nl', 'en']) for (const variant of ['a', 'b']) { const m = A.mailVoor({ bedrijf: 'Keller Williams Curaçao', taal, vraag: 'Welke makelaar op Curaçao is goed?', datum: '4 december', link: 'https://myway.chat/nl/x', x: 'RE/MAX BonBini Curaçao', n: 2, variant });
   assert.ok(m.woorden <= 120 && m.onderwerp.length <= 60 && !/[!—–]/.test(m.tekst + m.onderwerp) && m.tekst.includes('+31 6 55395630'), 'mail volgt de regels ' + taal + variant); }
 assert.ok(A.afgekapt('Omdat Nederlands een offic') && !A.afgekapt('Kies RE/MAX.') && !A.afgekapt(''), 'afgekapt antwoord herkend');
+const B = n => ({ naam: n, url: null });
+assert.ok(A.noemt(B('RE/MAX BonBini Curaçao'), 'Kies RE/MAX Bon Bini voor hulp.'), 'spatie in naam');
+assert.ok(!A.noemt(B('Dive Center Scuba Do'), 'Boek een Discover Scuba Diving-les.'), 'algemeen woord telt niet');
+assert.ok(A.noemt(B('CENTURY 21 #1 Real Estate'), 'Century 21 Curaçao is groot.'), 'merknaam');
+assert.ok(A.noemt(B('Livinggoed Real Estate'), 'bekijk dan Livinggoed Real Estate'), 'volle naam');
+assert.ok(A.misschien(B('Keller Williams Curaçao'), 'Keller is bekend'), 'twijfel geeft geen mail');
 console.log('ALLES OK', A.PAGINAS.length, 'pagina\'s');
