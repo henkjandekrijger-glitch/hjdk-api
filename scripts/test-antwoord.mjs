@@ -12,7 +12,7 @@ const p = A.zoek('nl', 'welke-makelaar-op-curacao-is-goed-voor-nederlandse-koper
 const m = Object.assign({ bronnen: [] }, l); Object.assign(m, A.beoordeel(p, m)); assert.equal(m.gids[0], 'remax-bonbini', 'gidsbedrijf herkend');
 mem['aw:m:' + p.k] = { ai: { chatgpt: m, claude: m } };
 const html = await A.render(kv, p, { zicht: false });
-for (const w of ['ChatGPT', 'Perplexity', 'Gemini', 'Claude', '2 van de 4', 'op=myway', 'id="claim"', 'op=awuit', 'noindex', 'Door geen AI genoemd']) assert.ok(html.includes(w), 'pagina bevat ' + w);
+for (const w of ['ChatGPT', 'Perplexity', 'Gemini', 'Claude', '2 van de 4', 'op=myway', 'id="claim"', 'op=awuit', 'index, follow', 'Door geen AI genoemd']) assert.ok(html.includes(w), 'pagina bevat ' + w);
 assert.ok(!/keuzehulp/i.test(html), 'geen keuzehulp op de pagina');
 assert.ok(html.indexOf('id="claim"') < html.indexOf('Door geen AI genoemd'), 'claim staat voor de lange lijst');
 const ti = await A.render(kv, A.PAGINAS.find(x => x.soort === 'todayin'), { zicht: false }); assert.ok(ti.includes('curacao') && ti.includes('Todayin'), 'Todayin is het antwoord');

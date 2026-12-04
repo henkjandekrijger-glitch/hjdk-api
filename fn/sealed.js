@@ -28,7 +28,8 @@ import * as MW from '../lib/myway-keuze.js';
 import { sitemap, ROBOTS, llms, zichtJson, LOGO_SVG, INDEXNOW_KEY, BASE, HOST, url } from '../lib/sealed.js';
 
 const anonymous = anonymousService(kv);
-const INDEX_VERSION = BIJGEWERKT + '-chat-v4'; // 17 nov 2026: 18 pagina's in de nieuwe opmaak, IndexNow pingt ze één keer opnieuw
+import { AW_LIVE } from '../lib/antwoord.js';
+const INDEX_VERSION = BIJGEWERKT + '-antwoorden-v1'; // 4 dec 2026: 278 antwoordpagina's in de sitemap, IndexNow pingt ze één keer (was -chat-v4)
 const GSC_META = process.env.SEALED_GSC_META || '';
 
 // Voordeur kiest de taal van de bezoeker (Henkjan 15 nov 2026: "Moet totaal taal agnostisch zijn based on browser"):
@@ -154,7 +155,7 @@ export default async function handler(req, res) {
     const bot = /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''));
     let open; try { open = await mwPills(kv, t, 4, { tel: !bot && q.get('proef') !== '1' }); } catch { open = await openPills(kv, t); }
     res.setHeader('Vary', 'Accept-Language');
-    const robots = MW.MYWAY_LIVE ? 'index, follow' : 'noindex, nofollow';
+    const robots = (MW.MYWAY_LIVE || AW_LIVE) ? 'index, follow' : 'noindex, nofollow'; // voordeur geïndexeerd zodra de antwoordpagina's live zijn
     return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(t, { zoek: q, open, schoon: true, gidsen: MW.gidsen(t), robots, canon }), 'private, no-store', t, robots);
   };
   if (op === 'myway') return mywayPagina(MW.taalVan(req, q));
