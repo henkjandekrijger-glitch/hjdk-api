@@ -44,9 +44,10 @@ def omslag(W, H, s, n):
     return im
 def product(W, H, s, p, i, n):
     im = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(im); m = 60
-    fh = W - 2 * m
-    ph = foto(p["_img"]).resize((fh, fh)); im.paste(ph, (m, m + 70))
-    d.rectangle([m, m + 70, m + fh, m + 70 + fh], outline="black", width=4)
+    fh = min(W - 2 * m, H - 560)  # 4 dec 2026: op 1080x1350 overlapte de productnaam het prijsblok; foto kleiner zodat naam (2 regels) en prijsblok vrij blijven
+    x0 = (W - fh) // 2
+    ph = foto(p["_img"]).resize((fh, fh)); im.paste(ph, (x0, m + 70))
+    d.rectangle([x0, m + 70, x0 + fh, m + 70 + fh], outline="black", width=4)
     d.text((m, m), "%d  van %d" % (i, n), font=font(FB, 40), fill="black")
     d.text((W - m - 180, m), "KADOLY", font=font(FB, 40), fill="black")
     y = m + 70 + fh + 40
