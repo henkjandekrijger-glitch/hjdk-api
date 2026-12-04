@@ -1,14 +1,14 @@
 // Rendert één staande Kadoly-video (1080x1920, 12 s) uit productfoto's met tekstregels (zelfde opmaak als de eerste video's van 17 nov 2026).
 // Tekst gaat als doorzichtige PNG-laag (@vercel/og met Poppins Bold), omdat ffmpeg-static geen drawtext heeft.
-import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { writeFile, readFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ImageResponse } from '@vercel/og';
+import { AUDIO_DUUR, maakAudio, controleerVideoAudio, ffmpegRun } from './audio.js';
 
-const W = 1080, H = 1920, FPS = 30, DUUR = 12;
+const W = 1080, H = 1920, FPS = 30, DUUR = AUDIO_DUUR;
 const HIER = dirname(fileURLToPath(import.meta.url));
 let FONT = null;
 const font = () => FONT || (FONT = readFileSync(join(HIER, 'Poppins-Bold.ttf')));
@@ -23,14 +23,12 @@ async function laag(tekst, boven) {
   return Buffer.from(await r.arrayBuffer());
 }
 
-function draai(bin, args) {
-  return new Promise((ok, nee) => { const p = spawn(bin, args); let err = ''; p.stderr.on('data', d => { err = (err + d).slice(-3000); }); p.on('error', nee); p.on('close', c => c === 0 ? ok() : nee(new Error('ffmpeg ' + c + ': ' + err.slice(-600)))); });
-}
-
-// spec: { fotos: [url|Buffer], regels: [tekst] } → mp4 als Buffer
+// spec: { fotos: [url|Buffer], regels: [tekst], audio: { stem, muziek } }
+// stem/muziek: audiobestand als Buffer of base64. Ontbrekend/stil geluid is een fout.
 export async function maakVideo(spec, ffmpeg) {
   const map = await mkdtemp(join(tmpdir(), 'kv-'));
   try {
+    const mix = await maakAudio(spec.audio, ffmpeg, map);
     const fotos = [];
     for (let i = 0; i < spec.fotos.length; i++) {
       let b = spec.fotos[i];
@@ -42,7 +40,7 @@ export async function maakVideo(spec, ffmpeg) {
     const n = fotos.length, per = DUUR / n, args = ['-loglevel', 'error', '-y'], filt = [];
     for (const f of fotos) args.push('-loop', '1', '-t', (per + 0.6).toFixed(2), '-i', f);
     for (const f of lagen) args.push('-loop', '1', '-t', String(DUUR), '-i', f);
-    args.push('-f', 'lavfi', '-t', String(DUUR), '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100');
+    args.push('-i', mix.bestand);
     for (let i = 0; i < n; i++) {
       const frames = Math.round((per + 0.6) * FPS);
       filt.push(`[${i}:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=30:2,eq=brightness=-0.08[bg${i}];` +
@@ -55,7 +53,8 @@ export async function maakVideo(spec, ffmpeg) {
     filt.push(`[${keten}]trim=duration=${DUUR},setpts=PTS-STARTPTS,format=yuv420p[uit]`);
     const uit = join(map, 'uit.mp4');
     args.push('-filter_complex', filt.join(';'), '-map', '[uit]', '-map', `${n + lagen.length}:a`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '96k', '-shortest', '-movflags', '+faststart', uit);
-    await draai(ffmpeg, args);
-    return await readFile(uit);
+    await ffmpegRun(ffmpeg, args);
+    const eind = await controleerVideoAudio(uit, ffmpeg);
+    return { buffer: await readFile(uit), audio: { ...mix.controle, eind } };
   } finally { await rm(map, { recursive: true, force: true }).catch(() => {}); }
 }
