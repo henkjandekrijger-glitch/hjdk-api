@@ -81,13 +81,26 @@
     "bestaandeEigenaren": "Eigen Stockingbooks-account, pinronde, gidsredactie, video en margelijst al uitgevoerd of toegewezen; niet verdubbeld.",
     "actie": "Beschermde pinuitkomst kan gedateerd providerbewijs vastleggen bij dezelfde pin; pinlijst geeft status, bron, meettijd en publicatielink. Cijfers/andere pins behouden; conflict weigert schrijf.",
     "test": "19 gerichte regressies en volledige rooktest inclusief commentaarcheck en routercheck geslaagd. 3 bestaande KDP Redis-integratietests overgeslagen wegens ontbrekende REDIS_TEST_SERVER; eigen tests niet overgeslagen.",
-    "uitrol": "Nog te bevestigen na commit. Geen provider-mutatie uitgevoerd."
+    "uitrol": {
+      "commit": "93f076bb5dac782771bed6eb63dc6482ff47cc9c",
+      "staat": "READY",
+      "bronwaarneming": "2026-12-04T17:48:34.000Z",
+      "teruggelezen": "2026-12-04T17:49:44.000Z",
+      "statusBewijzen": 3,
+      "published": 2,
+      "scheduled": 1,
+      "rijen": 29,
+      "cijfersEnOverigeVeldenBehouden": true,
+      "dashboard": "dagplan, meting, leerlus, kosten en opbrengst bijgewerkt",
+      "werklog": "één regel opgeslagen 2026-12-04T17:50:22.222Z"
+    }
   },
   "leren": {
     "bewijs": "Twee bestaande posts published, één scheduled op hetzelfde Kadoly-account.",
     "afwijking": "Registratiedatum en post-ID geven geen publicatiebewijs; oud account versus nieuw planningsaccount apart.",
     "les": "Datering en identiteit naast de status bewaren. Een technische reparatie is geen verkoop.",
-    "volgendeToets": "Na deploy drie receipts vastleggen en teruglezen. Volgende bestaande ronde hercontroleert geplande pin; bestaande kooptoets 11 december blijft."
+    "volgendeToets": "Volgende bestaande ochtendronde hercontroleert geplande pin bij provider; bestaande kooptoets 11 december blijft open.",
+    "uitkomst": "3 van 3 statusbewijzen geleverd en live teruggelezen. Geen extra plaatsing of verkoop door dit werk."
   },
   "grenzen": {
     "nieuweDienstenEUR": 0,
