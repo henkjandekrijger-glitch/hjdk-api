@@ -10,3 +10,19 @@ test('a worker cannot expand owner scope',async()=>{const o=options(base('runnin
 test('expansion preserves existing editions, targets and a manual pause',async()=>{const o=options(base('paused'));const r=await T.stuurTodayinNacht({wens:'uitbreiden',versie:4},o);assert.equal(r.ok,true);const c=o.sent[1];assert.equal(c.mode,'paused');assert.deepEqual(c.configuration.editionIds,['curacao','nederland','journalism',...ids]);assert.equal(c.configuration.storiesPerEdition,16);assert.deepEqual(c.configuration.curacao,{local:8,visitor:8});assert.deepEqual(c.configuration.extras,['overview','dossier','numbers'])});
 test('a stale version does not write control',async()=>{const o=options(base('running'));const r=await T.stuurTodayinNacht({wens:'uitbreiden',versie:3},o);assert.equal(r.code,'changed');assert.equal(o.sent.length,1)});
 test('an absent theme blocks expansion without starting anything',async()=>{const s=base('running');s.catalogue.pop();const o=options(s);assert.equal((await T.stuurTodayinNacht({wens:'uitbreiden',versie:4},o)).code,'themes-not-ready');assert.equal(o.sent.length,1)});
+
+test('the owner expansion follows the approved server profiles without a second per-edition config',async()=>{
+ const next=['muziek','music','music-uk','wetenschap','science-us','science-uk','marketing','top2000','kerst','verzekeringen'];
+ const status={...base('paused'),approvedExpansionIds:next,catalogue:next.map(id=>({id,state:'candidate'}))},o=options(status);
+ const result=await T.stuurTodayinNacht({wens:'uitbreiden',versie:4},o);
+ assert.equal(result.ok,true);assert.equal(o.sent[1].mode,'paused');
+ assert.deepEqual(o.sent[1].configuration.editionIds,['curacao','nederland','journalism',...next]);
+ assert.deepEqual(result.todayinNight.approvedExpansionIds,next);
+});
+test('unregistered and duplicate server profiles fail closed before a control write',async()=>{
+ for(const next of [['science-us','science-us'],['unknown'],['bad/id']]){
+  const o=options({...base('running'),approvedExpansionIds:next});
+  assert.equal((await T.stuurTodayinNacht({wens:'uitbreiden',versie:4},o)).ok,false);
+  assert.equal(o.sent.length,1);
+ }
+});
