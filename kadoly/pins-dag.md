@@ -12,7 +12,7 @@ Dit vervangt de oude regel "week 1 en 2 hooguit 3 pins per dag" uit OVERDRACHT-K
 - Beeld 1000x1500: `https://go.kadoly.com/api/shop/beeld/<pid>/g.jpg?s=gids` (product) of het eigen gidsbeeld. Elk beeld uniek; nooit hetzelfde product binnen 14 dagen.
 - Titel hooguit 100 tekens, zoekterm voorop (Pinterest is een zoekmachine), geen hashtags, geen gedachtestreepjes. Beschrijving 1 tot 2 zinnen: voor wie, waarom, één feit (maat, materiaal, levertijd voor kerst).
 - Posten: Zernio `call_tool` `posts_create_post` met `platformSpecificData` {boardId, title, link}, gepland over de dag (07:00 tot 23:00 Curaçao, ongeveer elk uur één), niet allemaal tegelijk.
-- Producten alleen uit de lijst met minstens €8 marge per order (actie b51nye) en leverbaar; liefst met levering vóór kerst.
+- Producten alleen uit de lijst met minstens €8 marge per order (actie b51nye) en leverbaar; liefst met levering vóór kerst. De lijst staat live op `https://hjdk-api-henq.vercel.app/api/shop?op=margekaart` (beschermde host, veld `eerstekeus`; `&merk=glam` per merk). Een product dat daar onder `stap4` staat met advies `geen promotie` krijgt geen pin.
 
 ## Mix per dag (start; het leren verschuift dit)
 
