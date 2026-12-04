@@ -26,3 +26,5 @@ test('unregistered and duplicate server profiles fail closed before a control wr
   assert.equal(o.sent.length,1);
  }
 });
+
+test('all 112 jobs remain visible after expansion beyond the old hundred-job display ceiling',()=>{const s=base('running');s.night={jobs:Array.from({length:112},(_,i)=>({id:'job-'+i,edition:'music-uk',maxArticles:16,accepted:0,articleIds:[]}))};assert.equal(T.todayinNachtStand(s).night.jobs.length,112);});
