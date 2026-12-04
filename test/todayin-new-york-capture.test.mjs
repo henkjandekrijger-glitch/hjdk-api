@@ -27,3 +27,10 @@ test('NY metric config is English, leaves older edition configs and exposes unkn
  const drafts=x.captureConfigDrafts(),ny=drafts.find(d=>d.site==='ti-new-york');assert.equal(ny.taal,'en');assert.equal(ny.claude,false);assert.equal(ny.waarde.aanmelding,0);assert.equal(ny.waarde.geverifieerd,100);assert.match(ny.armen[1].dank,/confirm your subscription/);assert.equal(drafts.find(d=>d.site==='ti-amsterdam').taal,'nl');
  const rows=await x.captureStand({raw:async()=>[]},1,now);const row=rows.find(r=>r.edition==='new-york');assert.equal(row.available,false);assert.equal(row.cohorts.length,0);assert.match(row.definition,/not an organic conversion rate or active subscriber inventory/);
 });
+
+test('new themes keep language and site binding without trusting browser confirmation',()=>{
+ for(const [edition,lang]of [['startups-nl','nl'],['startups','en'],['film-en-tv','nl'],['film-and-tv','en']]){
+  const e={...event,edition,site:'ti-'+edition,lang};assert.ok(x.validateCaptureReceipt(e,now));assert.equal(x.validateCaptureReceipt({...e,lang:lang==='nl'?'en':'nl'},now),null);assert.equal(x.validateCaptureReceipt({...e,verifiedBy:'browser'},now),null);
+  const draft=x.captureConfigDrafts().find(d=>d.site===e.site);assert.equal(draft.taal,lang);assert.equal(draft.claude,false);assert.equal(draft.waarde.aanmelding,0);assert.equal(draft.waarde.geverifieerd,100);
+ }
+});
