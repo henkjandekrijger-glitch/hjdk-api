@@ -3275,7 +3275,19 @@
     "https://www.divewederfoort.com/more-about-us",
     "https://taucher.net/tauchbasis-dive_wederfoort-faz18215",
     "https://curacao.day/en/businesses/diving-center/dive-wederfoort"
-   ]
+   ],
+   "getest": {
+    "datum": "2026-12-01",
+    "door": "Henkjan de Krijger",
+    "score": 5,
+    "tekst": {
+     "nl": "Henkjan de Krijger van curacao.day deed met zijn kinderen een proefduik op het huisrif. \"Ik was een beetje wobbly, maar de begeleiding was zeer goed. De kinderen hadden het uitstekend naar hun zin.\" Zijn oordeel: een rustige, relaxte aanpak, ook voor beginners. 5 van 5. curacao.day betaalde zelf en heeft geen zakelijke band met Dive Wederfoort.",
+     "en": "Henkjan de Krijger of curacao.day did a Discover Scuba dive on the house reef with his kids. \"I was a bit wobbly, but the guidance was very good. The kids had a great time.\" His verdict: a calm, relaxed approach, good for beginners too. 5 out of 5. curacao.day paid for the dives and has no business ties with Dive Wederfoort.",
+     "de": "Henkjan de Krijger von curacao.day hat mit seinen Kindern ein Schnuppertauchen am Hausriff gemacht. „Ich war etwas wackelig, aber die Betreuung war sehr gut. Die Kinder hatten viel Spaß.“ Sein Urteil: ruhig und entspannt, auch für Anfänger. 5 von 5. curacao.day hat selbst bezahlt und keine geschäftliche Verbindung zu Dive Wederfoort.",
+     "es": "Henkjan de Krijger, de curacao.day, hizo un bautismo de buceo en el arrecife propio con sus hijos. «Estaba algo inseguro, pero el acompañamiento fue muy bueno. Los niños lo pasaron genial.» Su veredicto: un enfoque tranquilo y relajado, también para principiantes. 5 de 5. curacao.day pagó y no tiene vínculo comercial con Dive Wederfoort.",
+     "pt": "Henkjan de Krijger, do curacao.day, fez um mergulho de batismo no recife da casa com os filhos. \"Eu estava um pouco inseguro, mas o acompanhamento foi muito bom. As crianças adoraram.\" O veredito: uma abordagem calma e tranquila, boa também para iniciantes. 5 de 5. O curacao.day pagou e não tem vínculo comercial com a Dive Wederfoort."
+    }
+   }
   },
   {
    "id": "red-snapper-diving",
