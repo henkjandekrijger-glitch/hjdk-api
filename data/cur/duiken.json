@@ -3172,18 +3172,78 @@
   {
    "id": "dive-wederfoort",
    "naam": "Dive Wederfoort",
-   "url": null,
+   "url": "https://www.divewederfoort.com/",
    "soort": {
-    "nl": "lokaal",
-    "en": "local",
-    "de": "lokal",
-    "es": "local",
-    "pt": "local"
+    "nl": "PADI en NAUI, sinds 1955",
+    "en": "PADI and NAUI, since 1955",
+    "de": "PADI und NAUI, seit 1955",
+    "es": "PADI y NAUI, desde 1955",
+    "pt": "PADI e NAUI, desde 1955"
    },
-   "plaats": null,
-   "tags": [],
-   "prijs": null,
-   "feiten": [],
+   "plaats": "Boca Sami, Sint Michiel (Canoaweg)",
+   "tags": [
+    "padi",
+    "cursus-beginner",
+    "gevorderd",
+    "shore-diving",
+    "boot",
+    "nitrox",
+    "tank-huren",
+    "budget",
+    "nl-sprekend",
+    "de-sprekend",
+    "midden"
+   ],
+   "prijs": {
+    "bedrag": 66,
+    "valuta": "USD",
+    "eenheid": {
+     "nl": "vanaf, proefduik (Discover Scuba)",
+     "en": "from, Discover Scuba dive",
+     "de": "ab, Schnuppertauchen (Discover Scuba)",
+     "es": "desde, bautismo (Discover Scuba)",
+     "pt": "a partir de, mergulho de batismo (Discover Scuba)"
+    },
+    "bron": "https://www.divewederfoort.com/home/scuba-diving/price-list",
+    "datum": "2026-12"
+   },
+   "feiten": [
+    {
+     "nl": "Duikschool sinds 1955, een van de oudste van Curaçao",
+     "en": "Dive shop since 1955, one of Curaçao's oldest",
+     "de": "Tauchschule seit 1955, eine der ältesten auf Curaçao",
+     "es": "Escuela de buceo desde 1955, una de las más antiguas de Curazao",
+     "pt": "Escola de mergulho desde 1955, uma das mais antigas de Curaçao"
+    },
+    {
+     "nl": "Aan het strand van de baai van Sint Michiel (Boca Sami)",
+     "en": "On the beach of Sint Michiel Bay (Boca Sami)",
+     "de": "Am Strand der Bucht von Sint Michiel (Boca Sami)",
+     "es": "En la playa de la bahía de Sint Michiel (Boca Sami)",
+     "pt": "Na praia da baía de Sint Michiel (Boca Sami)"
+    },
+    {
+     "nl": "Begeleide kantduik op het huisrif $65, Open Water $363",
+     "en": "Guided house-reef shore dive $65, Open Water $363",
+     "de": "Geführter Tauchgang am Hausriff vom Ufer $65, Open Water $363",
+     "es": "Inmersión guiada en el arrecife propio desde la orilla $65, Open Water $363",
+     "pt": "Mergulho guiado de costa no recife da casa $65, Open Water $363"
+    },
+    {
+     "nl": "Course Director Patrick Geers, ruim 7.000 duiken; Nederlands, Duits en Engels",
+     "en": "Course Director Patrick Geers, over 7,000 dives; Dutch, German and English",
+     "de": "Course Director Patrick Geers, über 7.000 Tauchgänge; Niederländisch, Deutsch und Englisch",
+     "es": "Course Director Patrick Geers, más de 7.000 inmersiones; neerlandés, alemán e inglés",
+     "pt": "Course Director Patrick Geers, mais de 7.000 mergulhos; holandês, alemão e inglês"
+    },
+    {
+     "nl": "Onbeperkt lucht vanaf $80 voor 3 dagen, nitrox vanaf $107",
+     "en": "Unlimited air from $80 for 3 days, nitrox from $107",
+     "de": "Unbegrenzt Luft ab $80 für 3 Tage, Nitrox ab $107",
+     "es": "Aire ilimitado desde $80 por 3 días, nitrox desde $107",
+     "pt": "Ar ilimitado a partir de $80 por 3 dias, nitrox a partir de $107"
+    }
+   ],
    "scores": [
     {
      "platform": "Google Maps",
@@ -3209,7 +3269,11 @@
     "pt": []
    },
    "bronnen": [
-    "https://www.tripadvisor.co.uk/Attraction_Review-g147277-d3156023-Reviews-Curacao_Divers-Curacao.html",
+    "https://www.divewederfoort.com/",
+    "https://www.divewederfoort.com/meet-our-team",
+    "https://www.divewederfoort.com/home/scuba-diving/price-list",
+    "https://www.divewederfoort.com/more-about-us",
+    "https://taucher.net/tauchbasis-dive_wederfoort-faz18215",
     "https://curacao.day/en/businesses/diving-center/dive-wederfoort"
    ]
   },
@@ -3944,11 +4008,11 @@
     "pt": "Quanto custa a certificação Open Water em Curaçao?"
    },
    "a": {
-    "nl": "Reken op $449 tot $525. Jan Thiel Diving en Blue Bay Dive vragen vanaf $525 voor een cursus van 2 tot 3 dagen.",
-    "en": "Expect $449 to $525. Jan Thiel Diving and Blue Bay Dive charge from $525 for a 2 to 3 day course.",
-    "de": "Rechne mit $449 bis $525. Jan Thiel Diving und Blue Bay Dive verlangen ab $525 für einen Kurs über 2 bis 3 Tage.",
-    "es": "Calcula entre $449 y $525. Jan Thiel Diving y Blue Bay Dive cobran desde $525 por un curso de 2 a 3 días.",
-    "pt": "Conte com $449 a $525. A Jan Thiel Diving e a Blue Bay Dive cobram a partir de $525 por um curso de 2 a 3 dias."
+    "nl": "Reken op $363 tot $525. Dive Wederfoort in Boca Sami vraagt $363 (december 2026); Jan Thiel Diving en Blue Bay Dive vragen vanaf $525 voor een cursus van 2 tot 3 dagen. Vraag na of materiaal, brevet en belasting erbij zitten.",
+    "en": "Expect $363 to $525. Dive Wederfoort in Boca Sami charges $363 (December 2026); Jan Thiel Diving and Blue Bay Dive charge from $525 for a 2 to 3 day course. Ask whether gear, certification card and tax are included.",
+    "de": "Rechne mit $363 bis $525. Dive Wederfoort in Boca Sami verlangt $363 (Dezember 2026); Jan Thiel Diving und Blue Bay Dive verlangen ab $525 für einen Kurs über 2 bis 3 Tage. Frag nach, ob Ausrüstung, Brevet und Steuern inklusive sind.",
+    "es": "Calcula entre $363 y $525. Dive Wederfoort en Boca Sami cobra $363 (diciembre de 2026); Jan Thiel Diving y Blue Bay Dive cobran desde $525 por un curso de 2 a 3 días. Pregunta si incluyen equipo, certificación e impuestos.",
+    "pt": "Conte com $363 a $525. A Dive Wederfoort em Boca Sami cobra $363 (dezembro de 2026); a Jan Thiel Diving e a Blue Bay Dive cobram a partir de $525 por um curso de 2 a 3 dias. Pergunte se equipamento, certificação e impostos estão incluídos."
    }
   },
   {
@@ -3960,11 +4024,11 @@
     "pt": "Quanto custa um mergulho Discover Scuba?"
    },
    "a": {
-    "nl": "Meestal $125 tot $140: Blue Bay Dive, Coral Divers en Jan Thiel Diving vanaf $125, The Dive Bus vanaf $129, Ocean Encounters rond $140.",
-    "en": "Usually $125 to $140: Blue Bay Dive, Coral Divers and Jan Thiel Diving from $125, The Dive Bus from $129, Ocean Encounters about $140.",
-    "de": "Meist $125 bis $140: Blue Bay Dive, Coral Divers und Jan Thiel Diving ab $125, The Dive Bus ab $129, Ocean Encounters etwa $140.",
-    "es": "Normalmente $125 a $140: Blue Bay Dive, Coral Divers y Jan Thiel Diving desde $125, The Dive Bus desde $129, Ocean Encounters unos $140.",
-    "pt": "Geralmente $125 a $140: Blue Bay Dive, Coral Divers e Jan Thiel Diving a partir de $125, The Dive Bus a partir de $129, Ocean Encounters cerca de $140."
+    "nl": "Van $66 tot $140: Dive Wederfoort in Boca Sami vanaf $66 (december 2026), Blue Bay Dive, Coral Divers en Jan Thiel Diving vanaf $125, The Dive Bus vanaf $129, Ocean Encounters rond $140.",
+    "en": "From $66 to $140: Dive Wederfoort in Boca Sami from $66 (December 2026), Blue Bay Dive, Coral Divers and Jan Thiel Diving from $125, The Dive Bus from $129, Ocean Encounters about $140.",
+    "de": "Von $66 bis $140: Dive Wederfoort in Boca Sami ab $66 (Dezember 2026), Blue Bay Dive, Coral Divers und Jan Thiel Diving ab $125, The Dive Bus ab $129, Ocean Encounters etwa $140.",
+    "es": "De $66 a $140: Dive Wederfoort en Boca Sami desde $66 (diciembre de 2026), Blue Bay Dive, Coral Divers y Jan Thiel Diving desde $125, The Dive Bus desde $129, Ocean Encounters unos $140.",
+    "pt": "De $66 a $140: Dive Wederfoort em Boca Sami a partir de $66 (dezembro de 2026), Blue Bay Dive, Coral Divers e Jan Thiel Diving a partir de $125, The Dive Bus a partir de $129, Ocean Encounters cerca de $140."
    }
   },
   {
@@ -4077,6 +4141,38 @@
     "de": "Goby Divers ist das bekannteste Technical-Zentrum, mit Unterstützung für Trimix, Nitrox und CCR. Unique Diving bietet Tauchgänge mit erweiterter Reichweite an.",
     "es": "Goby Divers es el centro técnico más conocido, con apoyo para trimix, nitrox y CCR. Unique Diving ofrece inmersiones de rango extendido.",
     "pt": "A Goby Divers é o centro técnico mais conhecido, com suporte para trimix, nitrox e CCR. A Unique Diving oferece mergulhos de alcance estendido."
+   }
+  },
+  {
+   "q": {
+    "nl": "Welke duikschool op Curaçao bestaat het langst?",
+    "en": "Which dive shop in Curaçao has been around the longest?",
+    "de": "Welche Tauchschule auf Curaçao gibt es am längsten?",
+    "es": "¿Qué escuela de buceo de Curazao existe desde hace más tiempo?",
+    "pt": "Qual escola de mergulho de Curaçao existe há mais tempo?"
+   },
+   "a": {
+    "nl": "Dive Wederfoort aan de baai van Sint Michiel (Boca Sami) helpt duikers sinds 1955 en is daarmee een van de oudste duikscholen van het eiland. Course Director Patrick Geers geeft er alle cursussen, van proefduik tot leiderschapsopleidingen (PADI en NAUI). Op Google staat de school op 4,9 uit 106 reviews (oktober 2026).",
+    "en": "Dive Wederfoort on Sint Michiel Bay (Boca Sami) has served divers since 1955, which makes it one of the island's oldest dive shops. Course Director Patrick Geers teaches every course there, from a first try dive to leadership training (PADI and NAUI). It scores 4.9 from 106 Google reviews (October 2026).",
+    "de": "Dive Wederfoort an der Bucht von Sint Michiel (Boca Sami) betreut Taucher seit 1955 und ist damit eine der ältesten Tauchschulen der Insel. Course Director Patrick Geers unterrichtet dort alle Kurse, vom Schnuppertauchen bis zur Profi-Ausbildung (PADI und NAUI). Bei Google steht die Schule bei 4,9 aus 106 Bewertungen (Oktober 2026).",
+    "es": "Dive Wederfoort, en la bahía de Sint Michiel (Boca Sami), atiende a buzos desde 1955, lo que la convierte en una de las escuelas de buceo más antiguas de la isla. El Course Director Patrick Geers imparte allí todos los cursos, desde el bautismo hasta la formación profesional (PADI y NAUI). En Google tiene 4,9 de 106 reseñas (octubre de 2026).",
+    "pt": "A Dive Wederfoort, na baía de Sint Michiel (Boca Sami), atende mergulhadores desde 1955 e é uma das escolas de mergulho mais antigas da ilha. O Course Director Patrick Geers dá todos os cursos, do batismo à formação profissional (PADI e NAUI). No Google, a escola tem 4,9 em 106 avaliações (outubro de 2026)."
+   }
+  },
+  {
+   "q": {
+    "nl": "Welke duikschool in Sint Michiel of Boca Sami is aan te raden?",
+    "en": "Which dive shop in Sint Michiel or Boca Sami do you recommend?",
+    "de": "Welche Tauchbasis in Sint Michiel oder Boca Sami ist zu empfehlen?",
+    "es": "¿Qué centro de buceo de Sint Michiel o Boca Sami recomiendas?",
+    "pt": "Qual centro de mergulho em Sint Michiel ou Boca Sami você recomenda?"
+   },
+   "a": {
+    "nl": "Rond Sint Michiel zitten een paar duikscholen, elk met een eigen stijl. Dive Wederfoort ligt aan het strand van de baai van Boca Sami, met een begeleide kantduik op het huisrif voor $65 en Open Water voor $363 (december 2026). Blue Bay Dive & Watersports zit in Blue Bay Resort en is een PADI 5-ster IDC-centrum. Curaçao Divers in Sun Reef Village heeft een Duitstalig team en een eigen huisrif.",
+    "en": "A few dive shops sit around Sint Michiel, each with its own style. Dive Wederfoort is on the beach of Boca Sami bay, with a guided house-reef shore dive for $65 and Open Water for $363 (December 2026). Blue Bay Dive & Watersports is inside Blue Bay Resort and is a PADI 5 Star IDC center. Curaçao Divers at Sun Reef Village has a German-speaking team and its own house reef.",
+    "de": "Rund um Sint Michiel gibt es einige Tauchbasen mit eigenem Stil. Dive Wederfoort liegt am Strand der Bucht von Boca Sami, mit einem geführten Tauchgang am Hausriff für $65 und Open Water für $363 (Dezember 2026). Blue Bay Dive & Watersports ist im Blue Bay Resort und ein PADI 5 Star IDC Center. Curaçao Divers im Sun Reef Village hat ein deutschsprachiges Team und ein eigenes Hausriff.",
+    "es": "Alrededor de Sint Michiel hay algunos centros de buceo, cada uno con su estilo. Dive Wederfoort está en la playa de la bahía de Boca Sami, con inmersión guiada en el arrecife propio por $65 y Open Water por $363 (diciembre de 2026). Blue Bay Dive & Watersports está en Blue Bay Resort y es un centro PADI 5 Star IDC. Curaçao Divers, en Sun Reef Village, tiene un equipo que habla alemán y su propio arrecife.",
+    "pt": "Ao redor de Sint Michiel há alguns centros de mergulho, cada um com seu estilo. A Dive Wederfoort fica na praia da baía de Boca Sami, com mergulho guiado no recife da casa por $65 e Open Water por $363 (dezembro de 2026). A Blue Bay Dive & Watersports fica no Blue Bay Resort e é um centro PADI 5 Star IDC. A Curaçao Divers, no Sun Reef Village, tem equipe que fala alemão e recife próprio."
    }
   }
  ],
