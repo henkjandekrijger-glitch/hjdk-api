@@ -1,0 +1,75 @@
+{
+ "versie": 1,
+ "gezet": "2026-12-04",
+ "taak": "8bcj24",
+ "output": "jbkgzj",
+ "projectId": "keuzehulpen",
+ "doel": "Vijf kernpagina's op keuzehulp.best die Google las maar niet opnam (Search Console: gecrawld, momenteel niet geïndexeerd) krijgen bovenaan een eigen, controleerbaar kopstuk: eerste antwoord met een getal (prijs en beoordeling), een datum en een bronregel, plus een vergelijkingsregel met het tweede product van die pagina. Geen nieuwe pagina's, geen betaalde plaatsing, geen geld; de links zijn dezelfde bol-partnerlinks met meetcode als voorheen.",
+ "voorspelling": "Hooguit 1 van de 5 pagina's staat op 18 december 2026 in Google; zekerheid laag. Google beslist pas bij een volgende crawl.",
+ "les": "Lees oplevering meteen terug en plan de effectmeting aan het einde van het vooraf gekozen tijdvak; bij gecrawld maar niet geïndexeerd beslist Google pas bij een volgende crawl.",
+ "regels": [
+  "De getallen komen uit de bestaande productgegevens van bol (prijs en beoordeling van de eerste twee producten van de pagina) op het moment van tonen; de datum is het controlemoment van die prijzen. Geen prijs of score bij de bron: geen kopstuk, de pagina blijft zoals ze was.",
+  "Het aantal reviews staat niet in de productbron en wordt niet getoond of geschat.",
+  "De vergelijkingsregel noemt de twee producten van de pagina zelf met hun verschil in prijs en beoordeling; daardoor staat ze op geen enkele andere pagina.",
+  "Terugdraaien per pagina: zet \"uit\": true bij die pagina. De rest van de pagina verandert niet."
+ ],
+ "selectie": {
+  "gemeten": "2026-12-04",
+  "bron_indexstatus": "Search Console URL-inspectie via /api/gsc?op=index&site=kz: 153 pagina's, 9 geïndexeerd, 90 gecrawld niet geïndexeerd, 54 onbekend bij Google.",
+  "bron_volume": "DemandRadar /api/check?q=<term>&m=NL, bron Bing zoekopdrachten per week, som van de laatste 4 weken (t/m 28 november 2026). De Google-volumeroute (/api/zicht?op=volumes) gaf op 4 december voor alle termen geen data (leverancier zonder tegoed); dit is daarom de enige DemandRadar-volumemaat die nu beschikbaar is.",
+  "gerangschikt": [
+   { "term": "wasmachine", "bing4w": 4298 },
+   { "term": "dekbed", "bing4w": 3977 },
+   { "term": "vloerkleed", "bing4w": 3232 },
+   { "term": "koelkast", "bing4w": 2588 },
+   { "term": "vaatwasser", "bing4w": 1746 },
+   { "term": "ventilator", "bing4w": 1373 },
+   { "term": "boxspring", "bing4w": 1021 },
+   { "term": "wandelschoenen", "bing4w": 876 },
+   { "term": "luchtontvochtiger", "bing4w": 842 },
+   { "term": "kinderwagen", "bing4w": 307 },
+   { "term": "kattenvoer", "bing4w": 202 }
+  ],
+  "niet_vergeleken": "tv (206776) en bank (115952) hebben het hoogste getal maar de zoekterm gaat vooral over tv-gids en over de bank als geldinstelling; als koopvraag zijn ze niet te vergelijken. Er zijn 13 termen gemeten (de grootste koopvragen onder de pagina's zonder proef of prijsknop-meting, gekozen op verwachte vraag); van de overige ongeveer 50 pagina's is het volume niet opgevraagd, dus een kleinere pagina met meer volume kan buiten de vijf zijn gevallen.",
+  "uitgesloten": "Pagina's in een lopende ZICHT-proef of ernaar verwezen (alle adressen uit de proefregistratie in de repo, o.a. airfryer, thuisbatterij, powerbank, e-bike, printer, soundbar, strijkplank), pagina's met een prijsknop-meting (airfryer, matras, robotstofzuiger, halloween-kostuum-kind, thuisbatterij), de AI-gat-pagina winterjas en alles onder /chirurgie (Surgery). Titelvernieuwing-pagina's wasdroger, babymatras, leeslamp en winterjas-kind zijn ook overgeslagen.",
+  "voorbehoud": "De volledige lijst van lopende proeven staat alleen in de ZICHT-opslag en is zonder beheerderssleutel niet als lijst met adressen leesbaar (alleen aantallen: 82 lopend). Deze vijf staan in geen enkele proef die in de repo, het logboek of de overdracht met adres genoemd wordt."
+ },
+ "paginas": [
+  {
+   "rang": 1, "site": "kz", "host": "keuzehulp.best", "slug": "wasmachine", "url": "https://keuzehulp.best/wasmachine", "term": "wasmachine",
+   "volume": { "bing4w": 4298, "bron": "DemandRadar /api/check, Bing per week, laatste 4 weken t/m 2026-11-28" },
+   "beginstand": { "gemeten": "2026-12-04", "indexstatus": "Gecrawld - momenteel niet geïndexeerd", "laatsteCrawl": "2026-10-22T16:10:09Z", "canoniek": "https://keuzehulp.best/wasmachine", "robots": "ALLOWED", "indexToegestaan": "INDEXING_ALLOWED", "opgehaald": "SUCCESSFUL" },
+   "uit": false
+  },
+  {
+   "rang": 2, "site": "kz", "host": "keuzehulp.best", "slug": "dekbed", "url": "https://keuzehulp.best/dekbed", "term": "dekbed",
+   "volume": { "bing4w": 3977, "bron": "DemandRadar /api/check, Bing per week, laatste 4 weken t/m 2026-11-28" },
+   "beginstand": { "gemeten": "2026-12-04", "indexstatus": "Gecrawld - momenteel niet geïndexeerd", "laatsteCrawl": "2026-11-10T10:14:25Z", "canoniek": "https://keuzehulp.best/dekbed", "robots": "ALLOWED", "indexToegestaan": "INDEXING_ALLOWED", "opgehaald": "SUCCESSFUL" },
+   "uit": false
+  },
+  {
+   "rang": 3, "site": "kz", "host": "keuzehulp.best", "slug": "vloerkleed", "url": "https://keuzehulp.best/vloerkleed", "term": "vloerkleed",
+   "volume": { "bing4w": 3232, "bron": "DemandRadar /api/check, Bing per week, laatste 4 weken t/m 2026-11-28" },
+   "beginstand": { "gemeten": "2026-12-04", "indexstatus": "Gecrawld - momenteel niet geïndexeerd", "laatsteCrawl": "2026-11-12T08:42:11Z", "canoniek": "https://keuzehulp.best/vloerkleed", "robots": "ALLOWED", "indexToegestaan": "INDEXING_ALLOWED", "opgehaald": "SUCCESSFUL" },
+   "uit": false
+  },
+  {
+   "rang": 4, "site": "kz", "host": "keuzehulp.best", "slug": "koelkast", "url": "https://keuzehulp.best/koelkast", "term": "koelkast",
+   "volume": { "bing4w": 2588, "bron": "DemandRadar /api/check, Bing per week, laatste 4 weken t/m 2026-11-28" },
+   "beginstand": { "gemeten": "2026-12-04", "indexstatus": "Gecrawld - momenteel niet geïndexeerd", "laatsteCrawl": "2026-11-09T23:18:04Z", "canoniek": "https://keuzehulp.best/koelkast", "robots": "ALLOWED", "indexToegestaan": "INDEXING_ALLOWED", "opgehaald": "SUCCESSFUL" },
+   "uit": false
+  },
+  {
+   "rang": 5, "site": "kz", "host": "keuzehulp.best", "slug": "vaatwasser", "url": "https://keuzehulp.best/vaatwasser", "term": "vaatwasser",
+   "volume": { "bing4w": 1746, "bron": "DemandRadar /api/check, Bing per week, laatste 4 weken t/m 2026-11-28" },
+   "beginstand": { "gemeten": "2026-12-04", "indexstatus": "Gecrawld - momenteel niet geïndexeerd", "laatsteCrawl": "2026-11-10T05:36:12Z", "canoniek": "https://keuzehulp.best/vaatwasser", "robots": "ALLOWED", "indexToegestaan": "INDEXING_ALLOWED", "opgehaald": "SUCCESSFUL" },
+   "uit": false
+  }
+ ],
+ "meting": {
+  "terugleesNa": "2026-12-07",
+  "oordeel": "2026-12-18",
+  "hoe": "Per pagina de indexstatus en laatste crawldatum opnieuw lezen via /api/gsc?op=index&site=kz (nooit overschrijven: de beginstand hierboven blijft staan). Oordeel op 18 december: aantal van de 5 dat op PASS staat, tegen 0 van 5 nu.",
+  "tegenbewijs": "Google kan de pagina na een volgende crawl nog steeds niet opnemen; dan blijft het 0 van 5. Een wijziging van het kopstuk is geen garantie op opname (Google, nov 2026: bij veel gecrawld-niet-geïndexeerd twijfelen de kwaliteitssystemen aan de hele site)."
+ }
+}
