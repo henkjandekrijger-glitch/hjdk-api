@@ -13,6 +13,7 @@ assert.equal(zinReden({ ...goed, verwachting: { waarde: 0.3, eenheid: 'bevestigd
 assert.equal(zinReden({ ...goed, les: null, bouwtOp: null }, [], nu).reden, 'Bouwt op geen eerdere les.');
 assert.equal(zinReden({ ...goed, verwachting: { waarde: null }, geregistreerd: vandaag }, [], nu), null, 'een dag om compleet te worden');
 assert.equal(heeftLes({ bouwtOp: { lessen: [{ les: 'x' }] } }), true);
+assert.equal(zinReden({ ...goed, status: 'geregistreerd', verwachting: { waarde: null } }, [], nu), null, 'geleverd werk wacht op zijn meting');
 
 const onzin = [{ project: 'kadoly', titel: 'Bewijs dat familie-openingen meetellen' }];
 assert.equal(onzinLijkt({ project: 'kadoly', titel: 'Bewijs dat familie-openingen meetellen in de telling' }, onzin), 'Bewijs dat familie-openingen meetellen');
@@ -26,10 +27,11 @@ const rij = { id: 'kadoly', output: { inzet: [
   { ...goed, ref: 'output:zin002', project: 'kadoly', titel: 'Iets wat nu loopt', verwachting: { waarde: 0.2, eenheid: 'aankopen' }, taakId: 'tbezig', facilitair: ['clickmind'], werkMinuten: 30 },
   { ...goed, ref: 'output:zin003', project: 'kadoly', titel: 'Henkjan reageerde', verwachting: { waarde: null }, reactie: { t: '2026-12-03T10:00:00Z' }, facilitair: ['clickmind'], werkMinuten: 30 },
   { ...goed, ref: 'output:goed01', project: 'kadoly', facilitair: ['clickmind'], werkMinuten: 30 },
+  { ...goed, ref: 'output:term01', project: 'kadoly', titel: 'Verlengen: domein vóór 17 december', verwachting: { waarde: null }, facilitair: ['clickmind'], werkMinuten: 30 },
 ] } };
 const lopend = { taak: new Set(['twacht', 'tbezig']), output: new Set(), bezig: new Set(['tbezig']), outputBezig: new Set(), perOutput: new Map(), taken: new Map() };
 const k = opruimKeuze(rij, lopend, O, nu, { onzin: [] });
 assert.deepEqual(k.opruimen.map(x => x.ref), ['output:zin001']);
-assert.deepEqual(k.loopt.map(x => [x.ref, x.waarom]).sort(), [['output:zin002', 'een uitvoerder werkt er nu aan'], ['output:zin003', 'Henkjan reageerde deze week']]);
+assert.deepEqual(k.loopt.map(x => [x.ref, x.waarom]).sort(), [['output:term01', 'er hangt een termijn of verplichting aan'], ['output:zin002', 'een uitvoerder werkt er nu aan'], ['output:zin003', 'Henkjan reageerde deze week']].sort());
 assert.equal(k.opruimen[0].soort, 'zinloos');
 console.log('ok: zinpoort');
