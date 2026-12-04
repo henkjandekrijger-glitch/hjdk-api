@@ -134,13 +134,28 @@ export default async function handler(req, res) {
   // MyWay schone chat (Henkjan 3 dec 2026: "hele cleane interface chatveld met daaronder aantal placeholder lerende pills", hnkjn.me-looks):
   // dezelfde lerende intake als /<taal>/start (op=gw), alleen chatveld en lerende startpills (mwPills, waarde via op=mwpil). Preview tot Henkjans ja.
   // De oude knoppenboom (MW.mywayPagina) blijft alleen bron voor de keuzehulp-links in de chat en het blok op de gap-pagina's.
-  if (op === 'myway') {
-    const t = MW.taalVan(req, q), bot = /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''));
+  // Antwoordpagina's (lib/antwoord.js, Henkjan 3 dec 2026): doorklik naar een genoemd bedrijf, claim van een bedrijf, meten en overzicht.
+  if (op === 'awuit') { const A = await import('../lib/antwoord.js'); const url = await A.doorklik(kv, q.get('k') || '', q.get('b') || '', req.headers['user-agent']);
+    if (!url) return stuur(res, 404, 'text/plain; charset=utf-8', 'Niet gevonden', 'no-store', '', 'noindex, nofollow');
+    res.statusCode = 302; res.setHeader('Location', url); res.setHeader('Cache-Control', 'private, no-store'); res.setHeader('X-Robots-Tag', 'noindex, nofollow'); return res.end(); }
+  if (op === 'awclaim') { if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
+    try { const b = await leesBody(req); if (JSON.stringify(b).length > 2000 || /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store');
+      const A = await import('../lib/antwoord.js'); const r = await A.claim(kv, b, String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()); return stuur(res, r.ok ? 200 : 400, 'application/json', JSON.stringify(r), 'no-store', '', 'noindex, nofollow'); }
+    catch { return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store'); } }
+  if (op === 'awmeet' || op === 'awstand' || op === 'antwoorden') { const A = await import('../lib/antwoord.js'); const beschermd = String(req.headers.host || '').toLowerCase() === 'hjdk-api-henq.vercel.app';
+    if (op === 'antwoorden') return stuur(res, 200, 'text/html; charset=utf-8', await A.overzichtPagina(kv, { claims: beschermd }), 'private, no-store', 'nl', 'noindex, nofollow');
+    if (!beschermd) return stuur(res, 404, 'application/json', '{}', 'no-store');
+    if (op === 'awstand') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.stand(kv), null, 1), 'no-store');
+    const oidc = String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '');
+    return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(q.get('k') ? await A.meet(kv, q.get('k'), oidc) : await A.meetVolgende(kv, Number(q.get('n')) || 30, oidc, q.get('soort') || ''), null, 1), 'no-store'); }
+  const mywayPagina = async t => {
+    const bot = /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''));
     let open; try { open = await mwPills(kv, t, 4, { tel: !bot && q.get('proef') !== '1' }); } catch { open = await openPills(kv, t); }
     res.setHeader('Vary', 'Accept-Language');
     const robots = MW.MYWAY_LIVE ? 'index, follow' : 'noindex, nofollow';
     return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(t, { zoek: q, open, schoon: true, gidsen: MW.gidsen(t), robots }), 'private, no-store', t, robots);
-  }
+  };
+  if (op === 'myway') return mywayPagina(MW.taalVan(req, q));
   if (op === 'mwpil') {
     if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
     try { const b = await leesBody(req); if (!/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) await mwPilWaarde(kv, String(b.taal || ''), String(b.l || '').slice(0, 60), b.w, b.oud); } catch {}
@@ -327,6 +342,11 @@ export default async function handler(req, res) {
   if (op === 'key') return stuur(res, 200, 'text/plain; charset=utf-8', INDEXNOW_KEY, 'public, max-age=86400');
   const taal = q.get('taal') || '', slug = q.get('slug') || '';
   const opts = { gscMeta: GSC_META };
+  // myway.chat: de voordeur is de schone MyWay-chat (Henkjan 3 dec 2026: "Ik wil morgen myway goed gaan trainen met echte mensen").
+  const mwHost = /(^|\.)myway\.chat$/i.test(String(req.headers.host || '').split(':')[0]);
+  if (mwHost && !slug && (!taal || ['nl', 'en', 'de'].includes(taal))) return mywayPagina(['nl', 'en', 'de'].includes(taal) ? taal : MW.taalVan(req, q));
+  if (slug && ['nl', 'en', 'de'].includes(taal)) { const A = await import('../lib/antwoord.js'); const ap = A.zoek(taal, slug);
+    if (ap) return stuur(res, 200, 'text/html; charset=utf-8', await A.render(kv, ap, { zicht: !/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || '')) }), 'private, no-store', taal, A.AW_LIVE ? '' : 'noindex, follow'); }
   if (!taal) {
     res.setHeader('Vary', 'Accept-Language, Cookie');
     const k = kiesTaal(req);

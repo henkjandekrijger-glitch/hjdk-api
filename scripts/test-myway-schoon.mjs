@@ -22,7 +22,9 @@ for (const taal of ['nl', 'en']) {
   assert.ok(html.indexOf('id="typ"') < html.indexOf('id="pills"'), 'pills onder het chatveld');
   assert.ok(html.includes('noindex, nofollow'), 'preview niet indexeren');
   assert.ok(html.includes('named.now') && html.includes('"bedrijfTak"'), 'bedrijfstak naar Named');
-  if (taal === 'nl') assert.ok(html.includes('keuzehulp.best/luizenalarm'), 'gap-pagina is LP in de chat');
+  if (taal === 'nl') assert.ok(html.includes('/nl/luizenalarm'), 'vraagpagina wijst naar zijn antwoordpagina op myway.chat');
+  if (taal === 'nl') assert.ok(!html.includes('Onafhankelijke keuzehulp'), 'het woord keuzehulp staat niet meer in de chat');
+  assert.ok(html.includes("get('vraag')"), 'vraag uit een antwoordpagina gaat meteen als eerste bericht');
   assert.ok(!/#E5E7EB|#111113/.test(html.split('</style>').slice(-2).join('')) || html.includes('--line:#000'), 'zwart-wit');
 }
 let vaak = 0; for (let i = 0; i < 50; i++) if ((await mwPills(kv, 'en', 4, { tel: false })).slice(0, 4).includes('Advice or an expert')) vaak++;
