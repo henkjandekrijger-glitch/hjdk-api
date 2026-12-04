@@ -1,0 +1,221 @@
+{
+  "schema_version": 2,
+  "meetdag": "2026-12-03",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-04T03:44:04.076Z",
+      "round": "article",
+      "local_date_curacao": "2026-12-03",
+      "source": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+      "period": {
+        "vanaf": "2026-12-03T00:00:00.000Z",
+        "totExclusief": "2026-12-04T00:00:00.000Z"
+      },
+      "definition": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-04T03:44:04.076Z",
+        "dag": {
+          "meetdag": "2026-12-03",
+          "meetperiode": {
+            "vanaf": "2026-12-03T00:00:00.000Z",
+            "totExclusief": "2026-12-04T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 22,
+              "organischeOpeningen": 6,
+              "perBron": {
+                "direct": 15,
+                "pinterest": 6,
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 10
+                },
+                {
+                  "pad": "/stocking-stuffers-for-women",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/free-printable-christmas-word-search",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/secret-santa-generator",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/white-elephant-rules",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/white-elephant-gift-ideas",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/apocrypha",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 151
+            },
+            "lc": {
+              "paginaOpeningen": 3,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 3
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 153,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-03": "gelezen",
+            "bs:klik:2026-12-03": "gelezen",
+            "bs:gosrc:2026-12-03": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-12-02",
+          "meetperiode": {
+            "vanaf": "2026-12-02T00:00:00.000Z",
+            "totExclusief": "2026-12-03T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 4,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "overig": 1,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 91
+            },
+            "lc": {
+              "paginaOpeningen": 1,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 93,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-02": "gelezen",
+            "bs:klik:2026-12-02": "gelezen",
+            "bs:gosrc:2026-12-02": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "comparison": {
+        "registered_openings": {
+          "current": 25,
+          "previous": 5,
+          "delta": 20,
+          "definition": "Gesloten3dec versus2dec, gelijke bronopeningen per site; geen unieke mensen."
+        },
+        "registered_organic": {
+          "current": 7,
+          "previous": 1,
+          "sources": {
+            "pinterest": 6,
+            "google": 1
+          },
+          "definition": "Geregistreerde bronopeningen; bot-/mensvalidatie niet bewezen. Geen koppeling aan individuele pin of artikel."
+        },
+        "site": {
+          "bs": {
+            "current": 22,
+            "previous": 4
+          },
+          "lc": {
+            "current": 3,
+            "previous": 1
+          }
+        },
+        "amazon_requests": {
+          "current": 153,
+          "previous": 93,
+          "definition": "Ruwe redirects, geen unieke klikkers, conversie of verkoop."
+        },
+        "week_average": null,
+        "seven_day_organic_baseline": null,
+        "causal_lift": null
+      },
+      "sales": {
+        "pdf": null,
+        "amazon_revenue": null,
+        "associates_commission_after_adjustments": null,
+        "kdp_royalty_organic_attribution": null,
+        "reason": "Geen gekoppelde verkoopbron in dit verkeersrapport. Geen opbrengst uit bezoeken of redirects afgeleid."
+      },
+      "limits": [
+        "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+        "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+        "Alleen bekende publieke paginapaden worden getoond."
+      ],
+      "lessons": [
+        {
+          "evidence": "25 versus5 bronopeningen en7 versus1 organisch. Sitebron en paginamarges zijn niet gezamenlijk per pin beschikbaar.",
+          "lesson": "Verkeer is gestegen op deze meetdefinitie, maar welke post of inhoud dit veroorzaakte blijft onbekend."
+        }
+      ],
+      "actual_changes": {
+        "site": false,
+        "article": false,
+        "pin": false,
+        "video": false,
+        "ads": false,
+        "mail": false
+      },
+      "existing_control": "Alle live artikelen, concepten, pagina's, paspoorten en oude meetdagen ongewijzigd.",
+      "next_test": "Gesloten4dec-dag op5dec vergelijken met werkdoel160 pagina-openingen. 30x-organische voortgang niet berekenbaar zonder geldige7dagenbaseline."
+    }
+  ]
+}
