@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { boekenInAfkoeling, pinPlan, HAKEN } from '../lib/bspin.js';
+import { boekenInAfkoeling, pinPlan, pinLijst, HAKEN } from '../lib/bspin.js';
 const nu = Date.parse('2026-11-26T12:00:00Z');
 const alles = [...new Set(HAKEN.flatMap(h => h.boeken))];
 const a = 'B0B5KV79N1';
@@ -77,4 +77,16 @@ test('schakelaar: vlag uit = plan zoals nu, vlag aan = geen boekpins meer naar h
   const kv2 = { get: async key => key === 'bs:pinlog' ? [] : {} };
   const r2 = await runRoute(kv2, 'pinplan', respond, {}, new URLSearchParams(), 'account', HAKEN, (s, o) => pinPlan(s, o));
   assert.equal(r2.body.boekpinsUit, false); assert.ok(r2.body.pins.length > 0);
+});
+
+test('pinlogboek bewijst geen publicatie, ook niet met een Zernio-ID of een oude datum', () => {
+ const log = [{id:'oud',post:'p-oud',a:'B0DNQDHQ7X',haak:'we-ruzie',t:'2026-11-01T10:00:00Z'}, {id:'gepland',post:'p-nieuw',a:'B0DNQDHQ7X',haak:'we-ruzie',t:'2026-12-04T05:41:00Z'}];
+ const r=pinLijst(log);
+ assert.equal(r.length,2);
+ for(const x of r){assert.match(x.status,/^onbekend/);assert.equal(x.statusBron,'alleen pinlogboek');}
+ const provider=pinLijst(log,{'p-oud':'published','p-nieuw':'scheduled'});
+ assert.equal(provider.find(x=>x.id==='oud').status,'published');
+ assert.equal(provider.find(x=>x.id==='gepland').status,'scheduled');
+ assert.ok(provider.every(x=>x.statusBron==='aangeleverde providerstatus'));
+ assert.equal(log[0].id,'oud');assert.equal(Object.hasOwn(log[0],'status'),false);
 });

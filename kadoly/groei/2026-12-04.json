@@ -1,0 +1,156 @@
+{
+  "datum": "2026-12-04",
+  "ref": "plan:2026-12-04:pin-statusbewijs",
+  "gemeten": "2026-12-04T09:43:00Z",
+  "doelversie": "bestaand-2e0896bd899a7eff4edf",
+  "verwachting": {
+    "dag": 0,
+    "week": 0,
+    "hoog": null,
+    "eenheid": "extra bevestigde organische aankopen",
+    "technisch": "3/3geplande boekpins zonder providerstatus onbekend in pinlijst",
+    "meetmoment": "2026-12-11T09:43:00Z"
+  },
+  "kanalenCumulatief": {
+    "facebook": {
+      "kliks": 54,
+      "echt": 22,
+      "actie": 2,
+      "mandje": 3
+    },
+    "pinterest": {
+      "kliks": 3
+    },
+    "youtube": {
+      "kliks": 11
+    },
+    "gids": {
+      "kliks": 7420,
+      "echt": 222,
+      "actie": 2,
+      "mandje": 2
+    }
+  },
+  "gidsBrondekking": {
+    "campagne": "g-gids",
+    "algemeen": {
+      "kliks": 589,
+      "echt": 176
+    },
+    "kanaal": {
+      "kliks": 7420,
+      "echt": 222,
+      "actie": 2,
+      "mandje": 2
+    },
+    "status": "gelezen",
+    "aandeelAlgemeenEcht": 0.7927927927927928,
+    "uitleg": "Algemene gidsbron heeft geen concrete gidsnaam. Cumulatieve events, geen unieke bezoekers of bewezen organische aankopen. Reads zijn niet atomair; onbekende of inconsistente dekking geeft geen aandeel. Historie en totalen blijven intact."
+  },
+  "koop": {
+    "feedDagen": 8,
+    "betaaldAantal": 1,
+    "googleAdsEUR": 75.6,
+    "nieuwOrganischBevestigd": 0,
+    "werkelijkOrganisch": null,
+    "afgeslotenLokaleWeek": "27nov04:00Z tot4dec04:00Z"
+  },
+  "planning": {
+    "alleGepland": 5,
+    "boeken": [
+      {
+        "post": "6b1252740661d3ac86627c12",
+        "status": "scheduled",
+        "scheduled": "2026-12-04T20:30:00.000Z",
+        "account": "6afb8a5d86e8bb18f844fc95"
+      },
+      {
+        "post": "6b1252746a8fb8c39e234fb6",
+        "status": "scheduled",
+        "scheduled": "2026-12-04T17:30:00.000Z",
+        "account": "6afb8a5d86e8bb18f844fc95"
+      },
+      {
+        "post": "6b1252670661d3ac86627bcf",
+        "status": "scheduled",
+        "scheduled": "2026-12-04T14:30:00.000Z",
+        "account": "6afb8a5d86e8bb18f844fc95"
+      }
+    ],
+    "mutaties": 0
+  },
+  "toestemming": {
+    "bron": "OVERDRACHT-CONTENT.md aanvulling3dec",
+    "opdracht": "8a5or7",
+    "nieuwerDanStop27nov": true,
+    "boekpinsUit": false,
+    "bestaandeEigenaar": "content/281rwp"
+  },
+  "statusVoor": {
+    "pinlijstRijen": 29,
+    "mislabelDrie": "gepubliceerd (volgens pinlogboek; ingepland niet te zien zonder Zernio)"
+  },
+  "TVpin": {
+    "post": "6b083a2d58833ba789e0e2f8",
+    "sync": "synced",
+    "published": "2026-11-26T18:45:58.163Z",
+    "impressies": 23,
+    "bewaard": 1,
+    "klikken": 0,
+    "meetvenster": "Eerste uitlezing na7dagen,7dagen14uur57; geen exactD7afkappunt"
+  },
+  "gsc": {
+    "status": "beschrijvend",
+    "voor": 0,
+    "na": 0,
+    "verschil": 0,
+    "procent": null,
+    "eenheid": "klikken",
+    "vertoningen": {
+      "voor": 8,
+      "na": 2,
+      "verschil": -6,
+      "procent": -75
+    },
+    "klikken": {
+      "voor": 0,
+      "na": 0,
+      "verschil": 0,
+      "procent": null
+    },
+    "voorPeriode": [
+      "2026-11-18",
+      "2026-11-24"
+    ],
+    "naPeriode": [
+      "2026-11-25",
+      "2026-12-01"
+    ],
+    "reden": "Niet-overlappende weken. Dit bewijst geen oorzakelijk optimalisatie-effect."
+  },
+  "ai": {
+    "status": "panelmeting",
+    "dag": "2026-12-04",
+    "model": "perplexity/sonar",
+    "panel": "fc590a7f69780fdf",
+    "geslaagd": 8,
+    "geciteerd": 0,
+    "rate": 0,
+    "reden": "Bestaande ZICHT-dagmeting, apart van de vroegere immutable gids-snapshot; vast model/vragenpanel, geen alle-LLMs-meting."
+  },
+  "technischeToets": "14gerichte tests geslaagd; bestaande planning/koelperiode en providerstatus behouden, log niet gemuteerd. Rooktest inclcommentaarcheck/router geslaagd.",
+  "geenDubbelWerk": [
+    "pinplanning niet opnieuw gemaakt",
+    "geen boekpins geannuleerd of herplaatst",
+    "margekaart en audiowerk bij bestaande eigenaar",
+    "geen nieuwe SEO- of AI-scan"
+  ],
+  "nieuweDienstenEUR": 0,
+  "beperkingen": [
+    "publicatiestatus niet automatisch bij provider opgehaald",
+    "kooptoerekening en unieke bezoekers onbekend",
+    "volledige pinbestemming en mobiele UX onbevestigd",
+    "tijd/tokens/model- en bouwkosten onbekend",
+    "pushmelding onbevestigd"
+  ]
+}

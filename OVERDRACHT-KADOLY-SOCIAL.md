@@ -1,5 +1,8 @@
 # Overdracht Kadoly social: Facebook, Instagram, Pinterest
 
+## Actuele werkafspraak boekenpins (groei-account, 4 december 2026)
+Henkjans nieuwere ja van3dec, opdracht8a5or7/content281rwp, staat boven de stopregel van27nov hieronder. De boekschakelaar is aan; goedgekeurde Engelse boekpins blijven bij hun boekenuitvoerder. Deze socialronde maakt geen extra boekbatch en verwijdert/annuleert geen geplande pin vanwege de oude stopregel of ontbrekende logstatus. `op=pinlijst` toont zonder aangeleverde providerstatus onbekend: een pinregistratie is geen bevestigde publicatie. Lees de werkelijke Zernio-status perIDvóór herhalen; een onbekende status is ook geen bewijs van niet-publiceren. De oorspronkelijke historische logregels blijven staan.
+
 ## Logregel 4 december 2026: carrousel 3 dec gemist, 4 dec klaargezet maar niet geplaatst (OnO rtmvl7, taak 8ggy9n)
 Op 3 dec kwam er geen carrousel (vorige taak viel stil). 4 dec: 4 producten onder €25 met voorraad en passende productbestemming (sokken, kurken portemonnee, badset met douchegel, travertine pot) staan als beelden op media-branch `carrousel/20261204/` (ig-1..5, tt-1..5), `validate_media` geldig, niet geplaatst: vraag aan Henkjan (alleen TikTok doorgaan, Instagram-regel xqt9ls, prijsgrens). Onder €25 zijn er maar 4 producten met minstens €4 winst per bestelling; de reeks herhaalt dus snel. Fout hersteld in `scripts/kadoly-carrousel.py`: op 1080x1350 overlapte de productnaam het prijsblok (zichtbaar op de Instagram-carrousel van 2 dec, 4e product); de foto is nu kleiner op de lagere afmeting. Vorm en regels staan in `kadoly/video-uitleg.md` (rtmvl7).
 
