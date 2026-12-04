@@ -411,6 +411,125 @@
         }
       ],
       "bijgewerkt": "2026-12-03"
+    },
+    {
+      "id": "netflix",
+      "naam": "Netflix",
+      "soort": "onderzoek",
+      "onderwerp": "Collectieve actie · abonnementsprijs",
+      "intro": "Nederlandse collectieve actie · gevolgd door WAM",
+      "uitgelicht": true,
+      "alleenWeb": true,
+      "publicatie": "2026-12-04",
+      "bijgewerkt": "2026-12-04",
+      "titel": "Netflix-claim in Nederland: wie kan meedoen na prijsverhogingen?",
+      "seoTitel": "Netflix-claim Nederland: aanmelden, voorwaarden en stand | WAM",
+      "kaartTitel": "Netflix-claim over prijsverhogingen",
+      "kort": "Stichting Bescherming Consumentenbelang vraagt de rechtbank Amsterdam om een oordeel over Netflix-prijsverhogingen en om vergoeding. De dagvaarding en het aanmeldformulier hanteren verschillende startdatums.",
+      "status": "Dagvaarding van 30 april 2026 in het openbare register. Bij controle op 4 december vond WAM geen openbaar inhoudelijk oordeel of bevestigde uitbetaling in deze Nederlandse zaak.",
+      "bewijsStatus": "Openbare dagvaarding · claim nog niet toegewezen in de geraadpleegde stukken",
+      "deelname": {
+        "url": "https://beschermingconsument.nl/netflix",
+        "tekst": "Bekijk deelname bij de stichting"
+      },
+      "bedragen": [],
+      "bedrijven": [],
+      "feiten": [
+        "De Stichting Bescherming Consumentenbelang stelt dat Netflix de abonnementsprijzen tussentijds verhoogde op basis van bedingen die zij oneerlijk vindt. Zij vraagt onder meer vernietiging van die prijsbedingen en vergoeding van prijsverschillen. Het uittreksel in het register bevat haar standpunt en eisen.",
+        "De dagvaarding omschrijft een groep met contracten die vanaf 11 september 2013 in Nederland zijn afgesloten. De deelnemersovereenkomst van de stichting noemt voor rechtstreekse aanmelding een abonnement afgesloten vanaf 1 januari 2017, wonen in Nederland, minstens 18 jaar oud zijn en de verhoogde prijs hebben betaald. Begon jouw abonnement vóór 2017, vraag de stichting dan hoe zij jouw situatie behandelt. De rechter kan de groep in de procedure nader afbakenen.",
+        "De stichting biedt op haar actiesite een aanmeldlink aan. Volgens haar deelnemersovereenkomst betaal je vooraf niets. Bij een uitkering kan volgens die overeenkomst maximaal 25% van de compensatie worden ingehouden voor vergoeding en kosten. Er is geen gegarandeerd bedrag.",
+        "Wil je je afschrijvingen controleren? Bewaar de bevestiging van je abonnement, je prijsbericht en facturen van vóór en na de verhoging. Vergelijk bedragen binnen hetzelfde pakket en kijk wie factureerde. Netflix verwijst voor partnerpakketten naar het prijsbericht van de partner. ACM ConsuWijzer adviseert de voorwaarden, de aankondiging en de mogelijkheid om op te zeggen na te gaan. Deel betaal- en accountgegevens alleen via de betreffende aanbieder of de stichting."
+      ],
+      "tijdlijn": [
+        {
+          "datum": "2026-08-05",
+          "kop": "Eerste roldatum volgens de dagvaarding",
+          "tekst": "De dagvaarding noemt deze datum bij de rechtbank Amsterdam. Het is een procedurele datum.",
+          "bron": "Rechtspraak · uittreksel dagvaarding"
+        },
+        {
+          "datum": "2026-04-30",
+          "kop": "De stichting dagvaardt Netflix",
+          "tekst": "Het uittreksel komt in het Centraal register voor collectieve vorderingen. De stichting stelt onder meer dat de prijswijzigingsbedingen vernietigd moeten worden.",
+          "bron": "Rechtspraak · centraal register"
+        },
+        {
+          "datum": "2025-11-18",
+          "kop": "Netflix geeft een reactie aan NOS",
+          "tekst": "Een woordvoerder stelt dat de Nederlandse prijswijzigingen aan de toepasselijke wetgeving voldoen.",
+          "bron": "NOS · 18 november 2025"
+        }
+      ],
+      "bronverantwoording": "Gecontroleerd op 4 december 2026. Het register toont het uittreksel van de dagvaarding. De deelnemersovereenkomst komt van de eisende stichting. Netflix’ reactie is door NOS opgetekend. WAM kon geen actuele openbare conclusie van antwoord of inhoudelijke beslissing in deze zaak controleren.",
+      "reactieBedrijf": "Netflix liet op 18 november 2025 aan NOS weten dat het bedrijf de Nederlandse prijswijzigingen in overeenstemming met de toepasselijke wetgeving acht. Het huidige helpcentrum vermeldt dat Netflix een maand vóór de factureringsdatum bericht stuurt over een verhoging. Bij een pakket via een partner stuurt die partner het bericht.",
+      "volgendeStap": "WAM volgt het openbare register op nieuwe processtukken, een afbakening van de groep, een eventuele schikking en een beslissing over compensatie. Bij een prijswijziging kun je alvast de facturen en het prijsbericht naast elkaar leggen.",
+      "bronnen": [
+        {
+          "naam": "Rechtspraak · uittreksel dagvaarding van 30 april 2026",
+          "url": "https://www.rechtspraak.nl/binaries/_rts_1777623285225/content/assets/wamca/2026/wamca-stichting-bescherming-consumentenbelang-v-netflix.pdf",
+          "uitleg": "De vorderingen, omschrijving van de groep en de eerste roldatum.",
+          "geraadpleegd": "2026-12-04"
+        },
+        {
+          "naam": "Rechtspraak · centraal register",
+          "url": "https://www.rechtspraak.nl/registers/centraal-register-voor-collectieve-vorderingen",
+          "uitleg": "Openbare processtukken bij Stichting Bescherming Consumentenbelang tegen Netflix International B.V.",
+          "geraadpleegd": "2026-12-04"
+        },
+        {
+          "naam": "Stichting Bescherming Consumentenbelang · deelnemersovereenkomst",
+          "url": "https://beschermingconsument.nl/deelnemersovereenkomst",
+          "uitleg": "De voorwaarden voor rechtstreekse aanmelding, vergoeding en beëindiging.",
+          "geraadpleegd": "2026-12-04"
+        },
+        {
+          "naam": "Stichting Bescherming Consumentenbelang · actiesite",
+          "url": "https://beschermingconsument.nl/netflix",
+          "uitleg": "De gepubliceerde deelnameroute van de stichting.",
+          "geraadpleegd": "2026-12-04"
+        },
+        {
+          "naam": "NOS · reactie van Netflix van 18 november 2025",
+          "url": "https://nos.nl/artikel/2590986-stichting-wil-claim-indienen-tegen-netflix-om-duurdere-abonnementen",
+          "uitleg": "Het standpunt van de woordvoerder van Netflix en de context van de aankondiging.",
+          "geraadpleegd": "2026-12-04"
+        },
+        {
+          "naam": "Netflix · waarom de prijs is gewijzigd",
+          "url": "https://help.netflix.com/nl/node/62990",
+          "uitleg": "Uitleg van Netflix over prijsberichten, betalingsgeschiedenis en facturering via partners.",
+          "geraadpleegd": "2026-12-04"
+        },
+        {
+          "naam": "ACM ConsuWijzer · prijsverhogingen van abonnementen",
+          "url": "https://consument.acm.nl/prijzen-en-kosten/prijzen/prijsverhogingen-van-abonnementen",
+          "uitleg": "Algemene uitleg van de toezichthouder over tussentijdse prijsverhogingen.",
+          "geraadpleegd": "2026-12-04"
+        },
+        {
+          "naam": "Radar · dagvaarding en mogelijke vergoeding, 1 mei 2026",
+          "url": "https://radar.avrotros.nl/artikel/heeft-netflix-prijzen-onterecht-verhoogd-stichting-zegt-van-wel-en-start-massaclaim-62640",
+          "uitleg": "Onafhankelijke verslaggeving over de indiening en het voorlopige karakter van de claim.",
+          "geraadpleegd": "2026-12-04"
+        }
+      ],
+      "vragen": [
+        {
+          "vraag": "Kan ik meedoen aan de Nederlandse Netflix-claim als mijn abonnement vóór 2017 begon?",
+          "antwoord": "De dagvaarding noemt contracten vanaf 11 september 2013. De deelnemersovereenkomst noemt voor inschrijving via de stichting een abonnement afgesloten vanaf 1 januari 2017. Als jouw abonnement eerder begon, vraag de stichting welke route voor jou openstaat. Bij controle op 4 december vond WAM nog geen openbare beslissing waarin de rechter de groep definitief afbakent.",
+          "bron": 2
+        },
+        {
+          "vraag": "Krijg ik automatisch geld terug als ik mij aanmeld?",
+          "antwoord": "Aanmelden levert geen automatische vergoeding op. De stichting rekent volgens de deelnemersovereenkomst geen kosten vooraf. Bij een uitkering kan maximaal 25% van de compensatie worden ingehouden. Het openbare register vermeldde bij controle op 4 december geen toegewezen vergoeding.",
+          "bron": 2
+        },
+        {
+          "vraag": "Welke stukken helpen bij een bezwaar tegen een prijsverhoging van Netflix?",
+          "antwoord": "Vergelijk de facturen vóór en na de verhoging voor hetzelfde pakket. Bewaar het prijsbericht en de voorwaarden die je bij afsluiten kreeg. Betaal je via een partner, kijk ook naar diens factuur en prijsbericht. Daarmee kun je de datum, reden en hoogte van de verhoging bij de facturerende partij navragen.",
+          "bron": 5
+        }
+      ]
     }
   ]
 }

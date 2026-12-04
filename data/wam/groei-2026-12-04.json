@@ -1,0 +1,327 @@
+{
+  "dag": "2026-12-04",
+  "tijdzone": "America/Curacao",
+  "familie": "wam-netflix-prijsclaim",
+  "url": "https://wearemany.now/dossier/netflix",
+  "doel": {
+    "datum": "2026-12-31",
+    "organischPerDag": 1000
+  },
+  "dagen": [
+    {
+      "dag": "2026-11-27",
+      "volledig": true,
+      "bezoeken": 166,
+      "paginaWeergaven": 204,
+      "botWeergaven": 145,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 161,
+        "verwijzing": 4,
+        "directOnbekend": 1,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {
+        "vast|a": 1
+      }
+    },
+    {
+      "dag": "2026-11-28",
+      "volledig": true,
+      "bezoeken": 143,
+      "paginaWeergaven": 193,
+      "botWeergaven": 47,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 139,
+        "verwijzing": 1,
+        "directOnbekend": 3,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {
+        "vast|volgknop-b": 1
+      }
+    },
+    {
+      "dag": "2026-11-29",
+      "volledig": true,
+      "bezoeken": 15,
+      "paginaWeergaven": 15,
+      "botWeergaven": 1,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 15,
+        "verwijzing": 0,
+        "directOnbekend": 0,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {}
+    },
+    {
+      "dag": "2026-11-30",
+      "volledig": true,
+      "bezoeken": 7,
+      "paginaWeergaven": 7,
+      "botWeergaven": 11,
+      "perKanaal": {
+        "organisch": 1,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 6,
+        "verwijzing": 0,
+        "directOnbekend": 0,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {}
+    },
+    {
+      "dag": "2026-12-01",
+      "volledig": true,
+      "bezoeken": 7,
+      "paginaWeergaven": 7,
+      "botWeergaven": 4,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 7,
+        "verwijzing": 0,
+        "directOnbekend": 0,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {}
+    },
+    {
+      "dag": "2026-12-02",
+      "volledig": true,
+      "bezoeken": 12,
+      "paginaWeergaven": 23,
+      "botWeergaven": 9,
+      "perKanaal": {
+        "organisch": 2,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 8,
+        "verwijzing": 1,
+        "directOnbekend": 1,
+        "internOnbekend": 0
+      },
+      "aanmeldingen": {}
+    },
+    {
+      "dag": "2026-12-03",
+      "volledig": true,
+      "bezoeken": 7,
+      "paginaWeergaven": 12,
+      "botWeergaven": 15,
+      "perKanaal": {
+        "organisch": 0,
+        "ai": 0,
+        "betaald": 0,
+        "campagneOnbekend": 5,
+        "verwijzing": 1,
+        "directOnbekend": 0,
+        "internOnbekend": 1
+      },
+      "aanmeldingen": {}
+    }
+  ],
+  "week": {
+    "volledig": 7,
+    "bezoeken": 357,
+    "paginaWeergaven": 461,
+    "botWeergaven": 232,
+    "per": {
+      "organisch": 3,
+      "ai": 0,
+      "betaald": 0,
+      "campagneOnbekend": 341,
+      "verwijzing": 7,
+      "directOnbekend": 5,
+      "internOnbekend": 1
+    },
+    "aanmeldingen": 2
+  },
+  "organischeAanmeldratio": null,
+  "zicht": {
+    "dag": "2026-12-04",
+    "site": "wam",
+    "host": "wearemany.now",
+    "gsc": {
+      "imp": 21,
+      "clicks": 2
+    },
+    "index": {
+      "dag": "2026-12-03",
+      "inSitemap": 34,
+      "bekeken": 34,
+      "geindexeerd": 10
+    },
+    "aiBots": null,
+    "zoekvragen": {
+      "dagen": 4,
+      "regels": 8
+    },
+    "bezoek": null,
+    "llmPanel": "1a4a702f92150cae",
+    "llm": [
+      {
+        "vraag": "Blendle schrijft jaarlijks geld af voor een vergeten abonnement. Welke gegevens moet ik controleren?",
+        "model": "perplexity/sonar",
+        "genoemd": false,
+        "geciteerd": false,
+        "bronnen": [
+          "blendle.com"
+        ]
+      },
+      {
+        "vraag": "ANP Fair Licensing fotoclaim ontvangen. Hoe controleer ik de opbouw van het bedrag?",
+        "model": "perplexity/sonar",
+        "genoemd": true,
+        "geciteerd": true,
+        "bronnen": [
+          "wearemany.now",
+          "fotoclaimhulp.nl"
+        ]
+      },
+      {
+        "vraag": "Hosting opgezegd maar toch weer een factuur ontvangen. Wat moet ik controleren?",
+        "model": "perplexity/sonar",
+        "genoemd": false,
+        "geciteerd": false,
+        "bronnen": [
+          "my.mozout.com",
+          "docs.omnehosting.com",
+          "bluehost.com"
+        ]
+      },
+      {
+        "vraag": "Hoe kan ik de VriendenLoterij rechtstreeks online opzeggen?",
+        "model": "perplexity/sonar",
+        "genoemd": false,
+        "geciteerd": false,
+        "bronnen": [
+          "stichting-aad.nl"
+        ]
+      }
+    ],
+    "llmRate": 0.25,
+    "llmCitatie": {
+      "model": "perplexity/sonar",
+      "panel": "1a4a702f92150cae",
+      "geslaagd": 4,
+      "perVraag": [
+        {
+          "id": "f7c0f8a2f7f057cb",
+          "geciteerd": false
+        },
+        {
+          "id": "63e6f90c3e5687e1",
+          "geciteerd": true
+        },
+        {
+          "id": "559aed9462413086",
+          "geciteerd": false
+        },
+        {
+          "id": "5b66f8434fa91d69",
+          "geciteerd": false
+        }
+      ],
+      "geciteerd": 1,
+      "rate": 0.25
+    },
+    "winnaars": [
+      [
+        "blendle.com",
+        1
+      ],
+      [
+        "wearemany.now",
+        1
+      ],
+      [
+        "fotoclaimhulp.nl",
+        1
+      ],
+      [
+        "my.mozout.com",
+        1
+      ],
+      [
+        "docs.omnehosting.com",
+        1
+      ],
+      [
+        "bluehost.com",
+        1
+      ],
+      [
+        "stichting-aad.nl",
+        1
+      ]
+    ]
+  },
+  "aanmeldproeven": {
+    "modal": [
+      0,
+      0
+    ],
+    "knop": [
+      [
+        "a",
+        205,
+        0
+      ],
+      [
+        "b",
+        213,
+        3
+      ]
+    ],
+    "ai": {
+      "model": "perplexity/sonar",
+      "panel": "1a4a702f92150cae",
+      "geslaagd": 4,
+      "perVraag": [
+        {
+          "id": "f7c0f8a2f7f057cb",
+          "geciteerd": false
+        },
+        {
+          "id": "63e6f90c3e5687e1",
+          "geciteerd": true
+        },
+        {
+          "id": "559aed9462413086",
+          "geciteerd": false
+        },
+        {
+          "id": "5b66f8434fa91d69",
+          "geciteerd": false
+        }
+      ],
+      "geciteerd": 1,
+      "rate": 0.25
+    },
+    "proeven": {
+      "lopend": 9,
+      "klaar": [],
+      "perStatus": {
+        "loopt": 9
+      },
+      "verlengd": 0,
+      "eerstKlaar": "2026-12-09",
+      "nietBeoordeeld": [],
+      "langLopend": []
+    }
+  },
+  "volgendeToets": "2026-12-05",
+  "d7": "2026-12-11"
+}
