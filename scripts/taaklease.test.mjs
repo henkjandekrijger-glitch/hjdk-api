@@ -162,6 +162,7 @@ live('uncertain side effect needs authorized provider reconciliation before queu
 
 live('public task API claim, heartbeat, cannot-do return, quota failover and stale fencing use the real transaction', async () => {
   const { zetTaken } = await import('../lib/taken.js');
+  await kv.raw(['SET', 'mm:dash:focusslot', '1']); // de focusronde (Rust, 4 dec 2026) heeft een eigen test: scripts/test-focus.mjs
   const task = record('api-integration', { goed: true, model: 'haiku', capabilities: ['dashboard'] }); await put(task);
   const pak = (account, when) => zetTaken(kv, { pak: { account, id: task.id, model: 'opus', capabilities: account==='claude-2' ? ['dashboard'] : ['dashboard','browser'] } }, account, when);
   const a = await pak('claude-2', nu + 10000000); assert.equal(a.taken.length, 1);

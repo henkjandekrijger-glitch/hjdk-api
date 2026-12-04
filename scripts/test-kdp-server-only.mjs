@@ -34,7 +34,7 @@ function memoryKV() {
 }
 
 test('only KDP account rounds leave the shared schedule; instructions stop old account execution', () => {
-  const expected = ['tk-dagronde', ...RONDES.filter(r => !['kdp-a', 'kdp-b'].includes(r.naam)).map(r => r.naam)];
+  const expected = ['tk-dagronde', ...RONDES.filter(r => !['kdp-a', 'kdp-b'].includes(r.naam) && !r.uit).map(r => r.naam)];
   assert.deepEqual(TAAKROOSTER.map(r => r.naam), expected);
   for (const naam of ['kdp-a', 'kdp-b']) {
     const tekst = rondeTekst(ronde(naam));
@@ -92,7 +92,7 @@ const get = async id => JSON.parse(await kv.raw(['HGET', takenKey, id]));
 async function reset() {
   await client.flushDb();
   await kv.set('mm:dash:koers', { dag: new Date().toISOString().slice(0, 10), EUR: 1.16, USD: 1 });
-  for (const key of ['mm:dash:voorstelslot', 'mm:dash:instrslot']) await kv.raw(['SET', key, '1']);
+  for (const key of ['mm:dash:voorstelslot', 'mm:dash:instrslot', 'mm:dash:focusslot', 'mm:dash:nakijkslot']) await kv.raw(['SET', key, '1']);
   for (const r of TAAKROOSTER) await put(record(idVoor(r), { project: r.project, status: 'klaar', klaarT: new Date(nu).toISOString() }));
 }
 const pak = (id, account = 'claude-1') => zetTaken(kv, { pak: { account, model: 'opus', max: 10, capacity: 10, capabilities: ['browser'], ...(id ? { id } : {}) } }, account, nu);
