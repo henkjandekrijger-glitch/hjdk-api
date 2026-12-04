@@ -12,6 +12,6 @@ assert.deepEqual(intakeTekort(goed, { ...p, onderdelen: [{ id: 'wam' }] }, { rij
 assert.deepEqual(intakeTekort(goed, { ...p, pauze: { t: 'x' } }, { rij: [] }, nu), [], 'op pauze: geen intake');
 assert.equal(intakeZin(['een overdracht', 'een complete actie']), 'Staat nog niet goed in hnkjn.me: een overdracht en een complete actie ontbreken.');
 assert.match(intakeOpdracht(goed, ['een overdracht'], 'https://h'), /^Intake \(NoNo/);
-const stand = { projecten: [{ id: 'dashboard', onderdelen: [{ id: 'kosten' }] }, { id: 'todayin' }, { id: 'kosten' }, { id: 'omzet' }], sturing: { rijen: [{ id: 'todayin', doel: {} }, { id: 'kosten', doel: {} }, { id: 'omzet', rol: 'facilitair', doel: {} }] }, hefboom: { rij: [] } };
+const stand = { projecten: [{ id: 'dashboard', onderdelen: [{ id: 'kosten' }] }, { id: 'todayin' }, { id: 'kosten' }, { id: 'omzet' }, { id: 'henri' }, { id: 'administratie' }], sturing: { rijen: [{ id: 'todayin', doel: {} }, { id: 'kosten', doel: {} }, { id: 'omzet', rol: 'facilitair', doel: {} }, { id: 'henri', doel: {} }, { id: 'administratie', doel: {} }] }, hefboom: { rij: [] } };
 assert.deepEqual(Object.keys(intakeAlles(stand, nu)), ['todayin'], 'geen intake voor diensten en onderdelen van Regie');
 console.log('ok: intake');
