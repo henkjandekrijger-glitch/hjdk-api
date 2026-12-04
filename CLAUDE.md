@@ -90,6 +90,7 @@ Daarnaast:
 - Vette kopjes en dunne lijnen.
 - Tekst 16px, op mobiel 24px.
 - Pills hooguit 26 tekens en heel. Er is nooit een pill Morgen.
+- Elke keuze is een rij pills, de gekozen gevuld; nooit een keuzelijst (Henkjan 4 dec 2026: "Dit kan niet moet mooie pill zijn").
 - Aantallen heel; alleen geld en procenten met decimalen.
 - Onbekend is onbekend, nooit 0.
 - Sociale sites openen in een nieuw tabblad, eigen pagina's in een venster op hnkjn.me.
