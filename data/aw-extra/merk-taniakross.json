@@ -3,7 +3,7 @@
  "naam": "Tania Kross",
  "plaats": "Nederland",
  "land": "nl",
- "openbaar": true,
+ "openbaar": "stil",
  "onderwerp": {
   "nl": "zangeres",
   "en": "singer"
