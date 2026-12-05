@@ -31,18 +31,19 @@ for (const w of ['Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoem
   const pg = A.PAGINAS.find(x => x.vraag === 'Wat is de beste webshop voor gasveren?'); const h = await A.renderV2(kv, pg, { zicht: false });
   // MyWay-chat bovenaan (5 dec 2026): de vraag als ballon (h1), het antwoord van MyWay, het vraagveld, dan pas wat de AI's zeggen
   // de pagina is de MyWay-chat (5 dec 2026, hnkjn.me-look): vraag als eerste bericht (h1), antwoord van MyWay, dan het chatveld; geen volgformulier
-  const i1 = h.indexOf('<div class="me lpq"><h1>'), i2 = h.indexOf('<div class="ai lpa"><p><b>Gasveerwinkel.nl'), i3 = h.indexOf('id="typ"'), i4 = h.indexOf('class="onder"');
-  assert.ok(i1 > 0 && i1 < i2 && i2 < i3 && i3 < i4, 'volgorde vraag, antwoord MyWay, chat, onderaan');
+  // vragen en antwoorden (5 dec 2026: "alleen in de antwoorden . En de vragen . En dan is er een ingang om bedrijven ..."): vraag, antwoord, chat, meer vragen, ingang bedrijven
+  const i1 = h.indexOf('<h1>Wat is de beste webshop voor gasveren?</h1>'), i2 = h.indexOf('<div class="antw"><p><b>Gasveerwinkel.nl'), i3 = h.indexOf('id="typ"'), i4 = h.indexOf('<h2>Meer vragen</h2>'), i5 = h.indexOf('<details class="bedrijf">');
+  assert.ok(i1 > 0 && i1 < i2 && i2 < i3 && i3 < i4 && i4 < i5, 'volgorde vraag, antwoord, chat, meer vragen, bedrijven');
+  assert.ok(!/ChatGPT|Perplexity|Gemini|op=awuit/.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), 'geen AI-meting en geen doorklikknoppen voor de consument');
+  assert.ok(!/border-(top|bottom):1px/.test(h.slice(h.indexOf(':root{--ink:#000;--bg:#fff;--line:#000;--ok:#000;color-scheme:light}'), h.indexOf('<main id="app"'))), 'geen liggende lijnen in de opmaak');
   assert.ok(!h.includes('id="vf"') && !h.includes('href="#volg"') && (h.match(/<h1>/g) || []).length === 1, 'geen volgen, één h1');
   assert.ok(h.includes(':root{--ink:#000;--bg:#fff;--line:#000') && !/gr[ae]y/i.test(h), 'zwart en wit zoals de MyWay-chat (hnkjn.me)');
-  assert.ok(h.includes('QAPage') && h.includes('/nl/gasveren-kopen-welke-gasveer-heb-je-nodig'), 'schema en link naar de gids');
+  assert.ok(h.includes('QAPage') && h.includes('href="/nl/waar-koop-je-gasveren-online-in-nederland"'), 'schema en links naar de andere vragen');
   const hp = A.PAGINAS.find(x => x.gids === 'hosting'); assert.ok(hp && hp.concept && (await A.renderV2(kv, hp, { zicht: false })).includes('noindex'), 'onderzoek blijft onvindbaar');
 }
 assert.ok(v2.indexOf('Zo ziet een klant dit.') < v2.indexOf('id="typ"'), 'eerst de klantregel, dan de chat');
-// het AI-bewijs staat dicht onderaan (5 dec 2026: "Ik hoef dit toch allemaal niet te zien ?"); open voor een bedrijf uit de mail
-{ const z = await A.render(kv, p, { zicht: false, v2: true }), k = z.indexOf('<summary>Wat ChatGPT, Perplexity, Gemini en Claude zeggen</summary>');
-  assert.ok(k > z.indexOf('class="onder"') && z.indexOf('<details class="dicht"><summary>Wat ChatGPT') > 0, 'AI-bewijs dicht onderaan');
-  assert.ok(v2.includes('<details class="dicht" open><summary>Wat ChatGPT'), 'open voor een bedrijf uit de mail'); }
+// wat de AI's zeggen staat alleen op de pagina voor een bedrijf dat via onze mail komt (?voor=)
+assert.ok(v2.includes('<h2>Wat ChatGPT, Perplexity, Gemini en Claude zeggen</h2>') && !(await A.render(kv, p, { zicht: false, v2: true })).includes('Wat ChatGPT, Perplexity'), 'AI-meting alleen voor een bedrijf uit de mail');
 assert.ok(!(await A.render(kv, p, { zicht: false, v2: true })).includes('Zo ziet een klant'), 'zonder voor geen bedrijfsregel');
 assert.deepEqual(await A.volg(kv, { k: p.k, mail: 'iemand@gmial.com' }, '1.1.1.2'), { ok: false, bedoel: 'iemand@gmail.com' }, 'tikfout in adres');
 assert.deepEqual(await A.volg(kv, { k: p.k, mail: 'iemand@example.org' }, '1.1.1.2'), { ok: true });
@@ -64,8 +65,8 @@ assert.ok(A.noemt(B('RE/MAX BonBini Curaçao'), 'Kies RE/MAX Bon Bini voor hulp.
   assert.equal((await A.overBeheer(kv2, new URLSearchParams())).wacht.length, 0);
   await kv2.raw(['HSET', 'aw:meting:' + p.k, 'x', '1']);
   const hv = await A.renderV2(Object.assign({}, kv2, { get: async k => k.startsWith('aw:') ? null : null }), p, { zicht: false });
-  assert.ok(hv.includes('id="cf"') && hv.includes('name="over"') && hv.includes('name="url"'), 'formulier vraagt website en feiten');
-  assert.ok(/<b>Eigen opgave<\/b> · \d+ \w+ 20\d\d: Kantoor in Willemstad, Nederlandstalig team, ook verhuur\. · <a rel="nofollow noopener" target="_blank" href="https:\/\/remax\.cw">site<\/a>/.test(hv), 'eigen opgave bij de naam, met datum en bron');
+  assert.ok(hv.includes('id="cf"') && hv.includes('name="over"') && hv.includes('name="url"') && hv.includes('Ben je een bedrijf? Geef je antwoord'), 'ingang voor bedrijven vraagt website en hun antwoord');
+  assert.ok(/<b>RE\/MAX BonBini Curaçao<\/b> · Eigen opgave, \d+ \w+ 20\d\d<br>Kantoor in Willemstad, Nederlandstalig team, ook verhuur\. <a rel="nofollow noopener" target="_blank" href="https:\/\/remax\.cw">site<\/a>/.test(hv), 'antwoord van het bedrijf zelf, met datum en bron');
 }
 assert.ok(!A.noemt(B('Dive Center Scuba Do'), 'Boek een Discover Scuba Diving-les.'), 'algemeen woord telt niet');
 assert.ok(A.noemt(B('CENTURY 21 #1 Real Estate'), 'Century 21 Curaçao is groot.'), 'merknaam');
