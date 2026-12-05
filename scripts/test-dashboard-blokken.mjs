@@ -110,35 +110,44 @@ const items=f=>{for(const d of f.nodes.conversation.querySelectorAll('details'))
 const labels=n=>n.querySelector('.actie-rijen').children.filter(c=>c.tag==='strong').map(c=>c.textContent);
 
 test('een project toont de vaste blokken in vaste volgorde, zonder faseknoppen',()=>{
- const f=fixture();assert.deepEqual(koppen(f),['Stand','Jij','Loopt','Klaar']);
+ const f=fixture();assert.deepEqual(koppen(f),['Stand','Jij','Wij','Klaar']);
  assert.equal(f.nodes.conversation.querySelectorAll('[data-fase-pill]').length,0);
  assert.ok(!f.nodes.conversation.textContent.includes('verborgen'));assert.ok(!f.nodes.conversation.textContent.includes('ander-'));
 });
 
 // OPRUIM (Henkjan 4 dec 2026: "Ik vind er nog steeds te veel niets zeggends op staan"): op de kaart titel, Levert op en Stand; de rest achter Meer
 const meer=n=>{const d=n.querySelector('details.meer');d.open=true;(d.handlers.toggle||[]).forEach(f=>f({target:d}));return d;};
-test('elke OnO is dezelfde kaart: Levert op en Stand; achter Meer Bouwt op, Hefboom, Output en Evaluatie; na de meting Geleerd',()=>{
- const f=fixture(),l=items(f);assert.ok(l.length>=5);
- for(const n of l){assert.deepEqual(labels(n).slice(0,2),['Levert op','Stand']);assert.deepEqual(labels(meer(n)),['Bouwt op','Hefboom','Output','Evaluatie']);}
- const geleerd=l.find(n=>n.getAttribute('data-ref')==='output:geleerd');assert.deepEqual(labels(geleerd),['Levert op','Stand','Geleerd']);
- assert.match(geleerd.textContent,/getoetst nuleffect/);assert.match(geleerd.textContent,/Gemeten/);
- const voorstel=l.find(n=>n.getAttribute('data-ref')==='output:voorstel');assert.match(voorstel.textContent,/Kerstads verdienden/);assert.match(voorstel.textContent,/Wacht op jou/);
+// Henkjan 5 dec 2026: "Niet met pijltjes werken . Gewoon 1 duidelijke zin wat de leverage zal zijn", "Weg is een raar wordt . Doe gewoon Nee.",
+// "Als ik ga door zeg ... compleet gemonitord tot bereikt is .laat dat ook zien die ux als in progress . In zelfde scherm"
+const zinnen=n=>n.children.filter(c=>c.tag==='p'&&!c.classList?.contains('titel')).map(c=>c.textContent);
+test('elke OnO is één kaart: één zin wat hij oplevert, één zin waar hij staat; achter Meer Bouwt op, Hefboom, Output en Evaluatie; na de meting Gemeten en Geleerd',()=>{
+ const f=fixture(),l=items(f);assert.ok(l.length>=2);
+ for(const n of l){assert.match(zinnen(n)[0],/^(Levert op|Gemeten): /);assert.deepEqual(labels(meer(n)).filter(x=>['Bouwt op','Hefboom','Output','Evaluatie'].includes(x)),['Bouwt op','Hefboom','Output','Evaluatie']);}
+ const geleerd=l.find(n=>n.getAttribute('data-ref')==='output:geleerd');assert.match(geleerd.textContent,/Gemeten: 0 USD nettowinst \(voorspeld 2\)/);assert.match(geleerd.textContent,/Geleerd: .*getoetst nuleffect/);
+ const voorstel=l.find(n=>n.getAttribute('data-ref')==='output:voorstel');assert.match(zinnen(voorstel)[0],/^Levert op: \+2 USD nettowinst, gemeten/);assert.match(voorstel.textContent,/Wacht op jou/);assert.match(meer(voorstel).textContent,/Kerstads verdienden/);
+ assert.equal(f.nodes.conversation.querySelectorAll('details').filter(d=>!d.classList?.contains('meer')).length,0,'geen dichte regels met pijltjes');
 });
 
-test('elke OnO heeft Weg op de kaart; achter Meer fase en soort en de voortgang in vier stappen',()=>{
+test('wat op jou wacht heeft Ja, ga door en Nee; achter Meer fase en soort en de voortgang in vier stappen',()=>{
  const f=fixture();
- for(const n of items(f)){assert.ok(n.querySelector('.onoknoppen').querySelectorAll('button').some(b=>b.textContent==='Weg'));
+ for(const n of items(f)){const k=n.querySelector('.onoknoppen');if(n.getAttribute('data-ref')==='output:voorstel')assert.deepEqual(k.querySelectorAll('button').map(b=>b.textContent),['Ja, ga door','Nee']);
   const m=meer(n);assert.match(m.querySelector('.fase').textContent,/^(Voorstel|Bezig|Ligt stil|Geleverd|Gemeten|Geleerd) · (blokkade|lek|opschalen|nieuw)$/);
   assert.equal(m.querySelectorAll('.bezigstap').length,4);}
 });
 
-test('een voorstel dat jouw ja vraagt staat onder Jij met Start; Aanpassen en Herhaal achter Meer; Start stuurt het startsein',()=>{
+test('Ja, ga door stuurt het startsein en dezelfde kaart blijft staan met zijn stappen tot de meting; Aanpassen en Herhaal achter Meer',()=>{
  const f=fixture(),kaart=items(f).find(n=>n.getAttribute('data-ref')==='output:voorstel');
  assert.ok(kaart.classList.contains('kaart'));
- const knoppen=kaart.querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent);assert.deepEqual(knoppen,['Start','Weg']);
  assert.deepEqual(meer(kaart).querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent),['Aanpassen','Herhaal']);
  kaart.querySelector('.onoknoppen').querySelectorAll('button')[0].click();
  assert.ok(f.requests.some(r=>r.action?.coach?.actie==='start'&&r.action.coach.ref==='output:voorstel'));
+ const na=items(f).find(n=>n.getAttribute('data-ref')==='output:voorstel');assert.ok(na,'de kaart blijft staan');assert.ok(na.classList.contains('gevolgd'));
+ const stappen=na.children.find(c=>c.classList?.contains('bezigstappen'));assert.ok(stappen);assert.equal(stappen.children.length,4);assert.match(stappen.textContent,/Jouw ja/);
+ assert.deepEqual(na.querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent),['Stop']);
+});
+
+test('Wij zegt in zinnen wat er nog te doen is, zonder pijltjes en nooit niemand',()=>{
+ const f=fixture(),t=f.nodes.conversation.textContent;assert.match(t,/Nog te doen voor Boeken: \d+ klussen/);assert.ok(!/niemand/i.test(t));assert.ok(!/Op de plank: \d/.test(t));
 });
 
 test('de stand onder Output gebruikt alleen de vaste woorden; Evaluatie zegt wanneer de uitkomst zichtbaar is',()=>{
@@ -158,7 +167,7 @@ test('overzichtslink: een project opent zijn overzicht, een onderdeel zijn proje
 });
 
 test('Alles heeft dezelfde blokken, met de doelentabel als Stand',()=>{
- const f=client({search:'',prepare:data});const k=koppen(f);assert.equal(k[0],'Stand');assert.ok(k.includes('Loopt'));
+ const f=client({search:'',prepare:data});const k=koppen(f);assert.equal(k[0],'Stand');assert.ok(k.includes('Wij'));
  assert.ok(f.nodes.conversation.querySelector('table.doelentabel'));
 });
 
