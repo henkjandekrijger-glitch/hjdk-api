@@ -143,7 +143,7 @@
 "metingDag": "2026-12-02",
 "volume": 368000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:thuis batterij",
@@ -433,7 +433,7 @@
 "metingDag": "2026-12-02",
 "volume": 246000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:zorgverzekering vergelijk",
@@ -569,7 +569,7 @@
 "metingDag": "2026-12-02",
 "volume": 160900,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:noodpakket",
@@ -716,7 +716,7 @@
 "metingDag": "2026-12-02",
 "volume": 110000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:elektrisch fietsje",
@@ -971,7 +971,7 @@
 "metingDag": "2026-12-02",
 "volume": 110000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:vliegtickets goedkoper",
@@ -1103,7 +1103,7 @@
 "metingDag": "2026-12-02",
 "volume": 90500,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:notarissen",
@@ -1237,7 +1237,7 @@
 "metingDag": "2026-12-02",
 "volume": 60500,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:creditcard",
@@ -1382,7 +1382,7 @@
 "metingDag": "2026-12-02",
 "volume": 18100,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:boedelbak aanhanger verhuur",
@@ -1518,7 +1518,7 @@
 "metingDag": "2026-12-02",
 "volume": 12100,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:notebook",
@@ -1663,7 +1663,7 @@
 "metingDag": "2026-12-02",
 "volume": 1038600,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:kalender 2027",
@@ -1795,7 +1795,7 @@
 "metingDag": "2026-12-02",
 "volume": 823000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "DE:kaffee",
@@ -1927,7 +1927,7 @@
 "metingDag": "2026-12-02",
 "volume": 673000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:elektroauto",
@@ -2072,7 +2072,7 @@
 "metingDag": "2026-12-02",
 "volume": 673000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:krankenversicherung",
@@ -2212,7 +2212,7 @@
 "metingDag": "2026-12-02",
 "volume": 110000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:balkonkraftwerk mit speicher",
@@ -2361,7 +2361,7 @@
 "metingDag": "2026-12-02",
 "volume": 110000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:chatgptgratis",
@@ -2488,7 +2488,7 @@
 "metingDag": "2026-12-02",
 "volume": 90500,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:ai detector",
@@ -2634,7 +2634,7 @@
 "metingDag": "2026-12-02",
 "volume": 5074000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:ps5",
@@ -2775,7 +2775,7 @@
 "metingDag": "2026-12-02",
 "volume": 3350000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:bücher kaufen gebraucht",
@@ -2898,7 +2898,7 @@
 "metingDag": "2026-12-02",
 "volume": 40500,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:movies showing near me",
@@ -3038,7 +3038,7 @@
 "metingDag": "2026-12-02",
 "volume": 1830000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:certification pmp",
@@ -3168,7 +3168,7 @@
 "metingDag": "2026-12-02",
 "volume": 1528000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:printer 3d",
@@ -3313,7 +3313,7 @@
 "metingDag": "2026-12-02",
 "volume": 1500000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:nintendo",
@@ -3432,7 +3432,7 @@
 "metingDag": "2026-12-02",
 "volume": 1500000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:term insurance life",
@@ -3564,7 +3564,7 @@
 "metingDag": "2026-12-02",
 "volume": 673000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:medical insurance insurance",
@@ -3705,7 +3705,7 @@
 "metingDag": "2026-12-02",
 "volume": 673000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:development app mobile",
@@ -3854,7 +3854,7 @@
 "metingDag": "2026-12-02",
 "volume": 550000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:norway cruise company",
@@ -3995,7 +3995,7 @@
 "metingDag": "2026-12-02",
 "volume": 550000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:mac air notebook",
@@ -4131,7 +4131,7 @@
 "metingDag": "2026-12-02",
 "volume": 550000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:car loan calculators",
@@ -4263,7 +4263,7 @@
 "metingDag": "2026-12-02",
 "volume": 450000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:new ai phones",
@@ -4412,7 +4412,7 @@
 "metingDag": "2026-12-02",
 "volume": 450000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:music lessons violin",
@@ -4540,7 +4540,7 @@
 "metingDag": "2026-12-02",
 "volume": 450000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:learn to code",
@@ -4672,7 +4672,7 @@
 "metingDag": "2026-12-02",
 "volume": 450000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:online courseware",
@@ -4808,7 +4808,7 @@
 "metingDag": "2026-12-02",
 "volume": 450000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:apple notebook pro",
@@ -4940,7 +4940,7 @@
 "metingDag": "2026-12-02",
 "volume": 450000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:reader workshop",
@@ -5084,7 +5084,7 @@
 "metingDag": "2026-12-02",
 "volume": 368000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:notebooks gamers",
@@ -5212,7 +5212,7 @@
 "metingDag": "2026-12-02",
 "volume": 368000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:cruises and cruise ships",
@@ -5344,7 +5344,7 @@
 "metingDag": "2026-12-02",
 "volume": 165000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:asvab practice test online",
@@ -5480,7 +5480,7 @@
 "metingDag": "2026-12-02",
 "volume": 135000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:vocal lessons for singing",
@@ -5616,7 +5616,7 @@
 "metingDag": "2026-12-02",
 "volume": 135000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:loodgieter amsterdam",
@@ -5762,7 +5762,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:loodgieter rotterdam",
@@ -5901,7 +5901,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:notaris amsterdam",
@@ -6048,7 +6048,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "DE:schlüsseldienst berlin",
@@ -6187,7 +6187,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "DE:klempner berlin",
@@ -6328,7 +6328,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "DE:steuerberater hamburg",
@@ -6468,7 +6468,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:autoverzekeringen",
@@ -6587,7 +6587,7 @@
 "metingDag": "2026-12-02",
 "volume": 189600,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:elektriciteit auto",
@@ -6889,7 +6889,7 @@
 "metingDag": "2026-12-02",
 "volume": 18100,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:iphone 18",
@@ -7341,7 +7341,7 @@
 "metingDag": "2026-12-02",
 "volume": 49500,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:office3.65",
@@ -7469,7 +7469,7 @@
 "metingDag": "2026-12-02",
 "volume": 165000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:check24 stromanbieter",
@@ -7597,7 +7597,7 @@
 "metingDag": "2026-12-02",
 "volume": 205500,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:bambulabs",
@@ -7725,7 +7725,7 @@
 "metingDag": "2026-12-02",
 "volume": 301000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:accounting software quickbooks",
@@ -7852,7 +7852,7 @@
 "metingDag": "2026-12-02",
 "volume": 1000000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:playstation 5",
@@ -7980,7 +7980,7 @@
 "metingDag": "2026-12-02",
 "volume": 673000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:fly scanner flüge",
@@ -8108,7 +8108,7 @@
 "metingDag": "2026-12-02",
 "volume": 135000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:near me plumber",
@@ -8236,7 +8236,7 @@
 "metingDag": "2026-12-02",
 "volume": 1830000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:thrift store near me",
@@ -8364,7 +8364,7 @@
 "metingDag": "2026-12-02",
 "volume": 5000000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:verhuisbedrijf utrecht",
@@ -8486,7 +8486,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:dakdekker den haag",
@@ -8614,7 +8614,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:plumber houston",
@@ -8742,7 +8742,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "DE:umzugsfirma münchen",
@@ -8870,7 +8870,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:movers los angeles",
@@ -9002,7 +9002,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:tandarts rotterdam",
@@ -9116,7 +9116,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:energiecontract",
@@ -9286,7 +9286,7 @@
 "metingDag": "2026-12-01",
 "volume": 109200,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:warmtepomp",
@@ -9408,7 +9408,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:dentist chicago",
@@ -9537,7 +9537,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:electrician phoenix",
@@ -9667,7 +9667,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:roofer dallas",
@@ -9800,7 +9800,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:hvac repair atlanta",
@@ -9920,7 +9920,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:schilder amsterdam",
@@ -10054,7 +10054,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:co pilot",
@@ -10184,7 +10184,7 @@
 "metingDag": "2026-12-02",
 "volume": 450000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:elektriker frankfurt",
@@ -10313,7 +10313,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:dog groomer seattle",
@@ -10438,7 +10438,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:glazenwasser den haag",
@@ -10553,7 +10553,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:elektricien utrecht",
@@ -10683,7 +10683,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:yoga lessons near me",
@@ -10819,7 +10819,7 @@
 "metingDag": "2026-12-02",
 "volume": 450000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:girokonto",
@@ -10942,7 +10942,7 @@
 "metingDag": "2026-12-02",
 "volume": 49500,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:escooter",
@@ -11069,7 +11069,7 @@
 "metingDag": "2026-12-02",
 "volume": 450000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:laadpaal thuis",
@@ -11182,7 +11182,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:airco",
@@ -11318,7 +11318,7 @@
 "metingDag": "2026-12-02",
 "volume": 39200,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "US:barbershops near me",
@@ -11441,7 +11441,7 @@
 "metingDag": "2026-12-02",
 "volume": 2740000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "DE:kreuzfahrtschiffe",
@@ -11569,7 +11569,7 @@
 "metingDag": "2026-12-02",
 "volume": 550000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:verkaufe bücher",
@@ -11696,7 +11696,7 @@
 "metingDag": "2026-12-02",
 "volume": 67600,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:tagesgeld konto",
@@ -11861,7 +11861,7 @@
 "metingDag": "2026-12-01",
 "volume": 301000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "DE:führerschein",
@@ -12034,7 +12034,7 @@
 "metingDag": "2026-12-01",
 "volume": 538300,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:schoonmaakbedrijven",
@@ -12376,7 +12376,7 @@
 "metingDag": "2026-12-01",
 "volume": 246000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "DE:berufsunfähigkeitsversicherungen",
@@ -12504,7 +12504,7 @@
 "metingDag": "2026-12-02",
 "volume": 40500,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:verzekering",
@@ -12846,7 +12846,7 @@
 "metingDag": "2026-12-01",
 "volume": 109700,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:massage near me",
@@ -13012,7 +13012,7 @@
 "metingDag": "2026-12-01",
 "volume": 6120000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:dentists",
@@ -13178,7 +13178,7 @@
 "metingDag": "2026-12-01",
 "volume": 3460000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "US:online course",
@@ -13344,7 +13344,7 @@
 "metingDag": "2026-12-01",
 "volume": 246000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:benzine",
@@ -13535,7 +13535,7 @@
 "metingDag": "2026-12-01",
 "volume": 201000,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "DE:versicherung",
@@ -13747,7 +13747,7 @@
 "metingDag": "2026-12-01",
 "volume": 110000,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:nederland weekendje weg",
@@ -13919,7 +13919,7 @@
 "metingDag": "2026-12-01",
 "volume": 18100,
 "gat": true,
-"live": false
+"live": true
 },
 {
 "id": "NL:elektriciteit auto laden",
@@ -14038,7 +14038,7 @@
 "metingDag": "2026-12-02",
 "volume": 0,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:examen 2026",
@@ -14220,7 +14220,7 @@
 "metingDag": "2026-12-01",
 "volume": 32900,
 "gat": false,
-"live": false
+"live": true
 },
 {
 "id": "NL:gasveren",
