@@ -29,11 +29,14 @@ const v2 = await A.render(kv, p, { zicht: false, v2: true, voor: 'remax-bonbini'
 for (const w of ['Bijgewerkt', 'Volg deze vraag', 'Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoemd door', 'id="vf"', 'Vraag MyWay verder', 'index, follow']) assert.ok(v2.includes(w), 'v2 bevat ' + w);
 { // kort antwoord bovenaan en MyWay-ingang (5 dec 2026)
   const pg = A.PAGINAS.find(x => x.vraag === 'Wat is de beste webshop voor gasveren?'); const h = await A.renderV2(kv, pg, { zicht: false });
-  assert.ok(h.indexOf('Kort antwoord') > 0 && h.indexOf('Kort antwoord') < h.indexOf('Vraag MyWay verder') && h.indexOf('Vraag MyWay verder') < h.indexOf('ChatGPT'), 'volgorde kort antwoord, ingang, AI');
+  // MyWay-chat bovenaan (5 dec 2026): de vraag als ballon (h1), het antwoord van MyWay, het vraagveld, dan pas wat de AI's zeggen
+  const i1 = h.indexOf('<div class="jij"><h1>'), i2 = h.indexOf('<div class="mw"><div class="wie">MyWay</div><p><b>Gasveerwinkel.nl'), i3 = h.indexOf('Vraag MyWay verder'), i4 = h.indexOf('Wat ChatGPT, Perplexity, Gemini en Claude antwoorden');
+  assert.ok(i1 > 0 && i1 < i2 && i2 < i3 && i3 < i4, 'volgorde vraag, antwoord MyWay, ingang, AI');
+  assert.ok(!/#[0-9a-f]{3,6}\b(?<!#000)(?<!#fff)/i.test(h.replace(/#(volg|vf|cf)\b/g, '')) && !/gr[ae]y/i.test(h), 'alleen zwart en wit');
   assert.ok(h.includes('QAPage') && h.includes('/nl/gasveren-kopen-welke-gasveer-heb-je-nodig'), 'schema en link naar de gids');
   const hp = A.PAGINAS.find(x => x.gids === 'hosting'); assert.ok(hp && hp.concept && (await A.renderV2(kv, hp, { zicht: false })).includes('noindex'), 'onderzoek blijft onvindbaar');
 }
-assert.ok(v2.indexOf('Zo ziet een klant dit.') < v2.indexOf('class="kaart"><'), 'eerst de klantregel, dan de AI\'s');
+assert.ok(v2.indexOf('Zo ziet een klant dit.') < v2.indexOf('class="chat"'), 'eerst de klantregel, dan het gesprek');
 assert.ok(!(await A.render(kv, p, { zicht: false, v2: true })).includes('Zo ziet een klant'), 'zonder voor geen bedrijfsregel');
 assert.deepEqual(await A.volg(kv, { k: p.k, mail: 'iemand@gmial.com' }, '1.1.1.2'), { ok: false, bedoel: 'iemand@gmail.com' }, 'tikfout in adres');
 assert.deepEqual(await A.volg(kv, { k: p.k, mail: 'iemand@example.org' }, '1.1.1.2'), { ok: true });
@@ -42,6 +45,22 @@ assert.equal(plk.length, 1); assert.deepEqual(plk[0].door, ['ChatGPT', 'Gemini',
 assert.ok(A.afgekapt('Omdat Nederlands een offic') && !A.afgekapt('Kies RE/MAX.') && !A.afgekapt(''), 'afgekapt antwoord herkend');
 const B = n => ({ naam: n, url: null });
 assert.ok(A.noemt(B('RE/MAX BonBini Curaçao'), 'Kies RE/MAX Bon Bini voor hulp.'), 'spatie in naam');
+{ // eigen opgave (Over, 5 dec 2026): alleen feiten, eerst nakijken, dan bij de naam met label, datum en bron
+  const L = {}, H = {}, kv2 = { get: async () => null, set: async () => { }, mget: async (...ks) => ks.map(() => null), raw: async a => { const [c, k, ...r] = a;
+    if (c === 'LPUSH') { (L[k] = L[k] || []).unshift(r[0]); return 1; } if (c === 'LRANGE') return (L[k] || []).slice(); if (c === 'LREM') { L[k] = (L[k] || []).filter(x => x !== r[1]); return 1; }
+    if (c === 'HSET') { (H[k] = H[k] || {})[r[0]] = r[1]; return 1; } if (c === 'HMGET') return r.map(f => (H[k] || {})[f] || null); if (c === 'HGETALL') return Object.entries(H[k] || {}).flat(); return 1; } };
+  assert.deepEqual(A.reclameWoorden('De beste en goedkoopste, nr. 1'), ['beste', 'goedkoopste', 'nr. 1']); assert.deepEqual(A.reclameWoorden('Levering in 1 tot 2 werkdagen, sinds 2008'), []);
+  const r1 = await A.claim(kv2, { k: p.k, naam: 'RE/MAX BonBini Curaçao', mail: 'a@b.nl', over: 'Wij zijn de beste makelaar van Curaçao' }, '9.9.9.9'); assert.equal(r1.ok, false); assert.deepEqual(r1.reclame, ['beste']);
+  assert.equal((await A.claim(kv2, { k: p.k, naam: 'RE/MAX BonBini Curaçao', mail: 'a@b.nl', url: 'remax.cw', over: 'Kantoor in Willemstad, Nederlandstalig team, ook verhuur.' }, '9.9.9.9')).ok, true);
+  const w = (await A.overBeheer(kv2, new URLSearchParams())).wacht; assert.equal(w.length, 1); assert.equal(w[0].url, 'https://remax.cw');
+  assert.equal((await A.overBeheer(kv2, new URLSearchParams('id=' + w[0].id + '&ok=1&over=' + encodeURIComponent('De goedkoopste makelaar')))).ok, false, 'ook bij nakijken geen reclame');
+  assert.equal((await A.overBeheer(kv2, new URLSearchParams('id=' + w[0].id + '&ok=1'))).ok, true);
+  assert.equal((await A.overBeheer(kv2, new URLSearchParams())).wacht.length, 0);
+  await kv2.raw(['HSET', 'aw:meting:' + p.k, 'x', '1']);
+  const hv = await A.renderV2(Object.assign({}, kv2, { get: async k => k.startsWith('aw:') ? null : null }), p, { zicht: false });
+  assert.ok(hv.includes('id="cf"') && hv.includes('name="over"') && hv.includes('name="url"'), 'formulier vraagt website en feiten');
+  assert.ok(/<b>Eigen opgave<\/b> · \d+ \w+ 20\d\d: Kantoor in Willemstad, Nederlandstalig team, ook verhuur\. · <a rel="nofollow noopener" target="_blank" href="https:\/\/remax\.cw">site<\/a>/.test(hv), 'eigen opgave bij de naam, met datum en bron');
+}
 assert.ok(!A.noemt(B('Dive Center Scuba Do'), 'Boek een Discover Scuba Diving-les.'), 'algemeen woord telt niet');
 assert.ok(A.noemt(B('CENTURY 21 #1 Real Estate'), 'Century 21 Curaçao is groot.'), 'merknaam');
 assert.ok(A.noemt(B('Livinggoed Real Estate'), 'bekijk dan Livinggoed Real Estate'), 'volle naam');

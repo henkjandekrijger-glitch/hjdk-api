@@ -141,8 +141,8 @@ export default async function handler(req, res) {
     if (!url) return stuur(res, 404, 'text/plain; charset=utf-8', 'Niet gevonden', 'no-store', '', 'noindex, nofollow');
     res.statusCode = 302; res.setHeader('Location', url); res.setHeader('Cache-Control', 'private, no-store'); res.setHeader('X-Robots-Tag', 'noindex, nofollow'); return res.end(); }
   if (op === 'awclaim') { if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
-    try { const b = await leesBody(req); if (JSON.stringify(b).length > 2000 || /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store');
-      const A = await import('../lib/antwoord.js'); const r = await A.claim(kv, b, String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()); return stuur(res, r.ok ? 200 : 400, 'application/json', JSON.stringify(r), 'no-store', '', 'noindex, nofollow'); }
+    try { const b = await leesBody(req); if (JSON.stringify(b).length > 3200 || /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store');
+      const A = await import('../lib/antwoord.js'); const r = await A.claim(kv, b, String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()); return stuur(res, r.ok || r.reclame ? 200 : 400, 'application/json', JSON.stringify(r), 'no-store', '', 'noindex, nofollow'); }
     catch { return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store'); } }
   if (op === 'awvolg') { if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store'); // volgen van een antwoordpagina (Henkjan 4 dec 2026)
     try { const b = await leesBody(req); if (JSON.stringify(b).length > 1000 || /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) return stuur(res, 400, 'application/json', '{"ok":false}', 'no-store');
@@ -155,10 +155,11 @@ export default async function handler(req, res) {
   if (op === 'awplek') { if (String(req.headers.host || '').toLowerCase() !== 'hjdk-api-henq.vercel.app') return stuur(res, 404, 'application/json', '{}', 'no-store'); // volgen van één bedrijf in AI (Henkjan 4 dec 2026)
     const A = await import('../lib/antwoord.js'); if (q.get('json')) return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.plekMonitor(kv, q.get('g') || 'duikverblijf', q.get('b') || 'wederfoort-apartments'), null, 1), 'no-store');
     const h = await A.monitorPagina(kv, q.get('g') || 'duikverblijf', q.get('b') || 'wederfoort-apartments'); return stuur(res, h ? 200 : 404, 'text/html; charset=utf-8', h || 'Onbekend', 'private, no-store', 'nl', 'noindex, nofollow'); }
-  if (op === 'awmeet' || op === 'awstand' || op === 'antwoorden' || op === 'awmail' || op === 'awmailzoek') { const A = await import('../lib/antwoord.js'); const beschermd = String(req.headers.host || '').toLowerCase() === 'hjdk-api-henq.vercel.app';
+  if (op === 'awmeet' || op === 'awstand' || op === 'antwoorden' || op === 'awmail' || op === 'awmailzoek' || op === 'awover') { const A = await import('../lib/antwoord.js'); const beschermd = String(req.headers.host || '').toLowerCase() === 'hjdk-api-henq.vercel.app';
     if (op === 'antwoorden') return stuur(res, 200, 'text/html; charset=utf-8', await A.overzichtPagina(kv, { claims: beschermd }), 'private, no-store', 'nl', 'noindex, nofollow');
     if (!beschermd) return stuur(res, 404, 'application/json', '{}', 'no-store');
     if (op === 'awstand') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.stand(kv), null, 1), 'no-store');
+    if (op === 'awover') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.overBeheer(kv, q), null, 1), 'no-store'); // eigen opgave nakijken (5 dec 2026)
     if (op === 'awmail') return stuur(res, 200, 'text/html; charset=utf-8', await A.mailPagina(kv), 'private, no-store', 'nl', 'noindex, nofollow');
     if (op === 'awmailzoek') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.mailRonde(kv, Number(q.get('n')) || 60), null, 1), 'no-store');
     const oidc = String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '');
