@@ -47,6 +47,15 @@ Een nieuwe actie is altijd compleet en nooit een herhaling (Henkjan 4 dec 2026: 
 - **24-uursklok**: een live actie (geleverd, gestart vanuit een voorstel) krijgt elke 24 uur een besluit: houden, bijstellen of stoppen (`zet output besluit`). Elk uur maakt de besluitronde per project hooguit één taak voor de acties waarvan de klok afliep; die taak telt niet mee voor de focus. Blijft het besluit uit, dan loopt de klok zichtbaar door en vervangt na 24 uur een nieuwe ronde de oude. Stoppen sluit wat eraan hangt.
 - Een actie met contract die 24 uur na zijn meetdatum nog geen meting heeft, telt in de kalibratie als mislukt.
 
+**Hefboomarchitect (5 dec 2026).** Henkjan: "Nee ik bedoel het werkelijk construeren van de grootste hefbomen door jou ." en "Ja en doe deep research en miss wiskundig rekendwerk op kansberekening etc maar zeker bestaande data vindt je manieren om de hefbomen te maximeren en blokkades te elimineren en route naar de maximale hefboom ." Elke maandag en donderdag bouwt Opus over alle projecten heen de grootste hefbomen (ronde `hefboomarchitect-ma`/`-do`, `lib/architect.js`, `?vorm=architect`). Het pakket geeft:
+- de kans per doel (Poisson: dicht wat in de rij staat, gekalibreerd, het gat vóór de doeldatum);
+- de grootste hefbomen die op Henkjans ja wachten, om ze binnen de regels te herontwerpen of tot één tik te bundelen;
+- wat gestart is maar vastzit, om blokkades met dezelfde oorzaak te bundelen;
+- de routes met hun Beta-kans (raak = minstens 80% van de voorspelling) en de waarde van informatie;
+- het geld uit het kasboek.
+
+Methode: per serieuze kandidaat minstens 2 bronnen als prior, verwachte waarde = kans x uitkomst, hefboom per uur werk met Henkjans tijd 5 keer zo zwaar, eerst goedkope tests waar de onzekerheid en de inzet groot zijn. Hooguit 6 nieuwe acties per ronde, compleet en meteen met voorspelling in de eenheid van het doel (de doelversie staat in de hefboomcontext). Zijn eigen voorspellingen worden gekalibreerd als maker `claude-hefboomarchitect`.
+
 **Focus en plank (Rust, 4 dec 2026).**
 - Per project lopen hooguit **3** dingen tegelijk. De rest ligt **op de plank** en start vanzelf als er plek is (`focusRonde` in `lib/taken.js`, elke 5 minuten).
 - De plekken gaan naar de hoogste hefboom: werk van een actie hoog in de rij ruilt met lager werk dat open staat, ook als het op de plank lag (Henkjan 4 dec 2026: "Ja", nadat plek 1 van de hele rij op de plank lag).
@@ -173,7 +182,7 @@ Daarnaast:
 - Eén Vercel-functie: eindpunten staan in `fn/`, de router komt uit `node scripts/router-maak.mjs`. Nooit een nieuw bestand in `api/`.
 - AI-werk zonder live bezoeker draait op de eigen accounts. De Gateway is voor de chat en voor live bezoekers.
 - Bouw bij elk nieuw onderdeel ook de controle die meet of het werkt. Probeer een fout hooguit één keer opnieuw, en hang nooit langer dan 15 minuten.
-- Belangrijke tests: `scripts/test-dashboard-blokken.mjs`, `scripts/test-aanwijzen.mjs`, `scripts/taaklease.test.mjs`. Tegen een lokale Redis (`KV_REDIS_URL=redis://127.0.0.1:<poort>`): `test-focus`, `test-nakijk`, `test-vrijklaar`, `test-projectpauze`, `test-bezig`, `test-verkeer`, `test-volgende`. Zonder Redis: `test-zinpoort`, `test-hefboom`, `test-intake`, `test-uitkomst` (deze vier draaien ook in `npm run rooktest`).
+- Belangrijke tests: `scripts/test-dashboard-blokken.mjs`, `scripts/test-aanwijzen.mjs`, `scripts/taaklease.test.mjs`. Tegen een lokale Redis (`KV_REDIS_URL=redis://127.0.0.1:<poort>`): `test-focus`, `test-nakijk`, `test-vrijklaar`, `test-projectpauze`, `test-bezig`, `test-verkeer`, `test-volgende`. Zonder Redis: `test-zinpoort`, `test-hefboom`, `test-intake`, `test-uitkomst`, `test-architect` (deze vijf draaien ook in `npm run rooktest`).
 
 ## 10. Per project: lees eerst de overdracht
 
