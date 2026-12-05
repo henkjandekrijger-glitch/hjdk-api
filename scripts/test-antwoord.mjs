@@ -26,7 +26,13 @@ for (const taal of ['nl', 'en']) for (const variant of ['a', 'b']) { const m = A
   assert.ok(m.tekst.includes(taal === 'nl' ? 'werd bij 1 van de 3 genoemd' : 'named in 1 of the 3') && m.tekst.includes(taal === 'nl' ? 'Genoemd door Gemini, plek 2.' : 'Named by Gemini, position 2.'), 'plek per vraag ' + taal); }
 // schone pagina (v2): bijgewerkt, volgen, en voor een bedrijf uit de mail: zo ziet een klant dit
 const v2 = await A.render(kv, p, { zicht: false, v2: true, voor: 'remax-bonbini' });
-for (const w of ['Bijgewerkt', 'Volg deze vraag', 'Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoemd door', 'id="vf"', 'Vraag verder', 'index, follow']) assert.ok(v2.includes(w), 'v2 bevat ' + w);
+for (const w of ['Bijgewerkt', 'Volg deze vraag', 'Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoemd door', 'id="vf"', 'Vraag MyWay verder', 'index, follow']) assert.ok(v2.includes(w), 'v2 bevat ' + w);
+{ // kort antwoord bovenaan en MyWay-ingang (5 dec 2026)
+  const pg = A.PAGINAS.find(x => x.vraag === 'Wat is de beste webshop voor gasveren?'); const h = await A.renderV2(kv, pg, { zicht: false });
+  assert.ok(h.indexOf('Kort antwoord') > 0 && h.indexOf('Kort antwoord') < h.indexOf('Vraag MyWay verder') && h.indexOf('Vraag MyWay verder') < h.indexOf('ChatGPT'), 'volgorde kort antwoord, ingang, AI');
+  assert.ok(h.includes('QAPage') && h.includes('/nl/gasveren-kopen-welke-gasveer-heb-je-nodig'), 'schema en link naar de gids');
+  const hp = A.PAGINAS.find(x => x.gids === 'hosting'); assert.ok(hp && hp.concept && (await A.renderV2(kv, hp, { zicht: false })).includes('noindex'), 'onderzoek blijft onvindbaar');
+}
 assert.ok(v2.indexOf('Zo ziet een klant dit.') < v2.indexOf('class="kaart"><'), 'eerst de klantregel, dan de AI\'s');
 assert.ok(!(await A.render(kv, p, { zicht: false, v2: true })).includes('Zo ziet een klant'), 'zonder voor geen bedrijfsregel');
 assert.deepEqual(await A.volg(kv, { k: p.k, mail: 'iemand@gmial.com' }, '1.1.1.2'), { ok: false, bedoel: 'iemand@gmail.com' }, 'tikfout in adres');

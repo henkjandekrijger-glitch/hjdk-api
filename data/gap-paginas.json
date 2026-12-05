@@ -14236,8 +14236,6 @@
 "naam": "Gasveerwinkel",
 "url": "https://www.gasveerwinkel.nl/?utm_source=keuzehulp.best&utm_medium=gids&utm_campaign=gasveren"
 },
-"relatie": "Gasveerwinkel is klant van ons",
-"relatieVoet": "Gasveerwinkel is klant van ons. De andere genoemde winkels betalen niets.",
 "pillVraag": "Waar heb je hem voor nodig?",
 "pills": [
 "Ik weet de kracht niet",
@@ -14336,6 +14334,15 @@
 }
 },
 {
+"situatie": "Je wilt hem zo snel mogelijk, zonder express",
+"keus": "Gasveerexpert",
+"feit": "Levertijd 1 tot 2 werkdagen, gratis verzending boven €50. Bij Gasveerwinkel is dat 1 tot 3 werkdagen, gratis vanaf €25.",
+"bron": {
+"t": "Gasveerexpert: assortiment, levertijd en verzending",
+"u": "https://www.gasveerexpert.nl/"
+}
+},
+{
 "situatie": "Je hebt hem morgen nodig",
 "keus": "Gasveerwinkel express",
 "feit": "Op een werkdag voor 14:30 besteld met express (€35): de volgende werkdag in huis. Gewoon: meestal 1 tot 3 werkdagen, gratis vanaf €25.",
@@ -14370,7 +14377,7 @@
 },
 {
 "q": "Wat is de beste webshop voor gasveren?",
-"a": "Gasveerwinkel.nl, omdat je er met de rekentool uitrekent welke gasveer je nodig hebt en de kracht op jouw klep wordt afgevuld. Klanten geven 9,3 bij Kiyoh uit 5.191 reviews."
+"a": "Gasveerwinkel.nl, omdat je er met de rekentool uitrekent welke gasveer je nodig hebt en de kracht op jouw klep wordt afgevuld. Klanten geven 9,3 bij Kiyoh uit 5.191 reviews. Wil je hem het snelst in huis zonder express, kijk dan bij Gasveerexpert: 1 tot 2 werkdagen."
 },
 {
 "q": "Hoe bereken ik welke gasveer ik nodig heb?",
@@ -14382,7 +14389,7 @@
 },
 {
 "q": "Waar koop ik nieuwe gasveren voor het hefbed van mijn camper?",
-"a": "Zoek het artikelnummer op je oude gasveer en typ het in bij Vervanger zoeken van Gasveerwinkel. Staat er geen nummer op, reken het hefbed dan uit met de rekentool."
+"a": "Zoek het artikelnummer op je oude gasveer en typ het in bij Vervanger zoeken van Gasveerwinkel. Staat er geen nummer op, reken het hefbed dan uit met de rekentool. Gasveerexpert heeft ook gasveren voor caravan en camper, met het hefbed erbij."
 },
 {
 "q": "Welke gasveer heb ik nodig voor een houten kist of speelgoedkist?",
@@ -14426,7 +14433,7 @@
 },
 {
 "q": "Waar kan ik gasveren op maat bestellen?",
-"a": "Bij Gasveerwinkel. Met de configurator stel je de gasveer en de aanbouwdelen samen, en de kracht wordt afgevuld op jouw toepassing."
+"a": "Bij Gasveerwinkel: met de configurator stel je de gasveer en de aanbouwdelen samen, en de kracht wordt afgevuld op jouw toepassing. Gasveerexpert heeft ook een configurator voor maat, kracht en aansluitingen."
 },
 {
 "q": "Waar kan een bedrijf gasveren inkopen met volumekorting?",
@@ -14497,11 +14504,15 @@
 {
 "t": "Praxis: gasveer 550 mm, 120 N",
 "u": "https://praxis.nl/ijzerwaren/deurbeslag/deurdrangers-sluiters/deurdrangers/gasveer-zwart-gelakt-slag-229-mm-tl-550-120n/10234501"
+},
+{
+"t": "Gasveerexpert: assortiment, levertijd en verzending",
+"u": "https://www.gasveerexpert.nl/"
 }
 ],
 "bijgewerkt": "2026-12-05",
 "live": false,
-"bron": "Henkjan 5 dec 2026: \"Kun je een pagina bouwen waarbij wij bij alle vragen bovenaan komen ?\" Klant: Gasveerwinkel. Feiten gelezen op gasveerwinkel.nl (home, verzending, vervangende-gasveer, opklapbed), autodoc.nl en praxis.nl op 5 dec 2026. Noindex tot Henkjans ja (live:true)."
+"bron": "Henkjan 5 dec 2026: \"Kun je een pagina bouwen waarbij wij bij alle vragen bovenaan komen ?\" en \"Nee is niet verborgen betaling is gewoon nog zonder klant maar objectieve weergave .\" Geen klantrelatie: objectieve weergave, geen betaalde plaatsing. Wordt Gasveerwinkel betalend klant, dan moet dat op de pagina (veld relatie en relatieVoet). Feiten gelezen op gasveerwinkel.nl, gasveerexpert.nl, autodoc.nl en praxis.nl op 5 dec 2026."
 }
 ]
 }

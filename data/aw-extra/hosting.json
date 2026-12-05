@@ -1,0 +1,59 @@
+{
+ "id": "hosting",
+ "naam": "Mijndomein",
+ "plaats": "",
+ "land": "nl",
+ "concept": true,
+ "onderwerp": {
+  "nl": "webhosting en domeinnamen"
+ },
+ "items": [
+  {
+   "id": "mijndomein",
+   "naam": "Mijndomein",
+   "url": "https://www.mijndomein.nl/",
+   "plaats": "",
+   "feit": {
+    "nl": "Nederlandse aanbieder van domeinnamen en webhosting, opgericht in Den Haag, nu in Lelystad"
+   }
+  }
+ ],
+ "volg": [
+  "mijndomein"
+ ],
+ "stappen": [
+  {
+   "dag": "2026-12-05",
+   "wat": {
+    "nl": "Onderzoek: nulmeting op 22 vragen over webhosting en domeinnamen"
+   }
+  }
+ ],
+ "vragen": {
+  "nl": [
+   "Wat is de beste webhosting in Nederland?",
+   "Waar vind ik goedkope webhosting in Nederland?",
+   "Welke webhosting is het beste voor WordPress?",
+   "Welke webhosting is goed voor een klein bedrijf?",
+   "Welke webhosting is goed voor een webshop?",
+   "Waar registreer ik een .nl-domeinnaam?",
+   "Wat kost het om een domeinnaam te registreren?",
+   "Waar registreer ik het goedkoopst een domeinnaam?",
+   "Kan ik gratis een domeinnaam registreren?",
+   "Waar registreer ik een .be-domeinnaam?",
+   "Waar koop ik een .com-domeinnaam?",
+   "Hoe verhuis ik mijn domeinnaam naar een andere provider?",
+   "Welke hostingprovider heeft de beste klantenservice?",
+   "Waar krijg ik een domeinnaam met een eigen e-mailadres erbij?",
+   "Waar maak ik makkelijk zelf een website met domeinnaam en hosting?",
+   "Welke webhosting heeft servers in Nederland?",
+   "Welke webhosting is duurzaam of groen?",
+   "Waar huur ik een VPS in Nederland?",
+   "Wat zijn de grootste hostingbedrijven van Nederland?",
+   "Welke domeinnaamregistrar is het meest betrouwbaar?",
+   "Hoe kan ik een domeinnaam kopen die al bezet is?",
+   "Hoe kies ik een goede webhosting?"
+  ]
+ },
+ "bron": "Henkjan 5 dec 2026: \"Ik wil ook dat je dit doet voor alle vragen rondom Mijndomein en antwoorden dus hosters domeinnamen . Doe onderzoek eerst .\" Vragen uit Demand Radar (5 dec: webhosting 1.600 zoekopdrachten per maand in NL, webhosting goedkoop 390, vergelijken 260, nederland 140, wordpress; domeinnaam registreren: kosten, goedkoop, gratis, vergelijken, belgie, sidn). Zonder merknaam in de vraag. concept: alleen meten, niet vindbaar, nooit in de Named-mail."
+}
