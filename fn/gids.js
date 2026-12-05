@@ -465,7 +465,7 @@ async function zoekGidsPagina(s, voorbeeld, leeshoekControle = false) {
   try { const FM = await fotoMap(); if (items.some(x => x.soort === 'k' && FM[x.id])) { const { galerij } = await import('../lib/gids-fotos.js'); for (const x of items) if (x.soort === 'k' && FM[x.id]) x.gal = galerij(FM[x.id].f); } } catch (e) {}
   const { shopGidsHtml } = await import('../lib/gids-shop.js');
   return shopGidsHtml(leeshoekControle ? { ...g1, slug: LEESHOEK_CONTROLE } : g1, { esc, euro, leverDatum, nlDatum, items, alle,
-    bovenaan: s === TAFELLAMP_GIDS && !voorbeeld && !leeshoekControle ? leeshoekProefLink() : '', alleKop: def ? def.kop + ' bij Kadoly' : '', alleZoek: s.replace(/-/g, ' '), bronnenHtml: bronnen + kcLinkHtml(s), chatHtml: kadolyChat(g1, { wie: 'Kadoly', geenGeheugen: true }), datum: datumNl(g1.radar ? g1.bijgewerkt : ZG.ZOEK_DAG), voorbeeld: voorbeeld ? (nieuw ? 'Nieuwe gids.' : bolg ? 'Nieuwe gids, tijdelijk met producten van bol.com.' : 'Bestaande gids in het nieuwe design, met de AI-vraag als eerste vraag.') : '' });
+    regel: voorbeeld || leeshoekControle ? '' : BR.regelHtml('/' + s, esc), bovenaan: s === TAFELLAMP_GIDS && !voorbeeld && !leeshoekControle ? leeshoekProefLink() : '', alleKop: def ? def.kop + ' bij Kadoly' : '', alleZoek: s.replace(/-/g, ' '), bronnenHtml: bronnen + kcLinkHtml(s), chatHtml: kadolyChat(g1, { wie: 'Kadoly', geenGeheugen: true }), datum: datumNl(g1.radar ? g1.bijgewerkt : ZG.ZOEK_DAG), voorbeeld: voorbeeld ? (nieuw ? 'Nieuwe gids.' : bolg ? 'Nieuwe gids, tijdelijk met producten van bol.com.' : 'Bestaande gids in het nieuwe design, met de AI-vraag als eerste vraag.') : '' });
 }
 async function gidsPagina(g, geforceerd) {
   const cat = await catalogus();

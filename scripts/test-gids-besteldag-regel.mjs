@@ -59,8 +59,21 @@ test('de tekst: één zin plus link, geen gedachtestreepjes, geen pop-up, alleen
   assert.match(kort, /25 en zaterdag 26 december bezorgen PostNL en DHL niet/);
 });
 
-test('fn/gids.js gebruikt het gedeelde onderdeel op de gidspagina en de home, niet in kop()', () => {
+test('fn/gids.js gebruikt het gedeelde onderdeel op de gidspagina, de shopgids en de home, niet in kop()', () => {
   const src = readFileSync(new URL('../fn/gids.js', import.meta.url), 'utf8');
   assert.match(src, /BR\.regelHtml\('\/' \+ g\.slug, esc\)/);
   assert.match(src, /BR\.regelHtml\('\/', esc\)/);
+  assert.match(src, /regel: voorbeeld \|\| leeshoekControle \? '' : BR\.regelHtml\('\/' \+ s, esc\)/);
+});
+
+// 18 van de 20 gidsen komen uit het shopformaat (zoekGidsPagina, lib/gids-shop.js): daar moet de regel ook staan, vóór het kruimelpad
+test('het shopformaat toont de regel direct boven het kruimelpad', async () => {
+  const { shopGidsHtml } = await import('../lib/gids-shop.js');
+  const g = GIDSEN['kaarsen-cadeau'];
+  const items = (g.keuze || []).slice(0, 3).map((k, i) => ({ soort: 'k', id: k.pid, naam: 'Product ' + i, titel: 'Product', label: 'Keuze', waarom: 'Waarom', specs: [], prijs: 19.95, img: '', merk: 'Merk', lt: 3 }));
+  const ctx = { esc, euro: v => '€' + Number(v).toFixed(2), leverDatum: () => new Date('2026-12-10T12:00:00Z'), nlDatum: () => 'donderdag 10 december', items, alle: [], bronnenHtml: () => '', media: '', datum: '5 december 2026', bovenaan: '', alleKop: '', alleZoek: 'kaarsen', chatHtml: '', voorbeeld: '' };
+  const met = shopGidsHtml(g, { ...ctx, regel: BR.regelHtml('/kaarsen-cadeau', esc, DAG) });
+  assert.ok(met.indexOf('class="bd-regel"') > 0 && met.indexOf('class="bd-regel"') < met.indexOf('class="crumb"'));
+  assert.equal((met.match(/class="bd-regel"/g) || []).length, 1);
+  assert.ok(!shopGidsHtml(g, { ...ctx, regel: BR.regelHtml('/niet-in-de-lijst', esc, DAG) }).includes('bd-regel'));
 });
