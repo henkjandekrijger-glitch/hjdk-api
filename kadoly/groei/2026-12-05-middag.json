@@ -1,0 +1,171 @@
+{
+  "datum": "2026-12-05",
+  "ronde": "middag",
+  "ref": "plan:2026-12-05:pin-dagruimte",
+  "doelversie": "bestaand-2e0896bd899a7eff4edf",
+  "gemeten": "2026-12-05T17:46:00Z",
+  "verwachting": {
+    "waarde": 1,
+    "eenheid": "eenduidige uitvoerregel",
+    "directeKoopbijdrage": null,
+    "voorwaarde": "Geen nieuw daggetal, ritme, taak of bevoegdheid; alleen bestaande bron eenduidig maken."
+  },
+  "ochtend": {
+    "commit": "7508091b5e96ae0a928fd90af14b1a526fe508e2",
+    "bron": "https://hjdk-api-henq.vercel.app/api/mm/dashboard?vorm=hefboomcontext&project=kadoly",
+    "http": 200,
+    "verkeerde9Aankopen": false,
+    "bron9CampagnesBehouden": true
+  },
+  "verkeer": {
+    "kanalenCumulatief": {
+      "facebook": {
+        "kliks": 54,
+        "echt": 22,
+        "actie": 2,
+        "mandje": 3
+      },
+      "pinterest": {
+        "kliks": 3
+      },
+      "youtube": {
+        "kliks": 11
+      },
+      "gids": {
+        "kliks": 9461,
+        "echt": 222,
+        "actie": 2,
+        "mandje": 2
+      }
+    },
+    "vandaagRuweUTClinkevents": {
+      "g|voorbeeld": 2,
+      "fb|voorbeeld": 15,
+      "g|gids": 1,
+      "fb|gids": 1
+    },
+    "mensmeter": {
+      "pinterest": 73,
+      "venster": "14 dagen, aparte instrumentatie",
+      "ochtend": 46,
+      "vergelijkbareUniekePersonen": false
+    },
+    "gidsAlgemeneEchtEvents": 176,
+    "gidsEchtEvents": 222,
+    "doelBronverkoop": null
+  },
+  "koop": {
+    "feedDagen": 8,
+    "bestellingen": 1,
+    "bekendOrganisch": 0,
+    "werkelijkOrganisch": null,
+    "bestaandGoogleAdsEuro": 75.6
+  },
+  "provider": {
+    "account": "6afb8a5d86e8bb18f844fc95",
+    "localDay": "2026-12-05",
+    "publishedSeen": 6,
+    "scheduledLocalDay": [
+      {
+        "id": "6b13e80a7de094bfc1509b01",
+        "scheduled": "2026-12-06T00:05:00.000Z",
+        "status": "scheduled"
+      },
+      {
+        "id": "6b13e80a7de094bfc1509afb",
+        "scheduled": "2026-12-05T22:00:00.000Z",
+        "status": "scheduled"
+      },
+      {
+        "id": "6b13e8095c57b98d30e03d88",
+        "scheduled": "2026-12-05T20:15:00.000Z",
+        "status": "scheduled"
+      },
+      {
+        "id": "6b13e8085c57b98d30e03d83",
+        "scheduled": "2026-12-05T18:40:00.000Z",
+        "status": "scheduled"
+      }
+    ],
+    "publishedReturned": 20,
+    "publishedTotal": 93,
+    "oldestReturned": "2026-12-04T13:15:00.000Z",
+    "coverage": "20 meest recente gepubliceerde posts omvatten alle geziene5dec en eerdere4dec; geen bewijs van volledige providerhistorie",
+    "publishedSeenIds": [
+      {
+        "id": "6b135ee19afe88e909b3d67f",
+        "published": "2026-12-05T17:25:41.137Z",
+        "url": "https://www.pinterest.com/pin/271060471319988471/"
+      },
+      {
+        "id": "6b13e80b5c57b98d30e03d90",
+        "published": "2026-12-05T15:45:41.701Z",
+        "url": "https://www.pinterest.com/pin/271060471319986097/"
+      },
+      {
+        "id": "6b13e7de4593584fb6e26437",
+        "published": "2026-12-05T14:51:01.826Z",
+        "url": "https://www.pinterest.com/pin/271060471319984716/"
+      },
+      {
+        "id": "6b13e7dd4593584fb6e2642f",
+        "published": "2026-12-05T13:40:41.145Z",
+        "url": "https://www.pinterest.com/pin/271060471319983192/"
+      },
+      {
+        "id": "6b13e7dc5c71d12ce6a87b14",
+        "published": "2026-12-05T12:30:44.265Z",
+        "url": "https://www.pinterest.com/pin/271060471319981336/"
+      },
+      {
+        "id": "6b13e7c4ae68206051be0ce4",
+        "published": "2026-12-05T11:15:43.942Z",
+        "url": "https://www.pinterest.com/pin/271060471319979724/"
+      }
+    ],
+    "mutaties": 0
+  },
+  "bewijs": {
+    "actueleBron": "kadoly/pins-dag.md",
+    "opdracht": "Henkjan2dec minimaal20; rem3dec15/10, oorspronkelijke regels ongewijzigd",
+    "verouderdeBron": "taak-social: regels18/56/75oud3;47losnovember15schema",
+    "waarschuwing": "Bestaande monitor16:05UTC noemde5live2boven3 en adviseerdeoverige5tegenhouden; dit is geen bewezen overschrijding van de nieuwere opdracht.",
+    "overlapVoorkomen": "17:08UTC bestaande oppakker heeft deadlinegids en176/222algemene gidsbron al gemeten; bronherstel bij bestaande Clickmind-eigenaar, geen tweede meting/publicatie. Provider3boekpinscontrole10:32UTChergebruikt, geen tweede analyticsronde."
+  },
+  "actie": {
+    "wijziging": "taak-social en sectie Hoe het werkt van socialoverdracht verwijzen naar bestaande pins-dag en dezelfde dagactie/eigenaar. Actieve parallelle plafonds/mix/spreiding vervangen door bronverwijzing.",
+    "nieuwPlafond": false,
+    "nieuweTaken": 0,
+    "nieuwRitme": false,
+    "monitorUitbreiding": false,
+    "providerMutaties": 0,
+    "toepassing": "Volgende bestaande social-/pinronde moet naleving bewijzen; instructieopslaan is geen geleverde pin."
+  },
+  "les": {
+    "verwacht": "1eenduidige uitvoerregel",
+    "bewijs": "Bronhiërarchie en actuele post-ID's; nieuwe dagruimte niet door deze ronde vastgesteld.",
+    "uitkomst": "1instructiedelta klaar; actuele parallelle aantalregels verwijderd en rooktest inclusief commentaarcheck/router geslaagd. Werkelijke toepassing door volgende bestaande eigenaar blijft te bewijzen.",
+    "afwijking": "Geen verkoopgroei of juiste concrete dagruimte te bewijzen zonder geldige remmeting; onbekend behouden.",
+    "volgendeToets": "Na deploy bestaande socialoverdracht teruglezen. Volgende bestaande eigenaar rapporteert dagactie, remmeting en publicatie/planning per lokale dag;3alslosplafondniethergebruiken."
+  },
+  "grenzen": {
+    "nieuweDienstenEUR": 0,
+    "bouwModelKosten": null,
+    "mobieleUX": null,
+    "volledigePinbestemming": null,
+    "pushmeldingen": null,
+    "kooptoerekening": null
+  },
+  "controle": {
+    "rooktest": "geslaagd, inclusief commentaarcheck en routercheck",
+    "bestaandeKDPRedisIntegraties": "3overgeslagen zonderREDIS_TEST_SERVER; eigen bron-/instructiecontrole niet overgeslagen",
+    "oudeActieveAantalregelsGevondenNaWijziging": 0,
+    "bronverwijzingenTaakSocial": 7,
+    "naUitrol": {
+      "bron": "https://hjdk-api-henq.vercel.app/api/shop?op=socoverdracht&vorm=tekst",
+      "verwacht": "bestaande bron kadoly/pins-dag.md; geen tweede toestemming, geen monitoruitbreiding",
+      "resultaatBron": "Definitieve na-uitrolmeting staat in centrale projectstand en één werklogregel van deze ronde."
+    }
+  },
+  "hergebruikAfweging": "De10kandidaten en mandaatgrenzen uit kadoly/groei/2026-12-05.json hergebruikt. Alleen de nieuwe tegenstrijdige pinregels onderzocht; dit is een instructieherstel, geen nieuw actievoorstel of verkoopleverageclaim."
+}
