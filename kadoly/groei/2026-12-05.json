@@ -241,6 +241,20 @@
   "werk": {
     "code": "lib/hefboomcontext.js deelt metingTelt; geldige koop/nulmeting behouden, ongeldige projectmetingen zichtbaar in eigen eenheid.",
     "test": "Contextregressie faalde vóór herstel en slaagt erna. Volledige rooktest inclusief commentaarcheck en routecontrole geslaagd na herstel ontbrekende lokale parse5. Geen dependencybestanden gewijzigd. Drie bestaande KDP Redis-integratietests zonder REDIS_TEST_SERVER overgeslagen; eigen tests niet overgeslagen.",
-    "uitrol": "nog te verifiëren"
+    "uitrol": {
+      "commit": "7508091b5e96ae0a928fd90af14b1a526fe508e2",
+      "staat": "READY",
+      "controle": "2026-12-05T09:51:37.000Z",
+      "http": 200,
+      "verkeerdeAankoopclaimWeg": true,
+      "campagne9InEigenEenheidBehouden": true,
+      "oorspronkelijkeEvaluatieOngewijzigd": true,
+      "gemetenProjectUitkomsten": 0,
+      "technischeVerwachting": 1,
+      "technischGemeten": 1,
+      "koopDoorReparatie": null,
+      "dagplan": "beide technische onderdelen gemeten klaar, zakelijke vensters blijven",
+      "werklog": "één regel opgeslagen 2026-12-05T09:52:51.487Z"
+    }
   }
 }
