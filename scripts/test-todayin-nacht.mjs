@@ -279,3 +279,17 @@ test('Todayin-pill toont echte stand en stuurt de gelezen versie zonder optimist
   assert.equal(JSON.stringify(running.sent[0]), JSON.stringify({ actie: 'todayin', wens: 'pauze', versie: 8 }));
   assert.ok(!running.lines.some(x => x.includes('Bezig')));
 });
+
+
+
+test('bestaande finish-route verwerkt echte broncontrole zonder controle- of eigenaarsrechten toe te voegen', async () => {
+ const checkEvidence={checkedAt:new Date(nu).toISOString(),sources:[{url:'https://example.invalid/a',checkedAt:new Date(nu).toISOString(),observation:'Een concrete geïsoleerde bronwaarneming voor deze test.'},{url:'https://example.invalid/b',checkedAt:new Date(nu).toISOString(),observation:'Een tweede geïsoleerde bronwaarneming voor deze test.'}],conclusion:'Geïsoleerde test zonder enige echte publicatie of broncontrole.'};let sent;
+ const options=opts(async(_url,init)=>{sent=JSON.parse(init.body);return reply({ok:true,state:'no-change',accepted:0})});
+ const result=await voerTodayinWerk(memory(),{action:'finish',...lease,status:'no-change',articleIds:[],checkEvidence},options);assert.equal(result.ok,true);assert.equal(sent.status,'no-change');assert.deepEqual(sent.checkEvidence,checkEvidence);
+ const bad=await voerTodayinWerk(memory(),{action:'finish',...lease,status:'no-change',articleIds:[],checkEvidence,mode:'running'},options);assert.equal(bad.code,'worker-fields');
+});
+
+test('classificatiefouten blijven bruikbaar zonder broninhoud, geheimen of uploadbevoegdheid te lekken', async () => {
+ const result=await voerTodayinWerk(memory(),{action:'publish',...lease,article},opts(async()=>reply({ok:false,error:'quality-gate',issues:['classification-edition-section','bad secret with spaces',{},'classification-review-required'],lease:'must-not-leak'},400)));
+ assert.equal(result.reden,'quality-gate');assert.deepEqual(result.issues,['classification-edition-section','classification-review-required']);assert(!JSON.stringify(result).includes('must-not-leak'));
+});
