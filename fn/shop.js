@@ -884,7 +884,7 @@ async function winAanmeld(req, res) {
   const zk = b.soort === 'zegel' ? null : await KW.zekerVoor(kv, code);
   if (!gv && !bot) { try { await Promise.race([laadDc(kv), new Promise(r => setTimeout(r, 250))]); if (dcVan(serverSignalen(req)).dc === true) bot = 'datacenter'; } catch (e) {} }
   if (b.soort === 'zegel') { // spaarzegel-campagne: belofte spaarkaart (3 van de 5 zegels, welkom in lib/modalmotor.js), niet in de winactie
-    const r = await MT.aanmelden('kadoly', { email, belofte: 'spaarkaart', waar: 'zegel-' + net + (rec && rec.z ? '-z' + rec.z : '') + (gv ? '-google' : ''), arm: 'zegel', site: 'go', ms: b.ms, website: b.website, direct: gv, bot,
+    const r = await MT.aanmelden('kadoly', { email, belofte: 'spaarkaart', waar: 'zegel-' + (!code && /^[a-z]{3,10}$/.test(String(b.o || '')) ? b.o : net) + (rec && rec.z ? '-z' + rec.z : '') + (gv ? '-google' : ''), arm: 'zegel', site: 'go', ms: b.ms, website: b.website, direct: gv, bot,
       toestemming: 'Spaarzegels go.kadoly.com' + (gv ? ', met Google (adres door Google bevestigd)' : ', zonder bevestigingsstap (sinds 1 dec 2026)') + ': e-mailadres voor de spaarkaart (3 van de 5 zegels) en de mail van Kadoly met sieraden en cadeautips. Getoond bij de knop: "' + KW.ZEGEL_KLEIN + '"' }, ip).catch(e => ({ ok: false, fout: String(e && e.message || e).slice(0, 80) }));
     if (r.ok && r.geweigerd) { try { await inc(['sh-zegel-geweigerd', 'sh-d' + D8() + '-zegel-geweigerd-' + String(r.geweigerd).replace(/[^a-z]/gi, '').slice(0, 12)]); } catch (e) {} return res.status(200).json({ ok: true }); } // 1 dec 2026: bot, geen MX of wegwerp: stil, geen conversie naar het netwerk
     if (r.ok && r.direct) { try { const KN = await import('../lib/kadoly-nieuws.js'); const bs = await KN.bevestig(r.direct); if (bs) r.al = true; } catch (e) {} }
@@ -1376,6 +1376,10 @@ export default async function handler(req, res) {
       const h = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0]; if (!/\.vercel\.app$/i.test(h)) return res.status(404).json({ ok: false });
       const lk = await kv.get('hjdk:shop:catsynclock'); if (lk && Date.now() - lk < 600000) return res.status(200).json({ ok: true, overgeslagen: 'net gedaan' }); await kv.set('hjdk:shop:catsynclock', Date.now(), { ex: 600 });
       const c = await sync(); return res.status(200).json({ ok: true, producten: c.items.length, metDatum: c.items.filter(i => i.l > 0).length }); }
+    if (op === 'zegelorg') { // 5 dec 2026 (Henkjan: "Maak die Kadoly pagina en zet deze op gids.kadoly.com"): organische ingang naar de zegelpagina vanaf gids.kadoly.com/samen-sparen-voor-gratis-producten; telt als zegel-gids
+      res.setHeader('content-type', 'text/html; charset=utf-8'); res.setHeader('cache-control', 'no-store'); res.setHeader('x-robots-tag', 'noindex, nofollow');
+      try { if (!isBot(String(req.headers['user-agent'] || ''))) await inc(['sh-zegel-gids-bezoek', 'sh-d' + D8() + '-zegel-gids-bezoek']); } catch (e) {}
+      return res.status(200).send(KW.zegelPagina({ code: '', org: 'gids', uitHref: 'https://kadoly.com/?utm_source=kadoly-gids&utm_medium=gids&utm_campaign=samen-sparen', look: look(ACC, { dark: false }), gid: process.env.WAM_GOOGLE_CLIENT_ID || '', keus: {} })); }
     if (op === 'winorg') { // 27 nov 2026 (Henkjan: "Voer alles door", voorstel 3): doorgestuurd lot via WhatsApp, go.kadoly.com/winactie?van=<ref>; zelfde lerende winactiepagina met de prijs van de doorgever
       const ref = String(url.searchParams.get('van') || '').replace(/[^a-z0-9]/gi, '').slice(0, 10), ua = String(req.headers['user-agent'] || ''), bot = isBot(ua);
       if (!KW.loopt()) { res.statusCode = 302; res.setHeader('location', 'https://kadoly.com/'); return res.end(); }

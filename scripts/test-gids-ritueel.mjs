@@ -56,7 +56,8 @@ for(const g of Object.values(ritueel.RITUEEL)){
  const {body}=await render('slug='+g.slug);
  assert.ok(body.includes(g.h1) && body.includes('Welke keuze past bij jou?'));
  assert.ok(body.includes('rel="canonical" href="https://gids.kadoly.com/'+g.slug+'"'));
- assert.ok(body.includes('Onze eerste keus') && !body.includes('<figure class="gb"') && body.includes('Bronnen en beperkingen'));
+ assert.ok((g.cta ? body.includes(g.cta.tekst) && body.includes('href="'+g.cta.href+'"') && !body.includes('Onze eerste keus') : body.includes('Onze eerste keus')) && !body.includes('<figure class="gb"') && body.includes('Bronnen en beperkingen'));
+ if(g.rubriek==='sparen') assert.ok(!body.includes('/klankschaal-kiezen') && body.includes('Wanneer start samen sparen bij Kadoly?') && body.includes('"@type":"FAQPage"'));
  assert.equal(body.includes('Nu kopen'), Boolean(g.producten));
  assert.equal(body.includes('https://partner.bol.com/click'), Boolean(g.bolKeuzes));
  if(g.bolKeuzes) assert.ok(body.includes('https://media.s-bol.com/example.jpg') && body.includes('Bekijk bij bol.com'));
@@ -64,4 +65,5 @@ for(const g of Object.values(ritueel.RITUEEL)){
  for(const op of ['sitemap','llms','llmsfull'])
   assert.ok((await render('op='+op)).body.includes('https://gids.kadoly.com/'+g.slug));
 }
-console.log('Ritueel: drie echte gidspagina’s, ook zonder voorraad, met bronnen, sitemap en beide LLM-exporten.');
+const home=(await render('')).body; assert.ok(home.includes('id="sparen"') && home.includes('/samen-sparen-voor-gratis-producten'));
+console.log('Ritueel en samen sparen: echte gidspagina’s, ook zonder voorraad, met bronnen, sitemap en beide LLM-exporten.');

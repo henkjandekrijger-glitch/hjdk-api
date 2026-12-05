@@ -2912,6 +2912,7 @@
       "source": "/shop/:p",
       "destination": "/api/shop?op=land&p=:p"
     },
+    { "source": "/spaarkaart", "has": [{ "type": "host", "value": "go.kadoly.com" }], "destination": "/api/shop?op=zegelorg" },
     {
       "source": "/winactie",
       "destination": "/api/shop?op=winorg"
