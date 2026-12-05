@@ -93,3 +93,22 @@ assert.doesNotMatch(context, /Andere technische controle: voorspeld/);
 for (const title of ['Bron ontbreekt', 'Onvolledige dekking', 'Toerekening onbekend', 'Extreme onbevestigde meting']) assert.doesNotMatch(context, new RegExp(title + ': voorspeld'));
 assert.equal(JSON.stringify(contextData), contextVoor);
 console.log('ok: hefboomcontext houdt 9 campagnestatussen buiten koopuitkomst, behoudt echte nul/koop en bronbewijs, en deelt validatie met de motor');
+
+// RANGTOETS (5 dec 2026): klopt de volgorde van de rij met wat echt gemeten werd
+{
+  const { rangtoets, spearman } = await import('../lib/hefboom.js');
+  assert.equal(spearman([1, 2, 3, 4], [10, 20, 30, 40]), 1);
+  assert.equal(spearman([1, 2, 3, 4], [40, 30, 20, 10]), -1);
+  const goed = Array.from({ length: 12 }, (_, i) => ({ v: i + 1, e: (i + 1) * 0.01 + (i % 3) * 0.002 }));
+  assert.equal(rangtoets(goed.slice(0, 9)).oordeel, 'te weinig');
+  const r1 = rangtoets(goed); assert.equal(r1.oordeel, 'klopt'); assert.ok(r1.keer > 1);
+  const r2 = rangtoets(goed.map(p => ({ v: p.v, e: 0.2 - p.e }))); assert.equal(r2.oordeel, 'klopt niet');
+  // een gemeten actie met een bewaarde voorspelling telt mee; de motor geeft dan 2 verkenplekken
+  const d = { waarde: 100, eenheid: 'aankopen' }, meet = (n, w, e) => ({ ref: 'output:r' + n, status: 'klaar', soort: 'lek' + n, werkMinuten: 60, verwachting: { waarde: w, eenheid: 'aankopen' }, evaluatie: { bron: 'https://meetbron.test', dekking: 'volledig', toerekening: 'direct', waarde: e, gezien: '2026-12-0' + (1 + n % 4) + 'T10:00:00Z' } });
+  const inzet = Array.from({ length: 10 }, (_, n) => meet(n, 10, n < 5 ? 1 : 9)), vsp = Object.fromEntries(inzet.map((x, n) => ['kadoly|' + x.ref, { h: n < 5 ? 0.5 : 0.01, t: '2026-11-30T10:00:00Z' }]));
+  const H = hefboomRij([{ id: 'kadoly', doel: d, tekort: 100, output: { inzet } }], Date.parse('2026-12-05T12:00:00Z'), vsp);
+  assert.equal(H.rangtoets.n, 10); assert.equal(H.rangtoets.oordeel, 'klopt niet'); assert.equal(H.verkenPlekken, 2);
+  const H0 = hefboomRij([{ id: 'kadoly', doel: d, tekort: 100, output: { inzet } }], Date.parse('2026-12-05T12:00:00Z'));
+  assert.equal(H0.rangtoets.oordeel, 'te weinig'); assert.equal(H0.verkenPlekken, 1);
+  console.log('ok: rangtoets oordeelt pas na 10 metingen, herkent goede en omgekeerde volgorde, en zet 2 verkenplekken als de volgorde niet klopt');
+}
