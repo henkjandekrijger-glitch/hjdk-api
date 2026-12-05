@@ -230,5 +230,69 @@
     "market": "US",
     "zone": "America/New_York",
     "site": "ti-criminology"
+  },
+  {
+    "id": "oplichting",
+    "name": "Todayin Oplichting",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-oplichting"
+  },
+  {
+    "id": "scams-us",
+    "name": "Todayin Scams US",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-scams-us"
+  },
+  {
+    "id": "scams-uk",
+    "name": "Todayin Scams UK",
+    "lang": "en",
+    "market": "UK",
+    "zone": "Europe/London",
+    "site": "ti-scams-uk"
+  },
+  {
+    "id": "scams-ca",
+    "name": "Todayin Scams Canada",
+    "lang": "en",
+    "market": "CA",
+    "zone": "America/Toronto",
+    "site": "ti-scams-ca"
+  },
+  {
+    "id": "terugroepacties",
+    "name": "Todayin Terugroepacties",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-terugroepacties"
+  },
+  {
+    "id": "recalls-us",
+    "name": "Todayin Recalls US",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-recalls-us"
+  },
+  {
+    "id": "recalls-uk",
+    "name": "Todayin Recalls UK",
+    "lang": "en",
+    "market": "UK",
+    "zone": "Europe/London",
+    "site": "ti-recalls-uk"
+  },
+  {
+    "id": "recalls-ca",
+    "name": "Todayin Recalls Canada",
+    "lang": "en",
+    "market": "CA",
+    "zone": "America/Toronto",
+    "site": "ti-recalls-ca"
   }
 ]
