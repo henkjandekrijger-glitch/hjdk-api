@@ -14513,6 +14513,247 @@
 "bijgewerkt": "2026-12-05",
 "live": false,
 "bron": "Henkjan 5 dec 2026: \"Kun je een pagina bouwen waarbij wij bij alle vragen bovenaan komen ?\" en \"Nee is niet verborgen betaling is gewoon nog zonder klant maar objectieve weergave .\" Geen klantrelatie: objectieve weergave, geen betaalde plaatsing. Wordt Gasveerwinkel betalend klant, dan moet dat op de pagina (veld relatie en relatieVoet). Feiten gelezen op gasveerwinkel.nl, gasveerexpert.nl, autodoc.nl en praxis.nl op 5 dec 2026."
+},
+{
+"id": "NL:hosting",
+"cc": "NL",
+"host": "keuzehulp.best",
+"taal": "nl",
+"slug": "webhosting-en-domeinnaam-wat-kost-het-en-welke-provider-kies-je",
+"term": "webhosting",
+"vraag": "Webhosting en domeinnaam: wat kost het en welke provider kies je?",
+"desc": "Wat kost webhosting en een .nl-domein na de actie? Per situatie de beste keus: domein, kleine site, WordPress, webshop. Elke prijs met bron.",
+"kort": "Eerste keus voor een kleine website: Cloud86. Webhosting Start kost €3,95 per maand (€2,95 bij een jaar vooruit), terwijl een basispakket gemiddeld zo'n €8 kost. Alleen een .nl-domein? Vimexx verlengt voor €6,99 per jaar, TransIP vraagt na het eerste jaar €18,99 en Hostnet €25,99. Prijzen excl. btw.",
+"eerste": {
+"naam": "Cloud86",
+"url": "https://cloud86.io/web-hosting/?utm_source=myway.chat&utm_medium=gids&utm_campaign=hosting"
+},
+"pillVraag": "Wat wil je online zetten?",
+"pills": [
+"Alleen een domeinnaam",
+"Een kleine website",
+"Een webshop"
+],
+"rows": [
+{
+"situatie": "Alleen een .nl-domein, zo goedkoop mogelijk op lange termijn",
+"keus": "Vimexx",
+"feit": "Verlenging €6,99 per jaar. Het eerste jaar €0,48 (actie, hooguit 5 keer per klant, normaal €2,95).",
+"bron": {
+"t": "Vimexx: verlengprijzen domeinnamen",
+"u": "https://www.vimexx.nl/prijzen"
+}
+},
+{
+"situatie": "Het eerste jaar zo goedkoop mogelijk",
+"keus": "Hostnet",
+"feit": "Een .nl kost het eerste jaar €0,10, daarna €25,99 per jaar.",
+"bron": {
+"t": "Hostnet: prijzen domeinnamen",
+"u": "https://www.hostnet.nl/prijzen-domeinnamen"
+}
+},
+{
+"situatie": "Een kleine website (1 of 2 sites)",
+"keus": "Cloud86 Webhosting Start",
+"feit": "€3,95 per maand, of €2,95 als je een jaar vooruit betaalt. Voor 2 websites, 5 GB opslag en 10 mailboxen.",
+"bron": {
+"t": "Cloud86: webhosting",
+"u": "https://cloud86.io/web-hosting/"
+}
+},
+{
+"situatie": "Een WordPress-site",
+"keus": "Antagonist Slim + WordPress",
+"feit": "€4,99 per maand het eerste jaar, daarna €10,99.",
+"bron": {
+"t": "Antagonist: webhosting",
+"u": "https://www.antagonist.nl/"
+}
+},
+{
+"situatie": "Veel technische controle (SSH, Git)",
+"keus": "TransIP Core",
+"feit": "SSH en Git zitten in elk pakket. €1 per maand de eerste 3 maanden, daarna €9,99.",
+"bron": {
+"t": "TransIP: webhosting",
+"u": "https://www.transip.nl/webhosting/"
+}
+},
+{
+"situatie": "Alles op één plek, met hulp bij de start",
+"keus": "Mijndomein Webhosting Plus",
+"feit": "€13 per maand, de eerste 12 maanden gratis. Onbeperkt e-mailaccounts, 100 GB opslag en gratis opstarthulp.",
+"bron": {
+"t": "Mijndomein: webhosting",
+"u": "https://www.mijndomein.nl/producten/webhosting"
+}
+},
+{
+"situatie": "Een webshop zonder webbouwer",
+"keus": "Mijndomein MijnWebshop Start",
+"feit": "€15 per maand, de eerste 6 maanden gratis. E-mail, cookiebanner en boekingen zitten erin.",
+"bron": {
+"t": "Mijndomein: webshop",
+"u": "https://www.mijndomein.nl/producten/webshop"
+}
+},
+{
+"situatie": "Een WooCommerce-webshop",
+"keus": "Cloud86 WooCommerce-hosting",
+"feit": "Vanaf €7,95 per maand bij 36 maanden vooruit, normaal €20,95.",
+"bron": {
+"t": "Cloud86: hosting voor WooCommerce",
+"u": "https://cloud86.io/woocommerce-hosting/"
+}
+},
+{
+"situatie": "Je website laten maken",
+"keus": "Mijndomein",
+"feit": "€99 eenmalig voor een WordPress-site van 5 pagina's, met 12 maanden Webhosting Plus erbij.",
+"bron": {
+"t": "Mijndomein: website laten maken",
+"u": "https://www.mijndomein.nl/producten/website-laten-maken"
+}
+},
+{
+"situatie": "Weten wat normaal is",
+"keus": "Basispakket",
+"feit": "Een basispakket kost in 2026 gemiddeld zo'n €8 per maand. Een .nl kost de registrars zelf €4,38 per jaar bij SIDN.",
+"bron": {
+"t": "Dutch IT Channel: prijzen hostingmarkt (Hostingwijzer)",
+"u": "https://www.dutchitchannel.nl/research/721998/explosieve-prijsstijging-op-hostingmarkt"
+}
+}
+],
+"faq": [
+{
+"q": "Wat is de beste webhosting in Nederland?",
+"a": "Voor een kleine site, op de prijs na de actie: Cloud86. Webhosting Start kost €3,95 per maand (€2,95 bij een jaar vooruit) voor 2 websites, terwijl een basispakket gemiddeld zo'n €8 kost. Wil je SSH en Git op elk pakket, kies dan TransIP: na 3 actiemaanden €9,99 per maand."
+},
+{
+"q": "Waar vind ik goedkope webhosting in Nederland?",
+"a": "Bij Cloud86: Webhosting Start kost €1,95 per maand als je 36 maanden vooruit betaalt en normaal €3,95. Kijk altijd naar de prijs na de actie: bij TransIP betaal je de eerste 3 maanden €1 en daarna €9,99, bij Mijndomein na 6 gratis maanden €9."
+},
+{
+"q": "Welke webhosting is het beste voor WordPress?",
+"a": "Op prijs na het eerste jaar: Antagonist Slim + WordPress, €4,99 per maand het eerste jaar en daarna €10,99. Cloud86 heeft beheerde WordPress-hosting vanaf €7,95 per maand bij 36 maanden vooruit (normaal €20,95), Mijndomein Managed WordPress kost €15 per maand."
+},
+{
+"q": "Welke webhosting is goed voor een klein bedrijf?",
+"a": "Mijndomein Webhosting Plus als je onbeperkt e-mailaccounts en hulp bij de start wilt: €13 per maand, de eerste 12 maanden gratis. Wil je het laagste maandbedrag voor één of twee sites, dan is Cloud86 Webhosting Start €3,95 per maand."
+},
+{
+"q": "Welke webhosting is goed voor een webshop?",
+"a": "Zonder webbouwer: Mijndomein MijnWebshop Start, €15 per maand en de eerste 6 maanden gratis. Met WooCommerce: Cloud86 WooCommerce-hosting vanaf €7,95 per maand bij 36 maanden vooruit, normaal €20,95."
+},
+{
+"q": "Waar registreer ik een .nl-domeinnaam?",
+"a": "Bij elke erkende registrar van SIDN. Kijk naar de verlengprijs: Vimexx vraagt €6,99 per jaar, Hostnet €25,99 en TransIP €18,99. Het eerste jaar is bijna overal een actieprijs (Hostnet €0,10, TransIP €0,49)."
+},
+{
+"q": "Wat kost het om een domeinnaam te registreren?",
+"a": "Een .nl kost de registrar €4,38 per jaar bij SIDN. Wat jij betaalt na het eerste jaar loopt uiteen van €6,99 bij Vimexx tot €25,99 bij Hostnet, excl. btw. Een .com kost bij TransIP na het eerste jaar €34,99."
+},
+{
+"q": "Waar registreer ik het goedkoopst een domeinnaam?",
+"a": "Bij Vimexx: een .nl kost €0,48 het eerste jaar (actie, hooguit 5 keer per klant) en daarna €6,99 per jaar. Dat ligt het dichtst bij de SIDN-prijs van €4,38."
+},
+{
+"q": "Kan ik gratis een domeinnaam registreren?",
+"a": "Bijna: bij Vimexx krijg je een gratis .nl voor het eerste jaar bij een Plus-pakket of groter, bij Antagonist een gratis .site, .online, .store of .shop bij een hostingpakket. Na het eerste jaar betaal je de verlenging."
+},
+{
+"q": "Waar registreer ik een .be-domeinnaam?",
+"a": "Bij TransIP kost een .be €6,99 het eerste jaar en daarna €24,99, bij Hostnet €1,99 en daarna €28,49. Vergelijk de verlengprijs, want die betaal je elk jaar."
+},
+{
+"q": "Waar koop ik een .com-domeinnaam?",
+"a": "Hostnet en TransIP vragen allebei €8,99 voor het eerste jaar. Daarna betaal je bij Hostnet €28,99 en bij TransIP €34,99 per jaar."
+},
+{
+"q": "Hoe verhuis ik mijn domeinnaam naar een andere provider?",
+"a": "Vraag bij je huidige provider de verhuiscode (token) op, start de verhuizing bij de nieuwe provider en vul de code in. Een .nl verhuizen is bij Hostnet en Vimexx gratis, tenzij hij binnen een paar dagen verloopt."
+},
+{
+"q": "Waar krijg ik een domeinnaam met een eigen e-mailadres erbij?",
+"a": "Bij een hostingpakket: Mijndomein Webhosting Start en Plus hebben onbeperkt e-mailaccounts, Cloud86 Webhosting Start 10 mailboxen. Alleen e-mail kan ook, bijvoorbeeld TransIP Email Core met 3 mailboxen."
+},
+{
+"q": "Waar maak ik makkelijk zelf een website met domeinnaam en hosting?",
+"a": "Bij Mijndomein laat je voor €99 eenmalig een WordPress-site van 5 pagina's maken, met 12 maanden Webhosting Plus erbij. Zelf bouwen kan met de AI Website Builder van Cloud86, vanaf €2,95 per maand bij 36 maanden vooruit."
+},
+{
+"q": "Hoe kies ik een goede webhosting?",
+"a": "Kijk naar de prijs na de actie, niet naar de actieprijs, en naar wat je nodig hebt: hoeveel websites, mailboxen en opslag. Een basispakket kost in 2026 gemiddeld zo'n €8 per maand; Cloud86 Start zit met €3,95 ruim onder dat gemiddelde."
+}
+],
+"bronnen": [
+{
+"t": "SIDN: basisprijs .nl 2026",
+"u": "https://www.sidn.nl/en/our-prices"
+},
+{
+"t": "Vimexx: verlengprijzen domeinnamen",
+"u": "https://www.vimexx.nl/prijzen"
+},
+{
+"t": "Vimexx: domeinnaam registreren",
+"u": "https://www.vimexx.nl/domeinnaam/domeinnaam-registreren"
+},
+{
+"t": "TransIP: domeinnaam registreren",
+"u": "https://www.transip.nl/domeinnaam/"
+},
+{
+"t": "TransIP: alle domeinextensies",
+"u": "https://www.transip.nl/beschikbare-domeinextensies/"
+},
+{
+"t": "TransIP: webhosting",
+"u": "https://www.transip.nl/webhosting/"
+},
+{
+"t": "Hostnet: prijzen domeinnamen",
+"u": "https://www.hostnet.nl/prijzen-domeinnamen"
+},
+{
+"t": "Cloud86: webhosting",
+"u": "https://cloud86.io/web-hosting/"
+},
+{
+"t": "Cloud86: hosting voor WooCommerce",
+"u": "https://cloud86.io/woocommerce-hosting/"
+},
+{
+"t": "Antagonist: webhosting",
+"u": "https://www.antagonist.nl/"
+},
+{
+"t": "Mijndomein: webhosting",
+"u": "https://www.mijndomein.nl/producten/webhosting"
+},
+{
+"t": "Mijndomein: webshop",
+"u": "https://www.mijndomein.nl/producten/webshop"
+},
+{
+"t": "Mijndomein: website laten maken",
+"u": "https://www.mijndomein.nl/producten/website-laten-maken"
+},
+{
+"t": "Dutch IT Channel: prijzen hostingmarkt (Hostingwijzer)",
+"u": "https://www.dutchitchannel.nl/research/721998/explosieve-prijsstijging-op-hostingmarkt"
+},
+{
+"t": "Hostinger: .nl-domein",
+"u": "https://www.hostinger.com/nl/tld/nl-domein"
+}
+],
+"bijgewerkt": "2026-12-05",
+"live": false,
+"concept": true,
+"bron": "Henkjan 5 dec 2026: ja op de hostinggids (\"3. Ja ik wil alle keuzehulpen vandaag omzetten ...\") en \"Nee al 10 jaar niet meer\" (geen aandeelhouder meer van Mijndomein, dus geen belang). Objectief: eerste keus op prijs na de actie, geen betaalde plaatsing. Prijzen excl. btw gelezen op de sites van de aanbieders op 5 dec 2026 (TransIP noemt voor Core ook €11,99 op de pagina shared hosting). concept: noindex tot Henkjans ja."
 }
 ]
 }

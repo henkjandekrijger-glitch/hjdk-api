@@ -51,7 +51,7 @@ for (const dir of ['data/nl', 'data/aw-extra']) for (const f of (fs.existsSync(d
   for (const taal of Object.keys(d.vragen)) d.vragen[taal].forEach((vraag, i) => voeg(Object.assign({ k: taal + '/' + slugify(vraag), taal, soort: 'lokaal', gids: d.id, i, vraag }, d.concept ? { concept: true } : {})));
 }
 const GAP = JSON.parse(fs.readFileSync('data/gap-paginas.json', 'utf8'));
-for (const p of GAP.paginas) { const taal = p.taal === 'us' ? 'en' : p.taal; if (['nl', 'en', 'de'].includes(taal)) voeg({ k: taal + '/' + p.slug, taal, soort: 'product', gap: p.id, vraag: p.vraag }); }
+for (const p of GAP.paginas) { const taal = p.taal === 'us' ? 'en' : p.taal; if (['nl', 'en', 'de'].includes(taal)) voeg({ k: taal + '/' + p.slug, taal, soort: 'product', gap: p.id, vraag: p.vraag, ...(p.concept ? { concept: true } : {}) }); } // concept (5 dec 2026): onderzoek, noindex tot Henkjans ja
 fs.writeFileSync('data/antwoorden.json', JSON.stringify({ gemaakt: new Date().toISOString().slice(0, 10), gidsen, paginas }));
 const tel = {}; paginas.forEach(p => tel[p.soort + ':' + p.taal] = (tel[p.soort + ':' + p.taal] || 0) + 1);
 console.log(paginas.length, 'pagina\'s', tel, Object.keys(gidsen).length, 'gidsen', Math.round(fs.statSync('data/antwoorden.json').size / 1024) + ' KiB');
