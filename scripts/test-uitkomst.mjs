@@ -20,7 +20,7 @@ assert.deepEqual(U.contractVan({ meetbron: 'Winkel', weg: 'Kerstzoekers kopen in
 // 3. klok: 30 uur gestart zonder besluit = besluit nu nodig; na een besluit 2 uur geleden = besluit over 22 uur; meting eerder dan het besluit = meting
 const m24 = { waarde: 1, eenheid: doel.eenheid, bron: 'https://kadoly.com', dekking: 'volledig', toerekening: 'direct', reden: 'Geteld in de winkel', t: new Date(nu - 30 * uur).toISOString() };
 const loopt = { ref: 'output:abc123', taakId: 'tk0', status: 'geregistreerd', gestartOp: new Date(nu - 40 * uur).toISOString(), geregistreerd: new Date(nu - 30 * uur).toISOString(), verwachting: { meetmoment: '2026-12-11T12:00:00Z' }, meting24: m24 };
-// Henkjan 5 dec 2026 ("Elke nieuwe actie levert binnen 24 uur een meting op"): ook wat nog niet live is krijgt 24 uur na de start zijn eerste meting, daarna elke 24 uur een besluit
+// Henkjan 5 dec 2026 op "binnen 72 uur een meting": "24 uur .": ook wat nog niet live is krijgt 24 uur na de start zijn eerste meting, daarna elke 24 uur een besluit
 assert.deepEqual([U.besluitKlok({ ...loopt, status: 'voorstel', meting24: null }, nu).wat, !!U.besluitKlok({ ...loopt, status: 'voorstel', meting24: null }, nu).laat], ['Eerste meting', true], 'nog niet live: eerst de 24-uursmeting');
 assert.equal(U.besluitKlok({ ...loopt, status: 'voorstel' }, nu).wat, 'Besluit', 'na de eerste meting loopt de klok door, ook als hij nog niet live is');
 assert.deepEqual([U.besluitKlok(loopt, nu).wat, !!U.besluitKlok(loopt, nu).laat], ['Besluit', true]);
@@ -66,7 +66,7 @@ await U.besluitGenomen(kv, 'kadoly', 'aaaa01', 'houden'); assert.equal(JSON.pars
 await U.besluitGenomen(kv, 'kadoly', 'aaaa02', 'stoppen'); assert.equal(JSON.parse(hash.get('mm:dash:taken|bs1')).status, 'klaar', 'alle besluiten genomen: de ronde sluit');
 assert.match(U.besluitOpdracht('kadoly', rijen[0].output.inzet.slice(0, 2)), /houden\|bijstellen\|stoppen/);
 
-// 6. DE 24-UURSMETING (Henkjan 5 dec 2026: "24 uur . Elke nieuwe actie levert binnen 24 uur een meting op, desnoods van een klein stuk van het werk. Dan zijn de 10 metingen voor het bewijs er in ongeveer een week.")
+// 6. DE 24-UURSMETING (Henkjan 5 dec 2026, op het voorstel "Elke nieuwe actie levert binnen 72 uur een meting op, desnoods van een klein stuk van het werk. Dan zijn de 10 metingen voor het bewijs er in ongeveer een week.": "24 uur .")
 assert.equal(U.binnen24Van({ binnen24: { waarde: 0, wat: 'De eerste pagina staat live en telt' } }), null, 'groter dan 0');
 assert.equal(U.binnen24Van({ binnen24: { waarde: 2, wat: 'kort' } }), null, 'zeg welk stuk');
 assert.deepEqual(U.binnen24Van({ binnen24: { waarde: 2, wat: 'De eerste pagina staat live en telt' } }), { waarde: 2, wat: 'De eerste pagina staat live en telt' });

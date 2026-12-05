@@ -146,7 +146,7 @@ test('Ja, ga door stuurt het startsein en dezelfde kaart blijft staan met zijn s
  assert.deepEqual(na.querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent),['Stop']);
 });
 
-// Henkjan 5 dec 2026: "24 uur . Elke nieuwe actie levert binnen 24 uur een meting op, desnoods van een klein stuk van het werk": één zin op de kaart en de klok telt af naar de eerste meting
+// Henkjan 5 dec 2026 op "binnen 72 uur een meting": "24 uur .": één zin op de kaart en de klok telt af naar de eerste meting
 test('een gestarte actie zegt wat we na 24 uur meten, de klok telt af naar de eerste meting, en daarna staat de meting na 24 uur op de kaart',()=>{
  const tot=new Date(Date.now()+5*36e5).toISOString();
  const f=client({prepare:s=>{data(s);s.sturing.rijen.find(r=>r.id==='kdp').output.inzet.push(
