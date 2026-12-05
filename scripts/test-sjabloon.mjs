@@ -61,3 +61,10 @@ ok(/function uit\(\)\{try\{if\(window\.mmUitkomst\)\{window\.mmUitkomst\('actie'
 ok(/hit\(C\.meet\.hitVraag\);conv\('start'\);uit\(\);/.test(js), 'elke vraag (pill of getypt) roept uit() aan');
 try { new Function(js.slice(8, -9)); ok(true, 'client-js is geldig'); } catch (e) { ok(false, 'client-js is geldig: ' + e.message); }
 console.log(fout ? fout + ' fout(en)' : 'alles goed'); process.exit(fout ? 1 : 0);
+{ // MyWay-opmaak (5 dec 2026): zelfde gegevens, chat bovenaan, meting en chat blijven werken
+  const m = sjabloonHtml(Object.assign({}, basis, { mw: true })), mk = kaal(m);
+  ok((mk.match(/<h1>/g) || []).length === 1 && mk.indexOf('<div class="jij"><h1>') < mk.indexOf('<div class="wie">MyWay</div>') && mk.indexOf('<div class="wie">MyWay</div>') < mk.indexOf('id="sj-f"') && mk.indexOf('id="sj-f"') < mk.indexOf('De 3 beste'), 'mw: vraag, MyWay, vraagveld, dan de 3 beste');
+  ok(m.includes('src="/cm.js"') && m.includes('id="sj-gesprek"') && m.includes('class="sj-pill"') && m.includes('window.__SJ=') && m.includes('rel="canonical" href="https://keuzehulp.best/vaatwasser"'), 'mw: meting, chat en canonical blijven');
+  ok(!/#(?!000\b|fff\b)[0-9a-f]{3,6}\b/i.test(m.match(/<style>[\s\S]*?<\/style>/)[0]) && !/<table/.test(mk), 'mw: alleen zwart en wit, geen tabel');
+  ok(m.includes('https://myway.chat/?op=myway&amp;vraag=') && m.includes('utm_source=keuzehulp.best'), 'mw: ingang naar MyWay met herkomst');
+}
