@@ -33,7 +33,10 @@ for (const w of ['Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoem
   // de pagina is de MyWay-chat (5 dec 2026, hnkjn.me-look): vraag als eerste bericht (h1), antwoord van MyWay, dan het chatveld; geen volgformulier
   // vragen en antwoorden (5 dec 2026: "alleen in de antwoorden . En de vragen . En dan is er een ingang om bedrijven ..."): vraag, antwoord, chat, meer vragen, ingang bedrijven
   const i1 = h.indexOf('<h1>Wat is de beste webshop voor gasveren?</h1>'), i2 = h.indexOf('</h1><p><b>Dat hangt af van wat je zoekt.'), i3 = h.indexOf('id="typ"'), i4 = h.indexOf('<h2>Meer vragen</h2>'), i5 = h.indexOf('id="nz"');
-  assert.ok(i1 > 0 && i1 < i2 && i2 < i3 && i3 < i4 && i4 < i5, 'volgorde vraag, antwoord, chat, meer vragen, bedrijven');
+  // één chat (5 dec 2026: "gewoon 2 houden en dan 1 inschieten in 2"): pills en gesprek zitten in het vraagveld onderaan (#dock), niet meer bovenaan
+  const i6 = h.indexOf('<div id="dock">'), i7 = h.indexOf('<div class="pills" id="pills">'), i8 = h.indexOf('<div id="log"');
+  assert.ok(i1 > 0 && i1 < i2 && i2 < i4 && i4 < i5 && i5 < i6 && i6 < i8 && i8 < i7 && i7 < i3, 'volgorde vraag, antwoord, meer vragen, bedrijven, dan één chatblok: gesprek, pills, vraagveld');
+  assert.ok(h.split('id="pills"').length === 2 && h.includes('#dock{position:fixed') && h.includes('id="dicht"'), 'één chatblok onderaan met sluitknop');
   assert.ok(!/ChatGPT|Perplexity|Gemini|op=awuit/.test(h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<section class="panel" id="bedrijf">[\s\S]*?<\/section>/, '')), 'geen AI-meting en geen doorklikknoppen voor de consument (alleen in de ingang voor bedrijven)');
   assert.ok(h.includes('"@graph"') && h.includes('"dateModified"') && h.includes('"publisher"'), 'schema met datum en uitgever');
   assert.ok(!/border-(top|bottom):1px/.test(h.slice(h.indexOf(':root{--ink:#000;--bg:#fff;--line:#000;--ok:#000;color-scheme:light}'), h.indexOf('<main id="app"'))), 'geen liggende lijnen in de opmaak');
@@ -42,7 +45,7 @@ for (const w of ['Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoem
   assert.ok(h.includes('QAPage') && h.includes('href="/nl/waar-koop-je-gasveren-online-in-nederland"'), 'schema en links naar de andere vragen');
   const hp = A.PAGINAS.find(x => x.gids === 'hosting'); assert.ok(hp && hp.concept && (await A.renderV2(kv, hp, { zicht: false })).includes('noindex'), 'onderzoek blijft onvindbaar');
 }
-assert.ok(v2.indexOf('Zo ziet een klant dit.') < v2.indexOf('id="typ"'), 'eerst de klantregel, dan de chat');
+assert.ok(v2.indexOf('Zo ziet een klant dit.') < v2.indexOf('<div id="dock">'), 'eerst de klantregel, dan de chat');
 // wat de AI's zeggen staat alleen op de pagina voor een bedrijf dat via onze mail komt (?voor=)
 assert.ok(v2.includes('<h2>Wat ChatGPT, Perplexity, Gemini en Claude zeggen</h2>') && !(await A.render(kv, p, { zicht: false, v2: true })).includes('Wat ChatGPT, Perplexity'), 'AI-meting alleen voor een bedrijf uit de mail');
 assert.ok(!(await A.render(kv, p, { zicht: false, v2: true })).includes('Zo ziet een klant'), 'zonder voor geen bedrijfsregel');
