@@ -630,9 +630,15 @@ export default async function handler(req, res) {
       if (q('mailtest') && beschermd(req)) { // Henkjan 5 dec 2026: "Zorg dat henkjan@adsfair.xyz werkt": proefmail via Resend naar een eigen adres, daarna in Gmail kijken of hij aankomt
         const aan = String(q('mailtest')).trim().toLowerCase();
         if (!/^[^@\s]+@(adsfair\.xyz|yoo\.rs|lastingchange\.works|kadoly\.com)$/.test(aan)) return res.status(400).json({ ok: false, fout: 'alleen eigen domeinen' });
-        const { mail } = await import('../lib/keuze-updates.js'); const code = Math.random().toString(36).slice(2, 8).toUpperCase();
-        try { const id = await mail({ to: [aan], subject: 'Proefmail ' + code + ' voor ' + aan, text: 'Proefmail van hnkjn.me om te controleren of ' + aan + ' mail ontvangt. Code ' + code + '.' }, 'mailtest-' + code); return res.status(200).json({ ok: true, aan, code, id }); }
-        catch (err) { return res.status(502).json({ ok: false, fout: String(err.message || err) }); }
+        const { mailKey } = await import('../lib/keuze-updates.js'); const code = Math.random().toString(36).slice(2, 8).toUpperCase();
+        const vans = ['Henkjan <henkjan@todayin.email>', 'Kadoly <nieuws@post.kadoly.com>', 'Keuzehulp <deals@lastingchange.works>', 'Henkjan <henkjan@wearemany.now>'];
+        const key = await mailKey(); const pogingen = [];
+        for (const van of vans) {
+          const r = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(12000), headers: { authorization: 'Bearer ' + key, 'content-type': 'application/json', 'idempotency-key': 'mailtest-' + code + '-' + pogingen.length }, body: JSON.stringify({ from: van, to: [aan], subject: 'Proefmail ' + code + ' voor ' + aan, text: 'Proefmail van hnkjn.me om te controleren of ' + aan + ' mail ontvangt. Code ' + code + '.' }) });
+          const j = await r.json().catch(() => ({})); pogingen.push({ van, status: r.status, fout: j.message || j.name || null, id: j.id || null });
+          if (r.ok && j.id) return res.status(200).json({ ok: true, aan, code, van, id: j.id, pogingen });
+        }
+        return res.status(502).json({ ok: false, aan, pogingen });
       }
       if (q('windsor') === '1' || q('vorm') === 'windsor') { // Amazon Ads via Windsor (Henkjan 5 dec 2026): 3 rondes per dag, exacte ROAS en bijsturen binnen de grenzen (lib/windsor-ads.js)
         const W = await import('../lib/windsor-ads.js'); res.setHeader('cache-control', 'no-store');
