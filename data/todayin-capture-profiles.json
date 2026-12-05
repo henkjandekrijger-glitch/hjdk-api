@@ -198,5 +198,37 @@
     "market": "NL",
     "zone": "Europe/Amsterdam",
     "site": "ti-marketing"
+  },
+  {
+    "id": "podcasts-nl",
+    "name": "Todayin Podcasts NL",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-podcasts-nl"
+  },
+  {
+    "id": "podcasts",
+    "name": "Todayin Podcasts EN",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-podcasts"
+  },
+  {
+    "id": "criminologie",
+    "name": "Todayin Criminologie",
+    "lang": "nl",
+    "market": "NL",
+    "zone": "Europe/Amsterdam",
+    "site": "ti-criminologie"
+  },
+  {
+    "id": "criminology",
+    "name": "Todayin Criminology",
+    "lang": "en",
+    "market": "US",
+    "zone": "America/New_York",
+    "site": "ti-criminology"
   }
 ]
