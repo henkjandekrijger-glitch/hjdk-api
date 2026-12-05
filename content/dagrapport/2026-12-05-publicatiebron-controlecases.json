@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "status": "review_fixture_only_not_executed_tests",
+  "existing_owner_ref": "281rwp",
+  "observed_at_utc": "2026-12-05T14:03:32.000Z",
+  "source_versions": {
+    "paspoort": "c34bbeb6d8766d7a8f9e34d7be4b0bf87a9c380c",
+    "bspin": "5482101704c26b6774bd59c24fe7a493b6866af6"
+  },
+  "field_note": "Input and expected keys in these fixtures describe the proposed acceptance contract. They are not existing API parameters or a new endpoint.",
+  "real_provider_evidence": [
+    {
+      "provider_post_id": "6b1252670661d3ac86627bcf",
+      "passport_id": "pin:bs-20261204-sok-puzzel-bx4c",
+      "account_id": "6afb8a5d86e8bb18f844fc95",
+      "registration_at_utc": "2026-12-04T05:41:25.275Z",
+      "provider_published_at_utc": "2026-12-04T14:31:05.727Z",
+      "provider_pin_url": "https://www.pinterest.com/pin/271060471319956957/",
+      "observed_at_utc": "2026-12-05T14:03:32.000Z"
+    },
+    {
+      "provider_post_id": "6b1252746a8fb8c39e234fb6",
+      "passport_id": "pin:bs-20261204-sok-haar-y1lr",
+      "account_id": "6afb8a5d86e8bb18f844fc95",
+      "registration_at_utc": "2026-12-04T05:41:26.210Z",
+      "provider_published_at_utc": "2026-12-04T17:31:28.707Z",
+      "provider_pin_url": "https://www.pinterest.com/pin/271060471319960839/",
+      "observed_at_utc": "2026-12-05T14:03:32.000Z"
+    },
+    {
+      "provider_post_id": "6b1252740661d3ac86627c12",
+      "passport_id": "pin:bs-20261204-we-ruzie-hq7x",
+      "account_id": "6afb8a5d86e8bb18f844fc95",
+      "registration_at_utc": "2026-12-04T05:41:27.883Z",
+      "provider_published_at_utc": "2026-12-04T20:31:11.806Z",
+      "provider_pin_url": "https://www.pinterest.com/pin/271060471319965015/",
+      "observed_at_utc": "2026-12-05T14:03:32.000Z"
+    }
+  ],
+  "cases": [
+    {
+      "id": "scheduled_is_not_published",
+      "input": {
+        "status": "scheduled",
+        "registration_at_utc": "2026-12-04T05:41:25.275Z",
+        "observed_at_utc": "2026-12-05T14:03:32.000Z",
+        "provider_published_at_utc": null,
+        "pin_url": null
+      },
+      "expected": {
+        "published": false,
+        "publication_time": null,
+        "registration_and_observation_retained": true
+      }
+    },
+    {
+      "id": "published_uses_real_provider_time",
+      "input": [
+        {
+          "provider_post_id": "6b1252670661d3ac86627bcf",
+          "passport_id": "pin:bs-20261204-sok-puzzel-bx4c",
+          "account_id": "6afb8a5d86e8bb18f844fc95",
+          "registration_at_utc": "2026-12-04T05:41:25.275Z",
+          "provider_published_at_utc": "2026-12-04T14:31:05.727Z",
+          "provider_pin_url": "https://www.pinterest.com/pin/271060471319956957/",
+          "observed_at_utc": "2026-12-05T14:03:32.000Z"
+        },
+        {
+          "provider_post_id": "6b1252746a8fb8c39e234fb6",
+          "passport_id": "pin:bs-20261204-sok-haar-y1lr",
+          "account_id": "6afb8a5d86e8bb18f844fc95",
+          "registration_at_utc": "2026-12-04T05:41:26.210Z",
+          "provider_published_at_utc": "2026-12-04T17:31:28.707Z",
+          "provider_pin_url": "https://www.pinterest.com/pin/271060471319960839/",
+          "observed_at_utc": "2026-12-05T14:03:32.000Z"
+        },
+        {
+          "provider_post_id": "6b1252740661d3ac86627c12",
+          "passport_id": "pin:bs-20261204-we-ruzie-hq7x",
+          "account_id": "6afb8a5d86e8bb18f844fc95",
+          "registration_at_utc": "2026-12-04T05:41:27.883Z",
+          "provider_published_at_utc": "2026-12-04T20:31:11.806Z",
+          "provider_pin_url": "https://www.pinterest.com/pin/271060471319965015/",
+          "observed_at_utc": "2026-12-05T14:03:32.000Z"
+        }
+      ],
+      "expected": {
+        "all_three_publish_times_equal_provider": true,
+        "registration_not_overwritten": true,
+        "observation_not_used_as_publish_time": true
+      }
+    },
+    {
+      "id": "published_without_time_stays_unknown",
+      "input": {
+        "status": "published",
+        "registration_at_utc": "2026-12-04T05:41:25.275Z",
+        "observed_at_utc": "2026-12-05T14:03:32.000Z",
+        "provider_published_at_utc": null,
+        "pin_url": "https://www.pinterest.com/pin/271060471319956957/"
+      },
+      "expected": {
+        "publication_status": "published",
+        "publication_time": null,
+        "no_fallback_to_registration_or_observation": true
+      }
+    },
+    {
+      "id": "historical_publication_survives_unavailable",
+      "input": {
+        "historical_published": true,
+        "current_status": "cancelled",
+        "sync_status": "unavailable",
+        "raw_metrics": {
+          "impressions": 0,
+          "saves": 0,
+          "clicks": 0
+        }
+      },
+      "expected": {
+        "historical_proof_retained": true,
+        "current_metrics": null,
+        "no_repost_from_uncertainty": true
+      }
+    },
+    {
+      "id": "pending_or_generic_clicks_never_complete_click_metrics",
+      "input": {
+        "sync_status": "pending",
+        "raw_metrics": {
+          "impressions": 0,
+          "saves": 0,
+          "clicks": 0
+        },
+        "outbound_definition_confirmed": false,
+        "window": null
+      },
+      "expected": {
+        "click_passport_metrics": null,
+        "pinuitkomst_written": false,
+        "pending_zeros_excluded": true
+      }
+    },
+    {
+      "id": "second_import_is_idempotent_and_preserves_unknowns",
+      "input": {
+        "repeat_imports": 2,
+        "prior_forecast": {
+          "reach": null,
+          "visits": null,
+          "reading": null,
+          "goal": null
+        },
+        "prior_confirmed_publications": [
+          {
+            "provider_post_id": "6b1252670661d3ac86627bcf",
+            "passport_id": "pin:bs-20261204-sok-puzzel-bx4c",
+            "account_id": "6afb8a5d86e8bb18f844fc95",
+            "registration_at_utc": "2026-12-04T05:41:25.275Z",
+            "provider_published_at_utc": "2026-12-04T14:31:05.727Z",
+            "provider_pin_url": "https://www.pinterest.com/pin/271060471319956957/",
+            "observed_at_utc": "2026-12-05T14:03:32.000Z"
+          },
+          {
+            "provider_post_id": "6b1252746a8fb8c39e234fb6",
+            "passport_id": "pin:bs-20261204-sok-haar-y1lr",
+            "account_id": "6afb8a5d86e8bb18f844fc95",
+            "registration_at_utc": "2026-12-04T05:41:26.210Z",
+            "provider_published_at_utc": "2026-12-04T17:31:28.707Z",
+            "provider_pin_url": "https://www.pinterest.com/pin/271060471319960839/",
+            "observed_at_utc": "2026-12-05T14:03:32.000Z"
+          },
+          {
+            "provider_post_id": "6b1252740661d3ac86627c12",
+            "passport_id": "pin:bs-20261204-we-ruzie-hq7x",
+            "account_id": "6afb8a5d86e8bb18f844fc95",
+            "registration_at_utc": "2026-12-04T05:41:27.883Z",
+            "provider_published_at_utc": "2026-12-04T20:31:11.806Z",
+            "provider_pin_url": "https://www.pinterest.com/pin/271060471319965015/",
+            "observed_at_utc": "2026-12-05T14:03:32.000Z"
+          }
+        ]
+      },
+      "expected": {
+        "same_three_provider_times_after_each_import": true,
+        "unknown_forecasts_remain_null": true,
+        "original_content_unchanged": true,
+        "original_metrics_unchanged": true
+      }
+    }
+  ]
+}

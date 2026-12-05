@@ -214,6 +214,185 @@
       ],
       "existing_control": "Original texts/destinations and all old snapshots retained; no public intervention.",
       "next_test": "Existing5Dec09:15Curacao morning for source/data changes,6Dec afterindividual48h for pins;14to21days on18to25Dec plus comparable exposure."
+    },
+    {
+      "observed_at_utc": "2026-12-05T14:00:59.813Z",
+      "round": "morning",
+      "local_date_curacao": "2026-12-05",
+      "source": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+      "period": {
+        "vanaf": "2026-12-04T00:00:00.000Z",
+        "totExclusief": "2026-12-05T00:00:00.000Z"
+      },
+      "definition": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-05T14:00:59.813Z",
+        "dag": {
+          "meetdag": "2026-12-04",
+          "meetperiode": {
+            "vanaf": "2026-12-04T00:00:00.000Z",
+            "totExclusief": "2026-12-05T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 7,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 7
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 7
+                }
+              ],
+              "amazonVerzoeken": 98
+            },
+            "lc": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 5
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 5
+                }
+              ],
+              "amazonVerzoeken": 7
+            }
+          },
+          "amazonVerzoeken": 105,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-04": "gelezen",
+            "bs:klik:2026-12-04": "gelezen",
+            "bs:gosrc:2026-12-04": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-12-03",
+          "meetperiode": {
+            "vanaf": "2026-12-03T00:00:00.000Z",
+            "totExclusief": "2026-12-04T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 22,
+              "organischeOpeningen": 6,
+              "perBron": {
+                "direct": 15,
+                "pinterest": 6,
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 10
+                },
+                {
+                  "pad": "/stocking-stuffers-for-women",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/free-printable-christmas-word-search",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/secret-santa-generator",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/white-elephant-rules",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/white-elephant-gift-ideas",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/apocrypha",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 151
+            },
+            "lc": {
+              "paginaOpeningen": 3,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 3
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 153,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-03": "gelezen",
+            "bs:klik:2026-12-03": "gelezen",
+            "bs:gosrc:2026-12-03": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "comparison": {
+        "closed_utc_day": "2026-12-04",
+        "bs": 7,
+        "lc": 5,
+        "total": 12,
+        "previous_day": "2026-12-03",
+        "previous_bs": 22,
+        "previous_lc": 3,
+        "previous_total": 25,
+        "change": -13,
+        "change_percent": -52,
+        "target": 160,
+        "target_gap": 148,
+        "target_attainment_percent": 7.5,
+        "target_status": "missed",
+        "unchanged_since_previous_run": true,
+        "organic": "No organic source row registered; missing source channels remain unknown, not verified zero humans.",
+        "all_registered_source": "direct",
+        "weekly_average": null,
+        "north_star_30x": null,
+        "reason": "No verified comparable7day baseline; no invented absoluteNorthStar/deadline."
+      },
+      "unchanged_day_recheck": true,
+      "changes_reference": "content/dagrapport/2026-12-05-ochtend.json",
+      "limitations": [
+        "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+        "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+        "Alleen bekende publieke paginapaden worden getoond.",
+        "No new trafficgrowth credited for repeatconfirmation ofclosed4Dec.",
+        "Missingorganicchannels notverifiedzerohumans; reportedaggregate0preservedasraw."
+      ],
+      "lesson": "Registration, observation and publication are three different timestamps; preserve each and repair importer rather than repeatedly overwrite its result.",
+      "next_test": "5Dec15:37Curacaoexistingdistribution; individual48h6Dec and7days11Dec; contents18to25Dec pluscomparableexposure."
     }
   ]
 }
