@@ -38,3 +38,16 @@ test('controle: laatste afgesloten dag aanwezig', () => {
   assert.equal(controle([{ dag: '2026-12-04' }], Date.parse('2026-12-06T07:00:00Z')).ok, true); // ophaalronde nog niet geweest
   assert.equal(controle([], nu).ok, false);
 });
+
+import { dagenUitBron, haalUitBron } from '../lib/installs.js';
+test('ophaling uit de bron: alleen afgesloten dagen, alleen volledig, dag zonder rij is gemeten nul, tweede keer niets nieuws', async () => {
+  const bron = { ok: true, volledig: true, van: '2026-12-02', tot: '2026-12-05', bijgewerkt: G, fouten: [], detail: { '2026-12-02': { organic: { iphone: 0, android: 3, tikken: 0 }, nexyhelp: { iphone: 0, android: 0, tikken: 31 } }, '2026-12-04': { organic: { iphone: 0, android: 3, tikken: 0 }, propellerads_int: { iphone: 0, android: 0, tikken: 2 } }, '2026-12-05': { organic: { iphone: 0, android: 1, tikken: 0 } } } };
+  const l = dagenUitBron(bron); assert.deepEqual(l.map(x => x.dag), ['2026-12-02', '2026-12-03', '2026-12-04']);
+  assert.equal(dagenUitBron({ ...bron, volledig: false }).length, 0); assert.equal(dagenUitBron({ ...bron, ok: false }).length, 0);
+  const kv = kvMaak(), haal = async () => ({ json: async () => bron });
+  const u = await haalUitBron(kv, 'nexy', { haal }); assert.equal(u.ok, true); assert.deepEqual(u.gezet, ['2026-12-02', '2026-12-03', '2026-12-04']);
+  const st = await leesInstalls(kv, 'nexy', { nu: Date.parse('2026-12-06T08:00:00Z') });
+  assert.deepEqual(st.dagen.map(x => x.installs), [3, 0, 3]); assert.equal(st.dagen[0].tikken, 31); assert.equal(st.dagen[2].buiten.betaald, 0);
+  const u2 = await haalUitBron(kv, 'nexy', { haal }); assert.deepEqual(u2.bleef, ['2026-12-02', '2026-12-03', '2026-12-04']); assert.equal(u2.gezet.length, 0);
+  assert.equal((await haalUitBron(kv, 'nexy', { haal: async () => { throw new Error('weg'); } })).ok, false);
+});

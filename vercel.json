@@ -1,6 +1,7 @@
 {
   "buildCommand": "npm run rooktest && mkdir -p public/data && cp -r data/taniakross data/taniakross-vertaling.json public/data/",
   "crons": [
+    {"path":"/api/mm/dashboard?installsophalen=1","schedule":"41 6 * * *"},
     {"path":"/api/mm/mywayhalfuur","schedule":"0,30 * * * *"},
     {
       "path": "/api/mm/dashboard?rooster=1",
