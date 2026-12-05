@@ -18,8 +18,11 @@ assert.equal(U.contractVan({ meetbron: 'winkel', weg: 'kort' }), null);
 assert.deepEqual(U.contractVan({ meetbron: 'Winkel', weg: 'Kerstzoekers kopen in de winkel' }), { meetbron: 'winkel', weg: 'Kerstzoekers kopen in de winkel' });
 
 // 3. klok: 30 uur gestart zonder besluit = besluit nu nodig; na een besluit 2 uur geleden = besluit over 22 uur; meting eerder dan het besluit = meting
-const loopt = { ref: 'output:abc123', taakId: 'tk0', status: 'geregistreerd', gestartOp: new Date(nu - 40 * uur).toISOString(), geregistreerd: new Date(nu - 30 * uur).toISOString(), verwachting: { meetmoment: '2026-12-11T12:00:00Z' } };
-assert.equal(U.besluitKlok({ ...loopt, status: 'voorstel' }, nu), null, 'nog niet live: geen klok');
+const m24 = { waarde: 1, eenheid: doel.eenheid, bron: 'https://kadoly.com', dekking: 'volledig', toerekening: 'direct', reden: 'Geteld in de winkel', t: new Date(nu - 30 * uur).toISOString() };
+const loopt = { ref: 'output:abc123', taakId: 'tk0', status: 'geregistreerd', gestartOp: new Date(nu - 40 * uur).toISOString(), geregistreerd: new Date(nu - 30 * uur).toISOString(), verwachting: { meetmoment: '2026-12-11T12:00:00Z' }, meting24: m24 };
+// Henkjan 5 dec 2026 ("Elke nieuwe actie levert binnen 24 uur een meting op"): ook wat nog niet live is krijgt 24 uur na de start zijn eerste meting, daarna elke 24 uur een besluit
+assert.deepEqual([U.besluitKlok({ ...loopt, status: 'voorstel', meting24: null }, nu).wat, !!U.besluitKlok({ ...loopt, status: 'voorstel', meting24: null }, nu).laat], ['Eerste meting', true], 'nog niet live: eerst de 24-uursmeting');
+assert.equal(U.besluitKlok({ ...loopt, status: 'voorstel' }, nu).wat, 'Besluit', 'na de eerste meting loopt de klok door, ook als hij nog niet live is');
 assert.deepEqual([U.besluitKlok(loopt, nu).wat, !!U.besluitKlok(loopt, nu).laat], ['Besluit', true]);
 const k2 = U.besluitKlok({ ...loopt, besluiten: [{ t: new Date(nu - 2 * uur).toISOString(), keuze: 'houden' }] }, nu);
 assert.equal(Date.parse(k2.tot) - nu, 22 * uur); assert.equal(k2.vorig, 'houden'); assert.ok(!k2.laat);
@@ -62,5 +65,31 @@ assert.equal((await U.besluitRonde(kv, rijen, { nu: nu + 2 * uur }))[0].gebeurt,
 await U.besluitGenomen(kv, 'kadoly', 'aaaa01', 'houden'); assert.equal(JSON.parse(hash.get('mm:dash:taken|bs1')).status, 'wacht', 'nog één besluit open');
 await U.besluitGenomen(kv, 'kadoly', 'aaaa02', 'stoppen'); assert.equal(JSON.parse(hash.get('mm:dash:taken|bs1')).status, 'klaar', 'alle besluiten genomen: de ronde sluit');
 assert.match(U.besluitOpdracht('kadoly', rijen[0].output.inzet.slice(0, 2)), /houden\|bijstellen\|stoppen/);
-console.log('ok: poort, contract, 24-uursklok, maker, terugblik, besluitronde');
+
+// 6. DE 24-UURSMETING (Henkjan 5 dec 2026: "24 uur . Elke nieuwe actie levert binnen 24 uur een meting op, desnoods van een klein stuk van het werk. Dan zijn de 10 metingen voor het bewijs er in ongeveer een week.")
+assert.equal(U.binnen24Van({ binnen24: { waarde: 0, wat: 'De eerste pagina staat live en telt' } }), null, 'groter dan 0');
+assert.equal(U.binnen24Van({ binnen24: { waarde: 2, wat: 'kort' } }), null, 'zeg welk stuk');
+assert.deepEqual(U.binnen24Van({ binnen24: { waarde: 2, wat: 'De eerste pagina staat live en telt' } }), { waarde: 2, wat: 'De eerste pagina staat live en telt' });
+const vers = { ref: 'output:vers01', taakId: 'tk9', status: 'voorstel', gestartOp: new Date(nu - 10 * uur).toISOString(), binnen24: { waarde: 2, wat: 'De eerste pagina staat live en telt' }, verwachting: { waarde: 6, eenheid: doel.eenheid, meetmoment: '2026-12-15T12:00:00Z' } };
+assert.equal(U.m24Moment(vers), nu + 14 * uur, '24 uur na de start'); assert.deepEqual([U.besluitKlok(vers, nu).wat, !!U.besluitKlok(vers, nu).laat], ['Eerste meting', false]);
+assert.equal(U.m24Moment({ ...vers, gestartOp: '2026-12-01T10:00:00Z' }), U.M24_VANAF, 'wat al liep en vastzit: meteen vanaf de invoering');
+assert.equal(U.m24Moment({ ...vers, verwachting: { ...vers.verwachting, meetmoment: new Date(nu + 5 * uur).toISOString() } }), null, 'de hoofdmeting valt er al binnen');
+assert.equal(U.m24Moment({ ...vers, afgedaan: { reden: 'x' } }), null); assert.equal(U.m24Moment({ ...vers, gestartOp: null }), null, 'niet gestart');
+assert.equal(U.meting24Van({ waarde: 1, eenheid: 'x', bron: 'http://a', dekking: 'volledig', toerekening: 'direct', reden: 'Geteld in de winkel' }), null, 'bron moet een https-link zijn');
+assert.ok(U.meting24Van({ waarde: 0, eenheid: doel.eenheid, bron: 'https://kadoly.com', dekking: 'volledig', toerekening: 'direct', reden: 'Geteld in de winkel' }), '0 is een echte meting');
+assert.equal(U.meting24Telt({ ...vers, meting24: { ...m24, eenheid: 'klikken' } }, doel).telt, false, 'andere eenheid: output');
+assert.match(U.meting24Telt({ ...vers, binnen24: null, meting24: m24 }, doel).reden, /geen voorspelling/);
+assert.equal(U.meting24Telt({ ...vers, meting24: m24 }, doel).telt, true);
+assert.equal(U.teLaat24({ ...vers, gestartOp: new Date(nu - 50 * uur).toISOString() }, nu), true, '24 uur over tijd: telt als mislukt');
+assert.equal(U.teLaat24({ ...vers, binnen24: null, gestartOp: new Date(nu - 50 * uur).toISOString() }, nu), false, 'zonder 24-uursvoorspelling (oude acties) niet');
+assert.match(U.besluitOpdracht('kadoly', [{ ...vers, project: 'kadoly', doelEenheid: doel.eenheid }]), /EERSTE METING.*"meting24"/s);
+assert.match(U.besluitRegel({ ...vers, doelEenheid: doel.eenheid }), /voorspeld 2/);
+// de motor: de 24-uursmeting kalibreert de route en vult de rangtoets, op dezelfde schaal als de voorspelde hefboom
+const m24a = (n, q) => ({ ...vers, ref: 'output:m24x' + String(n).padStart(2, '0'), titel: 'Snel ' + n, les: { k: 'snel' }, werkMinuten: 60, verwachting: { waarde: n, eenheid: doel.eenheid, meetmoment: '2026-12-15T12:00:00Z' }, binnen24: { waarde: n / 2, wat: 'Het eerste stuk staat live en telt' }, meting24: { ...m24, waarde: n / 2 * q, t: new Date(nu - n * uur).toISOString() } });
+const z = [], vsp = {}; for (let n = 1; n <= 10; n++) { z.push(m24a(n, 0.8)); vsp['kadoly|output:m24x' + String(n).padStart(2, '0')] = { h: n / 12 }; }
+const h3 = H.hefboomRij([{ id: 'kadoly', doel, tekort: { waarde: 12 }, output: { inzet: z } }], nu, vsp);
+assert.equal(h3.rij.find(i => i.ref === 'output:m24x01').metingen, 10, 'tien 24-uursmetingen kalibreren de route');
+assert.ok(Math.abs(h3.rij[0].factor - 0.8) < 0.05, 'factor rond 0,8: ' + h3.rij[0].factor);
+assert.deepEqual([h3.rangtoets.oordeel, h3.rangtoets.n], ['klopt', 10], 'na tien 24-uursmetingen is er een oordeel');
+console.log('ok: poort, contract, 24-uursklok, 24-uursmeting, maker, terugblik, besluitronde');
 process.exit(0);

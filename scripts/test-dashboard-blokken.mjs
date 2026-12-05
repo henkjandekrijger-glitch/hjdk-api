@@ -146,6 +146,17 @@ test('Ja, ga door stuurt het startsein en dezelfde kaart blijft staan met zijn s
  assert.deepEqual(na.querySelector('.onoknoppen').querySelectorAll('button').map(b=>b.textContent),['Stop']);
 });
 
+// Henkjan 5 dec 2026: "24 uur . Elke nieuwe actie levert binnen 24 uur een meting op, desnoods van een klein stuk van het werk": één zin op de kaart en de klok telt af naar de eerste meting
+test('een gestarte actie zegt wat we na 24 uur meten, de klok telt af naar de eerste meting, en daarna staat de meting na 24 uur op de kaart',()=>{
+ const tot=new Date(Date.now()+5*36e5).toISOString();
+ const f=client({prepare:s=>{data(s);s.sturing.rijen.find(r=>r.id==='kdp').output.inzet.push(
+  output('kdp','snel24','voorstel',{gestartOp:new Date(Date.now()-19*36e5).toISOString(),jaVanHenkjan:new Date(Date.now()-19*36e5).toISOString(),taakId:'t24',binnen24:{waarde:1,wat:'Eerste advertentie loopt en telt verkopen'},klok:{wat:'Eerste meting',tot}}),
+  output('kdp','gemeten24','voorstel',{gestartOp:new Date(Date.now()-30*36e5).toISOString(),jaVanHenkjan:new Date(Date.now()-30*36e5).toISOString(),taakId:'t25',binnen24:{waarde:1,wat:'Eerste advertentie loopt en telt verkopen'},meting24:{waarde:0,eenheid:'USD nettowinst',bron:'https://kdp.amazon.com',dekking:'volledig',toerekening:'direct',reden:'Geteld in het rapport',t:new Date().toISOString()}}))}});
+ const a=items(f).find(n=>n.getAttribute('data-ref')==='output:snel24'),b=items(f).find(n=>n.getAttribute('data-ref')==='output:gemeten24');
+ assert.ok(zinnen(a).includes('Na 24 uur meten we: verwacht 1 USD nettowinst.'),zinnen(a).join(' | '));assert.match(a.textContent,/Eerste meting over 0[45]:\d\d:\d\d/);
+ assert.ok(zinnen(b).includes('Na 24 uur gemeten: 0 USD nettowinst (voorspeld 1).'),zinnen(b).join(' | '));
+});
+
 test('Wij zegt in zinnen wat er nog te doen is, zonder pijltjes en nooit niemand',()=>{
  const f=fixture(),t=f.nodes.conversation.textContent;assert.match(t,/Nog te doen voor Boeken: \d+ klussen/);assert.ok(!/niemand/i.test(t));assert.ok(!/Op de plank: \d/.test(t));
 });
