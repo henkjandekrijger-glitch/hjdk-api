@@ -25,6 +25,7 @@ import { helperStand, helperActie, helperPagina, ontwerpPagina } from '../lib/se
 import { agentActie, agentPagina, AGENT_PROTOCOL, lokaleAntwoordlink } from '../lib/sealed-agent.js';
 import { GROWTH_SCRIPT } from '../lib/sealed.js';
 import * as MW from '../lib/myway-keuze.js';
+import { artikelChat, artikelWaarde, artikelStand, artikelScript, previewPagina, AC_ORIGINS } from '../lib/artikelchat.js';
 import { sitemap, ROBOTS, llms, zichtJson, LOGO_SVG, INDEXNOW_KEY, BASE, HOST, url } from '../lib/sealed.js';
 
 const anonymous = anonymousService(kv);
@@ -171,6 +172,26 @@ export default async function handler(req, res) {
     const robots = (MW.MYWAY_LIVE || AW_LIVE) ? 'index, follow' : 'noindex, nofollow'; // voordeur geïndexeerd zodra de antwoordpagina's live zijn
     return stuur(res, 200, 'text/html; charset=utf-8', gwPagina(t, { zoek: q, open, schoon: true, gidsen: MW.gidsen(t), robots, canon }), 'private, no-store', t, robots);
   };
+  // MyWay-artikelchat onder elk Todayin-artikel (lib/artikelchat.js, Henkjan 5 dec 2026): script, chat, waarde, stand en preview.
+  if (op === 'acjs' || op === 'ac' || op === 'acpil') { const o = String(req.headers.origin || ''); if (AC_ORIGINS.includes(o)) { res.setHeader('Access-Control-Allow-Origin', o); res.setHeader('Vary', 'Origin'); } }
+  if (op === 'acjs') return stuur(res, 200, 'application/javascript; charset=utf-8', artikelScript(), 'public, max-age=300, s-maxage=300');
+  if (op === 'ac' || op === 'acpil') {
+    if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    try {
+      const b = await leesBody(req); if (JSON.stringify(b).length > 4000 || /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''))) return stuur(res, 200, 'application/json', '{"ok":false}', 'no-store');
+      if (op === 'acpil') return stuur(res, 200, 'application/json', JSON.stringify({ ok: await artikelWaarde(kv, b) }), 'no-store');
+      const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(), ik = 'ac:ip:' + new Date().toISOString().slice(0, 10) + ':' + ip.replace(/[^0-9a-f.:]/gi, '').slice(0, 45);
+      const n = Number(await kv.raw(['INCR', ik]).catch(() => 0)); if (n === 1) await kv.raw(['EXPIRE', ik, 86400]).catch(() => {});
+      if (n > 80) return stuur(res, 429, 'application/json', '{"ok":false,"fout":"te veel"}', 'no-store');
+      const ai = o => berichten({ ...o, model: HAIKU, oidc: String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '') });
+      return stuur(res, 200, 'application/json', JSON.stringify(await artikelChat(kv, b, { ai })), 'no-store');
+    } catch { return stuur(res, 503, 'application/json', '{"ok":false}', 'no-store'); }
+  }
+  if (op === 'artikel') { const h = await previewPagina(q.get('url') || '', { eigen: 'https://' + String(req.headers.host || 'myway.chat'), proef: q.get('tel') !== '1' });
+    return h ? stuur(res, 200, 'text/html; charset=utf-8', h, 'private, no-store', '', 'noindex, nofollow') : stuur(res, 404, 'text/plain; charset=utf-8', 'Alleen artikelen van Todayin, curacao.day, youandai.now of wearemany.now.', 'no-store', '', 'noindex, nofollow'); }
+  if (op === 'acstand') { if (String(req.headers.host || '').toLowerCase() !== 'hjdk-api-henq.vercel.app') return stuur(res, 404, 'application/json', '{}', 'no-store');
+    return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await artikelStand(kv), null, 1), 'no-store'); }
   if (op === 'myway') return mywayPagina(MW.taalVan(req, q));
   if (op === 'mwpil') {
     if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
