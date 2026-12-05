@@ -227,6 +227,10 @@ export default async function handler(req, res) {
     return q.get('vorm') === 'json' ? stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await helperStand(kv)), 'private, no-store') : stuur(res, 200, 'text/html; charset=utf-8', helperPagina(), 'private, no-store', 'nl', 'noindex, nofollow');
   }
   // Eén ingang voor elke intentie (lib/sealed-gw.js, Henkjan 27 nov 2026): de chat, de stand, de controle en intrekken.
+  if (op === 'awchatproef') { // proef van de antwoordchat, alleen op de beschermde host: ?op=awchatproef&k=<taal/slug>&keuze=|tekst=&sid=
+    if (String(req.headers.host || '').toLowerCase() !== 'hjdk-api-henq.vercel.app') return stuur(res, 404, 'application/json', '{}', 'no-store');
+    const ai = o => berichten({ ...o, model: o.model === 'haiku' ? HAIKU : SONNET, oidc: String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '') });
+    const A = await import('../lib/antwoord.js'); return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.lpChat(kv, { sid: q.get('sid') || '', tekst: q.get('tekst') || '', keuze: q.get('keuze') ? [q.get('keuze')] : [], ctx: { ref: 'myway.chat/' + (q.get('k') || '') }, proef: true }, { ai })), 'no-store', '', 'noindex, nofollow'); }
   if (op === 'gw' || op === 'gwtrek') {
     if (req.method !== 'POST') return stuur(res, 405, 'application/json', '{"ok":false}', 'no-store');
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -239,6 +243,8 @@ export default async function handler(req, res) {
       const n = Number(await kv.raw(['INCR', ik]).catch(() => 0)); if (n === 1) await kv.raw(['EXPIRE', ik, 86400]).catch(() => {});
       if (n > 80) return stuur(res, 429, 'application/json', '{"ok":false,"fout":"te veel"}', 'no-store');
       const ai = o => berichten({ ...o, model: o.model === 'haiku' ? HAIKU : SONNET, oidc: String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '') });
+      // Op een antwoordpagina (ctx.ref myway.chat/<taal>/<slug>) is de chat een antwoordchat uit de feiten van die pagina (lib/antwoord.js lpChat).
+      if (String((b.ctx && b.ctx.ref) || '').startsWith('myway.chat/')) { const A = await import('../lib/antwoord.js'); return stuur(res, 200, 'application/json', JSON.stringify(await A.lpChat(kv, b, { ai })), 'no-store'); }
       return stuur(res, 200, 'application/json', JSON.stringify(await gwStap(kv, b, req, { ai, meld, universeel:true })), 'no-store');
     } catch (e) { return stuur(res, 503, 'application/json', '{"ok":false,"error":"unavailable"}', 'no-store'); }
   }
