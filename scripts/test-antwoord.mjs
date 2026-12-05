@@ -26,17 +26,19 @@ for (const taal of ['nl', 'en']) for (const variant of ['a', 'b']) { const m = A
   assert.ok(m.tekst.includes(taal === 'nl' ? 'werd bij 1 van de 3 genoemd' : 'named in 1 of the 3') && m.tekst.includes(taal === 'nl' ? 'Genoemd door Gemini, plek 2.' : 'Named by Gemini, position 2.'), 'plek per vraag ' + taal); }
 // schone pagina (v2): bijgewerkt, volgen, en voor een bedrijf uit de mail: zo ziet een klant dit
 const v2 = await A.render(kv, p, { zicht: false, v2: true, voor: 'remax-bonbini' });
-for (const w of ['Bijgewerkt', 'Volg deze vraag', 'Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoemd door', 'id="vf"', 'Vraag MyWay verder', 'index, follow']) assert.ok(v2.includes(w), 'v2 bevat ' + w);
+for (const w of ['Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoemd door', 'id="typ"', 'window.__LP=', 'index, follow']) assert.ok(v2.includes(w), 'v2 bevat ' + w);
 { // kort antwoord bovenaan en MyWay-ingang (5 dec 2026)
   const pg = A.PAGINAS.find(x => x.vraag === 'Wat is de beste webshop voor gasveren?'); const h = await A.renderV2(kv, pg, { zicht: false });
   // MyWay-chat bovenaan (5 dec 2026): de vraag als ballon (h1), het antwoord van MyWay, het vraagveld, dan pas wat de AI's zeggen
-  const i1 = h.indexOf('<div class="jij"><h1>'), i2 = h.indexOf('<div class="mw"><div class="wie">MyWay</div><p><b>Gasveerwinkel.nl'), i3 = h.indexOf('Vraag MyWay verder'), i4 = h.indexOf('id="volg"');
-  assert.ok(i1 > 0 && i1 < i2 && i2 < i3 && i3 < i4, 'volgorde vraag, antwoord MyWay, ingang, volgen');
-  assert.ok(!/#[0-9a-f]{3,6}\b(?<!#000)(?<!#fff)/i.test(h.replace(/#(volg|vf|cf)\b/g, '')) && !/gr[ae]y/i.test(h), 'alleen zwart en wit');
+  // de pagina is de MyWay-chat (5 dec 2026, hnkjn.me-look): vraag als eerste bericht (h1), antwoord van MyWay, dan het chatveld; geen volgformulier
+  const i1 = h.indexOf('<div class="me lpq"><h1>'), i2 = h.indexOf('<div class="ai lpa"><p><b>Gasveerwinkel.nl'), i3 = h.indexOf('id="typ"'), i4 = h.indexOf('class="onder"');
+  assert.ok(i1 > 0 && i1 < i2 && i2 < i3 && i3 < i4, 'volgorde vraag, antwoord MyWay, chat, onderaan');
+  assert.ok(!h.includes('id="vf"') && !h.includes('href="#volg"') && (h.match(/<h1>/g) || []).length === 1, 'geen volgen, één h1');
+  assert.ok(h.includes(':root{--ink:#000;--bg:#fff;--line:#000') && !/gr[ae]y/i.test(h), 'zwart en wit zoals de MyWay-chat (hnkjn.me)');
   assert.ok(h.includes('QAPage') && h.includes('/nl/gasveren-kopen-welke-gasveer-heb-je-nodig'), 'schema en link naar de gids');
   const hp = A.PAGINAS.find(x => x.gids === 'hosting'); assert.ok(hp && hp.concept && (await A.renderV2(kv, hp, { zicht: false })).includes('noindex'), 'onderzoek blijft onvindbaar');
 }
-assert.ok(v2.indexOf('Zo ziet een klant dit.') < v2.indexOf('class="chat"'), 'eerst de klantregel, dan het gesprek');
+assert.ok(v2.indexOf('Zo ziet een klant dit.') < v2.indexOf('id="typ"'), 'eerst de klantregel, dan de chat');
 // het AI-bewijs staat dicht onderaan (5 dec 2026: "Ik hoef dit toch allemaal niet te zien ?"); open voor een bedrijf uit de mail
 { const z = await A.render(kv, p, { zicht: false, v2: true }), k = z.indexOf('<summary>Wat ChatGPT, Perplexity, Gemini en Claude zeggen</summary>');
   assert.ok(k > z.indexOf('class="onder"') && z.indexOf('<details class="dicht"><summary>Wat ChatGPT') > 0, 'AI-bewijs dicht onderaan');
