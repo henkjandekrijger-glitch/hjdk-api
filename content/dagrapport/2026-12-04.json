@@ -393,6 +393,47 @@
       ],
       "lesson": "Registration, observation and publication are three different timestamps; preserve each and repair importer rather than repeatedly overwrite its result.",
       "next_test": "5Dec15:37Curacaoexistingdistribution; individual48h6Dec and7days11Dec; contents18to25Dec pluscomparableexposure."
+    },
+    {
+      "observed_at_utc": "2026-12-05T19:37:31.655Z",
+      "round": "distribution",
+      "local_date_curacao": "2026-12-05",
+      "source": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+      "period": {
+        "vanaf": "2026-12-04T00:00:00.000Z",
+        "totExclusief": "2026-12-05T00:00:00.000Z"
+      },
+      "definition": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+      "unchanged_since_previous": true,
+      "counts": {
+        "bs_openings": 7,
+        "lc_openings": 5,
+        "total": 12,
+        "previous_day_total": 25,
+        "target": 160,
+        "gap": 148,
+        "source_rows": {
+          "bs": {
+            "direct": 7
+          },
+          "lc": {
+            "direct": 5
+          }
+        },
+        "raw_amazon_redirects": {
+          "bs": 98,
+          "lc": 7,
+          "total": 105
+        }
+      },
+      "record_reference": "content/dagrapport/2026-12-05-pinterest.json",
+      "limits": [
+        "Same closedday reconfirmation, no additionalfall/growth.",
+        "Missing sourcechannelsunknown; rawredirects not humans/conversion/sales.",
+        "No individual pinlandingjoin."
+      ],
+      "actual_changes": "30snapshots and3exact48h/7dayclocks, no publicintervention.",
+      "next_test": "Existingevening5Dec23:41 sourcefixproof;6Decfirst2pins15:37,third23:41 afterindividual48h."
     }
   ]
 }

@@ -46,3 +46,8 @@ Nulmeting 5 december: drie van drie paspoorttijden zijn opnieuw de boeklogregist
 Toegepaste eerdere les: herhaald handmatig overschrijven is geen duurzaam bronherstel. Concrete verbetering van dit voorstel is het onderscheid tussen registratie, waarneming en publicatie, plus expliciete herimportcontroles.
 
 Bestaande eigenaar281rwp kan dit binnen zijn bestaande opdracht op een reviewbranch implementeren. Deze ronde maakt geen tweede taak, geen extra ritme en geen main-uitrol. Eerst technische werking na de echte bronreparatie meten. Het volgende bestaande distributiemoment is5dec15:37Curaçao. Na48uur en7dagen per echte pin publiceren we alleen de daadwerkelijk beschikbare maten; inhoudelijk oordeel18tot25dec met voldoende vergelijkbare data.
+
+
+## Nameting 5 december 19:39 UTC
+
+De bronfix is nog niet aangetoond: alle3CM-tijden zijn nog registratietijden. De genoemde historische referentie281rwp staat niet in de teruggegeven open takenlijst; een actuele uitvoering of claim is hier niet bevestigd. Het voorstel en de6fixtures blijven ongewijzigd ter beoordeling, zonder nieuwe taak of code-uitrol. De per-pin48uur/7dagenmomenten staan nu in [de distributiecontrole](2026-12-05-distributie-controle.md); de ochtend6dec09:15 is vóór alle48-uursmomenten.
