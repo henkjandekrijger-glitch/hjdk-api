@@ -1,0 +1,246 @@
+{
+  "datum": "2026-12-05",
+  "ronde": "ochtend",
+  "ref": "plan:2026-12-05:uitkomst-eenheid",
+  "doelversie": "bestaand-2e0896bd899a7eff4edf",
+  "gemeten": "2026-12-05T09:41:00Z",
+  "verwachting": {
+    "waarde": 1,
+    "eenheid": "herstelde meetduiding",
+    "meetmoment": "2026-12-05T17:43:00Z",
+    "koopbijdrage": null,
+    "reden": "Een NoNo/herstel van bestaande bronduiding. Geen nieuwe OnO, geen verzonnen verkoophefboom."
+  },
+  "uitgangspunt": {
+    "ref": "output:f8ywyf",
+    "evaluatie": "1a9fafb1831cd74bc6de",
+    "meetwaarde": 9,
+    "meeteenheid": "actieve Pinterest-campagnes zonder volledige verkoopmeting (nu 10)",
+    "foutweergave": "9 bevestigde organische aankopen per 7 dagen, 60% van het gat per uur",
+    "oorspronkelijkeBronBehouden": true
+  },
+  "verkeer": {
+    "kanalenCumulatief": {
+      "facebook": {
+        "kliks": 54,
+        "echt": 22,
+        "actie": 2,
+        "mandje": 3
+      },
+      "pinterest": {
+        "kliks": 3
+      },
+      "youtube": {
+        "kliks": 11
+      },
+      "gids": {
+        "kliks": 9083,
+        "echt": 222,
+        "actie": 2,
+        "mandje": 2
+      }
+    },
+    "nieuwMensmeter": {
+      "venster": "14 dagen, aparte instrumentatie",
+      "pinterestMensen": 46,
+      "pinterestBots": 0,
+      "bron": "hefboomcontext5dec09:41UTC",
+      "vergelijkbaarMetOudeClickmindKeten": false
+    },
+    "ruweUTClinkevents": {
+      "rawUTC7": {
+        "yt|gids": 8,
+        "fb|voorbeeld": 28,
+        "fb|gids": 10,
+        "fb|uit": 4,
+        "yt|uit": 7,
+        "yt|profiel": 5,
+        "yt|hoek": 5
+      },
+      "previousUTC7": {
+        "tt|profiel": 2,
+        "yt|uit": 4,
+        "fb|voorbeeld": 111,
+        "fb|uit": 24,
+        "yt|gids": 2,
+        "ig|profiel": 2
+      }
+    },
+    "zevenGeslotenLokaleDagen": "28 november tot en met4 december2026",
+    "uniekeWeekBezoekers": null,
+    "conversiepercentage": null,
+    "gidsPageEvents4dec": 25,
+    "mailAbonneesTotaal": 19,
+    "adressenPerOrganischeBron": null
+  },
+  "koop": {
+    "feedDagen": 8,
+    "bestellingen": 1,
+    "bekendOrganisch": 0,
+    "werkelijkOrganisch": null,
+    "bestaandGoogleAdsEuro": 75.6,
+    "volledigeToerekening": false
+  },
+  "zicht": {
+    "google": {
+      "status": "beschrijvend",
+      "voor": 0,
+      "na": 0,
+      "verschil": 0,
+      "procent": null,
+      "eenheid": "klikken",
+      "vertoningen": {
+        "voor": 8,
+        "na": 2,
+        "verschil": -6,
+        "procent": -75
+      },
+      "klikken": {
+        "voor": 0,
+        "na": 0,
+        "verschil": 0,
+        "procent": null
+      },
+      "voorPeriode": [
+        "2026-11-19",
+        "2026-11-25"
+      ],
+      "naPeriode": [
+        "2026-11-26",
+        "2026-12-02"
+      ],
+      "reden": "Niet-overlappende weken. Dit bewijst geen oorzakelijk optimalisatie-effect."
+    },
+    "ai": {
+      "status": "panelmeting",
+      "dag": "2026-12-05",
+      "model": "perplexity/sonar",
+      "panel": "fc590a7f69780fdf",
+      "geslaagd": 8,
+      "geciteerd": 0,
+      "rate": 0,
+      "reden": "Bestaande ZICHT-dagmeting, apart van de vroegere immutable gids-snapshot; vast model/vragenpanel, geen alle-LLMs-meting."
+    },
+    "dagrem": "bestaande metingen gelezen, geen nieuwe scan of aankoop"
+  },
+  "provider": {
+    "delta": {
+      "op": "pinuitkomst",
+      "id": "20261204-we-ruzie-hq7x",
+      "post": "6b1252740661d3ac86627c12",
+      "acc": "6afb8a5d86e8bb18f844fc95",
+      "status": "published",
+      "gezien": "2026-12-05T09:42:36Z",
+      "url": "https://www.pinterest.com/pin/271060471319965015/"
+    },
+    "readback": {
+      "id": "20261204-we-ruzie-hq7x",
+      "post": "6b1252740661d3ac86627c12",
+      "datum": "2026-12-04",
+      "tijd": "2026-12-04T05:41:27.883Z",
+      "haak": "we-ruzie",
+      "bord": "we",
+      "titel": "White elephant gift under $5: Sharpen Your Mind While the Toots Align",
+      "boek": "Sharpen Your Mind While the Toots Align",
+      "link": "https://stockingbooks.com/white-elephant-gifts-under-10?utm_source=pinterest&utm_content=20261204-we-ruzie-hq7x",
+      "status": "published",
+      "statusBron": "zernio get_post, gedateerde waarneming; geen live-opvraag",
+      "statusGezien": "2026-12-05T09:42:36.000Z",
+      "publicatieLink": "https://www.pinterest.com/pin/271060471319965015/",
+      "klik": null,
+      "saves": null,
+      "imp": null
+    },
+    "aantalGelogd": 29,
+    "actiesBijProvider": 0
+  },
+  "kandidaten": [
+    {
+      "actie": "Foute uitkomsteenheid in keuzecontext herstellen",
+      "keuze": "gekozen NoNo, bestaande validatie hergebruiken",
+      "minutenGeraamd": 45,
+      "doelbijdrage": null
+    },
+    {
+      "actie": "Laatste geplande pin volgen",
+      "keuze": "verlopen bestaande toets afgehandeld, geen tweede batch",
+      "minutenGeraamd": 5,
+      "doelbijdrage": null
+    },
+    {
+      "actie": "Nieuwe productpins maken",
+      "keuze": "niet, bestaande pinuitvoerder en planning",
+      "minutenGeraamd": null,
+      "doelbijdrage": null
+    },
+    {
+      "actie": "Meer Facebook-voorbeeldposts",
+      "keuze": "niet, output:dn2oxx en bestaande3posts5–7dec",
+      "minutenGeraamd": null,
+      "doelbijdrage": null
+    },
+    {
+      "actie": "Deadlineartikel op drukke gidsen",
+      "keuze": "niet, output:zx3fot reeds21ingangen en6pins/3posts",
+      "minutenGeraamd": null,
+      "doelbijdrage": null
+    },
+    {
+      "actie": "Koopbron per bestelling herstellen",
+      "keuze": "niet dupliceren, output:gz3jt5 bestaande eigenaar/8dectoets",
+      "minutenGeraamd": null,
+      "doelbijdrage": null
+    },
+    {
+      "actie": "Prijzen gratis Shopping verlagen",
+      "keuze": "alleen eigenaar na explicietja, valt buiten organischgroeimandaat",
+      "minutenGeraamd": null,
+      "doelbijdrage": null
+    },
+    {
+      "actie": "Checkout/winkelcode verbouwen",
+      "keuze": "niet, winkel/koopuitvoerder eigenaar; routescontrole5dec08:00UTC hergebruikt",
+      "minutenGeraamd": null,
+      "doelbijdrage": null
+    },
+    {
+      "actie": "Micro-creators of merken mailen",
+      "keuze": "nieuw publiek/mailconcept vereist, geen verzending zonderja",
+      "minutenGeraamd": null,
+      "doelbijdrage": null
+    },
+    {
+      "actie": "Nieuwe consoletafelgids",
+      "keuze": "DemandRadar-kans ligt bij bestaande gidsronde, geen tweede redactie",
+      "minutenGeraamd": null,
+      "doelbijdrage": null
+    }
+  ],
+  "afweging": "Door ongeldige uitkomst zijn vergelijkbare aankoopleercurve en numerieke verkoophefboom onbekend. Geen schijnprecisie of nieuwe doelclaim: herstel meting eerst conform bestaand mandaat, overige productie bij eigenaar.",
+  "les": {
+    "bewijs": "Backendtest reproduceert campagne9 als aankopen; bestaande metingTelt keurt die terecht af.",
+    "toepassing": "Gebruik dezelfde poort in context en motor; oorspronkelijke bewijs behouden.",
+    "externOnderzoek": {
+      "bronnen": [
+        "https://developers.google.com/analytics/devguides/collection/ga4/reference/events",
+        "https://developers.google.com/analytics/devguides/collection/ga4/validate-ecommerce"
+      ],
+      "samenvatting": "Google onderscheidt purchase als aankoop met transactie-ID en valideert eventtype/parameters. Dit ondersteunt scheiding van technische gebeurtenissen en transacties, geen bewezen verkoopeffect bij Kadoly."
+    },
+    "volgendeToets": "Na deploy dezelfde context en oorspronkelijke evaluatie teruglezen; middag alleen noodzakelijke delta. Zakelijke bestaande bron-/D7vensters6–11decbehouden."
+  },
+  "dekking": {
+    "nieuweDienstenEUR": 0,
+    "bouwModelKosten": null,
+    "mobieleUX": null,
+    "volledigePinbestemming": null,
+    "pushmeldingen": null,
+    "nieuweTaken": 0,
+    "nieuweKanalen": 0
+  },
+  "werk": {
+    "code": "lib/hefboomcontext.js deelt metingTelt; geldige koop/nulmeting behouden, ongeldige projectmetingen zichtbaar in eigen eenheid.",
+    "test": "Contextregressie faalde vóór herstel en slaagt erna. Volledige rooktest inclusief commentaarcheck en routecontrole geslaagd na herstel ontbrekende lokale parse5. Geen dependencybestanden gewijzigd. Drie bestaande KDP Redis-integratietests zonder REDIS_TEST_SERVER overgeslagen; eigen tests niet overgeslagen.",
+    "uitrol": "nog te verifiëren"
+  }
+}

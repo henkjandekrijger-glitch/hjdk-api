@@ -58,3 +58,38 @@ assert.deepEqual([h3.volgendeUitkomst.goedkoper.n, h3.volgendeUitkomst.goedkoper
 assert.ok(h3.volgendeUitkomst.goedkoper.kans > 0.5 && h3.volgendeUitkomst.zeker.kans === 0.5);
 assert.equal(h3.groei.nDeze, 2); assert.equal(h3.groei.nVorige, 2); assert.ok(h3.groei.deze > 0 && h3.groei.vorige > 0);
 console.log('ok: hefboommotor', h.rij.map(i => i.ref.slice(7) + ':' + i.ketting.toFixed(3)).join(' '));
+
+// De context waarmee de volgende uitvoerder kiest, moet dezelfde poort gebruiken als de motor.
+import { hefboomContext } from '../lib/hefboomcontext.js';
+const koopDoel = { waarde: 15, eenheid: 'bevestigde organische aankopen per 7 dagen' };
+const gemeten = (titel, waarde, eenheid, extra = {}) => ({ titel, werkMinuten: 60,
+  verwachting: { waarde: 1, eenheid },
+  evaluatie: { waarde, eenheid, bron: 'https://meetbron.test', dekking: 'volledig', toerekening: 'direct', ...extra } });
+const contextData = { projecten: [{ id: 'kadoly', naam: 'Kadoly' }], sturing: { rijen: [
+  { id: 'kadoly', doel: koopDoel, output: { inzet: [
+    gemeten('Campagnestatus', 9, 'actieve Pinterest-campagnes zonder volledige verkoopmeting'),
+    gemeten('Echte koop', 2, koopDoel.eenheid),
+    gemeten('Echte nulmeting', 0, koopDoel.eenheid),
+    gemeten('Bron ontbreekt', 10, koopDoel.eenheid, { bron: '' }),
+    gemeten('Onvolledige dekking', 11, koopDoel.eenheid, { dekking: 'onvolledig' }),
+    gemeten('Toerekening onbekend', 12, koopDoel.eenheid, { toerekening: 'onbekend' }),
+    gemeten('Extreme onbevestigde meting', 30, koopDoel.eenheid),
+  ] } },
+  { id: 'ander', doel: { waarde: 20, eenheid: 'abonnees' }, output: { inzet: [
+    gemeten('Andere technische controle', 99, 'klikken'),
+    gemeten('Echte abonnee', 1, 'abonnees'),
+  ] } },
+] } };
+// Geen echte metingen ophalen of schrijven: de aanvullende bronnen zijn hier onbereikbaar.
+const geenBron = { get: async () => { throw Error('geen testbron'); }, raw: async () => { throw Error('geen testbron'); } };
+const contextVoor = JSON.stringify(contextData), context = await hefboomContext(geenBron, contextData, 'kadoly', Date.parse('2026-12-05T10:00:00Z'));
+assert.match(context, /5\. GEMETEN IN DIT PROJECT \(2\)/);
+assert.match(context, /Echte koop: voorspeld 1, gemeten 2 bevestigde organische aankopen/);
+assert.match(context, /Echte nulmeting: voorspeld 1, gemeten 0 bevestigde organische aankopen/);
+assert.doesNotMatch(context, /gemeten 9 bevestigde organische aankopen/);
+assert.match(context, /Campagnestatus: 9 actieve Pinterest-campagnes/); // bronbewijs niet weggooien of herlabelen
+assert.match(context, /\[ander\] Echte abonnee: voorspeld 1, gemeten 1 abonnees/);
+assert.doesNotMatch(context, /Andere technische controle: voorspeld/);
+for (const title of ['Bron ontbreekt', 'Onvolledige dekking', 'Toerekening onbekend', 'Extreme onbevestigde meting']) assert.doesNotMatch(context, new RegExp(title + ': voorspeld'));
+assert.equal(JSON.stringify(contextData), contextVoor);
+console.log('ok: hefboomcontext houdt 9 campagnestatussen buiten koopuitkomst, behoudt echte nul/koop en bronbewijs, en deelt validatie met de motor');
