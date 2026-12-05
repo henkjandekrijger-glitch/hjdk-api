@@ -32,7 +32,7 @@ for (const w of ['Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoem
   // MyWay-chat bovenaan (5 dec 2026): de vraag als ballon (h1), het antwoord van MyWay, het vraagveld, dan pas wat de AI's zeggen
   // de pagina is de MyWay-chat (5 dec 2026, hnkjn.me-look): vraag als eerste bericht (h1), antwoord van MyWay, dan het chatveld; geen volgformulier
   // vragen en antwoorden (5 dec 2026: "alleen in de antwoorden . En de vragen . En dan is er een ingang om bedrijven ..."): vraag, antwoord, chat, meer vragen, ingang bedrijven
-  const i1 = h.indexOf('<h1>Wat is de beste webshop voor gasveren?</h1>'), i2 = h.indexOf('<div class="antw"><p><b>Gasveerwinkel.nl'), i3 = h.indexOf('id="typ"'), i4 = h.indexOf('<h2>Meer vragen</h2>'), i5 = h.indexOf('<details class="bedrijf">');
+  const i1 = h.indexOf('<h1>Wat is de beste webshop voor gasveren?</h1>'), i2 = h.indexOf('</h1><p><b>Gasveerwinkel.nl'), i3 = h.indexOf('id="typ"'), i4 = h.indexOf('<h2>Meer vragen</h2>'), i5 = h.indexOf('<details class="bedrijf">');
   assert.ok(i1 > 0 && i1 < i2 && i2 < i3 && i3 < i4 && i4 < i5, 'volgorde vraag, antwoord, chat, meer vragen, bedrijven');
   assert.ok(!/ChatGPT|Perplexity|Gemini|op=awuit/.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), 'geen AI-meting en geen doorklikknoppen voor de consument');
   assert.ok(!/border-(top|bottom):1px/.test(h.slice(h.indexOf(':root{--ink:#000;--bg:#fff;--line:#000;--ok:#000;color-scheme:light}'), h.indexOf('<main id="app"'))), 'geen liggende lijnen in de opmaak');
@@ -65,7 +65,7 @@ assert.ok(A.noemt(B('RE/MAX BonBini Curaçao'), 'Kies RE/MAX Bon Bini voor hulp.
   assert.equal((await A.overBeheer(kv2, new URLSearchParams())).wacht.length, 0);
   await kv2.raw(['HSET', 'aw:meting:' + p.k, 'x', '1']);
   const hv = await A.renderV2(Object.assign({}, kv2, { get: async k => k.startsWith('aw:') ? null : null }), p, { zicht: false });
-  assert.ok(hv.includes('id="cf"') && hv.includes('name="over"') && hv.includes('name="url"') && hv.includes('Ben je een bedrijf? Geef je antwoord'), 'ingang voor bedrijven vraagt website en hun antwoord');
+  assert.ok(hv.includes('id="cf"') && hv.includes('name="over"') && hv.includes('name="url"') && hv.includes('<h2>Ben je een bedrijf?</h2>') && hv.includes('<summary>Geef je antwoord</summary>'), 'ingang voor bedrijven vraagt website en hun antwoord');
   assert.ok(/<b>RE\/MAX BonBini Curaçao<\/b> · Eigen opgave, \d+ \w+ 20\d\d<br>Kantoor in Willemstad, Nederlandstalig team, ook verhuur\. <a rel="nofollow noopener" target="_blank" href="https:\/\/remax\.cw">site<\/a>/.test(hv), 'antwoord van het bedrijf zelf, met datum en bron');
 }
 assert.ok(!A.noemt(B('Dive Center Scuba Do'), 'Boek een Discover Scuba Diving-les.'), 'algemeen woord telt niet');
