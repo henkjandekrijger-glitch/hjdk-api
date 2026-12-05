@@ -162,7 +162,7 @@ export default async function handler(req, res) {
     if (op === 'awmail') return stuur(res, 200, 'text/html; charset=utf-8', await A.mailPagina(kv), 'private, no-store', 'nl', 'noindex, nofollow');
     if (op === 'awmailzoek') return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(await A.mailRonde(kv, Number(q.get('n')) || 60), null, 1), 'no-store');
     const oidc = String(req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN || '');
-    return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(q.get('k') ? await A.meet(kv, q.get('k'), oidc) : await A.meetVolgende(kv, Number(q.get('n')) || 30, oidc, q.get('soort') || '', q.get('gaten') === '1'), null, 1), 'no-store'); }
+    return stuur(res, 200, 'application/json; charset=utf-8', JSON.stringify(q.get('k') ? await A.meet(kv, q.get('k'), oidc) : await A.meetVolgende(kv, Number(q.get('n')) || 30, oidc, q.get('g') || q.get('soort') || '', q.get('gaten') === '1', q.get('zoek') === '1'), null, 1), 'no-store'); }
   const mywayPagina = async (t, canon) => {
     const bot = /bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || ''));
     let open; try { open = await mwPills(kv, t, 4, { tel: !bot && q.get('proef') !== '1' }); } catch { open = await openPills(kv, t); }
