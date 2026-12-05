@@ -20,6 +20,8 @@
 import fsRem from 'node:fs';
 // Geschatte uitkomstwaarde mag nooit als gemeten winst worden gepresenteerd; controle zonder netwerk of Redis.
 { const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--test', new URL('./test-geld.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Clickmind-geldcontrole mislukt'); process.exit(1); } }
+// Installaties per afgesloten dag (OnO 30ay0i): betaalde en testbronnen buiten de som, nooit overschreven, onbekend blijft onbekend.
+{ const { spawnSync } = await import('node:child_process'); const r = spawnSync(process.execPath, ['--test', new URL('./test-installs.mjs', import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Installatiecontrole mislukt'); process.exit(1); } }
 // Sealed Intent: de vragen, kaartcontrole en menselijke hulproute blijven werken.
 { const { spawnSync } = await import('node:child_process'); for (const naam of ['test-sealed-universeel.mjs', 'test-sealed-kwaliteit.mjs', 'test-sealed-gw.mjs']) { const r = spawnSync(process.execPath, [new URL('./' + naam, import.meta.url).pathname], { encoding: 'utf8' }); process.stdout.write(r.stdout || ''); if (r.status !== 0) { console.error(r.stderr || 'Sealed Intent-controle mislukt'); process.exit(1); } } }
 // Forecasts must stay immutable and must not train on future/current-day outcomes.
