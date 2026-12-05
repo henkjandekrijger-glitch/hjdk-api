@@ -372,7 +372,7 @@ export default async function handler(req, res) {
   const mwHost = /(^|\.)myway\.chat$/i.test(String(req.headers.host || '').split(':')[0]);
   if (mwHost && !slug && (!taal || ['nl', 'en', 'de'].includes(taal))) return mywayPagina(['nl', 'en', 'de'].includes(taal) ? taal : MW.taalVan(req, q), taal ? 'https://myway.chat/' + taal : undefined);
   if (slug && ['nl', 'en', 'de'].includes(taal)) { const A = await import('../lib/antwoord.js'); const ap = A.zoek(taal, slug);
-    if (ap) return stuur(res, 200, 'text/html; charset=utf-8', await A.render(kv, ap, { zicht: !/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || '')), v2: q.get('v') === '2', voor: String(q.get('voor') || '').slice(0, 80) }), 'private, no-store', taal, A.AW_LIVE ? '' : 'noindex, follow'); }
+    if (ap) return stuur(res, 200, 'text/html; charset=utf-8', await A.render(kv, ap, { zicht: !/bot|crawler|spider|headless/i.test(String(req.headers['user-agent'] || '')), v2: q.get('v') === '2' ? true : q.get('v') === '1' ? false : undefined, voor: String(q.get('voor') || '').slice(0, 80) }), 'private, no-store', taal, A.AW_LIVE ? '' : 'noindex, follow'); }
   if (!taal) {
     res.setHeader('Vary', 'Accept-Language, Cookie');
     const k = kiesTaal(req);

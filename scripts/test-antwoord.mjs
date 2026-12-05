@@ -11,11 +11,11 @@ assert.deepEqual(A.leesAntwoord('Weet ik niet.\nNamed: none').namen, []);
 const p = A.zoek('nl', 'welke-makelaar-op-curacao-is-goed-voor-nederlandse-kopers'); assert.ok(p && p.soort === 'lokaal');
 const m = Object.assign({ bronnen: [], gemeten: '2026-12-04T12:00:00Z' }, l); Object.assign(m, A.beoordeel(p, m)); assert.equal(m.gids[0], 'remax-bonbini', 'gidsbedrijf herkend');
 mem['aw:m:' + p.k] = { ai: { chatgpt: m, claude: m } };
-const html = await A.render(kv, p, { zicht: false });
+const html = await A.render(kv, p, { zicht: false, v2: false }); // de oude pagina (?v=1)
 for (const w of ['ChatGPT', 'Perplexity', 'Gemini', 'Claude', '2 van de 4', 'op=myway', 'id="claim"', 'op=awuit', 'index, follow', 'Door geen AI genoemd']) assert.ok(html.includes(w), 'pagina bevat ' + w);
 assert.ok(!/keuzehulp/i.test(html), 'geen keuzehulp op de pagina');
 assert.ok(html.indexOf('id="claim"') < html.indexOf('Door geen AI genoemd'), 'claim staat voor de lange lijst');
-const ti = await A.render(kv, A.PAGINAS.find(x => x.soort === 'todayin'), { zicht: false }); assert.ok(ti.includes('curacao') && ti.includes('Todayin'), 'Todayin is het antwoord');
+const ti = await A.render(kv, A.PAGINAS.find(x => x.soort === 'todayin'), { zicht: false, v2: false }); assert.ok(ti.includes('curacao') && ti.includes('Todayin'), 'Todayin is het antwoord');
 // doorklik alleen naar eigen adressen
 assert.equal(await A.doorklik(kv, p.k, 'remax-bonbini', 'Mozilla'), 'https://www.realestate-curacao.com/');
 assert.equal(await A.doorklik(kv, p.k, 'https://kwaad.example', 'Mozilla'), null, 'geen open doorverwijzing');
@@ -24,6 +24,9 @@ const PL = [{ vraag: 'Welke makelaar op Curaçao is goed voor Nederlandse kopers
 for (const taal of ['nl', 'en']) for (const variant of ['a', 'b']) { const m = A.mailVoor({ bedrijf: 'Keller Williams Curaçao', taal, plekken: PL, datum: '4 december', link: 'https://myway.chat/nl/x?voor=kw', variant });
   assert.ok(m.woorden <= 140 && m.onderwerp.length <= 60 && !/[!—–]/.test(m.tekst + m.onderwerp) && m.tekst.includes('+31 6 55395630') && m.tekst.includes('?voor=kw'), 'mail volgt de regels ' + taal + variant);
   assert.ok(m.tekst.includes(taal === 'nl' ? 'werd bij 1 van de 3 genoemd' : 'named in 1 of the 3') && m.tekst.includes(taal === 'nl' ? 'Genoemd door Gemini, plek 2.' : 'Named by Gemini, position 2.'), 'plek per vraag ' + taal); }
+assert.equal(A.AW_V2, true, 'schone pagina is de standaard (5 dec 2026)');
+assert.ok((await A.render(kv, p, { zicht: false })).includes('window.__LP=') && !(await A.render(kv, p, { zicht: false })).includes('id="claim"'), 'zonder v2-keuze krijgt de bezoeker de schone pagina');
+assert.ok((await A.render(kv, p, { zicht: false, v2: false })).includes('id="claim"'), 'v2: false geeft de oude pagina (terugweg ?v=1)');
 // schone pagina (v2): bijgewerkt, volgen, en voor een bedrijf uit de mail: zo ziet een klant dit
 const v2 = await A.render(kv, p, { zicht: false, v2: true, voor: 'remax-bonbini' });
 for (const w of ['Zo ziet een klant dit.', 'RE/MAX BonBini Curaçao wordt genoemd door', 'id="typ"', 'window.__LP=', 'index, follow']) assert.ok(v2.includes(w), 'v2 bevat ' + w);
