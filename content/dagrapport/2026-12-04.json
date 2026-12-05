@@ -1,0 +1,219 @@
+{
+  "schema_version": 2,
+  "meetdag": "2026-12-04",
+  "observations": [
+    {
+      "observed_at_utc": "2026-12-05T03:47:38.429Z",
+      "round": "article",
+      "local_date_curacao": "2026-12-04",
+      "source": "https://hjdk-api-henq.vercel.app/api/bs?op=dagrapport&droog=1&vorm=json",
+      "period": {
+        "vanaf": "2026-12-04T00:00:00.000Z",
+        "totExclusief": "2026-12-05T00:00:00.000Z"
+      },
+      "definition": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+      "report": {
+        "droog": true,
+        "waargenomen": "2026-12-05T03:47:38.429Z",
+        "dag": {
+          "meetdag": "2026-12-04",
+          "meetperiode": {
+            "vanaf": "2026-12-04T00:00:00.000Z",
+            "totExclusief": "2026-12-05T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 7,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 7
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 7
+                }
+              ],
+              "amazonVerzoeken": 98
+            },
+            "lc": {
+              "paginaOpeningen": 5,
+              "organischeOpeningen": 0,
+              "perBron": {
+                "direct": 5
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 5
+                }
+              ],
+              "amazonVerzoeken": 7
+            }
+          },
+          "amazonVerzoeken": 105,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-04": "gelezen",
+            "bs:klik:2026-12-04": "gelezen",
+            "bs:gosrc:2026-12-04": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "vorige": {
+          "meetdag": "2026-12-03",
+          "meetperiode": {
+            "vanaf": "2026-12-03T00:00:00.000Z",
+            "totExclusief": "2026-12-04T00:00:00.000Z"
+          },
+          "site": {
+            "bs": {
+              "paginaOpeningen": 22,
+              "organischeOpeningen": 6,
+              "perBron": {
+                "direct": 15,
+                "pinterest": 6,
+                "overig": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/",
+                  "openingen": 10
+                },
+                {
+                  "pad": "/stocking-stuffers-for-women",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/free-printable-christmas-word-search",
+                  "openingen": 3
+                },
+                {
+                  "pad": "/secret-santa-generator",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/white-elephant-rules",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers-for-men",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/white-elephant-gift-ideas",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/stocking-stuffers",
+                  "openingen": 1
+                },
+                {
+                  "pad": "/apocrypha",
+                  "openingen": 1
+                }
+              ],
+              "amazonVerzoeken": 151
+            },
+            "lc": {
+              "paginaOpeningen": 3,
+              "organischeOpeningen": 1,
+              "perBron": {
+                "direct": 2,
+                "google": 1
+              },
+              "paginas": [
+                {
+                  "pad": "/lasting-change",
+                  "openingen": 3
+                }
+              ],
+              "amazonVerzoeken": 2
+            }
+          },
+          "amazonVerzoeken": 153,
+          "pdfVerkoop": null,
+          "leesstatus": {
+            "bs:tel:2026-12-03": "gelezen",
+            "bs:klik:2026-12-03": "gelezen",
+            "bs:gosrc:2026-12-03": "gelezen",
+            "verkoop": "ontbreekt"
+          }
+        },
+        "definitie": "Geregistreerde bronopeningen, geen unieke personen. Paginatotalen bevatten ook intern doorbladeren. Amazonverzoeken zijn ruwe redirects, geen verkoop.",
+        "beperkingen": [
+          "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+          "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+          "Alleen bekende publieke paginapaden worden getoond."
+        ]
+      },
+      "comparison": {
+        "current_total": 12,
+        "previous_total": 25,
+        "absolute_change": -13,
+        "percent_change": -52,
+        "target": 160,
+        "target_day": "2026-12-04",
+        "gap": 148,
+        "target_attainment_percent": 7.5,
+        "status": "missed",
+        "target_is_goal_not_prediction": true,
+        "source_rows": {
+          "bs": "7 direct, vs22 previously",
+          "lc": "5 direct, vs3 previously"
+        },
+        "organic_interpretation": "No organic source row registered for4dec; aggregate reports0, missing individual source rows are not verified0 visitors. All12 registered openings labelleddirect. No unique-human or causal claim.",
+        "weekly_average": null,
+        "weekly_reason": "No validated complete7day baseline in this run; not manufactured."
+      },
+      "sales": {
+        "commission_after_corrections": null,
+        "amazon_revenue": null,
+        "kdp_royalty_4dec": null,
+        "kdp_profit": null,
+        "pdf_sales": null,
+        "raw_amazon_redirects": 105,
+        "raw_by_site": {
+          "bs": 98,
+          "lc": 7
+        },
+        "ten_human_outclicks_week_goal": "Not evaluable from rawredirects; existingcontent-owner action toread6Decandtest12Dec.",
+        "source": "KDPcompacthandover5Dec03:49UTC has no closed4Decroyalty/costamount; no financialfieldoverwritten.",
+        "pdf_button": false,
+        "pdf_file": true,
+        "pdf_mail": false
+      },
+      "limits": [
+        "Ontbrekende bron of site is onbekend, geen expliciete nul.",
+        "Geen gezamenlijke per-pin landingmeting of conversiepercentage.",
+        "Alleen bekende publieke paginapaden worden getoond.",
+        "Organic aggregate0 is no registered row; missing source channels unknown, not0people.",
+        "No per-pin join, uniquehumanfilter or attributedsales proof in these sitecounters."
+      ],
+      "lessons": [
+        {
+          "evidence": "12vs25registeredopenings,160targetmissedby148.",
+          "lesson": "Publicationcount cannot stand in for qualifiedtraffic; firstestablish outbound-to-ownsitechain.",
+          "uncertainty": "Singleclosedday andyoungpins; causalcontentfailureunproven."
+        },
+        {
+          "evidence": "2previousCMmanualrepairsreverted,currentcodeSHAunchanged.",
+          "lesson": "Treatsourceimport asauthoritativebug; do notrepeatpatch orclaimalastingrepair.",
+          "owner": "existing281rwp"
+        },
+        {
+          "evidence": "3PublishedviaZernio butonly1innewest50nativeposts.",
+          "lesson": "Publicationproof doesnotindependentlyverify board/destination/visibility.",
+          "next_test": "Sameexistingowner, no duplicatepost onuncertainoutcome."
+        }
+      ],
+      "actual_changes": [
+        "Promote thirdplannedrecord toverifiedproviderPublished withrealpinID/time, preserving fulloriginalplanninghistory.",
+        "30newpersnapshotrows, allpriorobservationsretained.",
+        "Firstclosed4Decdayrecord andmissed160milestone stored; timestampregressionnoted withsourceSHA."
+      ],
+      "existing_control": "Original texts/destinations and all old snapshots retained; no public intervention.",
+      "next_test": "Existing5Dec09:15Curacao morning for source/data changes,6Dec afterindividual48h for pins;14to21days on18to25Dec plus comparable exposure."
+    }
+  ]
+}

@@ -105,3 +105,14 @@ Nieuwe@stockingbooks is door andereeigenaar ingericht en in Zernio verbonden; de
 Alleen concept: [exacte correctie van3naar12 gratis puzzels](2026-12-04-copycorrectie-woordzoeker.md), met bestaand beeld, volledige copy en dezelfde echte bestemming. Niets aan de livecopy gewijzigd. Prijs/pages blijven oude letterlijketext, niet opnieuw Amazongeverifieerd. Geen nieuwevideo onder de actuelepauze; eerderevolledigeconcepten behouden.
 
 Volgend bij bestaande281rwp: na het tijdstip van de derde pin de bronfase/pin-ID/tijd bevestigen en importherstel bewaken. Gesloten4decverkeer op5dec; inhoudelijkevergelijking18tot25dec naechtepublicatieplusdata. Geen publicatieaantal als groeibewijs.
+
+
+## Avondcontrole 4 december, 2026-12-05T03:49:37Z
+
+De derde pin is providerbevestigd Published: [Sharpen Your Mind While the Toots Align](https://www.pinterest.com/pin/271060471319965015/), gepubliceerd4dec20:31:11.806UTC,16:31Curaçao. De eerste twee publicatietijden blijven14:31:05.727 en17:31:28.707UTC. Dit is3/3providerbevestiging, geen nieuwe plaatsing door deze ronde.
+
+Native Pinterest-uitlezing nieuwste50: alleen eerste pin teruggevonden; tweede en derde niet, ondanks dat hun tijd in het leesvenster ligt. Bord/bestemming/publieke zichtbaarheid van die twee blijven onbevestigd. Niet opnieuw plaatsen bij onzekerheid. Syncedeerste0impressies/0saves/0genericclicks als gerapporteerd; pendingtweede/derde cijfers onbekend. Geen bevestigde organischeuitgaande kliks of per-pinlandingen.
+
+Alle3CM-tijden zijn door de import teruggezet naar boeklogregistratie05:41UTC. Bestaande bronfunctie en SHA ongewijzigd. Eerdere tijdelijke herstelpogingen bewezen niet duurzaam; niet opnieuw als reparatie uitgevoerd of gemeld. Publicatiefasegeplaatst klopt nu wel met provider. Echte publicatietijden, oorspronkelijke planning en30gedateerde snapshots zijn bewaard in PIN-LEERREGISTER.json. Bronreparatie blijft bij281rwp.
+
+Gesloten4dec: SB7/LC5,12samen tegenover25op3dec;160doel gemist met148. Alleen directbronrijen geregistreerd, geen bewezen nul voor ontbrekende bronkanalen.105ruweAmazonredirects apart. Geen nieuwe LC/gids/Short onder huidige focus, geen accountkeuze of herpost. Volledige bestaande correctiepreview blijft [concept](2026-12-04-copycorrectie-woordzoeker.md).
