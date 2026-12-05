@@ -226,6 +226,7 @@ function privacy(m) { return shell(m, { title: 'Privacy: ' + m.name, desc: 'Priv
 
 export default async function handler(req, res) {
   const url = new URL(req.url, 'http://x'); const q = url.searchParams; const op = q.get('op') || 'page';
+  if (req.method === 'GET' && op === 'page') { const B = await import('../lib/myway-balk.js'); const h0 = String(req.headers.host || '').split(':')[0]; if (await B.mwAan(kv, q)) B.haakBalk(res, { host: h0, taal: /kaufberater/.test(h0) ? 'de' : 'en', pad: q.get('slug') || url.pathname }); } // MyWay-balk bovenaan (5 dec 2026)
   if (op === 'status') { // openbaar overzicht, beide markten
     const out = { ok: true, amazonApi: amzReady(), markten: {} };
     for (const m of Object.values(MARKETS)) { const all = await items(m); const plan = await kv.get(K.plan(m.id, DAY())).catch(() => null); out.markten[m.id] = { site: 'https://' + m.host, tag: m.tag(), gidsen: all.length, organisch: await organicStatus(m.id, m.perDay()), vandaag: plan ? { gepland: (plan.topics || []).length, gemaakt: (plan.topics || []).filter(t => t.status === 'live').length, mislukt: (plan.topics || []).filter(t => t.status === 'fout').length } : null, nieuwste: all.slice(-5).map(i => ({ slug: i.slug, blindspot: i.blind && i.blind.score })) }; }

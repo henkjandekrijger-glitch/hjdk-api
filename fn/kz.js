@@ -838,6 +838,7 @@ export default async function handler(req, res) {
   NIEUW3 = url.searchParams.get('ontwerp') !== '2'; // nieuwe voorpagina is standaard sinds 18 nov (Henkjan: "ALLE bestaande keuzehulpen ALLEMAAL echt consistent"); ?ontwerp=2 toont de vorige
   ONTWERP2 = url.searchParams.get('ontwerp') !== '1'; // nieuwe huisstijl is standaard (Henkjan 20 okt), ?ontwerp=1 toont de oude
   const op = url.searchParams.get('op') || '';
+  if (req.method === 'GET' && !op) { const B = await import('../lib/myway-balk.js'); if (await B.mwAan(kv, url.searchParams)) B.haakBalk(res, { host: String(req.headers.host || 'keuzehulp.best').split(':')[0], taal: 'nl', pad: url.searchParams.get('slug') || url.pathname }); } // MyWay-balk bovenaan elke keuzehulp met eigen opzet (5 dec 2026)
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (/^erv/.test(op)) { try { if (await ervRoute(op, req, res, url)) return; } catch (e) { return res.status(500).json({ ok: false, error: String(e && e.message || e).slice(0, 200) }); } } // ervaringen op het eigen domein (vervangt sharedby.ai, 3 dec 2026)
   { const bd = botDag(req); if (bd.length) { try { await kv.incrMany(bd); } catch (e) {} } }
