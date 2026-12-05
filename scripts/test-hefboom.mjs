@@ -10,8 +10,8 @@ const rijen = [
     it('output:blok', { titel: 'Betaalroute repareren', soort: 'blokkade', verwachting: { waarde: 1, eenheid: 'aankopen' }, directVrij: ['Grote campagne starten'] }),
     it('output:groot', { titel: 'Grote campagne starten', verwachting: { waarde: 40, eenheid: 'aankopen' }, werkMinuten: 120 }),
     // twee gemeten acties op route lek: allebei ruim onder de voorspelling
-    { ref: 'output:m1', status: 'klaar', soort: 'lek', verwachting: { waarde: 10 }, evaluatie: { waarde: 2, gezien: '2026-12-01' } },
-    { ref: 'output:m2', status: 'klaar', soort: 'lek', verwachting: { waarde: 10 }, evaluatie: { waarde: 3, gezien: '2026-12-02' } },
+    { ref: 'output:m1', status: 'klaar', soort: 'lek', verwachting: { waarde: 10 }, evaluatie: { bron: 'https://meetbron.test', dekking: 'volledig', toerekening: 'direct', waarde: 2, gezien: '2026-12-01' } },
+    { ref: 'output:m2', status: 'klaar', soort: 'lek', verwachting: { waarde: 10 }, evaluatie: { bron: 'https://meetbron.test', dekking: 'volledig', toerekening: 'direct', waarde: 3, gezien: '2026-12-02' } },
     it('output:lek3', { titel: 'Nog een lek dichten', soort: 'lek', verwachting: { waarde: 20, eenheid: 'aankopen' } }),
   ] } },
   { id: 'kdp', doel: { waarde: 10000, eenheid: '$' }, tekort: 9000, output: { inzet: [
@@ -48,7 +48,7 @@ assert.ok(p2('output:s').ketting > p2('output:z').ketting, 'wie de volgende goed
 assert.match(hefboomTekst(p2('output:s')), /maakt de volgende goedkoper/);
 // gemeten: na een 'goedkoper' haalde de volgende actie op die route meer per uur: de belofte telt zwaarder
 const nu = Date.parse('2026-12-04T12:00:00Z'), d = n => new Date(nu - n * 864e5).toISOString();
-const m = (ref, e, t, o = {}) => ({ ref, status: 'klaar', werkMinuten: 60, verwachting: { waarde: 5 }, evaluatie: { waarde: e, gezien: t }, ...o });
+const m = (ref, e, t, o = {}) => ({ ref, status: 'klaar', werkMinuten: 60, verwachting: { waarde: 5 }, evaluatie: { bron: 'https://meetbron.test', dekking: 'volledig', toerekening: 'direct', waarde: e, gezien: t }, ...o });
 const r3 = [{ id: 'q', doel: { waarde: 100, eenheid: 'x' }, tekort: 100, output: { inzet: [
   m('output:g1', 2, d(10), { volgende: { soort: 'goedkoper', zin: 'sjabloon voor de volgende' } }), m('output:g2', 6, d(9)),
   m('output:g3', 3, d(3)), m('output:g4', 5, d(2)),
