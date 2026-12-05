@@ -105,3 +105,12 @@ test('Een herstelactie met oordeel of opruimwens komt niet als nameting terug (d
   const ids = continuiteitData(d, nu).signalen.filter(x => x.soort === 'nameting').map(x => x.id).sort();
   assert.deepEqual(ids, ['nameting:kadoly:alleenInzet', 'nameting:kadoly:metvoorspelling', 'nameting:kadoly:open']);
 });
+
+test('Een oudere actie die alleen in de output-regie is opgeruimd (buiten de inzet) komt niet als nameting terug', () => {
+  const nu = Date.parse('2026-12-05T13:00:00Z'), d = stand();
+  d.output.projecten = [{ id: 'dashboard', items: [{ id: 'oud', oordeel: '2026-12-04' }, { id: 'terug', oordeel: '2026-12-04' }, { id: 'echtopen', oordeel: '2026-12-04' }] }];
+  d.sturing.rijen = [{ id: 'dashboard', doel: { versie: 'v2' }, output: { inzet: [] } }];
+  Object.defineProperty(d, 'outputRegie', { value: { dashboard: { 'output:oud': { sturing: { wens: 'opruimen' } }, 'output:terug': { sturing: { wens: 'doorgaan', status: 'teruggezet' } } } } });
+  const ids = continuiteitData(d, nu).signalen.filter(x => x.soort === 'nameting').map(x => x.id).sort();
+  assert.deepEqual(ids, ['nameting:dashboard:echtopen', 'nameting:dashboard:terug']);
+});
