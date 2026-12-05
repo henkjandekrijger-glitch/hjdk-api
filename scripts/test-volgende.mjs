@@ -8,8 +8,10 @@ const basis = { status: 'voorstel', wat: 'Landingspagina voor kerstcadeaus met C
 const zonder = await O.zetOutput(kv, 'kadoly', basis, 'test');
 assert.equal(zonder.ok, false); assert.match(zonder.fout, /volgende op zijn route groter/);
 const met = await O.zetOutput(kv, 'kadoly', { ...basis, volgende: { soort: 'goedkoper', zin: 'Het sjabloon maakt de volgende pagina in 20 minuten', besparing: 0.5 }, stopAls: 'Minder dan 1 aankoop na 3 dagen', vroegSignaal: 'Klikratio na 24 uur' }, 'test');
-assert.equal(met.ok, true, met.fout);
-const l = await kv.get('mm:dash:out:kadoly'); assert.equal(l[0].volgende.soort, 'goedkoper'); assert.match(l[0].stopAls, /na 3 dagen/); // TOP 5 IN WERKING (Henkjan 4 dec 2026: "Ik wil die max hefbomen in werking zien"): plek 1 start ook als het project vol zit met lager werk
+assert.equal(met.ok, false); assert.match(met.fout, /uitkomstcontract/); // VAN OUTPUT NAAR UITKOMST: zonder meetbron en weg geen voorstel
+const met2 = await O.zetOutput(kv, 'kadoly', { ...basis, volgende: { soort: 'goedkoper', zin: 'Het sjabloon maakt de volgende pagina in 20 minuten', besparing: 0.5 }, stopAls: 'Minder dan 1 aankoop na 3 dagen', vroegSignaal: 'Klikratio na 24 uur', meetbron: 'winkel', weg: 'Kerstzoekers landen op de pagina en kopen in de winkel' }, 'test');
+assert.equal(met2.ok, true, met2.fout);
+const l = await kv.get('mm:dash:out:kadoly'); assert.equal(l[0].volgende.soort, 'goedkoper'); assert.equal(l[0].contract.meetbron, 'winkel'); assert.match(l[0].stopAls, /na 3 dagen/); // TOP 5 IN WERKING (Henkjan 4 dec 2026: "Ik wil die max hefbomen in werking zien"): plek 1 start ook als het project vol zit met lager werk
 const T = await import('../lib/taken.js');
 for (const n of [1, 2, 3]) await T.zetTaken(kv, { taak: { tekst: 'Laag werk nummer ' + n + ' voor de kerstgidsen bijwerken', project: 'kadoly' } }, 'test', undefined, { snel: true });
 await kv.set('mm:hefboom:rij', { lopend: 0, rij: [{ project: 'kadoly', ref: 'output:' + l[0].id }] });
