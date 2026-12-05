@@ -7,6 +7,7 @@ const nu = Date.parse('2026-12-04T18:00:00Z');
 const goed = { id: 'todayin', naam: 'Todayin', doel: { waarde: 100, eenheid: 'abonnees', datum: '2026-12-31' }, nu: { waarde: 12, datum: '2026-12-03' } };
 const p = { id: 'todayin', overdracht: [['Overdracht', 'https://x']], inputmaat: { tekst: 'echte bezoekers op de gids per dag' } }, hef = { rij: [{ project: 'todayin', ref: 'output:a' }] };
 assert.deepEqual(intakeTekort(goed, p, hef, nu), [], 'compleet: niets mist');
+assert.ok(!intakeTekort({ id: 'todayin', doel: { waarde: 1, eenheid: 'x', datum: '2026-12-31' }, nu: { waarde: 1, datum: new Date(nu).toISOString().slice(0, 10) } }, { ...p, inputmaat: 'echte bezoekers per dag' }, hef, nu).includes('een inputmaat'), 'inputmaat als tekst telt ook (zoals de Stand hem doorgeeft)');
 assert.deepEqual(intakeTekort({ id: 'todayin', doel: {}, nu: { waarde: null } }, { id: 'todayin' }, { rij: [] }, nu), ['een doel met getal, eenheid en datum', 'een meting van deze week', 'een overdracht', 'een inputmaat', 'een complete actie']);
 assert.deepEqual(intakeTekort({ ...goed, nu: { waarde: 12, datum: '2026-11-20' } }, p, hef, nu), ['een meting van deze week'], 'oude meting telt niet');
 assert.deepEqual(intakeTekort(goed, p, { rij: [{ project: 'todayin', ref: 'output:a', stopt: true }] }, nu), ['een complete actie'], 'een route die stopt telt niet');
