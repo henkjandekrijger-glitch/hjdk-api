@@ -44,8 +44,21 @@ export default async function handler(req, res) {
     }
     if (op === 'llmtest') { // proef van de AI-meting: ruwe vorm van het antwoord (sleutels en bronnen), hooguit 20 per dag
       const { kv } = await import('../lib/db.js'); const k = 'zicht:llmtest:' + DAY(); const n = Number(await kv.raw(['INCR', k]).catch(() => 0)); if (n > 20) return res.status(429).json({ fout: 'daglimiet' });
-      const j = await vraagAI(q.model || process.env.ZICHT_LLM_MODEL || 'perplexity/sonar', q.q || 'welke airfryer kopen', q.taal || 'nl', oidc, { fn: 'zicht-llmtest', vers: true }); const raw = JSON.stringify(j);
-      return res.status(200).json({ ok: true, sleutels: Object.keys(j), bericht: Object.keys(((j.choices || [])[0] || {}).message || {}), urls: (raw.match(/https?:\/\/[^\s"'<>)\]]+/g) || []).slice(0, 20), tekst: String((((j.choices || [])[0] || {}).message || {}).content || '').slice(0, 600), ruw: raw.slice(0, 2500) });
+      const j = await vraagAI(q.model || process.env.ZICHT_LLM_MODEL || 'perplexity/sonar', q.q || 'welke airfryer kopen', q.taal || 'nl', oidc, { fn: 'zicht-llmtest', vers: true });
+      const choice = j.choices?.[0];
+      const message = choice?.message;
+      const antwoord = String(message?.content || '');
+      const searchCalls = message?.provider_metadata?.perplexity?.toolCalls?.search_web?.invocation;
+      const raw = JSON.stringify(j);
+      return res.status(200).json({
+        ok: true, sleutels: Object.keys(j), bericht: Object.keys(message || {}),
+        urls: (raw.match(/https?:\/\/[^\s"'<>)\]]+/g) || []).slice(0, 20),
+        tekst: antwoord.slice(0, 600), ruw: raw.slice(0, 2500),
+        antwoord, finishReason: choice?.finish_reason ?? null,
+        model: j.model ?? null, providerResponseId: j.id ?? null,
+        measuredAt: Number.isFinite(j.created) && j.created > 0 ? new Date(j.created * 1000).toISOString() : null,
+        webSearchCalls: Number.isInteger(searchCalls) && searchCalls >= 0 ? searchCalls : null
+      });
     }
     if (op === 'gevonden') { // Gevonden-motor (taak 9i8m5e): LP per open gap branche x stad, mailconcepten, meting; code lib/gevonden.js
       const G = await import('../lib/gevonden.js'); const id = String(q.gap || ''); if (id && !G.GAPS[id]) return res.status(404).json({ fout: 'onbekende gap', gaps: Object.keys(G.GAPS) });
