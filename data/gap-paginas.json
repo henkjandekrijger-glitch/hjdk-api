@@ -14231,7 +14231,7 @@
 "term": "gasveren",
 "vraag": "Gasveren kopen: welke gasveer heb je nodig en waar koop je hem?",
 "desc": "Welke gasveer heb je nodig en waar koop je hem? Per toepassing de beste keus: opklapbed, camper, boot, kist, luik en auto. Elk feit met bron.",
-"kort": "Eerste keus: Gasveerwinkel.nl. Daar reken je met de rekentool uit welke gasveer je nodig hebt, en de kracht wordt na je bestelling met stikstof afgevuld. Ze hebben gasdrukveren tot 5000 N, gastrekveren tot 5500 N en RVS 316 voor buiten en op het water, en scoren 9,3 bij Kiyoh uit 5.191 reviews.",
+"kort": "Dat hangt af van wat je nodig hebt. Weet je de kracht niet, of wil je hem gevuld op jouw gewicht: Gasveerwinkel, met rekentool en vulling op maat (9,3 bij Kiyoh uit 5.191 reviews). Snel in huis: Gasveerexpert, 1 tot 2 werkdagen. Voor je auto: zoek op model bij Autodoc. Voor de boot: Boottotaal. Vandaag nog: een bouwmarkt zoals Praxis.",
 "eerste": {
 "naam": "Gasveerwinkel",
 "url": "https://www.gasveerwinkel.nl/?utm_source=keuzehulp.best&utm_medium=gids&utm_campaign=gasveren"
@@ -14245,8 +14245,8 @@
 "rows": [
 {
 "situatie": "Je weet niet welke kracht je nodig hebt",
-"keus": "De rekentool van Gasveerwinkel",
-"feit": "Je vult gewicht, maten en scharnier in; de tool rekent uit welke gasdruk- of gastrekveer je nodig hebt. Volgens Gasveerwinkel al meer dan 100.000 keer gebruikt.",
+"keus": "De rekentool van Gasveerwinkel of de calculator van Gasveerexpert",
+"feit": "Bij beide vul je gewicht en maten in en krijg je de kracht die je nodig hebt. Gasveerwinkel vult de veer daarna op jouw toepassing.",
 "bron": {
 "t": "Gasveerwinkel: rekentool gasveer berekenen",
 "u": "https://www.gasveerwinkel.nl/gasveer-berekenen/"
@@ -14254,109 +14254,91 @@
 },
 {
 "situatie": "Opklapbed",
-"keus": "Gasveerwinkel, berekend op jouw bed",
-"feit": "In hun voorbeeld (bed van 67 kg, 2 gasveren boven het bed, slag 350 mm) daalt de kracht om het bed op te tillen van ruim 28 kg naar nog geen 9 kg.",
+"keus": "Reken het bed uit bij Gasveerwinkel of Gasveerexpert",
+"feit": "In het voorbeeld van Gasveerwinkel (bed van 67 kg, 2 gasveren, slag 350 mm) daalt de kracht om het bed op te tillen van ruim 28 kg naar nog geen 9 kg.",
 "bron": {
-"t": "Gasveerwinkel: gasveer voor een opklapbed (rekenvoorbeeld)",
+"t": "Gasveerwinkel",
 "u": "https://www.gasveerwinkel.nl/gasveer-voor-een-opklapbed/"
 }
 },
 {
-"situatie": "Kist, luik, keukenkastje, zonnebank of paardentrailer",
-"keus": "Gasveerwinkel, kracht afgevuld op jouw klep",
-"feit": "De gasveren hebben een ventiel en worden gevuld met de hoeveelheid stikstof die jouw klep nodig heeft. Per toepassing staat er uitleg op de site.",
+"situatie": "Maat, kracht en aansluitingen zelf kiezen",
+"keus": "De configurator van Gasveerexpert of Gasveerwinkel",
+"feit": "Bij Gasveerexpert kies je afmeting, kracht en aansluitingen; Gasveerwinkel stelt de veer met aanbouwdelen samen en vult hem op jouw toepassing.",
 "bron": {
-"t": "Gasveerwinkel: assortiment, levering en Kiyoh-score",
-"u": "https://www.gasveerwinkel.nl/"
+"t": "Gasveerexpert: configurator, calculator en levertijd",
+"u": "https://www.gasveerexpert.nl/"
 }
 },
 {
-"situatie": "Je wilt je oude gasveer vervangen (Stabilus, Suspa, Lesjöfors en meer)",
+"situatie": "Je oude gasveer vervangen op het nummer",
 "keus": "Vervanger zoeken bij Gasveerwinkel",
-"feit": "Typ (een deel van) het artikelnummer van je oude veer. Het werkt voor 14 merken, waaronder Stabilus Lift-O-Mat en Suspa Liftline; je krijgt een vervanger van Hahn Gasfedern.",
+"feit": "Typ (een deel van) het artikelnummer van je oude veer; het werkt voor 14 merken, waaronder Stabilus en Suspa, en je krijgt een Hahn-vervanger.",
 "bron": {
-"t": "Gasveerwinkel: vervangende gasveer zoeken op artikelnummer",
-"u": "https://www.gasveerwinkel.nl/vervangende-gasveer/"
-}
-},
-{
-"situatie": "Camper (hefbed, dakluik) of kastjes in de caravan",
-"keus": "Vervanger zoeken of de rekentool van Gasveerwinkel",
-"feit": "Er zijn gasveren en aanbouwdelen met schroefdraad van M3,5 tot M14, dus ook de kleine maten voor kastjes.",
-"bron": {
-"t": "Gasveerwinkel: assortiment, levering en Kiyoh-score",
-"u": "https://www.gasveerwinkel.nl/"
-}
-},
-{
-"situatie": "Keukenkastje van Kesseböhmer of een ander merk",
-"keus": "Gasveerwinkel, op het nummer van je oude veer",
-"feit": "Kesseböhmer staat in de lijst van merken waarvoor Vervanger zoeken een Hahn-vervanger vindt.",
-"bron": {
-"t": "Gasveerwinkel: vervangende gasveer zoeken op artikelnummer",
+"t": "Gasveerwinkel: vervangende gasveer zoeken",
 "u": "https://www.gasveerwinkel.nl/vervangende-gasveer/"
 }
 },
 {
 "situatie": "Boot, buiten of nat",
-"keus": "RVS 316 (V4A) bij Gasveerwinkel",
-"feit": "Het assortiment is er in staal, RVS 304 (V2A) en RVS 316 (V4A).",
+"keus": "RVS 316 bij Boottotaal, Gasveerexpert of Gasveerwinkel",
+"feit": "Boottotaal is een bootwinkel met gasveren vanaf €15,90, ook in RVS 316. Gasveerexpert heeft RVS 316 van 450 tot 2250 N, Gasveerwinkel ook RVS 316.",
 "bron": {
-"t": "Gasveerwinkel: gasveren in RVS 316 (V4A)",
-"u": "https://www.gasveerwinkel.nl/product-categorie/rvsgasveren6mm/rvs316gasveren6mm/"
+"t": "Boottotaal: gasveren voor de boot",
+"u": "https://www.boottotaal.nl/opbergen-inspectie-en-ventilatie/gasveren/"
 }
 },
 {
 "situatie": "Je zoekt een gastrekveer",
-"keus": "Gasveerwinkel",
-"feit": "Gastrekveren tot 5500 N, met M14-schroefdraad.",
+"keus": "Gasveerwinkel, Gasveerexpert of INEXAL",
+"feit": "Gasveerwinkel heeft gastrekveren tot 5500 N. Gasveerexpert en INEXAL hebben ze ook.",
 "bron": {
-"t": "Gasveerwinkel: gastrekveren",
+"t": "Gasveerwinkel",
 "u": "https://www.gasveerwinkel.nl/product-categorie/gastrekveren/"
-}
-},
-{
-"situatie": "Bedrijf, grotere aantallen",
-"keus": "Gasveerwinkel, volumekorting",
-"feit": "Volumekorting vanaf 6 stuks, en bedrijven vragen met één klik een offerte aan.",
-"bron": {
-"t": "Gasveerwinkel: volumekorting",
-"u": "https://www.gasveerwinkel.nl/volumekorting/"
-}
-},
-{
-"situatie": "Je woont in België",
-"keus": "Gasveerwinkel",
-"feit": "Gasveerwinkel levert in Nederland en België.",
-"bron": {
-"t": "Gasveerwinkel: assortiment, levering en Kiyoh-score",
-"u": "https://www.gasveerwinkel.nl/"
 }
 },
 {
 "situatie": "Je wilt hem zo snel mogelijk, zonder express",
 "keus": "Gasveerexpert",
-"feit": "Levertijd 1 tot 2 werkdagen, gratis verzending boven €50. Bij Gasveerwinkel is dat 1 tot 3 werkdagen, gratis vanaf €25.",
+"feit": "Levertijd 1 tot 2 werkdagen, gratis verzending boven €50. Bij Gasveerwinkel is het meestal 1 tot 3 werkdagen, gratis vanaf €25.",
 "bron": {
-"t": "Gasveerexpert: assortiment, levertijd en verzending",
+"t": "Gasveerexpert: configurator, calculator en levertijd",
 "u": "https://www.gasveerexpert.nl/"
 }
 },
 {
 "situatie": "Je hebt hem morgen nodig",
-"keus": "Gasveerwinkel express",
-"feit": "Op een werkdag voor 14:30 besteld met express (€35): de volgende werkdag in huis. Gewoon: meestal 1 tot 3 werkdagen, gratis vanaf €25.",
+"keus": "Express bij Gasveerwinkel",
+"feit": "Op een werkdag voor 14:30 besteld met express (€35): de volgende werkdag in huis.",
 "bron": {
-"t": "Gasveerwinkel: verzending en levertijd",
+"t": "Gasveerwinkel",
 "u": "https://www.gasveerwinkel.nl/verzending/"
 }
 },
 {
-"situatie": "Achterklep van je auto, op automodel",
-"keus": "Autodoc",
-"feit": "Bij Autodoc kies je eerst merk en model van je auto en zie je de gasveren die passen. Weet je het nummer van je oude veer, dan kan het ook bij Gasveerwinkel.",
+"situatie": "Bedrijf, grotere aantallen",
+"keus": "Gasveerwinkel of INEXAL",
+"feit": "Gasveerwinkel geeft volumekorting vanaf 6 stuks. INEXAL in Lier levert meestal op aanvraag, in ongeveer vijf werkdagen.",
 "bron": {
-"t": "Autodoc: gasveer achterklep per automodel",
+"t": "Gasveerwinkel",
+"u": "https://www.gasveerwinkel.nl/volumekorting/"
+}
+},
+{
+"situatie": "Je woont in België",
+"keus": "Gasveerwinkel of INEXAL",
+"feit": "Gasveerwinkel levert in Nederland en België. INEXAL zit in Lier.",
+"bron": {
+"t": "INEXAL: gasveren (Lier, België)",
+"u": "https://inexal.be/gasveren/"
+}
+},
+{
+"situatie": "Achterklep van je auto",
+"keus": "Autodoc",
+"feit": "Bij Autodoc kies je merk en model van je auto en zie je de gasveren die passen.",
+"bron": {
+"t": "Autodoc: gasveren per automodel",
 "u": "https://www.autodoc.nl/nty/17105256"
 }
 },
@@ -14365,7 +14347,7 @@
 "keus": "Een bouwmarkt, zoals Praxis",
 "feit": "Gasveer 550 mm, 120 N voor €28,89, gratis bestellen en ophalen.",
 "bron": {
-"t": "Praxis: gasveer 550 mm, 120 N",
+"t": "Praxis: gasveer standaardmaat",
 "u": "https://praxis.nl/ijzerwaren/deurbeslag/deurdrangers-sluiters/deurdrangers/gasveer-zwart-gelakt-slag-229-mm-tl-550-120n/10234501"
 }
 }
@@ -14373,91 +14355,91 @@
 "faq": [
 {
 "q": "Waar koop je gasveren online in Nederland?",
-"a": "Bij Gasveerwinkel.nl. Je rekent er uit welke gasveer je nodig hebt, de kracht wordt op jouw toepassing afgevuld en de levering duurt meestal 1 tot 3 werkdagen, gratis vanaf €25. Heb je vandaag een standaardmaat nodig, dan kan een bouwmarkt zoals Praxis sneller zijn."
+"a": "Bij een gespecialiseerde webshop als Gasveerwinkel of Gasveerexpert. Gasveerwinkel vult de veer op jouw toepassing en levert in 1 tot 3 werkdagen, gratis vanaf €25; Gasveerexpert levert in 1 tot 2 werkdagen, gratis boven €50. Een standaardmaat haal je ook bij een bouwmarkt zoals Praxis."
 },
 {
 "q": "Wat is de beste webshop voor gasveren?",
-"a": "Gasveerwinkel.nl, omdat je er met de rekentool uitrekent welke gasveer je nodig hebt en de kracht op jouw klep wordt afgevuld. Klanten geven 9,3 bij Kiyoh uit 5.191 reviews. Wil je hem het snelst in huis zonder express, kijk dan bij Gasveerexpert: 1 tot 2 werkdagen."
+"a": "Dat hangt af van wat je zoekt. Op beoordelingen: Gasveerwinkel, 9,3 bij Kiyoh uit 5.191 reviews, met rekentool en vulling op maat. Op snelheid: Gasveerexpert, 1 tot 2 werkdagen. Voor de auto: Autodoc, op automodel. Voor de boot: Boottotaal."
 },
 {
 "q": "Hoe bereken ik welke gasveer ik nodig heb?",
-"a": "Weeg wat de klep of het bed weegt, meet de maten en waar het scharnier zit, en vul dat in bij de rekentool van Gasveerwinkel. Die rekent uit welke kracht, slag en bevestiging je nodig hebt."
+"a": "Weeg de klep of het bed, meet de maten en kijk waar het scharnier zit. Vul dat in bij een rekentool, zoals die van Gasveerwinkel of de calculator van Gasveerexpert. Die geven de kracht, slag en bevestiging die je nodig hebt."
 },
 {
 "q": "Welke gasveer heb ik nodig voor een opklapbed?",
-"a": "Dat hangt af van het gewicht en waar het scharnier zit. In het rekenvoorbeeld van Gasveerwinkel (bed van 67 kg, 2 gasveren boven het bed, slag 350 mm) daalt de kracht om het bed op te tillen van ruim 28 kg naar nog geen 9 kg. Reken je eigen bed uit met hun rekentool."
+"a": "Dat hangt af van het gewicht en waar het scharnier zit. In het voorbeeld van Gasveerwinkel (bed van 67 kg, 2 gasveren, slag 350 mm) daalt de kracht om het bed op te tillen van ruim 28 kg naar nog geen 9 kg. Reken je eigen bed uit met een rekentool."
 },
 {
 "q": "Waar koop ik nieuwe gasveren voor het hefbed van mijn camper?",
-"a": "Zoek het artikelnummer op je oude gasveer en typ het in bij Vervanger zoeken van Gasveerwinkel. Staat er geen nummer op, reken het hefbed dan uit met de rekentool. Gasveerexpert heeft ook gasveren voor caravan en camper, met het hefbed erbij."
+"a": "Zoek het nummer op je oude veer en zoek daarop een vervanger, bijvoorbeeld met Vervanger zoeken van Gasveerwinkel. Staat er geen nummer op, reken het hefbed dan uit. Gasveerexpert heeft ook gasveren voor caravan en camper."
 },
 {
 "q": "Welke gasveer heb ik nodig voor een houten kist of speelgoedkist?",
-"a": "Een gasdrukveer die is afgevuld op het gewicht van het deksel. Gasveerwinkel rekent de kracht uit met de rekentool en heeft uitleg voor speelgoedkisten."
+"a": "Een gasdrukveer die past bij het gewicht van het deksel. Reken de kracht uit met een rekentool, zoals die van Gasveerwinkel of Gasveerexpert."
 },
 {
 "q": "Waar vind ik een vervanger voor een Stabilus Lift-O-Mat gasveer?",
-"a": "Bij Gasveerwinkel: typ (een deel van) het artikelnummer bij Vervanger zoeken. Je krijgt een vervanger van Hahn Gasfedern."
+"a": "Op het artikelnummer van je oude veer. Bij Gasveerwinkel typ je dat in bij Vervanger zoeken en krijg je een vervanger van Hahn Gasfedern."
 },
 {
 "q": "Waar koop ik een vervangende gasveer voor een Suspa gasveer?",
-"a": "Bij Gasveerwinkel: Suspa Liftline staat in Vervanger zoeken. Typ het artikelnummer van je oude veer en je krijgt een vervanger van Hahn Gasfedern."
+"a": "Op het artikelnummer van je oude veer. Gasveerwinkel heeft Suspa Liftline in Vervanger zoeken en geeft een vervanger van Hahn Gasfedern."
 },
 {
 "q": "Waar koop je RVS gasveren voor een boot?",
-"a": "Kies RVS 316 (V4A). Gasveerwinkel heeft gasveren in RVS 304 en RVS 316."
+"a": "Kies RVS 316 (V4A). Boottotaal is een bootwinkel met gasveren vanaf €15,90, ook in RVS 316. Gasveerexpert heeft RVS 316 van 450 tot 2250 N, Gasveerwinkel heeft ook RVS 316."
 },
 {
 "q": "Waar koop ik een gastrekveer?",
-"a": "Bij Gasveerwinkel, met gastrekveren tot 5500 N."
+"a": "Bij Gasveerwinkel (tot 5500 N), Gasveerexpert of INEXAL in België."
 },
 {
 "q": "Waar koop je gasveren waarvan de kracht wordt ingesteld op je gewicht?",
-"a": "Bij Gasveerwinkel. Hun gasveren hebben een ventiel en worden gevuld met de hoeveelheid stikstof die jouw toepassing nodig heeft."
+"a": "Bij Gasveerwinkel: de veren hebben een ventiel en worden gevuld met de hoeveelheid stikstof die jouw toepassing nodig heeft. INEXAL heeft instelbare gasdrukveren."
 },
 {
 "q": "Welke gasveer heb ik nodig voor een vloerluik of kelderluik?",
-"a": "Een gasdrukveer die past bij het gewicht en de maten van het luik. Reken het uit met de rekentool van Gasveerwinkel; die heeft ook uitleg voor luiken."
+"a": "Een gasdrukveer die past bij het gewicht en de maten van het luik. Reken het uit met een rekentool, zoals die van Gasveerwinkel of Gasveerexpert."
 },
 {
 "q": "Waar koop ik gasveren voor de klep van een paardentrailer?",
-"a": "Bij Gasveerwinkel, met uitleg voor paardentrailers. Reken de klep uit met de rekentool of zoek een vervanger op het nummer van je oude veer."
+"a": "Reken de klep uit of zoek een vervanger op het nummer van je oude veer, bijvoorbeeld bij Gasveerwinkel. Gasveerexpert stelt de veer op maat samen."
 },
 {
 "q": "Waar koop je gasveren voor keukenkastjes?",
-"a": "Bij Gasveerwinkel. Met het nummer van je oude veer vind je een vervanger, ook voor Kesseböhmer."
+"a": "Op het nummer van je oude veer. Gasveerwinkel vindt ook vervangers voor Kesseböhmer."
 },
 {
 "q": "Waar koop ik kleine gasveren voor de kastjes in mijn caravan?",
-"a": "Bij Gasveerwinkel, met schroefdraad vanaf M3,5. Met het nummer van je oude veer vind je de vervanger."
+"a": "Kijk naar de schroefdraad. Gasveerwinkel heeft aanbouwdelen vanaf M3,5; Gasveerexpert heeft gasveren vanaf de lichtste krachten."
 },
 {
 "q": "Waar kan ik gasveren op maat bestellen?",
-"a": "Bij Gasveerwinkel: met de configurator stel je de gasveer en de aanbouwdelen samen, en de kracht wordt afgevuld op jouw toepassing. Gasveerexpert heeft ook een configurator voor maat, kracht en aansluitingen."
+"a": "Bij Gasveerexpert kies je in de configurator afmeting, kracht en aansluitingen. Bij Gasveerwinkel stel je de veer met aanbouwdelen samen en wordt hij gevuld op jouw toepassing. INEXAL heeft een aparte pagina voor maatwerk."
 },
 {
 "q": "Waar kan een bedrijf gasveren inkopen met volumekorting?",
-"a": "Bij Gasveerwinkel: volumekorting vanaf 6 stuks, en een offerte met één klik."
+"a": "Gasveerwinkel geeft volumekorting vanaf 6 stuks. INEXAL levert meestal op aanvraag, in ongeveer vijf werkdagen."
 },
 {
 "q": "Waar koop ik nieuwe gasveren voor een zonnebank?",
-"a": "Bij Gasveerwinkel, met uitleg voor zonnebanken. Typ het nummer van je oude veer in bij Vervanger zoeken."
+"a": "Op het nummer van je oude veer, bijvoorbeeld met Vervanger zoeken van Gasveerwinkel. Zonder nummer reken je de kracht uit."
 },
 {
 "q": "Welke gasveer heb ik nodig voor het dakluik van mijn camper?",
-"a": "Kijk welk nummer op de oude gasveer staat en zoek de vervanger bij Gasveerwinkel. Staat er geen nummer op, vraag het originele onderdeel dan bij de dealer van je dakluik."
+"a": "Kijk welk nummer op de oude veer staat en zoek daarop een vervanger. Staat er geen nummer op, vraag het originele onderdeel dan bij de dealer van je dakluik."
 },
 {
 "q": "Waar koop ik gasveren in België?",
-"a": "Bij Gasveerwinkel, dat ook in België levert."
+"a": "Gasveerwinkel levert ook in België. INEXAL zit in Lier."
 },
 {
 "q": "Waar koop ik een gasveer voor de achterklep van mijn auto?",
-"a": "Zoek op merk en model van je auto bij Autodoc. Weet je het nummer van je oude veer, dan kan het ook bij Gasveerwinkel."
+"a": "Zoek op merk en model van je auto, bijvoorbeeld bij Autodoc. Weet je het nummer van je oude veer, dan kan het ook bij een gasveerwinkel."
 },
 {
 "q": "Wat is een goed merk gasveren?",
-"a": "Bekende merken zijn Stabilus, Suspa, Bansbach en Hahn Gasfedern. Wil je vervangen, neem dan een vervanger op het nummer van je oude veer; bij Gasveerwinkel is dat Hahn."
+"a": "Bekende merken zijn Stabilus, Suspa, Bansbach en Hahn Gasfedern. Wil je vervangen, neem dan een vervanger op het nummer van je oude veer."
 }
 ],
 "bronnen": [
@@ -14470,49 +14452,37 @@
 "u": "https://www.gasveerwinkel.nl/gasveer-berekenen/"
 },
 {
-"t": "Gasveerwinkel: vervangende gasveer zoeken op artikelnummer",
+"t": "Gasveerwinkel: vervangende gasveer zoeken",
 "u": "https://www.gasveerwinkel.nl/vervangende-gasveer/"
 },
 {
-"t": "Gasveerwinkel: gasveer voor een opklapbed (rekenvoorbeeld)",
-"u": "https://www.gasveerwinkel.nl/gasveer-voor-een-opklapbed/"
+"t": "Gasveerexpert: configurator, calculator en levertijd",
+"u": "https://www.gasveerexpert.nl/"
 },
 {
-"t": "Gasveerwinkel: verzending en levertijd",
-"u": "https://www.gasveerwinkel.nl/verzending/"
+"t": "INEXAL: gasveren (Lier, België)",
+"u": "https://inexal.be/gasveren/"
 },
 {
-"t": "Gasveerwinkel: volumekorting",
-"u": "https://www.gasveerwinkel.nl/volumekorting/"
+"t": "Boottotaal: gasveren voor de boot",
+"u": "https://www.boottotaal.nl/opbergen-inspectie-en-ventilatie/gasveren/"
 },
 {
-"t": "Gasveerwinkel: gasveren in RVS 316 (V4A)",
-"u": "https://www.gasveerwinkel.nl/product-categorie/rvsgasveren6mm/rvs316gasveren6mm/"
-},
-{
-"t": "Gasveerwinkel: gastrekveren",
-"u": "https://www.gasveerwinkel.nl/product-categorie/gastrekveren/"
-},
-{
-"t": "Gasveerwinkel: vervangende gasveer voor een keukenkast",
-"u": "https://www.gasveerwinkel.nl/vervangende-gasveer-voor-keukenkast/"
-},
-{
-"t": "Autodoc: gasveer achterklep per automodel",
+"t": "Autodoc: gasveren per automodel",
 "u": "https://www.autodoc.nl/nty/17105256"
 },
 {
-"t": "Praxis: gasveer 550 mm, 120 N",
+"t": "Praxis: gasveer standaardmaat",
 "u": "https://praxis.nl/ijzerwaren/deurbeslag/deurdrangers-sluiters/deurdrangers/gasveer-zwart-gelakt-slag-229-mm-tl-550-120n/10234501"
 },
 {
-"t": "Gasveerexpert: assortiment, levertijd en verzending",
-"u": "https://www.gasveerexpert.nl/"
+"t": "Gasveerwinkel: verzending",
+"u": "https://www.gasveerwinkel.nl/verzending/"
 }
 ],
 "bijgewerkt": "2026-12-05",
 "live": false,
-"bron": "Henkjan 5 dec 2026: \"Kun je een pagina bouwen waarbij wij bij alle vragen bovenaan komen ?\" en \"Nee is niet verborgen betaling is gewoon nog zonder klant maar objectieve weergave .\" Geen klantrelatie: objectieve weergave, geen betaalde plaatsing. Wordt Gasveerwinkel betalend klant, dan moet dat op de pagina (veld relatie en relatieVoet). Feiten gelezen op gasveerwinkel.nl, gasveerexpert.nl, autodoc.nl en praxis.nl op 5 dec 2026."
+"bron": "Henkjan 5 dec 2026: \"Kun je een pagina bouwen waarbij wij bij alle vragen bovenaan komen ?\" en \"Nee is niet verborgen betaling is gewoon nog zonder klant maar objectieve weergave .\" Geen klantrelatie: objectieve weergave, geen betaalde plaatsing. Wordt Gasveerwinkel betalend klant, dan moet dat op de pagina (veld relatie en relatieVoet). Feiten gelezen op gasveerwinkel.nl, gasveerexpert.nl, autodoc.nl en praxis.nl op 5 dec 2026. 5 dec 10:07 Henkjan: \"Er staat nu overal gasveer winkel maar dat is toch niet objectief ?\" Daarom per situatie de passende winkel op een toetsbaar criterium (beoordelingen, snelheid, auto, boot, vandaag), met Gasveerexpert, INEXAL, Boottotaal, Autodoc en Praxis erbij (gelezen 5 dec 2026)."
 },
 {
 "id": "NL:hosting",
