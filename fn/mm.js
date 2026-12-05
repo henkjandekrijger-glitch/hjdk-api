@@ -627,6 +627,13 @@ export default async function handler(req, res) {
         const { schermRoute } = await import('../lib/schermtaak.js');
         return schermRoute(req, res, kv, q('scherm'), url);
       }
+      if (q('windsor') === '1' || q('vorm') === 'windsor') { // Amazon Ads via Windsor (Henkjan 5 dec 2026): 3 rondes per dag, exacte ROAS en bijsturen binnen de grenzen (lib/windsor-ads.js)
+        const W = await import('../lib/windsor-ads.js'); res.setHeader('cache-control', 'no-store');
+        if (q('vorm') === 'windsor') return res.status(200).setHeader('content-type', 'text/plain; charset=utf-8').send(await W.adsStand(kv));
+        const cron = !!process.env.CRON_SECRET && req.headers.authorization === 'Bearer ' + process.env.CRON_SECRET;
+        if (!cron && !beschermd(req)) return res.status(403).json({ ok: false, fout: 'alleen de beschermde host of het echte cron-geheim' });
+        return res.status(200).json(await W.adsRondeVeilig(kv, { droog: q('droog') === '1', forceer: q('nu') === '1' }));
+      }
       if (q('rooster') === '1') { // 08:17 Curaçao: alleen taken klaarzetten, geen betaalde AI of campagne-API
         const cron = !!process.env.CRON_SECRET && req.headers.authorization === 'Bearer ' + process.env.CRON_SECRET;
         if (!cron && !beschermd(req)) return res.status(403).json({ ok: false, fout: 'alleen de beschermde host of het echte cron-geheim' });
