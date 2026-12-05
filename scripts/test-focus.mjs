@@ -9,7 +9,7 @@ const put = x => kv.raw(['HSET', 'mm:dash:taken', x.id, JSON.stringify({ project
 await kv.raw(['HSET', 'mm:dash:acc', 'worker|chatgpt', JSON.stringify({ t: new Date(nu).toISOString(), status: 'ready', capabilities: ['dashboard'], capacity: 2 })]);
 for (let i = 1; i <= 5; i++) await put({ id: 'a' + i, t: new Date(nu - (10 - i) * 6e4).toISOString(), tekst: 'Agentwerk ' + i });
 await put({ id: 'h1', t: new Date(nu - 1e3).toISOString(), tekst: 'Wat Henkjan vroeg', bron: 'henkjan' });
-await put({ id: 'r1', t: new Date(nu - 3 * 36e5).toISOString(), tekst: 'Kan niemand', capabilities: ['repo:iemand/geheim'] });
+await put({ id: 'r1', t: new Date(nu - 3 * 36e5).toISOString(), tekst: 'Kan niemand', capabilities: ['repo:henkjandekrijger-glitch/geheim'] });
 await put({ id: 'g1', t: new Date(nu).toISOString(), tekst: 'Meting later', nietVoor: new Date(nu + 864e5).toISOString() });
 await put({ id: 'ronde1', t: new Date(nu).toISOString(), tekst: 'Vaste ronde', rooster: 'kdp-calc' });
 const r = await T.focusRonde(kv, nu);

@@ -147,15 +147,16 @@ Daarnaast:
 
 - **Uitvoerders**:
   - `claude-1` en `claude-2`: zijn twee Claude-accounts.
-  - `chatgpt`: 2 plaatsen, Sol High.
+  - `chatgpt`: Sol High; twee ChatGPT-automatiseringen pakken werk op.
   - `codex`.
-  - `github`: Claude via GitHub, met een cloudbrowser voor openbare pagina's.
+  - `github`: Claude via GitHub, met een cloudbrowser voor openbare pagina's. Zit Claude 1 aan zijn limiet, dan draait hij op Claude 2 (Henkjan 5 dec 2026: "Github kan gewoon ook claude 2 zitten"); alleen als ook Claude 2 op is, wacht hij.
   - `chrome`: Claude in zijn ingelogde Chrome, voor alles met een inlog.
 - Ze pakken via `?vorm=taken`. Elke claim geeft `pakT`, `fence` en `leaseTot`; die gaan mee bij elke `taakzet`. Vernieuw elke 5 minuten. Bij `ok:false`, `leaseVerloren` of `gestopt` stop je direct.
 - Een klus die op Henkjan wacht, mag de chat die het met hem deed klaar melden, zonder claim.
 - **Model per taak** (`kiesModel`): Opus voor oordeel, voorspellen en strategie; Sonnet voor uitvoeren en bouwen; Haiku voor licht werk. Is het te zwaar, geef het dan terug met zwaarte zwaar.
 - Een externe handeling krijgt eerst een vaste handeling-id, zodat ze nooit dubbel gebeurt.
 - Waarom iets niet gepakt wordt: `?vorm=pakproef&account=<id>`.
+- Een klus vraagt alleen wat echt nodig is: een eigen repository (eigenaar/naam), een browser of een koppeling. Geraden eisen uit de tekst van een teruggegeven klus tellen niet (Henkjan 5 dec 2026: "Is nooit iets over gezegd bedenk je zelf is bs", "er is gewoon capaciteit . En die vindt je gewoon").
 - Amazon werkt alleen via de Amazon Ads API (aanvraag loopt). Nooit via een browser.
 
 ## 7. Geld, mail en veiligheid (harde grenzen)

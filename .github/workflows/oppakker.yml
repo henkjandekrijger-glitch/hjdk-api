@@ -35,6 +35,7 @@ jobs:
         env:
           VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
           CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          HEEFT_TWEEDE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_2 != '' && '1' || '' }}
         run: |
           cat > "$RUNNER_TEMP/hnkjn-worker.mjs" <<'NODE'
           import fs from 'node:fs';
@@ -70,7 +71,7 @@ jobs:
             fs.writeFileSync(file('renewed'), String(Date.now()), { mode: 0o600 });
           }
           async function worker(status, reden, cooldownTot) {
-            return api({ worker: { account: 'github', status, capabilities, capacity: 1, model: read('config.json').model, reden, ...(cooldownTot ? { cooldownTot } : {}) } });
+            return api({ worker: { account: 'github', status, capabilities, capacity: 1, model: read('config.json').model, reden, ...(cooldownTot ? { cooldownTot } : {}), ...(process.env.HEEFT_TWEEDE === '1' ? { tweedeAccount: true } : {}), ...(process.env.TWEEDE_GEBRUIKT === 'true' ? { opTweede: true } : {}) } });
           }
           async function main() {
             const mode = process.argv[2];
@@ -182,7 +183,6 @@ jobs:
           # Tweede Claude-account (Henkjan 3 dec 2026: "Als geen vercel AI dan pak je andere AI die beschikbaar is"): alleen als de sleutel er is
           S2=$(printf '%s' "$T2" | tr -d '\r\n\t ')
           if [ -n "$S2" ]; then echo "::add-mask::$S2"; echo "CC_TOKEN2=$S2" >> "$GITHUB_ENV"; echo "HAS2=1" >> "$GITHUB_ENV"; fi
-          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
       # Cloudbrowser (Henkjan 4 dec 2026: "Ja regel dat"): alleen als de geclaimde taak openbare pagina's moet bekijken
       - name: Cloudbrowser klaarzetten
         if: steps.worker.outputs.browser == 'true'
@@ -190,6 +190,10 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/kijk" --no-save --ignore-scripts --no-audit --no-fund playwright@1.65.2
           "$RUNNER_TEMP/kijk/node_modules/.bin/playwright" install --with-deps chromium
           node --check scripts/kijk.mjs
+      # Henkjan 5 dec 2026 ("Github kan gewoon ook claude 2 zitten"): de 90 seconden voor de terugval naar het tweede account tellen pas vanaf hier
+      - name: Starttijd eerste account
+        if: steps.worker.outputs.has_task == 'true'
+        run: echo "T0=$(date +%s)" >> "$GITHUB_ENV"
       - uses: anthropics/claude-code-action@v1
         id: claude1
         continue-on-error: true
@@ -237,6 +241,7 @@ jobs:
         env:
           VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}
           ACTION_OUTCOME: ${{ steps.gate.outputs.tweede == 'true' && steps.claude2.outcome || steps.claude1.outcome }}
+          TWEEDE_GEBRUIKT: ${{ steps.gate.outputs.tweede }}
           CLAUDE_LOG: ${{ steps.gate.outputs.tweede == 'true' && steps.claude2.outputs.execution_file || steps.claude1.outputs.execution_file }}
         run: |
           if [ -n "${HNKJN_GUARD_PID:-}" ]; then kill "$HNKJN_GUARD_PID" 2>/dev/null || true; fi

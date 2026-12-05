@@ -36,9 +36,9 @@ const get = async id => JSON.parse(await kv.raw(['HGET', takenKey, id]));
 
 test('quota failover considers capability and capacity, without provider preference', () => {
   const accounts = {};
-  for (const id of ['claude-1', 'claude-2', 'chatgpt']) accounts['worker|' + id] = workerMelding({}, { status: 'ready', capabilities: ['repo:test'], capacity: 1 }, nu);
+  for (const id of ['claude-1', 'claude-2', 'chatgpt']) accounts['worker|' + id] = workerMelding({}, { status: 'ready', capabilities: ['repo:henkjandekrijger-glitch/test'], capacity: 1 }, nu);
   accounts['worker|claude-1'] = workerMelding(accounts['worker|claude-1'], { status: 'quota', reden: 'usage limit', cooldownTot: new Date(nu + 3600000).toISOString() }, nu);
-  const task = record('choose', { capabilities: ['repo:test'] });
+  const task = record('choose', { capabilities: ['repo:henkjandekrijger-glitch/test'] });
   assert.deepEqual(geschikteAccounts(task, accounts, [], nu).map(w => w.id).sort(), ['chatgpt', 'claude-2']);
   const active = [{ status: 'bezig', door: 'claude-2', leaseTot: new Date(nu + 100000).toISOString() }];
   assert.deepEqual(geschikteAccounts(task, accounts, active, nu).map(w => w.id), ['chatgpt']);
@@ -70,8 +70,10 @@ test('ready heartbeat never clears active provider cooldown; temporary exclusion
 
 test('only explicit missing-access reasons add capabilities to legacy tasks', () => {
   assert.deepEqual(benodigdeCapabilities({reden:'Geen toegang tot ingelogde Chrome; Zernio koppeling ontbreekt.'}), ['browser','connector:zernio']);
-  assert.deepEqual(benodigdeCapabilities({project:'test',reden:'Dit project staat in een andere repo; toegang ontbreekt.'}), ['repo:project:test']);
-  assert.deepEqual(benodigdeCapabilities({reden:'Geen toegang tot repo owner/project'}), ['repo:owner/project']);
+  // 5 dec 2026: geen code-eis meer raden uit de zin van een teruggegeven klus, en geraden labels tellen niet
+  assert.deepEqual(benodigdeCapabilities({project:'test',reden:'Dit project staat in een andere repo; toegang ontbreekt.'}), []);
+  assert.deepEqual(benodigdeCapabilities({reden:'Geen toegang tot repo owner/project'}), []);
+  assert.deepEqual(benodigdeCapabilities({capabilities:['repo:checkout/netwerk','repo:project:curacao','repo:henkjandekrijger-glitch/todayin']}), ['repo:henkjandekrijger-glitch/todayin']);
   assert.deepEqual(benodigdeCapabilities({tekst:'Open de browser en bekijk de repo',reden:'Werk is klaar'}), []);
   // Henkjan 4 dec 2026: werk dat alleen in zijn ingelogde browser kan, gaat meteen naar een uitvoerder met browser
   assert.deepEqual(benodigdeCapabilities({tekst:'Stel in Amazon Ads een budgetregel in'}), ['browser']);
@@ -132,8 +134,8 @@ live('successful external operation returns cached result without authorizing an
 });
 
 live('claim transaction rechecks quota, required tools and live capacity after stale health snapshot', async () => {
-  const task = record('health-race', { capabilities: ['repo:test'] }); await put(task);
-  const ready = workerMelding({}, { status: 'ready', capabilities: ['repo:test'], capacity: 1 }, nu);
+  const task = record('health-race', { capabilities: ['repo:henkjandekrijger-glitch/test'] }); await put(task);
+  const ready = workerMelding({}, { status: 'ready', capabilities: ['repo:henkjandekrijger-glitch/test'], capacity: 1 }, nu);
   await kv.raw(['HSET', 'mm:dash:acc', 'worker|claude-1', JSON.stringify(ready)]);
   assert.equal(accountStatus({ 'worker|claude-1': ready }, 'claude-1', [], nu).eligible, true);
   const quota = workerMelding(ready, { status: 'quota', reden: 'usage limit' }, nu);
@@ -239,3 +241,16 @@ test('Todayin ontbrekende repository wordt aan bestaande canonieke code gekoppel
   assert.deepEqual(wie({ tekst: 'Plaats 5 reacties op TikTok', capabilities: ['browser'] }), [], 'platform met inlog: niet de cloudbrowser');
   assert.deepEqual(wie({ tekst: 'Zet in Amazon Ads een budgetregel' }), [], 'Amazon Ads: niet de cloudbrowser');
 }
+
+// Henkjan 5 dec 2026 ("Github kan gewoon ook claude 2 zitten"): alleen het eerste account op zijn limiet blokkeert een uitvoerder met een tweede account niet
+test('second account lifts a first-account quota, not a second-account quota', () => {
+  const q1 = workerMelding({}, { status: 'quota', reden: 'weekly limit', cooldownTot: new Date(nu + 864e5).toISOString() }, nu);
+  assert.equal(q1.quotaVan, 'eerste');
+  const vrij = workerMelding(q1, { status: 'ready', tweedeAccount: true }, nu + 1000);
+  assert.equal(vrij.status, 'ready'); assert.equal(vrij.cooldownTot, '');
+  const blijft = workerMelding(q1, { status: 'ready' }, nu + 1000);
+  assert.equal(blijft.status, 'quota');
+  const q2 = workerMelding(vrij, { status: 'quota', reden: 'weekly limit', opTweede: true, cooldownTot: new Date(nu + 864e5).toISOString() }, nu + 2000);
+  assert.equal(q2.quotaVan, 'tweede');
+  assert.equal(workerMelding(q2, { status: 'ready', tweedeAccount: true }, nu + 3000).status, 'quota');
+});
