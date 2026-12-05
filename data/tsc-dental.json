@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked_at": "2026-12-04",
+  "checked_at": "2026-12-05",
   "note": "Source inventory and published-price snapshots. No complete market, licence, suitability, outcome or guaranteed-savings claim. Provider groups can span locations. Brand availability is explicitly sourced and may vary by practice. Amounts retain currency, unit, treatment scope and known omissions; no synthetic FX or country averages.",
   "providers": [
     {
@@ -528,14 +528,14 @@
       "stad": "Singapore",
       "kind": "clinic",
       "scope": "organization",
-      "checked_at": "2026-11-16",
+      "checked_at": "2026-12-05",
       "artsen": [],
       "reviews": [],
       "offers": {
         "dental-implants": {
           "source_url": "https://www.nofrillsdental.com/treatment-fees/",
           "source_type": "provider_website",
-          "checked_at": "2026-11-16"
+          "checked_at": "2026-12-05"
         },
         "veneers": {
           "source_url": "https://www.nofrillsdental.com/veneers/",
@@ -545,7 +545,7 @@
         "crowns": {
           "source_url": "https://www.nofrillsdental.com/dental-services/",
           "source_type": "provider_website",
-          "checked_at": "2026-11-16"
+          "checked_at": "2026-12-05"
         },
         "whitening": {
           "source_url": "https://www.nofrillsdental.com/dental-services/",
@@ -555,7 +555,7 @@
         "aligners": {
           "source_url": "https://www.nofrillsdental.com/invisalign-singapore/",
           "source_type": "provider_website",
-          "checked_at": "2026-11-16",
+          "checked_at": "2026-12-05",
           "brands": [
             "Invisalign"
           ]
@@ -1455,11 +1455,18 @@
       "scope": "implant_with_tooth",
       "unit": "tooth",
       "source_url": "https://www.nofrillsdental.com/treatment-fees/",
-      "checked_at": "2026-11-16",
-      "includes": [],
+      "checked_at": "2026-12-05",
+      "includes": [
+        "implant",
+        "crown"
+      ],
       "unknown": [
+        "abutment",
+        "site_preparation",
         "implant_system",
         "crown_material",
+        "bone_graft",
+        "follow_up",
         "travel"
       ],
       "to": 6000,
@@ -1534,17 +1541,23 @@
       "currency": "SGD",
       "scope": "invisalign_course",
       "unit": "treatment",
-      "source_url": "https://www.nofrillsdental.com/treatment-fees/",
+      "source_url": "https://www.nofrillsdental.com/invisalign-singapore/",
       "source_as_of": "2026-08-06",
-      "checked_at": "2026-11-16",
+      "checked_at": "2026-12-05",
       "tax": "before_GST",
-      "includes": [],
+      "includes": [
+        "invisalign_course"
+      ],
       "unknown": [
         "case_complexity",
-        "retainers",
         "extra_aligners",
         "follow_up",
         "travel"
+      ],
+      "separate": [
+        "consultation_suitability_scan",
+        "single_tooth_xray",
+        "retainers"
       ]
     },
     {
@@ -3035,6 +3048,113 @@
         "travel"
       ],
       "location": "All SOTA Mexico locations"
+    },
+    {
+      "provider": "nofrills-singapore",
+      "topic": "crowns",
+      "from": 950,
+      "currency": "SGD",
+      "scope": "crown",
+      "unit": "tooth",
+      "source_url": "https://www.nofrillsdental.com/treatment-fees/",
+      "checked_at": "2026-12-05",
+      "tax": "before_GST",
+      "includes": [
+        "crown"
+      ],
+      "unknown": [
+        "crown_material",
+        "preparation",
+        "root_canal",
+        "follow_up",
+        "travel"
+      ],
+      "is_from": true
+    },
+    {
+      "provider": "nofrills-singapore",
+      "topic": "aligners",
+      "from": 50,
+      "currency": "SGD",
+      "scope": "invisalign_consultation_and_scan",
+      "unit": "consultation",
+      "source_url": "https://www.nofrillsdental.com/invisalign-singapore/",
+      "source_as_of": "2026-08-06",
+      "checked_at": "2026-12-05",
+      "tax": "before_GST",
+      "includes": [
+        "consultation",
+        "suitability_check",
+        "3d_scan"
+      ],
+      "unknown": [
+        "single_tooth_xray",
+        "follow_up",
+        "travel"
+      ],
+      "waived_if_proceeding": true
+    },
+    {
+      "provider": "nofrills-singapore",
+      "topic": "aligners",
+      "from": 80,
+      "currency": "SGD",
+      "scope": "single_tooth_xray",
+      "unit": "procedure",
+      "source_url": "https://www.nofrillsdental.com/invisalign-singapore/",
+      "source_as_of": "2026-08-06",
+      "checked_at": "2026-12-05",
+      "tax": "before_GST",
+      "includes": [
+        "single_tooth_xray"
+      ],
+      "unknown": [
+        "number_of_xrays",
+        "follow_up",
+        "travel"
+      ]
+    },
+    {
+      "provider": "nofrills-singapore",
+      "topic": "aligners",
+      "from": 350,
+      "currency": "SGD",
+      "scope": "clear_removable_retainer",
+      "unit": "set",
+      "source_url": "https://www.nofrillsdental.com/invisalign-singapore/",
+      "source_as_of": "2026-08-06",
+      "checked_at": "2026-12-05",
+      "tax": "before_GST",
+      "includes": [
+        "retainers"
+      ],
+      "unknown": [
+        "replacement_frequency",
+        "follow_up",
+        "travel"
+      ],
+      "is_from": true
+    },
+    {
+      "provider": "nofrills-singapore",
+      "topic": "aligners",
+      "from": 300,
+      "to": 600,
+      "currency": "SGD",
+      "scope": "fixed_retainer",
+      "unit": "arch",
+      "source_url": "https://www.nofrillsdental.com/invisalign-singapore/",
+      "source_as_of": "2026-08-06",
+      "checked_at": "2026-12-05",
+      "tax": "before_GST",
+      "includes": [
+        "retainers"
+      ],
+      "unknown": [
+        "replacement_frequency",
+        "follow_up",
+        "travel"
+      ]
     }
   ],
   "journeys": [
