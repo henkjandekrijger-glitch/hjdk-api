@@ -65,3 +65,43 @@ test('Beide gesloten halfuren blijven afzonderlijk leesbaar over middernacht', a
 // Claims, lease renewal and failed-attempt persistence require real Redis Lua.
 // Their integration coverage lives in scripts/taaklease.test.mjs; a fake raw()
 // implementation cannot verify the atomic compare, fencing and release rules.
+
+// Radar kiuoi7 (5 dec 2026): wat op Henkjans check of op toegang zonder uitvoerder wacht, is geen taak die een uitvoerder kan oppakken.
+test('Wachtende taak zonder Henkjans check of zonder enige uitvoerder krijgt een eigen vlag, een gewone wachtende niet', () => {
+  const nu = Date.parse('2026-12-05T13:00:00Z'), oudT = '2026-11-27T14:00:00Z', nieuw = '2026-12-04T01:00:00Z';
+  const d = stand();
+  d.taken.accounts = { 'worker|claude-1': { t: new Date(nu).toISOString(), status: 'ready', capacity: 1, capabilities: ['dashboard'], generation: 1 } };
+  d.taken.taken = [
+    { id: 'ongecheckt', status: 'wacht', t: oudT, project: 'kadoly' },
+    { id: 'gecheckt', status: 'wacht', t: oudT, goed: true, project: 'kadoly' },
+    { id: 'zonderToegang', status: 'wacht', t: nieuw, project: 'kadoly', tekst: 'Zet dit in de Shopify-admin van de winkel', blocker: 'geen toegang', capabilities: ['shopify-admin'] },
+    { id: 'gewoon', status: 'wacht', t: nieuw, project: 'kadoly', tekst: 'Controleer de pagina' }
+  ];
+  const s = continuiteitData(d, nu), van = id => s.signalen.find(x => x.taak === id);
+  assert.equal(van('ongecheckt').wachtOpCheck, true);
+  assert.equal(van('gecheckt').wachtOpCheck, false);
+  assert.equal(van('gewoon').wachtOpCheck, false);
+  assert.equal(van('zonderToegang').geenUitvoerder, true);
+  assert.equal(van('zonderToegang').wachtOpCheck, false);
+  assert.equal(van('gewoon').geenUitvoerder, false);
+  assert.equal(van('gecheckt').geenUitvoerder, false);
+});
+
+test('Een herstelactie met oordeel of opruimwens komt niet als nameting terug (de lus van de radar)', () => {
+  const nu = Date.parse('2026-12-05T13:00:00Z'), d = stand();
+  d.output.projecten = [{ id: 'kadoly', items: [
+    { id: 'open', oordeel: '2026-12-04' },
+    { id: 'oordeel', oordeel: '2026-12-04', uitkomst: { uitslag: 'onduidelijk' } },
+    { id: 'opgeruimd', oordeel: '2026-12-04' },
+    { id: 'metvoorspelling', oordeel: '2026-12-04', uitkomst: { uitslag: 'mis' } }
+  ] }];
+  const inzet = (id, extra) => ({ ref: 'output:' + id, volgorde: { lijst: 'evaluatie', toets: '2026-12-04T23:59:59-04:00' }, ...extra });
+  d.sturing.rijen = [{ id: 'kadoly', doel: { versie: 'v1' }, output: { inzet: [
+    inzet('oordeel', {}),                                   // zonder voorspelling, wel beoordeeld: geen signaal
+    inzet('opgeruimd', { sturing: { wens: 'opruimen' } }),  // output-regie ruimde hem op: geen signaal
+    inzet('metvoorspelling', { verwachting: { id: 'f1' } }),// eigen voorspelling: de output-regie toetst zelf, signaal blijft
+    inzet('alleenInzet', {})                                // niet beoordeeld, geen voorspelling: signaal blijft
+  ] } }];
+  const ids = continuiteitData(d, nu).signalen.filter(x => x.soort === 'nameting').map(x => x.id).sort();
+  assert.deepEqual(ids, ['nameting:kadoly:alleenInzet', 'nameting:kadoly:metvoorspelling', 'nameting:kadoly:open']);
+});
