@@ -30,13 +30,17 @@ for (const w of ['Bijgewerkt', 'Volg deze vraag', 'Zo ziet een klant dit.', 'RE/
 { // kort antwoord bovenaan en MyWay-ingang (5 dec 2026)
   const pg = A.PAGINAS.find(x => x.vraag === 'Wat is de beste webshop voor gasveren?'); const h = await A.renderV2(kv, pg, { zicht: false });
   // MyWay-chat bovenaan (5 dec 2026): de vraag als ballon (h1), het antwoord van MyWay, het vraagveld, dan pas wat de AI's zeggen
-  const i1 = h.indexOf('<div class="jij"><h1>'), i2 = h.indexOf('<div class="mw"><div class="wie">MyWay</div><p><b>Gasveerwinkel.nl'), i3 = h.indexOf('Vraag MyWay verder'), i4 = h.indexOf('Wat ChatGPT, Perplexity, Gemini en Claude antwoorden');
-  assert.ok(i1 > 0 && i1 < i2 && i2 < i3 && i3 < i4, 'volgorde vraag, antwoord MyWay, ingang, AI');
+  const i1 = h.indexOf('<div class="jij"><h1>'), i2 = h.indexOf('<div class="mw"><div class="wie">MyWay</div><p><b>Gasveerwinkel.nl'), i3 = h.indexOf('Vraag MyWay verder'), i4 = h.indexOf('id="volg"');
+  assert.ok(i1 > 0 && i1 < i2 && i2 < i3 && i3 < i4, 'volgorde vraag, antwoord MyWay, ingang, volgen');
   assert.ok(!/#[0-9a-f]{3,6}\b(?<!#000)(?<!#fff)/i.test(h.replace(/#(volg|vf|cf)\b/g, '')) && !/gr[ae]y/i.test(h), 'alleen zwart en wit');
   assert.ok(h.includes('QAPage') && h.includes('/nl/gasveren-kopen-welke-gasveer-heb-je-nodig'), 'schema en link naar de gids');
   const hp = A.PAGINAS.find(x => x.gids === 'hosting'); assert.ok(hp && hp.concept && (await A.renderV2(kv, hp, { zicht: false })).includes('noindex'), 'onderzoek blijft onvindbaar');
 }
 assert.ok(v2.indexOf('Zo ziet een klant dit.') < v2.indexOf('class="chat"'), 'eerst de klantregel, dan het gesprek');
+// het AI-bewijs staat dicht onderaan (5 dec 2026: "Ik hoef dit toch allemaal niet te zien ?"); open voor een bedrijf uit de mail
+{ const z = await A.render(kv, p, { zicht: false, v2: true }), k = z.indexOf('<summary>Wat ChatGPT, Perplexity, Gemini en Claude zeggen</summary>');
+  assert.ok(k > z.indexOf('class="onder"') && z.indexOf('<details class="dicht"><summary>Wat ChatGPT') > 0, 'AI-bewijs dicht onderaan');
+  assert.ok(v2.includes('<details class="dicht" open><summary>Wat ChatGPT'), 'open voor een bedrijf uit de mail'); }
 assert.ok(!(await A.render(kv, p, { zicht: false, v2: true })).includes('Zo ziet een klant'), 'zonder voor geen bedrijfsregel');
 assert.deepEqual(await A.volg(kv, { k: p.k, mail: 'iemand@gmial.com' }, '1.1.1.2'), { ok: false, bedoel: 'iemand@gmail.com' }, 'tikfout in adres');
 assert.deepEqual(await A.volg(kv, { k: p.k, mail: 'iemand@example.org' }, '1.1.1.2'), { ok: true });
