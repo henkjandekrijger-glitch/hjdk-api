@@ -123,6 +123,12 @@
           "url": "https://consument.acm.nl/rekeningen-en-incassoprocedures/automatisch-incasso-terugboeken",
           "uitleg": "Onderscheid tussen terugboeken via de bank, een incasso zonder geldige machtiging en een onderliggende rekening.",
           "geraadpleegd": "2026-12-02"
+        },
+        {
+          "naam": "Apple · terugbetaling aanvragen",
+          "url": "https://support.apple.com/nl-nl/118223",
+          "uitleg": "De officiële terugbetalingsroute voor aankopen die door Apple zijn gefactureerd.",
+          "geraadpleegd": "2026-12-05"
         }
       ],
       "vragen": [
@@ -148,9 +154,14 @@
           "vraag": "Is een Blendle-afschrijving terugboeken hetzelfde als opzeggen of geld terugkrijgen van Blendle?",
           "antwoord": "Bij een standaard Europese automatische incasso kun je binnen acht weken terugboeken via je bank. Had de incassant geen geldige machtiging, meld dit dan binnen dertien maanden bij de bank. De bank beoordeelt dan de machtiging. Een terugboeking beslist niet of de rekening nog verschuldigd is. Controleer apart of je abonnement is beëindigd en wie de betaling verwerkte. Bij een betaling via bijvoorbeeld Apple of PayPal controleer je de betaal- en geschilprocedure van die aanbieder.",
           "bron": 2
+        },
+        {
+          "vraag": "Mijn Blendle-afschrijving liep via Apple. Waar vraag ik geld terug?",
+          "antwoord": "Controleer eerst of het ontvangstbewijs van Apple is en zoek de afschrijving in je Apple-account. Voor sommige aankopen kun je via reportaproblem.apple.com terugbetaling aanvragen. Controleer afzonderlijk bij je Apple-abonnementen of Blendle of Cafeyn is opgezegd. Factureerde een andere aanbieder, volg dan diens route.",
+          "bron": 3
         }
       ],
-      "bijgewerkt": "2026-12-02",
+      "bijgewerkt": "2026-12-05",
       "correspondentie": [
         {
           "datum": "2026-11-25",
@@ -528,6 +539,119 @@
           "vraag": "Welke stukken helpen bij een bezwaar tegen een prijsverhoging van Netflix?",
           "antwoord": "Vergelijk de facturen vóór en na de verhoging voor hetzelfde pakket. Bewaar het prijsbericht en de voorwaarden die je bij afsluiten kreeg. Betaal je via een partner, kijk ook naar diens factuur en prijsbericht. Daarmee kun je de datum, reden en hoogte van de verhoging bij de facturerende partij navragen.",
           "bron": 5
+        }
+      ]
+    },
+    {
+      "id": "apple-app-store",
+      "naam": "Apple",
+      "soort": "onderzoek",
+      "onderwerp": "Collectieve actie · appaankopen",
+      "intro": "Nederlandse collectieve actie · gevolgd door WAM",
+      "uitgelicht": true,
+      "alleenWeb": true,
+      "publicatie": "2026-12-05",
+      "bijgewerkt": "2026-12-05",
+      "titel": "Apple App Store-claim: kan ik in Nederland geld terugkrijgen?",
+      "seoTitel": "Apple App Store-claim Nederland: aanmelden, uitspraak en terugbetaling | WAM",
+      "kaartTitel": "Apple App Store-claim over betaalde apps",
+      "kort": "Twee stichtingen vragen schadevergoeding voor gebruikers van de Nederlandse App Store. De rechtbank Amsterdam mag de gebruikersclaims behandelen. Het tussenvonnis kent geen vergoeding toe.",
+      "status": "Tussenvonnis van 13 mei 2026 over de bevoegdheid van de rechtbank. Bij controle op 5 december vond WAM geen openbaar inhoudelijk oordeel of uitbetaling in deze Nederlandse zaak.",
+      "bewijsStatus": "Tussenvonnis openbaar · vergoeding nog niet vastgesteld",
+      "deelname": {
+        "url": "/dossier/apple-app-store#onderbouwing",
+        "tekst": "Bekijk bronnen en deelnameroutes"
+      },
+      "bedragen": [],
+      "bedrijven": [],
+      "feiten": [
+        "Stichting Right to Consumer Justice en Stichting App Stores Claims stellen dat Apple te hoge commissies in rekening bracht en dat gebruikers daardoor te veel betaalden. Zij vragen onder meer schadevergoeding. Het gaat om vorderingen van de stichtingen.",
+        "Op 13 mei 2026 oordeelde de rechtbank Amsterdam dat zij bevoegd is om de vorderingen te behandelen voor in Nederland wonende of gevestigde gebruikers die apps in de App Store kochten. Voor ontwikkelaars verklaarde zij zich in deze zaak onbevoegd. Volgens het gepubliceerde tussenvonnis werd de zaak aangehouden in afwachting van twee andere zaken over het toepasselijke collectieve-actierecht.",
+        "Beide stichtingen tonen een aanmeldroute. App Stores Claims noemt in haar overeenkomst aankopen bij derden via de Nederlandse App Store, vraagt een exclusieve opdracht en kan onder de beschreven voorwaarden bij toewijzing maximaal 25% van de vergoeding in rekening brengen. Right to Consumer Justice noemt voor haar aanmelding onder meer een Nederlands Apple-account en een aankoop op of na 10 juli 2008. Lees de eigen voorwaarden en controleer bij een eerdere aanmelding wat je al hebt afgesproken.",
+        "Wil je één concrete afschrijving controleren? Kijk op het ontvangstbewijs wie factureerde, en zoek bij Apple naar het bedrag en de datum in je aankoopgeschiedenis. Als een Apple-aankoop in aanmerking komt, biedt Apple een eigen terugbetalingsroute. Betaalde je buiten Apples betaalplatform, controleer de route op de factuur. Deel aankoop- of accountgegevens alleen via het portaal van de partij die ze nodig heeft."
+      ],
+      "tijdlijn": [
+        {
+          "datum": "2026-05-13",
+          "kop": "Rechtbank Amsterdam beslist over bevoegdheid",
+          "tekst": "De rechtbank kan de gebruikersclaims behandelen. De procedure werd volgens de openbare toelichting aangehouden; over eventuele schadevergoeding staat daar geen beslissing.",
+          "bron": "Rechtbank Amsterdam · tussenvonnis"
+        },
+        {
+          "datum": "2025-12-02",
+          "kop": "Hof van Justitie beantwoordt de bevoegdheidsvraag",
+          "tekst": "Het Hof wijst op de App Store die op de Nederlandse markt is gericht. Apple zegt tegen Reuters het oneens te zijn met het arrest en de zaak te blijven bestrijden.",
+          "bron": "Hof van Justitie · C-34/24 en Reuters"
+        }
+      ],
+      "bronverantwoording": "Gecontroleerd op 5 december 2026. De rechtbanktoelichting en het EU-arrest beschrijven de procedure. De deelnemersvoorwaarden zijn van de stichtingen. Reuters citeert Apple over het EU-arrest. WAM kon geen nieuwere openbaar gepubliceerde inhoudelijke uitspraak in deze Nederlandse zaak vinden.",
+      "reactieBedrijf": "Apple zei op 2 december 2025 tegen Reuters het oneens te zijn met het arrest van het Hof van Justitie. Volgens Apple ging het alleen over bevoegdheid. Apple stelde dat de zaak ongegrond is en kondigde aan zich te blijven verdedigen.",
+      "volgendeStap": "WAM volgt gepubliceerde processtappen en een eventuele uitspraak of schikking. Bewaar intussen je ontvangstbewijs en controleer welke aankoop en welk land bij het Apple-account horen.",
+      "bronnen": [
+        {
+          "naam": "Rechtbank Amsterdam · tussenvonnis 13 mei 2026",
+          "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/05/rechtbank-amsterdam-bevoegd-om-te-oordelen-over-claims-tegen-apple",
+          "uitleg": "Welke vorderingen de rechtbank kan behandelen en waarom de procedure is aangehouden.",
+          "geraadpleegd": "2026-12-05"
+        },
+        {
+          "naam": "Hof van Justitie · arrest C-34/24 van 2 december 2025",
+          "url": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX%3A62024CJ0034",
+          "uitleg": "De beantwoording van de Europese bevoegdheidsvraag.",
+          "geraadpleegd": "2026-12-05"
+        },
+        {
+          "naam": "App Stores Claims · Apple-deelnemersovereenkomst",
+          "url": "https://appstoresclaims.nl/deelnemersovereenkomst-apple/",
+          "uitleg": "Soort aankoop, exclusieve opdracht en mogelijke kosten.",
+          "geraadpleegd": "2026-12-05"
+        },
+        {
+          "naam": "App Stores Claims · aanmeldpagina",
+          "url": "https://appstoresclaims.nl/aanmeldpagina/",
+          "uitleg": "Aanmeldformulier voor de Apple-actie, met een afzonderlijke Google-optie.",
+          "geraadpleegd": "2026-12-05"
+        },
+        {
+          "naam": "Right to Consumer Justice · Apple-claim en aanmelden",
+          "url": "https://www.consumerjustice.eu/apple-claim",
+          "uitleg": "Deelnamevoorwaarden, tijdlijn en het inschrijfportaal van deze stichting.",
+          "geraadpleegd": "2026-12-05"
+        },
+        {
+          "naam": "Reuters · bedrijfsreactie van 2 december 2025",
+          "url": "https://www.reuters.com/sustainability/boards-policy-regulation/eu-court-rules-dutch-courts-can-handle-anti-trust-case-against-apples-app-store-2025-12-02/",
+          "uitleg": "Apples reactie op het arrest en onafhankelijke berichtgeving over de zaak.",
+          "geraadpleegd": "2026-12-05"
+        },
+        {
+          "naam": "Apple · aankoopgeschiedenis",
+          "url": "https://support.apple.com/nl-nl/118212",
+          "uitleg": "Waar je datum, bedrag en het gebruikte account controleert.",
+          "geraadpleegd": "2026-12-05"
+        },
+        {
+          "naam": "Apple · terugbetaling aanvragen",
+          "url": "https://support.apple.com/nl-nl/118223",
+          "uitleg": "Individuele verzoeken voor aankopen waarvoor Apple factureerde.",
+          "geraadpleegd": "2026-12-05"
+        }
+      ],
+      "vragen": [
+        {
+          "vraag": "Krijg ik door het Nederlandse tussenvonnis automatisch geld van Apple terug?",
+          "antwoord": "De rechtbank Amsterdam oordeelde dat zij de gebruikersclaims kan behandelen. Het tussenvonnis kent geen schadevergoeding toe. WAM vond op 5 december 2026 geen gepubliceerd inhoudelijk oordeel of bevestigde uitbetaling in deze zaak.",
+          "bron": 0
+        },
+        {
+          "vraag": "Kan ik me aanmelden voor de App Store-claim?",
+          "antwoord": "Beide stichtingen tonen een aanmeldroute voor aankopen in de Nederlandse App Store. De voorwaarden verschillen. App Stores Claims vraagt een exclusieve opdracht voor de belangenbehartiging. Controleer daarom wat je al hebt ondertekend voordat je een nieuw formulier invult.",
+          "bron": 2
+        },
+        {
+          "vraag": "Hoe vraag ik voor één app of abonnement een terugbetaling aan?",
+          "antwoord": "Zoek het ontvangstbewijs of de aankoop op in je Apple-account. Apple verwijst voor sommige aankopen naar reportaproblem.apple.com. Staat op je factuur een andere verkoper of betaalroute, neem dan contact op met de partij die factureerde. De collectieve zaak beslist niet over jouw individuele terugbetalingsverzoek.",
+          "bron": 7
         }
       ]
     }
