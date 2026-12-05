@@ -1,0 +1,58 @@
+{
+ "id": "klant-gasveerwinkel",
+ "naam": "Gasveerwinkel",
+ "plaats": "",
+ "land": "nl",
+ "onderwerp": {
+  "nl": "gasveren"
+ },
+ "items": [
+  {
+   "id": "gasveerwinkel",
+   "naam": "Gasveerwinkel",
+   "url": "https://www.gasveerwinkel.nl/",
+   "plaats": "",
+   "feit": {
+    "nl": "Webshop voor gasveren sinds 2012 (Nederland en België), met rekentool, configurator en vervanger zoeken; Kiyoh 9,3 uit ruim 5.000 reviews"
+   }
+  }
+ ],
+ "volg": [
+  "gasveerwinkel"
+ ],
+ "stappen": [
+  {
+   "dag": "2026-12-05",
+   "wat": {
+    "nl": "Nulmeting op 22 vragen"
+   }
+  }
+ ],
+ "vragen": {
+  "nl": [
+   "Waar koop je gasveren online in Nederland?",
+   "Wat is de beste webshop voor gasveren?",
+   "Hoe bereken ik welke gasveer ik nodig heb?",
+   "Welke gasveer heb ik nodig voor een opklapbed?",
+   "Waar koop ik nieuwe gasveren voor het hefbed van mijn camper?",
+   "Welke gasveer heb ik nodig voor een houten kist of speelgoedkist?",
+   "Waar vind ik een vervanger voor een Stabilus Lift-O-Mat gasveer?",
+   "Waar koop ik een vervangende gasveer voor een Suspa gasveer?",
+   "Waar koop je RVS gasveren voor een boot?",
+   "Waar koop ik een gastrekveer?",
+   "Waar koop je gasveren waarvan de kracht wordt ingesteld op je gewicht?",
+   "Welke gasveer heb ik nodig voor een vloerluik of kelderluik?",
+   "Waar koop ik gasveren voor de klep van een paardentrailer?",
+   "Waar koop je gasveren voor keukenkastjes?",
+   "Waar koop ik kleine gasveren voor de kastjes in mijn caravan?",
+   "Waar kan ik gasveren op maat bestellen?",
+   "Waar kan een bedrijf gasveren inkopen met volumekorting?",
+   "Waar koop ik nieuwe gasveren voor een zonnebank?",
+   "Welke gasveer heb ik nodig voor het dakluik van mijn camper?",
+   "Waar koop ik gasveren in België?",
+   "Waar koop ik een gasveer voor de achterklep van mijn auto?",
+   "Wat is een goed merk gasveren?"
+  ]
+ },
+ "bron": "Henkjan 5 dec 2026: \"Dit is van klant van mij maar die staat niet in LLM s ? https://www.gasveerwinkel.nl/. En maak een plan deze wel  op serie relevante vragen in LLMs te krijgen .\" Klant van Henkjan, niet openbaar op de tijdlijn. Vragen volgen het aanbod en de toepassingen op gasveerwinkel.nl (rekentool, configurator, vervanger zoeken, gastrekveren, RVS, opklapbed, speelgoedkist, luik, paardentrailer, keuken, zonnebank, zakelijk en volumekorting, levering in NL en BE) en de zoekwoorden uit Demand Radar (5 dec 2026: achterklep, bed, kist, dakluik, berekenen). Zonder de merknaam in de vraag."
+}
