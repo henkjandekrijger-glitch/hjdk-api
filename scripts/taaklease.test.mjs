@@ -254,3 +254,11 @@ test('second account lifts a first-account quota, not a second-account quota', (
   assert.equal(q2.quotaVan, 'tweede');
   assert.equal(workerMelding(q2, { status: 'ready', tweedeAccount: true }, nu + 3000).status, 'quota');
 });
+
+test('de Kadoly-winkel is de winkelcode in hjdk-api, die een uitvoerder met die repository kan doen', () => {
+  assert.deepEqual(benodigdeCapabilities({ capabilities: ['kadoly-winkel'] }), ['repo:henkjandekrijger-glitch/hjdk-api']);
+});
+
+test('de Tania Kross-site vraagt de Vercel-koppeling, geen repository die niet bestaat', () => {
+  assert.deepEqual(benodigdeCapabilities({ capabilities: ['repo:henkjandekrijger-glitch/simpele-site'] }), ['connector:vercel']);
+});

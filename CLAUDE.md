@@ -96,8 +96,8 @@ Methode: per serieuze kandidaat minstens 2 bronnen als prior, verwachte waarde =
 
 **Elk project en Alles** hebben dezelfde blokken, in deze volgorde (Henkjan 5 dec 2026: "deze shit is fokking onduidelijk", "Niet met pijltjes werken . Gewoon 1 duidelijke zin wat de leverage zal zijn", "bouw"). Er zijn geen dichte regels met pijltjes meer; Meer is een pill.
 1. **Stand**: één zin of het doel gehaald wordt, met dezelfde gekalibreerde som als de hefboommotor (`doelKans` in `lib/architect.js`): "verwacht X van Y", en "Met jouw ja op N acties: Z" als er iets op zijn ja wacht. Een zwart-witte balk, Stuurt op (de inputmaat) en Doel · Nu · Verwacht (met kans) · Nog nodig. Onder Alles staat de doelentabel.
-2. **Jij**: alles wat zijn ja of zijn eigen browser nodig heeft staat open, de grootste hefboom bovenaan; alleen wat een termijn of geld heeft gaat voor. In een project één zin Toegang nodig (alleen de toegang die geen enkele uitvoerder heeft). Een vraag zonder wat Ja oplevert komt niet door de vraagpoort en gaat elk uur terug naar wie hem stelde (`vragenTerug` in `lib/taken.js`).
-3. **Wij**: eerst de kaarten van wat na zijn ja loopt, dan wat nu werkt, dan drie vaste zinnen: wie het oppakt (wie vrij is, nooit "niemand"), wat er nog te doen is met wat dat samen oplevert, en wat live staat met wat dat samen oplevert. Onder Alles staat daarna **Hoogste hefboom nu**: één zin of de gemeten hefboom per uur werk groeit, één zin of de volgorde klopt (rangtoets), de echte top 5 van de rij met die ene tik op de kaart, en één regel Daarna in de rij.
+2. **Jij** (kop: "N wachten op jou"): alles wat zijn ja of zijn eigen browser nodig heeft staat open, de grootste hefboom bovenaan; alleen wat een termijn of geld heeft gaat voor. In een project één zin Toegang nodig (alleen de toegang die geen enkele uitvoerder heeft). Een vraag zonder wat Ja oplevert komt niet door de vraagpoort en gaat elk uur terug naar wie hem stelde (`vragenTerug` in `lib/taken.js`).
+3. **Wij**: eerst de kaarten van wat na zijn ja loopt, dan wat nu werkt, dan drie vaste zinnen: wanneer het volgende start (nooit welke uitvoerder of wie aan een limiet zit; Henkjan 5 dec 2026: "Dit hoef ik niet te weten vind gewoon capaciteit en laat wat relevants weten"), wat er nog te doen is met wat dat samen oplevert, en wat live staat met wat dat samen oplevert. Onder Alles staat daarna **Hoogste hefboom nu**: één zin of de gemeten hefboom per uur werk groeit, één zin of de volgorde klopt (rangtoets), de echte top 5 van de rij met die ene tik op de kaart, en één regel Daarna in de rij.
 4. **Klaar**: de laatste 24 uur. Gemeten resultaten als kaart, een opdracht van Henkjan die af is als één zin met Bekijk, plannen samen als één zin ("Plan gemaakt: N nieuwe acties, samen +X verwacht"), en opgeleverd zonder meting als één zin.
 
 Een leeg blok verdwijnt.
@@ -108,7 +108,7 @@ Een leeg blok verdwijnt.
 - Na zijn ja blijft dezelfde kaart staan, onder Wij, met de stappen **Jouw ja · Werkt · Live · Gemeten** (wie het doet, wanneer, de meetdatum), de klok "Volgende check over …" en alleen nog **Stop** (zet de uitvoering stil, zonder dat de zinpoort leert). Het moment van zijn ja staat op de actie (`jaVanHenkjan`).
 - Na de meting: één zin **Gemeten** (met de voorspelling ernaast) en één zin **Geleerd**.
 - Achter **Meer**: fase en soort, **Bouwt op**, **Hefboom**, **Volgende**, **Stopt als**, **Vroeg signaal**, **Meetbron**, **Besluiten**, **Output**, **Evaluatie**, **Poort**, Aanpassen en Herhaal.
-- De planknop in de Stand zegt waar het plan is: Plan wordt gemaakt, Plan wacht op uitvoerder, of Plan klaar: zie de rij.
+- **Plan voor 100%** (Henkjan 5 dec 2026: "Als iik plan maken klik wil ik plan zien niet een kryptiesch iets"): één tik toont meteen het plan in de Stand: de acties op volgorde van wat ze opleveren, met waar elk staat (wacht op jouw ja, loopt, live, start vanzelf), wat alles samen oplevert, en wat er daarna nog ontbreekt. Voor dat restant worden nieuwe acties gemaakt; die komen in hetzelfde plan.
 
 Vaste woorden voor de stand zijn: Wacht op jou, Werkt nu, Wacht op een uitvoerder, Vast, Live, Gemeten, Op de plank.
 
@@ -158,7 +158,7 @@ Daarnaast:
 - **Model per taak** (`kiesModel`): Opus voor oordeel, voorspellen en strategie; Sonnet voor uitvoeren en bouwen; Haiku voor licht werk. Is het te zwaar, geef het dan terug met zwaarte zwaar.
 - Een externe handeling krijgt eerst een vaste handeling-id, zodat ze nooit dubbel gebeurt.
 - Waarom iets niet gepakt wordt: `?vorm=pakproef&account=<id>`.
-- Een klus vraagt alleen wat echt nodig is: een eigen repository (eigenaar/naam), een browser of een koppeling. Geraden eisen uit de tekst van een teruggegeven klus tellen niet (Henkjan 5 dec 2026: "Is nooit iets over gezegd bedenk je zelf is bs", "er is gewoon capaciteit . En die vindt je gewoon").
+- Een klus vraagt alleen wat echt nodig is: een eigen repository (eigenaar/naam), een browser of een koppeling. Claude 2 meldt alles wat hij echt heeft: al Henkjans repositories (hij koppelt ze zelf) en zijn koppelingen, ook Zernio. De Kadoly-winkel is de winkelcode in hjdk-api; de Tania Kross-site staat alleen op Vercel en gaat via de Vercel-koppeling (Henkjan 5 dec 2026: "Onzin vind een uitvoerder"). Geraden eisen uit de tekst van een teruggegeven klus tellen niet (Henkjan 5 dec 2026: "Is nooit iets over gezegd bedenk je zelf is bs", "er is gewoon capaciteit . En die vindt je gewoon").
 - Amazon werkt alleen via de Amazon Ads API (aanvraag loopt). Nooit via een browser.
 
 ## 7. Geld, mail en veiligheid (harde grenzen)
