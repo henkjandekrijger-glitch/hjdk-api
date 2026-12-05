@@ -1,6 +1,8 @@
 // INTAKE-POORT (Henkjan 4 dec 2026): een project staat pas goed met doel, meting van deze week, overdracht en een complete actie
 import assert from 'node:assert/strict';
 import { intakeTekort, intakeZin, intakeOpdracht, intakeAlles } from '../lib/intake.js';
+import { curDag } from '../lib/dashboard.js';
+import { maakSturing } from '../lib/outcome-regie.js';
 const nu = Date.parse('2026-12-04T18:00:00Z');
 const goed = { id: 'todayin', naam: 'Todayin', doel: { waarde: 100, eenheid: 'abonnees', datum: '2026-12-31' }, nu: { waarde: 12, datum: '2026-12-03' } };
 const p = { id: 'todayin', overdracht: [['Overdracht', 'https://x']], inputmaat: { tekst: 'echte bezoekers op de gids per dag' } }, hef = { rij: [{ project: 'todayin', ref: 'output:a' }] };
@@ -27,4 +29,18 @@ for (const a of [[], [{ ...herstel, pauze: true }], [{ ...herstel, taakId: null 
   assert.deepEqual(intakeTekort(onbekend(meetgat, a), p, hef, nu), ['een meting van deze week']);
 }
 assert.deepEqual(intakeTekort({ ...goed, nu: { waarde: 0, datum: '2026-12-03' } }, p, hef, nu), [], 'echte gemeten nul telt nog steeds');
+// Zelftellende meting tussen 00:00 en 04:00 UTC (20:00 tot 24:00 Curaçao): de datum is de Curaçao-dag, niet de UTC-datum (5 dec 2026, NoNo blybkj).
+{
+  const at = '2026-12-05T03:20:00Z', nacht = Date.parse('2026-12-05T03:25:00Z');
+  assert.equal(curDag(at), '2026-12-04', 'Curaçao-dag van 03:20 UTC is nog de vorige dag');
+  assert.equal(curDag('2026-12-05T04:00:00Z'), '2026-12-05', 'vanaf 04:00 UTC is Curaçao op de nieuwe dag');
+  const rij = datum => maakSturing({ gemaakt: new Date(nacht).toISOString(), vandaag: curDag(at), projecten: [{ id: 'kadoly', naam: 'Kadoly', doel: '10 organische aankopen per 7 dagen op 2026-12-31', doelgetal: 10, eenheid: 'organische aankopen per 7 dagen', datum: '2026-12-31', nu: 0, gemeten: datum + ', laatste 7 dagen, telt zichzelf uit de bron per bestelling (1 betaald: 0 organisch, 1 social of betaald, 0 onbekend)', plan: [], open: [] }] }, {}, {}).rijen[0];
+  const goedeRij = rij(curDag(at));
+  assert.equal(goedeRij.nu.waarde, 0, 'echte nul blijft nul, niet onbekend');
+  assert.equal(goedeRij.nu.datum, '2026-12-04');
+  assert.deepEqual(intakeTekort({ ...goed, nu: goedeRij.nu }, p, hef, nacht), [], 'geen "meting van deze week ontbreekt" om 23:25 Curaçao');
+  const oudeRij = rij(at.slice(0, 10)); // de oude UTC-datum: dit gaf de valse melding
+  assert.equal(oudeRij.nu.waarde, null, 'een UTC-datum die al morgen is, blijft onbekend (de oude fout)');
+  assert.deepEqual(intakeTekort({ ...goed, nu: { ...oudeRij.nu, datum: '2026-12-05' } }, p, hef, nacht), ['een meting van deze week']);
+}
 console.log('ok: intake');
